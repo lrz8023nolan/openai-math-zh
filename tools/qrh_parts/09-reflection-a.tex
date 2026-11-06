@@ -1,0 +1,320 @@
+\section{完成的均方估计的证明}\label{sec:reflection}
+
+我们证明命题~\ref{prop:R}。我们先用三次 theta 系数
+表示完成的和 \eqref{eq:T}，并陈述变换公式。
+随后应用二次大筛并处理 $k$ 中的重复素因子。
+
+\subsection{用三次 theta 函数实现}
+固定行 $k$ 与辅助下标 $f$ 后，
+我们把 $T(X;k,f)$ 表示为三次 theta 函数 Fourier
+系数的加权和。其自守性随即用其他尖点处的系数
+表示该和，如 \cite[\S5 and Appendix~A]{DR}。
+我们使用 \eqref{eq:completed-twist} 的 $\Psi_k$，
+略去其对固定的 $f$ 与 $\xi$ 的依赖。
+
+写 $(z,v)\in\mathbb C\times\mathbb R_{>0}$
+表示上半空间坐标：水平坐标 $z$、高度 $v$。
+我们按 \cite[\S5.1, (5.6)]{DR}
+的规范化使用 Kubota 的三次 theta 函数：
+\begin{equation}\label{eq:cubic-theta-definition}
+ \theta(z,v)=\frac{3^{5/2}}2v^{2/3}
+ +\sum_{\substack{\ell\in\lambda^{-3}\OO\\\ell\ne0}}
+ \tau(\ell)vK_{1/3}(4\pi|\ell|v)
+ \exp\!\bigl(2\pi\mathrm i(\ell z+\overline{\ell z})\bigr).
+\end{equation}
+这里 $K_{1/3}$ 是第二类修正 Bessel 函数，
+$\tau(\ell)$ 是系数序列，沿 Patterson 的计算
+\cite[Theorem~8.1]{Pat77} 在 \cite[(5.7)--(5.8)]{DR}
+中显式给出。
+
+我们通过扭曲 $\overline\theta$ 的 Fourier
+系数来定义 $\Theta_k(z,v)$。先定义
+$\phi_k:\OO\to\mathbb C$：
+\[
+ \phi_k(n)=
+ \begin{cases}
+  \chi_n(\lambda)^2\Psi_k(n),&n\equiv1\pmod3,\quad(n,S)=1,\\
+  0,&\text{否则}.
+ \end{cases}
+\]
+然后把 $\overline\theta$ 在 $\ell$
+处的 Fourier 系数（即 $\overline{\tau(-\ell)}$）
+乘以 $\phi_k(\lambda^3\ell)$，定义
+$\Theta_k(z,v)$：
+
+\begin{equation}\label{eq:twisted-theta-definition}
+ \Theta_k(z,v)=
+ \sum_{\substack{\ell\in\lambda^{-3}\OO\\\ell\ne0}}
+ \overline{\tau(-\ell)}\phi_k(\lambda^3\ell)
+ vK_{1/3}(4\pi|\ell|v)
+ \exp\!\bigl(2\pi\mathrm i(\ell z+\overline{\ell z})\bigr).
+\end{equation}
+回忆 $c_\theta(nb^3)$ 定义于
+\eqref{eq:intro-theta-coefficients}。
+取非零的 $q\in\OO$ 使 $\phi_k$
+模 $(q)$ 周期，并置
+\[
+ \widehat\phi_k(h)=\frac1{\NK(q)}\sum_{n\bmod q}\phi_k(n)e(-hn/q).
+\]
+
+\begin{lemma}\label{lem:theta-realization}
+在这些定义下，
+\begin{equation}\label{eq:T-theta}
+ T(X;k,f)=\frac1{3^{5/2}\sqrt X}
+ \sum_{\substack{n,b\in\OO\\n,b\equiv1\ (3)\\n\ {\rm squarefree}\\(nb,S)=1}}
+ c_\theta(nb^3)\phi_k(nb^3)\overline{\alpha(nb^3)}
+ W\!\Bigl(\frac{\NK(nb^3)}X\Bigr).
+\end{equation}
+而且
+\begin{equation}\label{eq:theta-twist-translates}
+ \Theta_k(z,v)=\sum_{h\in\OO/(q)}\widehat\phi_k(h)
+       \overline{\theta(z+\lambda^2h/q,v)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+系数公式 \eqref{eq:intro-theta-coefficients} 给出
+\[
+ c_\theta(nb^3)\phi_k(nb^3)
+ =3^{5/2}|b|\gamma_2(n)\Psi_k(n)\Psi_k(b)^3.
+\]
+代入 \eqref{eq:T}（用 $V_*(y)=\sqrt y\,W(y)$）
+证明 \eqref{eq:T-theta}。
+有限 Fourier 反演给出
+\[
+ \phi_k(n)=\sum_{h\in\OO/(q)}\widehat\phi_k(h)e(nh/q),
+ \qquad
+ \sum_{h\in\OO/(q)}\widehat\phi_k(h)=\phi_k(0)=0.
+\]
+把第 $\ell$ 个 Fourier 模乘以
+$e(\lambda^3\ell h/q)$ 等于把 $z$
+平移到 $z+\lambda^2h/q$。
+第二个恒等式消去常数项，证明
+\eqref{eq:theta-twist-translates}。
+\end{proof}
+所得的变换公式在下小节陈述；
+其自守性计算见附录~\ref{app:fixed-ray}。
+
+\subsection{theta 变换}
+回忆对 $S$ 之外的 primary 素数 $p$，
+$\chi_p(x)=(x/p)_6$ 是 $(\OO/(p))^\times$
+上的六次剩余特征。对每个整数 $j$，
+写 $\chi_p^j$ 表示其在该群上的 $j$ 次幂，
+在 $p$ 的倍数上补零延拓；
+特别地，$\chi_p^0(x)=\ind_{p\nmid x}$。
+六次互反律 \eqref{eq:recip}
+把 $\Psi_k$ 在 $S$ 之外素数处的因子表示为这样的幂
+（$0\le j\le5$）。
+
+
+
+对 $S$ 之外的 primary 素数 $p$、$j\in\{0,\ldots,5\}$
+与 $x\in\OO$，定义局部因子
+\begin{equation}\label{eq:theta-local-factors}
+ B_{p,j}(x)=
+ \begin{cases}
+  \chi_p(x)^{-j-2},&j\ne0,4,\\
+  \NK(p)^{-1/2}(-1+\NK(p)\ind_{p\mid x}),&j=4,\\
+  \NK(p)^{-1/2}\chi_p(x)^{-2},&j=0.
+ \end{cases}
+\end{equation}
+关键情形是二次特征
+\[
+ B_{p,1}(x)=\chi_p(x)^3.
+\]
+对 \eqref{eq:T} 中光滑紧支撑的权 $V_*$，
+置 $\widehat V_*(s)=\int_0^\infty V_*(x)x^s\dd x/x$。
+我们用 $\int_{(\sigma)}$
+表示沿实部为 $\sigma$ 的竖直直线向上的积分。
+以 $\Gamma$ 记欧拉 gamma 函数，权的伴随变换是
+\begin{equation}\label{eq:theta-weight}
+ V_*^\sharp(x)=\frac1{2\pi\mathrm i}\int_{(0)}
+ \widehat V_*(-t)
+ \frac{\Gamma(7/6+t)\Gamma(5/6+t)}
+      {\Gamma(7/6-t)\Gamma(5/6-t)}
+ \Bigl(\frac{(2\pi)^4x}{27}\Bigr)^{-t}\dd t,\qquad x>0.
+\end{equation}
+这里 $\theta$ 是 Kubota 的三次 theta 函数，
+按 \eqref{eq:cubic-theta-definition} 规范化。
+对偶和用 $\overline\theta$
+在三个尖点处的 Fourier 系数。取代表
+\begin{equation}\label{eq:theta-cusp-representatives}
+ \gamma_0=I,\qquad
+ \gamma_+=\Bigl(\begin{matrix}1&0\\\omega&1\end{matrix}\Bigr),\qquad
+ \gamma_-=\Bigl(\begin{matrix}1&0\\\omega^2&1\end{matrix}\Bigr),
+\end{equation}
+作用在上半空间。对 $\sigma\in\{0,+,-\}$，
+用 Fourier 展开 \cite[(5.9), (5.15)]{DR}
+定义 $d_\sigma(\ell)$：
+\begin{equation}\label{eq:cusp-coefficient-definition}
+ \overline{\theta(\gamma_\sigma(z,v))}
+ =\frac{3^{5/2}}2\ind_{\sigma=0}v^{2/3} +\sum_{0\ne\ell\in\lambda^{-4}\OO}
+ d_\sigma(\ell)vK_{1/3}(4\pi|\ell|v)
+ \exp\!\bigl(2\pi\mathrm i(\ell z+\overline{\ell z})\bigr).
+\end{equation}
+于是 $d_0(\ell)=\overline{\tau(-\ell)}$，
+其中 $\tau$ 在 $\lambda^{-3}\OO$
+之外补零延拓。
+特别地，对 \eqref{eq:intro-theta-coefficients}
+中的下标有 $c_\theta(nb^3)=d_0(\lambda^{-3}nb^3)$；
+概览中的 $d_\theta(m)$ 即对这三种 $\sigma$
+取法之一的 $d_\sigma(\lambda^{-4}m)$。
+全部三个序列的算术公式由附录~\ref{app:fixed-ray}
+的 \eqref{eq:cusp-fourier-coefficients}
+与 \eqref{eq:conjugate-cusp-coefficients}
+给出。
+
+我们对局部扭曲的一般乘积陈述该公式。
+固定一个 conductor 支撑在 $S$
+上的 ray class 特征，设 $\Psi_0$
+为其在 $S$ 中每个素数处补零的延拓。
+设 $\mathcal P$ 是 $S$
+之外的有限素数集，每个由其在 $\OO$
+中的 primary 生成元表示，
+并对每个 $p\in\mathcal P$
+取整数 $0\le j_p\le5$。
+对 primary 的 $n\in\OO$，置
+\[
+ \Psi(n)=\Psi_0(n)\prod_{p\in\mathcal P}\chi_p^{j_p}(n).
+\]
+
+
+在变换后的和中，$\mathcal A$
+将取遍满足
+\[
+ \{p\in\mathcal P:j_p\ne0\}\subseteq\mathcal A\subseteq\mathcal P.
+\]
+的子集。于是只有 $j_p=0$
+的素数可以从 $\mathcal A$
+中省略。我们称 $\mathcal A$
+中的素数为\emph{活跃的}（active），
+$\mathcal P\setminus\mathcal A$
+中的为\emph{不活跃的}（inactive）。
+对这样的子集与 $c_0\in\OO\setminus\{0\}$，写
+\[
+ c=c_0\prod_{p\in\mathcal A}p.
+\]
+
+
+\begin{proposition}\label{lem:reflection}
+\eqref{eq:T} 中定义的量 $T(X;\Psi)$
+是 $O_{\Psi_0,S}(2^{|\mathcal P|})$
+个如下形状的项之和：
+\begin{equation}\label{eq:reflection}
+ C\sum_{0\ne\ell\in\lambda^{-4}\OO}
+ \frac{d(\ell)\alpha(\ell)}{\sqrt{\NK(\ell)}}\,
+ \psi(\lambda^4\ell)
+ \prod_{p\in\mathcal A}B_{p,j_p}(\lambda^4\ell)
+ V_*^\sharp\!\Bigl(\frac{\NK(\ell) X}{\NK(c)^2}\Bigr).
+\end{equation}
+
+
+这里 $\mathcal A$ 与 $c$ 如上，
+且 $|C|\ll_{\Psi_0,S}1$。
+三元组 $(d,\psi,c_0)$
+属于一个只依赖 $\Psi_0,S$
+的固定有限族，其中 $d\in\{d_0,d_+,d_-\}$、
+$c_0\in\OO\setminus\{0\}$，
+$\psi$ 是 $\OO$ 上模为一的加性特征。
+\end{proposition}
+
+
+
+
+为对 $k_0$ 平均变换后的和，
+我们需要在 $k_0$ 变动时一致地选取其尖点系数与加性
+特征。固定 $S$ 之外的 primary
+素数的有限集 $\mathcal P_{\rm fix}$
+与指数 $j_p\in\{0,\ldots,5\}$，并置
+\[
+ \Psi_{k_0}(n)=\Psi_0(n)
+       \prod_{p\in\mathcal P_{\rm fix}}\chi_p^{j_p}(n)
+       \prod_{p\mid k_0}\chi_p(n),
+\]
+其中 $k_0$ 是 primary 且无平方因子的，
+$(k_0,S\prod_{p\in\mathcal P_{\rm fix}}p)=1$。
+设 $\mathcal A_{\rm fix}$
+取遍满足
+\[
+ \{p\in\mathcal P_{\rm fix}:j_p\ne0\}
+       \subseteq\mathcal A_{\rm fix}\subseteq\mathcal P_{\rm fix},
+ \qquad
+ \mathcal A=\mathcal A_{\rm fix}\cup\{p:p\mid k_0\}.
+\]
+的子集。整除 $k_0$ 的每个素数都属于
+$\mathcal A$，因为其指数为 $1$。
+
+
+\begin{lemma}[对扭曲的一致性]\label{lem:reflection-uniformity}
+对上述族 $\Psi_{k_0}$，
+命题~\ref{lem:reflection}
+中的被加项可以用 $(h,\mathcal A_{\rm fix})$
+作下标，$h$ 属于只依赖 $\Psi_0,S$
+的固定有限集。允许零标量系数。
+对每个固定的下标，三元组 $(d,\psi,c_0)$
+对 $k_0$ 的依赖只通过其模某个固定理想
+（支撑在 $S$ 上、只依赖 $\Psi_0,S$）的 ray
+class。
+\end{lemma}
+
+为估计对偶和，我们需要尖点系数与变换后的权的界。
+\begin{lemma}\label{lem:theta-bounds}
+对每个 $d\in\{d_0,d_+,d_-\}$，系数 $d(\ell)$
+为零，除非 $\ell$ 能写成
+\begin{equation}\label{eq:theta-support}
+ \ell=u\lambda^mnb^3,
+\end{equation}
+其中 $u\in\OO^\times$，$m\in\mathbb Z$（$m\ge-4$），
+$n,b\in\OO$ 为 primary 且 $n$ 无平方因子。
+\begin{equation}\label{eq:theta-coefficient-bound}
+ |d(\ell)|=|d(u\lambda^mnb^3)|\le27\cdot 3^{m/6}|b|.
+\end{equation}
+
+对 $A>0$、整数 $j\ge0$、
+以及支撑在固定紧区间 $I\subset(0,\infty)$
+中的 $V_*$，存在 $J=J(A,j)$ 使
+\begin{equation}\label{eq:theta-weight-decay}
+ |(x\partial_x)^jV_*^\sharp(x)|
+ \ll_{A,j,I}\|V_*\|_{C^J(I)}\min(x^{1/4},x^{-A}),\qquad x>0.
+\end{equation}
+\end{lemma}
+
+命题~\ref{lem:reflection}
+与引理~\ref{lem:reflection-uniformity}、
+~\ref{lem:theta-bounds}
+在附录~\ref{app:fixed-ray} 中证明。
+
+\subsection{对偶侧的二次均方}
+我们记录下文所需的二次大筛估计。
+
+\begin{lemma}\label{lem:quadratic}
+设 $\mathcal H,U\ge1$，$\beta(n)$
+是范数 $\NK(n)\asymp U$
+的无平方因子 primary 元素 $n$
+上的复系数。对每个 $\varepsilon>0$，
+\begin{equation}\label{eq:Q}
+ \sum_{\substack{k\equiv1\ (3),\ (k,S)=1\\\NK(k)\le\mathcal H}}^*
+ \Bigl|\sum_{\substack{n\equiv1\ (3),\ n\ {\rm squarefree}\\
+                       \NK(n)\asymp U}}
+       \beta(n)\chi_k(n)^3\Bigr|^2
+ \ll_{S,\varepsilon}(\mathcal HU)^\varepsilon(\mathcal H+U)
+       \sum_n|\beta(n)|^2.
+\end{equation}
+星号把 $k$ 限制到无平方因子的 primary 元素。
+\end{lemma}
+\begin{proof}
+这是 Goldmakher 与 Louvel 的二次大筛
+\cite[Theorem~1.1]{GL}，先固定 $n$
+落在 $S$ 中的素因子的乘积与有限多个 ray class
+即可。为完整起见：按 $\NK(k)\equiv1,3\pmod4$
+取 $e_k\in\{0,1\}$，设 $\kappa_\lambda$
+为模 $\lambda$ 的非平凡特征。
+特征 $x\mapsto(x/k)_2\kappa_\lambda(x)^{e_k}$
+在单位上平凡，其本原 conductor 为
+$k\lambda^{e_k}$。$e_k=0$ 时省略因子
+$\kappa_\lambda(x)^{e_k}$。
+模 $24\OO$ 的类固定补充特征与互反因子；
+同一类中互素的 $k_1,k_2$，
+其乘积特征的 conductor 为 $k_1k_2$。
+这些正是 \cite[Definition~1 and \S2]{GL}
+中的假设。
+\end{proof}

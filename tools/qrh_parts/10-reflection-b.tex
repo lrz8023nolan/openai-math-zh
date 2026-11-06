@@ -1,0 +1,346 @@
+\subsection{无平方因子行与完成的界}
+写 $N(a)=\NK(a)$。在 \eqref{eq:completed-twist}
+中允许任意 $g\in\OO\setminus\{0\}$
+替代 $f$，即 $\Psi_k(n)=\xi(n)\chi_n(k)\chi_n(g)^4$。
+在 $S$ 处的零延拓保留。
+选素理想生成元（在 $3$ 之外取 primary），
+乘性延拓到所有理想。我们先界定无平方因子的行。
+
+\begin{lemma}\label{lem:squarefree-completed}
+对每个 $\varepsilon>0$ 与 $C_0\ge1$ 存在
+$J=J(\varepsilon,C_0)\ge1$，使得
+\begin{equation}\label{eq:squarefree-completed}
+ \sum_{\substack{0<N(s)\le\mathcal H\\s\ {\rm squarefree}}}
+ |T(X;u_0s,g)|^2
+ \ll_{I,\xi,S,\varepsilon,C_0}D^\varepsilon\|W\|_{C^J(I)}^2
+ \Bigl(\mathcal H+\frac{\mathcal H^2N(g)}X\Bigr)
+\end{equation}
+对 $1\le\mathcal H,X,N(g)\le D^{C_0}$、
+$u_0\in\OO^\times$、每个紧区间
+$I\subset(0,\infty)$ 与 $W\in C_c^\infty(I)$
+成立。求和使用无平方因子理想（含与 $S$
+相交者）的所选生成元。
+\end{lemma}
+\begin{proof}
+由齐性设 $\|W\|_{C^J(I)}\le1$（$J$
+在下方选取）。写
+\[
+ s=t k_0,\qquad
+ t=\prod_{\substack{p\mid s\\p\mid g\ \text{或}\ p\in S}}p,\qquad
+ N(k_0)\le\mathcal H_0:=\frac{\mathcal H}{N(t)}.
+\]
+固定 $t$；则 $k_0$ 无平方因子且 primary，
+$(k_0,g)=1$、$(k_0,S)=1$。丢弃空范围
+（即设 $\mathcal H_0\ge1$），
+下文保留这些限制。
+对系数函数 $A(n,b)$、正尺度 $Y$
+与整数 $m\ge-4$，置
+\begin{equation}\label{eq:prepared-theta-sum}
+ \mathscr S_m[A,Y](k_0):=
+ \sum_{\substack{n,b\equiv1\ (3)\\n\ {\rm squarefree}}}
+ \frac{A(n,b)\chi_{k_0}(nb)^3}{3^{m/3}\sqrt{N(n)}\,N(b)}
+ V_*^\sharp\!\Bigl(\frac{3^mN(n)N(b)^3\mathcal H_0^2}
+ {YN(k_0)^2}\Bigr).
+\end{equation}
+
+把 $k_0$ 分划成固定 ray class 后，
+我们将得到
+\[
+ T(X;u_0tk_0,g)
+ =\sum_{\iota\in\mathcal I}\sum_{m\ge-4}
+ c_{\iota,m}(k_0)\mathscr S_m[A_{\iota,m},Y_\iota](k_0),
+\]
+其中 $\mathcal I$ 与 $k_0$ 无关、
+$|\mathcal I|\precbd1$、
+$|c_{\iota,m}(k_0)|\ll1$，
+且 $A_{\iota,m}$ 与 $k_0$ 无关。
+对某些 $a_\iota,Y_\iota>0$，
+系数与长度满足
+\begin{equation}\label{eq:auxiliary-conductor-bound}
+ |A_{\iota,m}(n,b)|\ll a_\iota,\qquad
+ a_\iota^2\le1,\qquad
+ a_\iota^2Y_\iota\ll
+ \frac{\mathcal H_0^2}{X}N(t)^2N(g).
+\end{equation}
+全部列限制都通过把 $A_{\iota,m}$
+补零延拓而纳入。
+置 $k=u_0tk_0$。对
+$\mathcal P=\{p\notin S:p\mid kg\}$，
+六次互反律 \eqref{eq:recip} 给出
+\begin{equation}\label{eq:theta-row-twist}
+ \Psi_k(n)=\Psi_0(n)\prod_{p\in\mathcal P}\chi_p^{j_p}(n),
+ \qquad j_p\equiv v_p(k)+4v_p(g)\pmod6,
+ \qquad 0\le j_p\le5.
+\end{equation}
+即使 $j_p=0$，因子 $\chi_p^0(n)=\ind_{p\nmid n}$
+也保留了 $p\mid kg$ 处的零延拓。
+固定因子 $\Psi_0$
+包含 $\xi$、$S$ 处的因子、单位因子，
+以及 $n\mapsto\mathcal R(n,\prod_{p\notin S}p^{v_p(k)})$。
+$g$ 处的四次幂不贡献互反符号，
+$S$ 处的因子只依赖模六的指数。
+因此 $\Psi_0$ 取遍一个固定有限族。
+在引理~\ref{lem:reflection-uniformity}
+的记号中，取
+$\mathcal P_{\rm fix}=\{p\notin S:p\mid tg\}$，
+从而 $\mathcal P=\mathcal P_{\rm fix}\sqcup\{p:p\mid k_0\}$；
+$\mathcal P_{\rm fix}$
+上的指数随 $t,g$ 固定。
+把 $k_0$ 分划成固定 ray class 即固定 $\Psi_0$，
+并由引理~\ref{lem:reflection-uniformity}
+固定每个变换项中的数据 $d,\psi,c_0$。
+
+固定一个变换项，其活跃素数 $\mathcal A_{\rm fix}$
+避开 $k_0$，置 $c_*=c_0\prod_{p\in\mathcal A_{\rm fix}}p$。
+于是 \eqref{eq:reflection} 中 $c=c_*k_0$。
+由 \eqref{eq:theta-support}，写
+$\ell=u\lambda^mnb^3$（$u,m,n,b$ 如彼处）。
+整除 $k_0$ 的每个素数都有 $j_p=1$，故
+\begin{equation}\label{eq:residual-quadratic-factor}
+ B_{p,1}(u\lambda^{m+4}nb^3)
+ =\chi_p(u\lambda^{m+4})^3\chi_p(nb)^3.
+\end{equation}
+事实上，变换后的指数是 $-1-2\equiv3\pmod6$，
+且 $\chi_p(b)^9=\chi_p(b)^3$
+（$p\mid b$ 时由零延拓亦然）。
+引理~\ref{lem:theta-bounds}
+的系数界与快速衰减给出变换后级数的绝对收敛，
+故下文可对其项重新分组。置
+\[
+ A_{u,m}(n,b)=
+ \frac{d(u\lambda^mnb^3)\alpha(u\lambda^mnb^3)
+       \psi(u\lambda^{m+4}nb^3)}{3^{m/6}\sqrt{N(b)}},
+ \qquad |A_{u,m}(n,b)|\le27.
+\]
+于是该变换项为
+\[
+ \begin{aligned}
+ &C(k_0)\sum_{u\in\OO^\times}\sum_{m\ge-4}
+ \chi_{k_0}(u\lambda^{m+4})^3
+ \sum_{\substack{n,b\equiv1\ (3)\\n\ {\rm squarefree}}}
+ \frac{A_{u,m}(n,b)\chi_{k_0}(nb)^3}
+      {3^{m/3}\sqrt{N(n)}\,N(b)}\\
+ &\qquad\times\prod_{p\in\mathcal A_{\rm fix}}
+ B_{p,j_p}(u\lambda^{m+4}nb^3)
+ V_*^\sharp\!\Bigl(\frac{3^mN(n)N(b)^3X}
+ {N(c_*)^2N(k_0)^2}\Bigr),\qquad |C(k_0)|\ll1.
+ \end{aligned}
+\]
+表示是唯一的：在 $\lambda$ 之外，
+$\ell$ 的素指数是 $3v_p(b)$ 或 $1+3v_p(b)$。
+除二次特征与权之外，$k_0$
+的依赖是一个有界标量。
+
+固定 $u,m$，对不整除 $k_0$
+的活跃素数 $p$ 写 $q=N(p)$。
+对 $j_p=4$，局部恒等式是
+\[
+ B_{p,4}(u\lambda^{m+4}nb^3)
+ =-q^{-1/2}+q^{1/2}\ind_{p\mid n}
+              +q^{1/2}\ind_{p\nmid n,\ p\mid b}.
+\]
+为展示 \eqref{eq:prepared-theta-sum}
+中的重标引，设 $A^{(p)}(n,b)$
+包含其余局部因子，并置
+\[
+ A^{(p,n)}(n,b)=\ind_{p\nmid n}A^{(p)}(pn,b),\qquad
+ A^{(p,b)}(n,b)=\ind_{p\nmid n}A^{(p)}(n,pb).
+\]
+则换元 $n=pn'$ 与 $b=pb'$ 给出精确恒等式
+\[
+ \begin{aligned}
+ &\mathscr S_m[A^{(p)}(n,b)B_{p,4}(u\lambda^{m+4}nb^3),q^2Y](k_0)\\
+ &\quad=-q^{-1/2}\mathscr S_m[A^{(p)},q^2Y](k_0)
+ +\chi_{k_0}(p)^3\mathscr S_m[A^{(p,n)},qY](k_0)\\
+ &\qquad\quad+q^{-1/2}\chi_{k_0}(p)^3
+              \mathscr S_m[A^{(p,b)},Y/q](k_0).
+ \end{aligned}
+\]
+第二项中 $p\nmid n'$ 保持无平方性；
+第三项保留 $p\nmid n$，而 $b'$
+在 $p$ 处不受限制。
+两个被提取的相位模均为一。
+局部恒等式中的因子 $q^{1/2}$
+与 $\sqrt{N(pn')}$ 相消，
+或在除以 $N(pb')$ 后留下 $q^{-1/2}$。
+
+设 $a$ 追踪 \eqref{eq:prepared-theta-sum}
+中系数的界 $|A(n,b)|\le27a$，$Y$
+为其尺度。在插入活跃素数之前，
+$a=1$、$Y=N(c_0)^2\mathcal H_0^2/X$。
+每个活跃素数给平方 conductor
+范数贡献 $q^2$。计入该因子，更新为
+\[
+ (a^2,Y)\longmapsto
+ \begin{cases}
+ (a^2,q^2Y),&j_p\notin\{0,4\},\\
+ (a^2/q,q^2Y),&j_p=0,\\
+ (a^2/q,q^2Y),\ (a^2,qY),\ (a^2/q,Y/q),&j_p=4.
+ \end{cases}
+\]
+于是 $a^2$ 从不增大。
+若 $p\mid t$ 且 $p\notin S$，则 $j_p$
+为奇，故 $a^2Y$ 的代价至多 $N(p)^2$。
+若 $p\mid g$ 且 $p\nmid t$，代价在
+$j_p=0,4$ 时为 $N(p)$，在 $j_p=2$
+时为 $N(p)^2$（后者要求 $v_p(g)\ge2$）。
+故
+\[
+ a^2Y\ll\frac{\mathcal H_0^2}{X}
+ \prod_{\substack{p\mid t\\p\notin S}}N(p)^2
+ \prod_{\substack{p\mid g\\p\nmid t,\ p\notin S}}N(p)^{v_p(g)}
+ \le\frac{\mathcal H_0^2N(t)^2N(g)}X.
+\]
+在不同素数处的重标引保持形式与零延拓。
+由引理~\ref{lem:reflection-uniformity}，
+变换后的项、单位、以及每个
+$j_p=4$ 的 $p\in\mathcal A_{\rm fix}$
+至多三种取法，构成一个对 $tg$
+除子有界的下标集。此处及下文，「对 $a$
+除子有界」指被 $C\tau_{\mathrm{div}}(a)^A$
+界定（$C,A$ 为固定常数）；
+特别地对每个 $\varepsilon>0$
+这是 $\ll_\varepsilon\NK(a)^\varepsilon$。
+对一个下标 $\iota$，简记
+$a=a_\iota$、$Y=Y_\iota$、$A_m=A_{\iota,m}$。
+局部更新给出对某个固定 $C_1=C_1(C_0)$
+的 $Y\ll D^{C_1}$。
+把 $b$ 按 $B\le N(b)<2B$ 分割，
+把 $n$ 用光滑二进制分割 $V(N(n)/U)$
+分割，其中 $U,B\ge1$、截断一致有界。
+对 \eqref{eq:prepared-theta-sum}
+的这一部分，写
+\[
+ \begin{aligned}
+ \mathscr S_{m;U,B}(k_0)
+ &=3^{-m/3}\sum_{B\le N(b)<2B}\frac{\chi_{k_0}(b)^3}{N(b)}F_b(k_0),\\
+ F_b(k_0)
+ &=\sum_{n\ {\rm squarefree}}
+ \frac{A_m(n,b)\chi_{k_0}(n)^3}{\sqrt{N(n)}}V(N(n)/U)
+ V_*^\sharp\!\Bigl(\frac{3^mN(n)N(b)^3\mathcal H_0^2}
+                         {YN(k_0)^2}\Bigr).
+ \end{aligned}
+\]
+这里 $n,b$ 仍是 primary。置
+$z_*=3^mUB^3/Y$，固定衰减指数 $A>0$。
+固定 $m,U,B,Y$ 后，引理~\ref{lem:smooth}
+（只对 $N(n)/U$ 应用）给出在实 Mellin
+变量 $s$ 中的如下表示：
+\begin{equation}\label{eq:theta-separated-columns}
+ \begin{aligned}
+ F_b(k_0)&=\int_{\mathbb R}c_{b,k_0}(s)G_{b,s}(k_0)\,ds,\\
+ G_{b,s}(k_0)&=\sum_{\substack{n\ {\rm squarefree}\\N(n)\asymp U}}
+ \frac{A_m(n,b)\chi_{k_0}(n)^3}{\sqrt{N(n)}}
+             (N(n)/U)^{\mathrm i s},\\
+ |c_{b,k_0}(s)|&\ll_{I,A}(1+z_*)^{-A}(1+|s|)^{-2}.
+ \end{aligned}
+\end{equation}
+事实上，\eqref{eq:smooth-pointwise}
+中的尺度 $R$ 是
+$3^mUN(b)^3\mathcal H_0^2/(YN(k_0)^2)\ge z_*$。
+引理~\ref{lem:theta-bounds}
+给出所需的导数界，与 $b,k_0,U,B,m$
+无关。由
+$\sum_{N(n)\asymp U}N(n)^{-1}\ll1$，
+引理~\ref{lem:quadratic} 对任何 $\sigma>0$
+给出
+\[
+ \sum_{N(k_0)\le\mathcal H_0}^*|G_{b,s}(k_0)|^2
+ \ll_{S,\sigma}a^2(\mathcal H_0U)^\sigma(\mathcal H_0+U).
+\]
+对 Mellin 积分（如 \eqref{eq:integral-mean-square}
+所记）应用加权 Cauchy--Schwarz
+（用 \eqref{eq:theta-separated-columns}
+中的公共上界函数），再对 $b$
+用加权 Cauchy--Schwarz
+（用 $\sum_{B\le N(b)<2B}N(b)^{-1}\ll1$）：
+\begin{equation}\label{eq:prepared-mean-square}
+ \begin{aligned}
+ \sum_{N(k_0)\le\mathcal H_0}^*|\mathscr S_{m;U,B}(k_0)|^2
+ &\le3^{-2m/3}\Bigl(\sum_{B\le N(b)<2B}\frac1{N(b)}\Bigr)
+       \sum_{B\le N(b)<2B}\frac1{N(b)}
+       \sum_{N(k_0)\le\mathcal H_0}^*|F_b(k_0)|^2\\
+ &\ll_{I,S,A,\sigma}a^2 3^{-2m/3}
+       (\mathcal H_0U)^\sigma(\mathcal H_0+U)(1+z_*)^{-2A}.
+ \end{aligned}
+\end{equation}
+由 $m\ge-4$，有 $U\le81Yz_*$，
+故 $\mathcal H_0U\ll D^{C_0+C_1}(1+z_*)$。
+按 $\varepsilon_1>0$ 与 $C_0$
+取小的 $0<\sigma\le1$，并取 $A=3$。
+对 \eqref{eq:prepared-mean-square}
+开平方给出
+\[
+ \Bigl(\sum_{N(k_0)\le\mathcal H_0}^*|\mathscr S_{m;U,B}(k_0)|^2\Bigr)^{1/2}
+ \ll aD^{\varepsilon_1}3^{-m/3}
+       (\sqrt{\mathcal H_0}+\sqrt U)(1+3^mUB^3/Y)^{-2}.
+\]
+无穷的二进和收敛：对二进的 $U,B\ge1$
+与每个 $Z>0$，
+\[
+ \sum_{U,B\ {\rm dyadic}}(1+UB^3/Z)^{-2}\ll\log^2(2+Z),
+ \qquad
+ \sum_{U,B\ {\rm dyadic}}\sqrt U(1+UB^3/Z)^{-2}\ll\sqrt Z.
+\]
+这些估计使 $\ell^2(k_0)$
+范数之和有限。三角不等式与 $m\ge-4$
+上的几何级数随即给出
+\[
+ \Bigl(\sum_{N(k_0)\le\mathcal H_0}^*
+   \Bigl|\sum_{m\ge-4}c_{\iota,m}(k_0)
+       \mathscr S_m[A_m,Y](k_0)\Bigr|^2\Bigr)^{1/2}
+ \ll aD^{\varepsilon_1}
+       \bigl(\sqrt{\mathcal H_0}\log^2(2+Y)+\sqrt Y\bigr).
+\]
+合并除子有界的 $\iota$
+选取，并用 \eqref{eq:auxiliary-conductor-bound}，得
+\[
+ \sum_{N(k_0)\le\mathcal H_0}^*|T(X;u_0tk_0,g)|^2
+ \precbd\max_\iota a_\iota^2(\mathcal H_0+Y_\iota)
+ \ll\mathcal H_0+\frac{\mathcal H_0^2N(t)^2N(g)}X
+ \le\mathcal H+\frac{\mathcal H^2N(g)}X.
+\]
+对固定 ray class 与除子有界的取法
+$t\mid\rad(g\prod_{\mathfrak p\in S}\mathfrak p)$
+求和，按 $\varepsilon$
+选取 $\varepsilon_1$
+与其他小幂损失。
+上面的权估计需要固定数目
+$J=J(\varepsilon,C_0)$ 个导数。
+齐性恢复 $\|W\|_{C^J(I)}^2$
+并证明 \eqref{eq:squarefree-completed}。
+\end{proof}
+
+\begin{proof}[命题~\ref{prop:R} 的证明]
+唯一地写 $k=u_0sv^2$，其中 $s$
+无平方因子，$s,v$ 在所选的理想生成元之中。
+不施加条件 $(s,v)=1$。
+由于 $8\equiv2\pmod6$，
+连同零延拓一起，
+\[
+ \chi_n(u_0sv^2)\chi_n(f)^4
+ =\chi_n(u_0s)\chi_n(fv^2)^4,\qquad
+ T(X;u_0sv^2,f)=T(X;u_0s,fv^2).
+\]
+以行界 $\mathcal H/N(v)^2$
+与辅助扭曲 $g=fv^2$
+应用引理~\ref{lem:squarefree-completed}。
+这里 $N(g)\le\mathcal H N(f)\le D^{2C_0}$，
+故以 $2C_0$ 使用该引理。
+对其诸界求和给出
+\[
+ \begin{aligned}
+ \sum_{0<N(k)\le\mathcal H}|T(X;k,f)|^2
+ &=\sum_{u_0\in\OO^\times}\sum_{N(v)^2\le\mathcal H}
+   \sum_{\substack{N(s)\le\mathcal H/N(v)^2\\s\ {\rm squarefree}}}
+   |T(X;u_0s,fv^2)|^2\\
+ &\ll D^\varepsilon\|W\|_{C^J(I)}^2
+   \Bigl(\mathcal H+\frac{\mathcal H^2N(f)}X\Bigr)
+   \sum_v\frac1{N(v)^2}.
+ \end{aligned}
+\]
+最后的和是 $\zeta_K(2)<\infty$，
+其中 $\zeta_K(s)=L_K(s,\mathbf1)$
+是 $K$ 的 Dedekind zeta 函数。
+这证明 \eqref{eq:R}。
+\end{proof}

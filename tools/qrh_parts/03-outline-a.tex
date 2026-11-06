@@ -1,0 +1,339 @@
+\section{论证概览}\label{sec:outline}
+
+本节勾画定理~\ref{thm:main} 的证明，略去各种互素条件、局部因子
+与光滑化的细节。精确陈述见
+第~\ref{sec:reduction}--\ref{sec:transfer-proof} 节。
+
+\subsection{第 1 步：化归到扭曲 Möbius 和的省幂估计}
+
+
+固定 $K$ 的一个有限阶 Hecke 特征 $\nu$。
+设 $L_K(s, \nu)$ 为相应的 Hecke $L$-函数。
+我们把 $\nu$ 延拓为零到与其 conductor 不互素的理想上。
+我们将从 $\nu$-扭曲 Möbius 和的省幂估计推出
+定理~\ref{thm:main}。
+
+设 $\mu$ 为 $K$ 上的理想 Möbius 函数。所有原始的理想和
+遍历非零整理想。
+如第~\ref{sec:reduction} 节，这些和中的理想理解为与
+$2$、$3$ 以及 $\nu$ 的 conductor 互素。
+对范数尺度 $D>0$，考虑
+\[
+ A_1(D)=\sum_{\mathfrak n}
+   \mu(\mathfrak n)\nu(\mathfrak n)
+   W(\NK(\mathfrak n)/D),
+\]
+其中 $W\in C_c^\infty((0,\infty);\mathbb C)$
+是光滑截断函数。于是 $A_1(D)$
+是范数与 $D$ 可比、约有 $D$ 项的理想上的、光滑化的
+$\nu$-扭曲 Möbius 和。我们寻求相对该尺寸的省幂：
+对固定的 $\delta>0$ 与每个 $\varepsilon>0$，
+\begin{equation}\label{eq:power-savings}
+A_1(D)\ll_{\nu,W,\varepsilon}D^{1-\delta+\varepsilon}
+\text{ 对每个 }W\in C_c^\infty((0,\infty);\mathbb C).
+\end{equation}
+从 \eqref{eq:power-savings} 到无零半平面的蕴含，
+是「Möbius 和与无零区之间经典关系」的光滑化 Hecke 版本。
+在 zeta 函数情形，黎曼猜想与界
+$\sum_{n\le x}\mu(n)\ll_\varepsilon x^{1/2+\varepsilon}$
+之间的等价归于 Littlewood \cite{Lit12}；
+另见 \cite[\S1]{MM09}。
+第~\ref{sec:reduction} 节给出此处所需的完整论证。
+
+\subsection{第 2 步：把和嵌入一个族}
+
+为估计 $A_1(D)$，我们通过引入六次扭曲，把它嵌入这样一族和，
+以 $u\in\OO_K$ 为参数。
+我们称 $\OO$ 中的元素为\emph{primary}（主的），
+若它模 $3$ 同余于 $1$。环 $\OO=\mathbb Z[\omega]$
+是欧几里得的，故有唯一分解且每个理想都是主理想；
+对与 $3$ 互素的理想，把任一生成元乘以一个唯一的单位
+即得 $n\equiv1\pmod3$，因为六个单位恰表示模 $3$
+的六个可逆剩余类。
+对 primary 元素 $n$，写 $\mu(n)=\mu((n))$、
+$\nu(n)=\nu((n))$；除子和用其 primary
+生成元把每个理想除子计一次。
+对与 $6$ 互素的理想 $\mathfrak n$，取其唯一的 primary
+生成元 $n$，写
+\[
+ \chi_{\mathfrak n}(u)=\chi_n(u)=(u/n)_6.
+\]
+这里 $(u/n)_6$ 是六次剩余符号，在 $(u,n)\neq 1$
+时延拓为零。\footnote{对不整除 $6$、也不整除 $u$
+的 primary 素数 $p$，$(u/p)_6$
+是模 $p$ 同余于 $u^{(\NK(p)-1)/6}$
+的唯一六次单位根；$p\mid u$ 时置 $(u/p)_6=0$。
+在分母中乘性延拓，对与 $6$ 互素的 primary $n$
+定义 $\chi_n(u)=(u/n)_6$。对单位理想，
+$\chi_1(u)=1$ 对每个 $u$（含 $u=0$）成立。
+}
+我们也写 $(u/n)_2$、$(u/n)_3$ 表示二次与三次剩余符号，
+用同样的约定、把 $6$ 分别换成 $2$ 与 $3$ 定义。
+当 $(n,6)=1$ 时，它们分别等于 $\chi_n(u)^3$ 与
+$\chi_n(u)^2$。使这些符号有定义的限制，
+在概览中省略时按默认理解。
+该族是
+\begin{equation}\label{eq:intro-family}
+ A_u(D)=\sum_{\mathfrak n}
+   \mu(\mathfrak n)\nu(\mathfrak n)\chi_{\mathfrak n}(u)
+   W(\NK(\mathfrak n)/D).
+\end{equation}
+
+固定 $0<\vartheta\le1/10$。关键的估计（命题~\ref{thm:ms}）是
+\begin{equation}\label{eq:intro-ms}
+ \sum_{0<\NK(u)\le H}|A_u(D)|^2
+       \ll_{\nu,W,\vartheta,\varepsilon}D^{1+\varepsilon}H,
+ \qquad H=D^{1+\vartheta}.
+\end{equation}
+在一个均方中，我们把外层求和的变量称为\emph{行}，
+内层求和的变量称为\emph{列}。
+在 \eqref{eq:intro-ms} 中它们分别是 $u$ 与
+$\mathfrak n$。除因子 $D^\varepsilon$ 外，
+\eqref{eq:intro-ms} 可以理解为：族 $\{A_u(D)\}$
+在 $u$ 上平均（$L^2$ 意义）呈现「平方根消减」。
+
+
+
+均方估计 \eqref{eq:intro-ms} 之所以给出 $A_1(D)$
+想要的省幂，是因为对许多素数 $p$ 有
+$A_{p^6}(D)\approx A_1(D)$。对满足
+$Y/2<\NK(p)\le Y$ 的 primary 素数 $p$，
+恒等式 $\chi_n(p^6)=\ind_{p\nmid n}$
+只留下 $O_W(D/Y)$ 个不同的项，故给出
+\begin{equation}\label{eq:A_u-vs-A_1}
+ A_{p^6}(D)=A_1(D)+O_W(D/Y).
+\end{equation}
+由 Landau 素理想定理 \cite{Lan03}
+（见 \cite[Theorem~5.33]{IK04}），
+这样的 $p$ 有 $\asymp Y/\log Y$ 个取法。
+取 $Y=H^{1/6}$，考虑这类项对 \eqref{eq:intro-ms}
+的贡献并用 \eqref{eq:A_u-vs-A_1}，得
+\begin{equation}\label{eq:intro-extraction}
+|A_1(D)|^2
+\ll D^{1+\varepsilon}H^{5/6}+D^2H^{-1/3}.
+\end{equation}
+取 $H=D^{1+\vartheta}$，对每个固定的
+$0<\vartheta\le1/10$ 给出
+$A_1(D)\ll D^{11/12+5\vartheta/12+\varepsilon}$。
+对每个要求的指数损失选取足够小的 $\vartheta$，
+即得 $A_1(D)\ll_{\nu,W,\varepsilon}D^{11/12+\varepsilon}$。
+因此剩下的是建立 \eqref{eq:intro-ms}。
+
+\subsection{第 3 步：Poisson 求和}
+
+我们转向证明均方估计 \eqref{eq:intro-ms} 的任务。
+既然已引入行变量 $u$，就可以对该变量应用 Poisson 求和。
+这引入六次 Gauss 和——来自六次特征的 Fourier 变换。
+应用 Gauss--Jacobi 恒等式后，这些六次 Gauss 和
+吸收因子 $\mu$ 并变成三次 Gauss 和。
+我们把所得的三次 Gauss 和解释为 Kubota
+三次 theta 函数的系数。下一步我们使用该 theta
+函数的自守性。这里先更详细地解释这些 Gauss 和的出现。
+
+定义加性特征
+\[
+ e(z)=\exp(4\pi\mathrm i\,\operatorname{Im}z/\sqrt3)\quad(z\in\mathbb C).
+\]
+对与 $6$ 互素、模 $3$ 同余于 $1$ 的无平方因子
+Eisenstein 整数 $n$ 与整数 $j$，
+定义规范化 Gauss 和
+\begin{equation}\label{eq:intro-gauss-sum}
+ \gamma_j(n)=\frac{1}{\sqrt{\NK(n)}}
+       \sum_{x\bmod n}\chi_n(x)^j e(x/n).
+\end{equation}
+对 $j=-1$，我们把 $\chi_n^{-1}$ 解释为共轭特征
+$\overline{\chi_n}$。
+
+考虑经典恒等式
+\[
+ \left(\frac{-1}{m}\right)=\left(\frac{1}{\sqrt{m}}\sum_{x\bmod m}\left(\frac{x}{m}\right)e^{2\pi ix/m}\right)^2,
+\]
+其中 $m$ 是奇的、无平方因子的正整数，符号为 Jacobi
+符号。我们想要 $\mu$ 的类似分解，而非
+$\left(\frac{-1}{m}\right)$ 的。
+沿着 Hasse \cite[pp.~443--445]{Has50}
+与 Heath-Brown \cite[(2)]{HB00} 的工作，
+我们在附录~\ref{app:gauss-identities}
+中推导如下恒等式（对避开一个固定的被排除素数集的
+无平方因子 primary $n$ 成立）：
+\[
+ \mu(n)\gamma_{-1}(n)=\chi_n(-1)G(n)^{-1}\overline{\alpha(n)}\gamma_2(n),
+ \qquad \alpha(n)=\frac{n}{|n|},\quad G(n)=\overline{\chi_n(4)}\gamma_3(n).
+\]
+这里 $G(n)$ 是固定的 ray class 因子。
+因子 $\gamma_{-1}(n)$ 来自 Poisson 求和；
+如所承诺，它与 $\mu(n)$ 结合产生三次系数
+$\overline{\alpha(n)}\gamma_2(n)$
+（相差 ray class 因子）。
+更多细节见第~\ref{sec:initialization} 节。
+
+我们把应用 Poisson 求和后得到的和称为\emph{对偶和}
+（dual sums）。\footnote{该术语见 \cite[p.~440]{PY20}、
+\cite[\S2.3]{KLMS20} 与 \cite[arXiv abstract]{FLN10}。}
+重排这些对偶和，把估计
+$\sum_u |A_u(D)|^2$ 的问题化归为估计以下列和族
+（为清晰起见，我们略去了辅助扭曲与互素条件）：
+\begin{equation}\label{eq:intro-gauss-family}
+ B_h(X)=\sum_{\substack{n\in\OO\\n\equiv1\ (3)\\n\ {\rm squarefree}}}
+       \overline{\alpha(n)}\gamma_2(n)\xi(n)\chi_n(h)
+       U(\NK(n)/X).
+\end{equation}
+这里 $h$ 是新的行变量（$u$ 的 Fourier 对偶），
+而 $U$ 是把列变量 $n$ 限制到范数与 $X$
+可比的光滑权。我们取 $\xi$ 为 $\nu\eta$
+或 $\overline{\nu}\eta$ 之一，
+其中 $\eta$ 取遍固定模的 ray class 特征的有限集。
+\footnote{模理想 $\mathfrak m$ 的 ray class
+群是与 $\mathfrak m$ 互素的分式理想群，
+模由模 $\mathfrak m$ 同余于 $1$
+的元素生成的主理想。ray class 特征是该有限群的
+特征。对与 $\mathfrak m$ 互素的元素，
+其 ray class 是其主理想的类。}
+对每个 $\xi$ 的取法，这定义一族和 $B_h(X)$。
+
+在对角项处理完、光滑权分离之后，我们大致得到
+\begin{equation}\label{eq:intro-poisson-comparison}
+ \sum_{0<\NK(u)\le H}|A_u(D)|^2
+ \precbd DH+\frac HD
+       \sum_{0<\NK(h)\ll\mathcal H}|B_h(D)|^2.
+\end{equation}
+这里 $\mathcal H\asymp D^2/H$
+是对偶范数尺度。这一示意性比较省略了平方展开时
+出现的公因子。于是所需的估计是
+\begin{equation}\label{eq:intro-dual-ms}
+ \sum_{0<\NK(h)\ll\mathcal H}|B_h(D)|^2\precbd D^2.
+\end{equation}
+
+\subsection{第 4 步：与三次 Gauss 和及 Kubota 三次 theta 函数的关系}
+
+为估计 \eqref{eq:intro-dual-ms}，我们先把三次 Gauss
+系数等同于某个 theta 函数的 Fourier 系数。
+其变换律适用于带额外立方因子的和，
+我们将在第 5 步把它们去掉。
+
+设 $\theta(z,v)$ 是 Kubota 的双曲三维空间上的三次
+theta 函数（$z\in\mathbb C$，$v \in \R_{>0}$），
+作为三次 metaplectic Eisenstein 级数的留数得到
+\cite{Kub69,Pat77}。我们使用 \cite[\S5.1, (5.6)--(5.8)]{DR}
+的规范化，下文在 \eqref{eq:cubic-theta-definition}
+中复述。
+
+置 $\lambda=1+2\omega$。对 primary 元素
+$n,b\in\OO=\mathbb Z[\omega]$（$n$ 无平方因子，
+$(nb,6)=1$），记 $c_\theta(nb^3)$
+为 $\overline\theta$ 在其关于 $z$
+的展开中由 $\lambda^{-3}nb^3$ 标引的 Fourier
+系数。Patterson 公式 \cite[Theorem~8.1]{Pat77}
+（记录于 \cite[(5.7)]{DR}）给出
+\begin{equation}\label{eq:intro-theta-coefficients}
+ c_\theta(nb^3)
+     =3^{5/2}|b|\,\overline{\chi_n(\lambda)^2}\gamma_2(n).
+\end{equation}
+在 \eqref{eq:intro-theta-coefficients} 中取 $b=1$
+并代入 \eqref{eq:intro-gauss-family}，得
+\begin{equation}\label{eq:intro-theta-family}
+ B_h(X)=3^{-5/2}\sum_{\substack{n\in\OO\\n\equiv1\ (3)\\n\ {\rm squarefree}}}
+ c_\theta(n)\overline{\alpha(n)}\chi_n(\lambda)^2
+ \xi(n)\chi_n(h)U(\NK(n)/X).
+\end{equation}
+于是 \eqref{eq:intro-theta-family}
+把 $B_h(X)$ 表示为 $\overline\theta$
+的无平方因子下标系数的光滑化、扭曲和。
+Heath-Brown 与 Patterson 曾用这一联系研究 Kummer
+和 \cite{HBP79}。
+
+为了使用 theta 系数的求和公式，我们把和
+\eqref{eq:intro-theta-family} 嵌入一个完成的和：
+纳入以 $nb^3$ 为下标的项。这种立方补全的使用
+沿袭 Dunn 与 Radziwi\l\l\ \cite[Lemma~5.4 and Proposition~5.3]{DR}，
+其底层的 theta 系数由 Patterson 给出
+\cite[Theorem~8.1]{Pat77}。对固定的 $h$、$\xi$、$U$，定义
+\begin{equation}\label{eq:intro-completed-theta-sum}
+T_h(X):=\frac{1}{3^{5/2}\sqrt X}
+ \sum_{\substack{n,b\in\OO\\n,b\equiv1\ (3)\\n\ {\rm squarefree}}}
+ c_\theta(nb^3)\overline{\alpha(nb^3)}\chi_{nb^3}(\lambda)^2
+ \xi(nb^3)\chi_{nb^3}(h)U(\NK(nb^3)/X).
+\end{equation}
+$b=1$ 的项恰是 $X^{-1/2}B_h(X)$；
+其余项提供 theta 展开中的立方下标。
+第一个目标是界定 $T_h(X)$ 在 $h$ 上的均方。
+
+$\theta$ 的自守性给出一个求和公式，
+把完成的列和 $T_h(X)$（行 $h$ 固定）
+变换为带新的光滑权与特征扭曲的 theta 系数对偶和。
+一个尖点由 $K\cup\{\infty\}$
+中的边界点表示。\emph{尖点展开}（cusp expansion）
+是经把无穷远变到该点的坐标变换后，
+关于水平变量的 Fourier 展开。
+我们称其 Fourier 系数为\emph{尖点系数}
+（cusp coefficients）。
+我们的出发点是 Dunn 与 Radziwi\l\l\
+\cite[\S5]{DR} 的 theta 变换的一个变体
+（在附录~\ref{app:fixed-ray} 建立），
+推广了 Patterson \cite{Pat77} 与
+Yoshimoto \cite{Yos87} 的工作。
+关键在于特征扭曲如何变化。
+为说明起见，设 $h$ 无平方因子、primary
+且 $(h,6)=1$。则由命题~\ref{lem:reflection}，
+变换后的表达式是如下形状的和的有限线性组合：
+\begin{equation}\label{eq:intro-dual-theta-sum}
+ \sum_{0\ne m\in\OO}
+ \frac{d_\theta(m)\alpha(m)}{\sqrt{\NK(m)}}\,
+ \chi_h(m)^3
+ V_*^\sharp\!\Bigl(\frac{\NK(m)X}{\NK(h)^2}\Bigr).
+\end{equation}
+对偶列下标是 $m$，而 $h$ 仍是行下标。
+这里 $d_\theta(m)$ 表示 $\overline\theta$
+的某个尖点展开中 Fourier 下标 $\lambda^{-4}m$
+处的系数，$V_*^\sharp$
+是 \eqref{eq:theta-weight} 中作用于
+$V_*(y)=y^{1/2}U(y)$ 的变换。
+我们省略了这些尖点展开上的有限和、固定的周期扭曲、
+有界前因子与固定的尺度常数。
+在 $h$ 的每个固定 ray class 内，
+系数序列与变换后的权由
+引理~\ref{lem:reflection-uniformity} 与 $h$ 无关。
+命题~\ref{lem:reflection} 给出精确公式，
+把 $\ell=\lambda^{-4}m$ 处的尖点系数记作
+$d(\ell)$。
+
+由于 $V_*^\sharp$ 在无穷远处快速衰减，
+\eqref{eq:intro-dual-theta-sum}
+的有效范数范围是 $\NK(m)\ll\NK(h)^2/X$，
+取代原来的 $\NK(nb^3)\asymp X$。
+这些对偶和来自 theta 变换，
+涉及变换后尺度上的 theta 系数，
+现在带二次特征 $\chi_h^3$ 扭曲。
+该特征的出现是因为在每个素数 $p\mid h$
+处，Fourier 因子与 theta 因子结合为
+\begin{equation}\label{eq:intro-quadratic-twist}
+ \chi_p^{-1}\chi_p^{-2}=\chi_p^{-3}=\chi_p^3.
+\end{equation}
+现在一个关键点是：由于 $\chi_p^3$ 是二次的，
+Goldmakher 与 Louvel 的二次大筛
+\cite[Theorem~1.1 and Corollary~1.2]{GL}
+（Heath-Brown 二次大筛 \cite{HB95}
+到数域的推广）界定
+\eqref{eq:intro-dual-theta-sum}
+中诸和随 $h$ 变动的均方。
+对行、列范数范围为 $M,L$
+的无平方因子二次族，二次大筛给出因子 $M+L$
+（差 $(ML)^\varepsilon$）。
+至关重要的是，这避免了 Blomer、Goldmakher
+与 Louvel 的一般高阶大筛
+\cite[Theorem~1.3]{BGL} 中额外的项
+$(ML)^{2/3}$。
+
+随后在立方变量上用 Cauchy--Schwarz、
+在无平方因子列变量上用二次大筛来估计
+$T_h(X)$ 的均方。细节见命题~\ref{prop:R}
+的证明，它给出：对 $\mathcal H,X\ge1$，
+\begin{equation}\label{eq:intro-completed-ms}
+ \sum_{0<\NK(h)\ll\mathcal H}|T_h(X)|^2
+ \ll_{\varepsilon,\xi,U}(\mathcal H X)^\varepsilon
+       \Bigl(\mathcal H+\frac{\mathcal H^2}{X}\Bigr).
+\end{equation}
+在 $X=D$、$\mathcal H\le D$ 处，
+启发式比较 $B_h(D)\approx\sqrt D\,T_h(D)$
+于是给出想要的 $D^2$ 界。
+剩下的任务是通过去掉立方因子来证得相应的均方界。

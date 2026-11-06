@@ -32,13 +32,15 @@
 |---|---|---|---|---|
 | 102-1 | [The-Unique-Games-Theorem-September-23-2026](https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf)（唯一游戏定理） | 102 唯一游戏猜想 | ✅ 完成（59 页） | [build/](preprints-zh/The-Unique-Games-Theorem-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Unique-Games-Theorem-September-23-2026/paper-zh.pdf) |
 | 102-2 | [A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026](https://github.com/openai/math/blob/main/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf)（最优 Max-Cut 难度的直接证明） | 102 唯一游戏猜想 | ✅ 完成（37 页） | [build/](preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper-zh.pdf) |
-| — | 其余 8 篇精选 | — | ⏳ 待译 | 逐篇推进，流程同上 |
+| — | 其余 7 篇精选 | — | ⏳ 待译 | 逐篇推进，流程同上 |
 
 **上游新增（2026-10-27 同步，上游 commit `7ef5c0c`）**：
 
 | # | 手稿（Slug） | 说明 | 状态 | 译稿 / PDF |
 |---|---|---|---|---|
 | 新 | [The-Exponential-Time-Hypothesis-is-False-October-25-2026](https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf)（时间指数猜想是错误的） | 证伪 ETH 的全文翻译；约 5900 行源码（主文件 + 3 个 quantitative 附录），55 页 | ✅ 完成（55 页） | [build/](preprints-zh/The-Exponential-Time-Hypothesis-is-False-October-25-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper-zh.pdf) |
+| 新 | [The-Quasi-Riemann-Hypothesis-October-5-2026](https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper.pdf)（准黎曼猜想） | 成果族 003 的 10-5 修订版全文翻译；3988 行源码，正文 7 节 + 2 个附录，45 页 | ✅ 完成（45 页） | [build/](preprints-zh/The-Quasi-Riemann-Hypothesis-October-5-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Quasi-Riemann-Hypothesis-October-5-2026/paper-zh.pdf) |
+| 新 | [The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026](https://github.com/openai/math/blob/main/preprints/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper.pdf)（三维挂谷极大猜想） | 成果族 074 的三维极大猜想全文翻译；约 7800 行源码，正文 8 节 + 3 幅示意图（标签已中文化），79 页 | ✅ 完成（79 页） | [build/](preprints-zh/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper-zh.pdf) |
 
 ## 成果族目录翻译（contents-zh/）
 

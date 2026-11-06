@@ -1,0 +1,775 @@
+严格不等式在这些选取之前固定。
+这对 \eqref{loc:planar-union-count}
+中的次幂记号是足够的。
+
+全部原始邻居线段落在
+引理~\ref{loc:short-block-plane}
+的板内。其厚度有界，
+故一个投影单元只接收有界多个相关的法向层。
+特别地，\eqref{loc:planar-union-count}
+从下方界定该板中原并单元的个数。
+板体积与 $K^2$ 可比。
+因此其原并密度至少为
+\begin{equation}
+ \rho\geq N^{-F(\kappa)+o(1)}K^{\mu-1}.
+ \label{loc:prefix-density}
+\end{equation}
+它包含完整的参考线段，
+包括原本未被标记的时刻。
+同样的构造适用于每个保留的参考下标--块。
+
+把所有这样的参考块用每个细时间格填满，
+保持每个原始下标与其继承权。
+记 $E^+$ 为新支撑。
+$E^+$ 的每点都落在一张板内，
+其密度在原支撑的固定放大中为
+\eqref{loc:prefix-density}。
+引理~\ref{lem:plate-nikodym} 给出
+\begin{equation}
+ |E^+|\leq
+ N^{2F(\kappa)+2\kappa(1-\mu)+o(1)}|E|.
+ \label{loc:prefix-support-cost}
+\end{equation}
+此公式中密度的平方损失作为 $N$
+的幂被保留。
+
+关联个数增加
+$N^{F(\kappa)+o(1)}$。
+事实上每个保留的被占据块原有
+$KN^{-F(\kappa)+o(1)}$
+个时刻，现在有 $K$ 个。
+填充后的剖面在 $\kappa$
+以下为零，在其上等于
+$F(u)-F(\kappa)$。
+其代价为 $\Pi(1)-\Pi(\kappa)$，
+而其全局原始聚类参数至多
+$\Delta_{h_0}$。支撑估计给出
+\[
+ m^+\geq
+ mN^{-F(\kappa)-2\kappa(1-\mu)-o(1)}.
+\]
+锋利的混合上界给出
+$m^+\leq mN^{-\Pi(\kappa)+o(1)}$。
+这与 \eqref{loc:prefix-necessary}
+的严格反向不等式不相容。
+引理证毕。
+\end{proof}
+
+\begin{lemma}[正的平坦延迟]
+\label{lem:flat-delay}
+每个 $H>0$
+的混合或精确取等，
+其剖面在某个 $\tau>0$
+的区间 $[0,\tau]$
+上恒为零。
+\end{lemma}
+
+\begin{proof}
+设不存在这样的区间，置
+$e=\liminf_{u\downarrow0}F(u)/u$。
+则对每个 $u>0$ 有 $F(u)>0$。
+对充分小的 $\varepsilon>0$，
+取小的 $r_0>0$ 使
+$F(u)\geq(e-\varepsilon)u$（$0\leq u\leq r_0$）。
+存在任意小的 $r\leq r_0$
+使 $F(r)<(e+\varepsilon/2)r$。
+连续函数 $F(u)-(e+\varepsilon)u$
+在 $[0,r]$
+上有负的最小值。
+取最小值点 $\kappa>0$。
+它是 $[0,\kappa]$
+上的记录最小值，故
+\begin{equation}
+ F(\kappa)-F(u)\leq(e+\varepsilon)(\kappa-u),\qquad
+ F(u)\geq\max(e-\varepsilon,0)u
+ \quad(0\leq u\leq\kappa).
+ \label{loc:record-prefix}
+\end{equation}
+可把 $\kappa$
+取得满足引理~\ref{lem:prefix-extension}
+所需地小。
+
+在典型的细关联处，邻居质量至少
+$mN^{-o(1)}$
+且落在一张平面的 $O(K^{-1})$
+之内。把这些方向用 $O(K)$
+个半径 $K^{-1}$
+的帽覆盖，联合使用
+\eqref{loc:cap-bound}、
+\eqref{loc:record-prefix}
+与 \eqref{loc:cost-lower}。
+给出
+$1\leq N^{o(1)}K^{1-H-p_*\max(e-\varepsilon,0)}$，
+故 $H+p_*\max(e-\varepsilon,0)\leq1$，
+而不需先有正的时间指数。
+令 $\varepsilon\downarrow0$
+得 $H+p_*e\leq1$。
+特别地 $e<1$，
+可安排 $s=1-e-\varepsilon>0$。
+在引理~\ref{lem:prefix-extension}
+中使用 \eqref{loc:record-prefix}，取
+\[
+ \gamma=\max(e-\varepsilon,0),\qquad
+ t=1-e-\varepsilon+H+p_*\gamma.
+\]
+
+若 $e=0$，
+取 $\varepsilon$
+比 $H$ 小。则 $s=1-\varepsilon$、
+$t=1+H-\varepsilon$、$\mu=1$。
+由 $F(\kappa)>0$，
+\[
+ \Pi(\kappa)-F(\kappa)
+       \geq(p_*-1)F(\kappa)>0,
+\]
+与 \eqref{loc:prefix-necessary}
+矛盾。该论证不需要
+$F(\kappa)/\kappa$
+的下界。
+
+设 $e>0$。在 $\varepsilon=0$
+处
+\[
+ s=1-e,\qquad t=1+H+(p_*-1)e>1,
+\]
+从而
+\[
+ 2(1-\mu)=\max\{0,(2-p_*)e-H\}.
+\]
+$(p_*-1)e$
+与右端的间隙严格为正。
+若最大值为零这是显然的；
+否则间隙等于
+$(2p_*-3)e+H>0$。
+由连续性，对充分小的固定 $\varepsilon$，
+\[
+ (p_*-1)(e-\varepsilon)>2(1-\mu).
+\]
+但 \eqref{loc:record-prefix}
+与 \eqref{loc:cost-lower}
+现在给出
+\[
+ \Pi(\kappa)-F(\kappa)
+ \geq(p_*-1)F(\kappa)
+ \geq(p_*-1)(e-\varepsilon)\kappa
+ >2\kappa(1-\mu),
+\]
+再次与 \eqref{loc:prefix-necessary}
+矛盾。两种情形都不可能，平坦延迟得证。
+\end{proof}
+
+我们已证明取等有初始的时间亏损为零的区间。
+在该区间的任何固定尺度处，
+其着色的密度损失是次幂的，
+故加权集合估计适用。
+连同局部界，它强制如下的板形状。
+
+\begin{lemma}[平坦尺度上的饱和板]
+\label{loc:flat-saturation}
+在每个满足 $F|_{[0,\kappa]}=0$
+的固定正尺度指数 $\kappa$ 处，
+一个广延的正则限制容许（差次幂）到宽度
+$1,K$ 的板的不相交下标--块指派，
+其中 $K=N^\kappa$。每个活跃的板包的原始下标
+质量按指数至少 $mK$。
+\end{lemma}
+
+\begin{proof}
+分割成时间 $K$-块与直径 $CK$
+细格、含完整块线段的有界重叠位置图。
+每个原始下标--块使用有界多张图。
+规范化分辨率是 $K$，
+而局部着色密度是 $N^{-o(1)}$
+（因为 $F(\kappa)=0$）。
+分别对各图计数。其总关联是广延的，
+其聚合支撑至多是旧支撑的固定倍数，
+故每个广延剩余的聚合原始重数按指数至少
+$m$。
+
+固定小 $\varepsilon>0$。
+只要某 plank 的密度
+$n_W/(ab)$ 至少 $mN^{-\varepsilon}$，
+就贪心地移除并指派其中全部剩余局部直线。
+若有广延剩余存活，
+其在每个局部图中的聚类参数至多
+$mN^{-\varepsilon}$。
+加权集合估计
+（引理~\ref{lem:weighted-set}）
+以局部分辨率 $K$
+与任意小的固定定理损失适用：
+取该损失低于
+$\varepsilon/(2\kappa)$，
+再取 $N$
+足够大使次幂的局部着色密度满足其假设。
+它把剩余的重数按指数界定在
+$mN^{-\varepsilon/2}$。
+经由代表选取得到对图的一致性。
+这与该剩余的广延关联及继承支撑矛盾。
+因此被捕捉的图是广延的，
+每块上的下标归属不相交。
+
+把其下界 $mN^{-\varepsilon}ab$
+与 \eqref{loc:mass-bound}
+（此时 $\Pi(\kappa)=0$）
+比较。给出
+\[
+ N^{-\varepsilon}\leq
+ N^{o(1)}K^{-H}a^{-q-H}b^H,
+\]
+或在对数坐标中
+\[
+ (q+H)\log_N a+H\log_N(K/b)
+       \leq\varepsilon+o(1).
+\]
+两项都非负且 $H>0$。
+在每组有限检验之后让捕捉容差降到零。
+被捕捉的 plank 有
+$a=N^{o(1)}$、$b=KN^{o(1)}$，
+其质量至少 $mK N^{-o(1)}$。
+按命题~\ref{prop:local-bound}，
+清理指派与图分划在被占据包上保持这些下界。
+\end{proof}
+
+
+\subsection{带继承权的各向异性规范化}
+
+下一个变换利用饱和板的对齐。
+它保持其薄空间坐标，同时把时间与长空间坐标
+按角度尺度 $\theta$ 压缩。
+在固定包质量处，关联计数涉及
+$K\theta$ 个时间格，
+支撑界涉及 $(K\theta)^2$
+个单元。其比值给出原始重数增益
+$\theta^{-1}$。
+引理还记录拉回的 plank
+界与剩余的时间剖面。
+
+\begin{lemma}[各向异性规范化]
+\label{lem:anisotropic}
+设在一个广延的正则图上，
+在 $K_1=N^{\kappa_1}$
+格的更大块上，存在到平坦尺度
+$K=N^\kappa\leq K_1$
+的饱和板的不相交下标--块指派。
+其宽度差次幂为 $1,K$，
+其原始活跃下标质量按指数至少 $mK$。
+设沿每个原始下标与更大块被指派板的薄空间轴
+（差次幂因子）与该下标和块的某个固定轴相差
+$\theta$ 内，其中
+\[
+ K^{-1}\leq\theta\leq1
+ \quad\text{按指数},\qquad
+ \lambda=\log_N(1/\theta)\leq\kappa.
+\]
+存在分辨率为
+\begin{equation}
+ N'=K_1\theta
+ \label{loc:anisotropic-resolution}
+\end{equation}
+的有界图构造的集成，
+其聚合原始重数按指数至少
+$m/\theta$。每条导出下标保持其原始权，
+每个原始下标与更大块只贡献到次幂多张图中。
+
+再设某更大块上的全部原始活跃直线满足局部聚类界
+$n_W\leexp C a^{x'}b^{y'}$
+（$1\leq a\leq b\leq K_1$，
+$0\leq x'\leq y'$）。则每张导出图的全时段聚类参数
+对这些相同的形状指数至多为
+\begin{equation}
+ C\theta^{-y'}
+ \label{loc:anisotropic-parameter}
+\end{equation}
+若 $\kappa_1-\lambda>0$，
+其时间剖面（在集成上一致）为
+\begin{equation}
+ G(v)=\frac{F(\lambda+(\kappa_1-\lambda)v)}
+              {\kappa_1-\lambda},\qquad0\leq v\leq1.
+ \label{loc:anisotropic-profile}
+\end{equation}
+其按原始 $\log N$
+单位的代价为 $\Pi(\kappa_1)$；
+只删除了初始平坦区间 $[0,\lambda]$。
+\end{lemma}
+
+\begin{proof}
+\emph{坐标映射与重数增益。}
+把 $\theta$ 换成
+$\min(\theta,1)$ 只改变其次幂因子，
+故几何构造中可取 $0<\theta\le1$。
+先考虑以一条仿射直线为中心的图，
+法向--切向坐标 $z_n,z_t$
+与时间 $r\in[0,K_1]$
+（全部以旧细格为单位）。
+我们将需要的图界是
+$|z_n|\lesssim\theta K_1$、
+$|z_t|\lesssim K_1$，
+连同其在更大块上位移的相应界。
+对这样的图用规范化坐标
+\begin{equation}
+ s=\frac r{K_1},\qquad
+ X=\frac{z_n}{\theta K_1},\qquad
+ Y=\frac{z_t}{K_1},
+ \label{loc:anisotropic-coordinates}
+\end{equation}
+分辨率 $N'=K_1\theta$。
+等价地，在新细格单位下坐标映射为
+\begin{equation}
+ (r,z_n,z_t)\longmapsto(\theta r,z_n,\theta z_t).
+ \label{loc:anisotropic-fine-map}
+\end{equation}
+新斜率与截距有界。
+一个旧法向细格仍是细格；
+旧时间与切向格按长度 $1/\theta$
+的区间分组。
+
+设某细板的轴与图法向相差
+$|\delta|\le\theta/10$
+（下文的角度分划将保证）。
+其薄条件从
+$|\cos\delta\,z_n+\sin\delta\,z_t-c(r)|\lesssim N^{o(1)}$
+变换为
+\[
+ |\cos\delta\,z_n'+(\sin\delta/\theta)z_t'-c'(r')|
+       \lesssim N^{o(1)}.
+\]
+系数有界或次幂大，且法向系数有正下界。
+故其在新图中细厚度为次幂、
+切向范围至多 $N^{o(1)}K\theta$。
+填满其选定的 $K$-区间。
+每个现在（差舍入）跨 $K\theta$
+个新格，占据至多
+$N^{o(1)}(K\theta)^2$
+个单元。若其保留的下标质量至少
+$mKN^{-o(1)}$，
+其关联质量至少
+$mKN^{-o(1)}\cdot K\theta$。
+于是带这些保留质量的不相交下标--块指派
+给出按指数至少 $m/\theta$
+的聚合原始重数。
+包支撑的重叠只会改进这一下界。
+
+\paragraph{图与时间树的保持。}
+现在构造具有所述界的图：
+把每个原始下标与其选定时间块保持在一起，
+并保留单元计数所需的包质量。
+对无向薄空间轴用宽度 $\theta/10$
+的角度格。由于沿任一原始下标与更大块使用的轴
+与其固定轴相差 $\theta$
+的次幂倍，该下标--块只与次幂多个格相遇。
+在每个角度格中选一个法向--切向标架。
+把（在更大区间上表示的）矩阵空间按位置的法向与切向
+宽度 $\theta K_1,K_1$、
+以及在该区间上位移的法向与切向宽度，
+细分为父格。固定矩阵在每个格中只有有界多个相邻的
+网格父格。
+
+一整个细板包只与次幂多个这样的父格相遇。
+事实上其薄轴属于该角度格，
+与格法向相差至多 $\theta/10$。
+以该法向度量的横截散布至多
+$N^{o(1)}(1+\theta K)$，
+切向散布至多 $N^{o(1)}K$。
+把端点差除以细块时长，
+再在更大区间上外推。
+所得散布至多为
+\[
+ N^{o(1)}(K_1/K+\theta K_1)
+       \leq N^{o(1)}\theta K_1
+ \quad\text{（法向坐标）},
+\]
+切向坐标为 $N^{o(1)}K_1$。
+这用到按指数的 $\theta\geq K^{-1}$。
+减去父格中心后，截距有同样的界。
+因此所述的父格分流来自端点外推，
+而非下标使用的细子块个数。
+
+在选定的更大块、格与矩阵父格内，
+把同一原始下标的全部选定细区间
+保持为一条导出下标。
+不为每个细区间单独建立导出下标。
+这保持继承权，并保证图中的一次全
+plank 检验统计的是更大块上原始活跃直线的子集。
+把包细分与父格指派纳入有限清理。
+由于每个原始下标--块有次幂分流，
+推论~\ref{cor:active-weight-cleaning}
+表明存活包保留活跃质量
+$mKN^{-o(1)}$。
+
+分流也保持时间树。
+在更大块的每个固定对数子区间上，
+每条导出时间树含于其原始树。
+其分支指数因此不能增大。
+图集成保留加权关联的广延部分，
+而其可用的原始下标--块总质量只增大了次幂。
+一致正则化后，总分支指数不可能有损失。
+于是每个固定子区间上的非负损失必须全为零。
+这就是引理~\ref{lem:regularization}
+的集成剖面保持论证，
+其分流假设现已验证。
+因此继承的前缀是 $F|_{[0,\kappa_1]}$。
+图与保留的包现满足第一次计算的假设。
+应用 \eqref{loc:anisotropic-fine-map}
+并填满选定块，给出所述的下重数
+$m/\theta$。
+
+\paragraph{plank 参数与时间代价。}
+对聚类计算，
+用 $(z_n,z_t)\mapsto(z_n,\theta z_t)$
+的逆把宽 $a,b$
+的新全时段 plank 拉回。
+其横截面是含于边长 $A\leq B$
+的旋转矩形的平行四边形，满足
+\[
+ AB\lesssim ab/\theta,\qquad B\lesssim b/\theta.
+\]
+例如，其内切椭球的线性映像的奇异值轴
+即给出固定比较常数下的这一矩形。
+其最小宽度被常数乘 $a$
+从下方界定，且 $B\lesssim b/\theta\leq K_1$；
+因此经有界覆盖或裁剪后这些是容许的旧检验。
+由 $0\leq x'\leq y'$，
+拉回的质量至多
+\begin{align*}
+ C A^{x'}B^{y'}
+ &=C(AB)^{x'}B^{y'-x'}\\
+ &\lesssim C(ab/\theta)^{x'}(b/\theta)^{y'-x'}
+   =C\theta^{-y'}a^{x'}b^{y'}.
+\end{align*}
+每张图的下标都是只在那里计一次的原始下标，
+故此不等式不进入额外的权因子。
+这证明 \eqref{loc:anisotropic-parameter}。
+
+最后，细尺度 $1/\theta=N^\lambda$
+落在平坦前缀内（$\lambda\leq\kappa$）。
+填满选定的 $K$-块
+既不改变极限剖面也不改变其代价。
+在 $1/\theta$
+处的重新分格删除长度 $\lambda$
+的初始平坦前缀并平移剩余的对数尺度轴。
+除以新的总对数长度
+$\kappa_1-\lambda$ 后，
+恰是 \eqref{loc:anisotropic-profile}。
+其按原始单位的代价为
+$\Pi(\kappa_1)-\Pi(\lambda)=\Pi(\kappa_1)$。
+当极限中 $\kappa_1-\lambda=0$
+时，包界与聚类界仍有所述指数；
+上估计可以用总质量替代正分辨率剖面。
+\end{proof}
+
+\subsection{总亏损为正的取等}
+
+两次重标保留时间剖面的互补部分。
+各向同性切割保持其在 $K$
+以上的分支并填满该块以下的尺度。
+各向异性规范化保持到 $K_1$
+的前缀，只删除其初始平坦范围
+$[0,\lambda]$。
+下一节将对精确取等同时使用两者。
+先在混合情形使用各向异性操作：
+若板能在整个时间区间上对齐，
+严格不等式 $H>h_0$
+给出矛盾。
+
+\begin{lemma}[正亏损取等]
+\label{lem:positive-deficit}
+对 $h_0\uparrow h>0$，
+混合取等的总亏损 $\alpha=F(1)$
+被一个正常数从下方界定
+（一旦 $h_0$ 充分接近 $h$，一致成立）。
+因此存在 $H=h_0=h$
+的精确取等，其极限剖面满足
+$F(1)>0$。
+\end{lemma}
+
+\begin{proof}
+我们证明：对 $\alpha$
+充分小的固定上界与任何此类混合取等不相容。
+下文各段中的全部固定容差将与
+$H-h_0$
+无关地选取。限制到 $h_0\geq h/2$，
+从而 $H\geq h/2$。
+
+我们将把一个广延关联图捕捉到近乎极大伸长的全局板层中，
+然后把饱和的局部板与指派给每个下标的固定板层轴对齐。
+各向异性规范化将使锋利的混合上界小于保留的原始重数。
+
+\paragraph{细尺度平面性与全局板层捕捉。}
+先建立多线性丢弃的细尺度版本。
+取小常数 $c_*>0$
+（只依赖正下界 $h/2$
+与多线性输入）。在细格处用半径
+$N^{-2c_*}$
+的方向帽，若某帽的活跃质量至少
+$mN^{-10c_*}$ 则称其丰富。
+若三个丰富帽的行列式至少
+$N^{-c_*}$，标记该格为坏。
+与 \eqref{loc:bad-balls}
+相同的多线性计数（现在在细分辨率处）给出
+\[
+ \#\{\text{坏细格}\}
+ \lesssim_\varepsilon
+ N^{\varepsilon+C_3c_*}(n/m)^{3/2}
+\]
+（固定 $C_3$）。
+局部界 \eqref{loc:mass-bound}
+（$K=1$）
+把细格处的活跃质量界定在
+$mN^{o(1)}$。
+由 \eqref{loc:multilinear-slack}，
+坏格中关联的分数至多为
+\[
+ N^{\varepsilon+C_3c_*+o(1)}
+ \left(\frac{n}{k^2m}\right)^{1/2}
+ \leq N^{\varepsilon+C_3c_*-h/4+o(1)}.
+\]
+先取 $c_*$
+再取 $\varepsilon$，
+使其为负的固定幂。
+在每个剩余格处，丰富帽中全部方向三元组的行列式为
+$O(N^{-c_*})$。
+轻帽中的总质量至多
+$CmN^{-6c_*}$，
+因为帽有 $O(N^{4c_*})$ 个。
+这些选取与任何后面的平坦尺度无关。
+
+取固定的 $e_1>0$，
+与 $c_*h$ 及 $h$
+相比充分小，并要求 $\alpha$
+更小，同时小到足以让
+引理~\ref{lem:weighted-set}
+以目标损失 $e_1/2$
+适用。贪心地指派并移除密度满足
+\begin{equation}
+ n_S/(ab)\geq mN^{-e_1}.
+ \label{loc:global-slab-capture}
+\end{equation}
+的宽 $a,b$
+的全局 plank $S$
+中的全部原始全时段下标。
+若有广延剩余存活，其剖面仍为 $F$，
+故其着色密度为
+$N^{-\alpha+o(1)}$。
+其全部 plank
+密度至多 $mN^{-e_1}$。
+加权集合估计随即给出重数至多
+$mN^{-e_1/2}$，
+与广延性及继承的支撑界矛盾。
+于是被指派的图是广延的。
+每个原始下标恰有一条全局被指派的板层，
+其全部保留时刻保持该标号。
+
+把 \eqref{loc:global-slab-capture}
+与原始的 $\Delta_{h_0}$
+界及混合取等比较。
+仅为这一计算置
+$A=\log_N a$、$B=\log_N b$。则
+\begin{equation}
+ (q+h_0)A+h_0(1-B)+(H-h_0)+\Pi(1)
+       \leq e_1+o(1).
+ \label{loc:global-slab-shape}
+\end{equation}
+特别地
+\[
+ a\leq N^{O(e_1/h_0)},\qquad
+ b\geq N^{1-O(e_1/h_0)}.
+\]
+若 \eqref{loc:global-slab-shape}
+没有可行形状，捕捉已经给出矛盾；
+否则这些宽度界在每个保留的板层上成立。
+
+被指派的板层 $S$
+至少有 $n_Sk$
+个加权关联、支撑在
+$O(abN)$ 个单元中。
+其平均被指派重数因此至少
+$mN^{-e_1-\alpha-o(1)}$。
+在每条板层中删除被指派重数小一个逆次幂因子的单元。
+按支撑计数与
+\eqref{loc:global-slab-capture}，
+其关联被该因子乘板层关联界定。
+对板层求和并清理相应分划，
+在每个保留的询问关联处给出下界：
+\begin{equation}
+ \mu_S\geq mN^{-e_1-\alpha-o(1)}.
+ \label{loc:slab-query-mass}
+\end{equation}
+这是来自其自身被指派板层的关联的下界。
+不断言其对任何后来指派的独立性。
+
+\paragraph{与饱和局部板对齐。}
+指派给某下标的全局板层有固定轴。
+接下来把它与该下标使用的局部饱和板的轴比较。
+由引理~\ref{lem:flat-delay}，
+这一特定的混合取等有正的平坦延迟。
+现在取固定的
+\[
+ 0<\xi\ll c_*
+\]
+小于该延迟，并置 $K=N^\xi$。
+在广延的 $S$
+被指派图内应用
+引理~\ref{loc:flat-saturation}，
+给出宽度差次幂为 $1,K$、
+质量按指数至少 $mK$
+的饱和局部板 $W$。
+每个这样的包按指数有
+$mK^2$
+个关联、至多 $K^2N^{o(1)}$
+个支撑单元。
+类似的低单元删除在其保留的询问关联处给出
+\begin{equation}
+ \mu_W\geq mN^{-o(1)}.
+ \label{loc:local-plate-query-mass}
+\end{equation}
+把 \eqref{loc:slab-query-mass}
+保留为另一个分划检验。
+两个下界因此在同一个广延中心图上成立。
+细多线性坏格可从该图删除：
+按其幂小的原始关联界删除，
+再做同样的次幂不足清理。
+
+在这样的询问格处，选比较方向时
+先去掉全局轻帽中的方向。
+按 $e_1$ 与 $\alpha$
+的选取，其质量
+$CmN^{-6c_*}$
+与 \eqref{loc:slab-query-mass}
+及 \eqref{loc:local-plate-query-mass}
+相比都可忽略。
+$S$ 中剩余方向里有两个相距至少
+$N^{-c_*/10}$。
+否则这个半径的一个帽将包含其全部质量，
+而取 $L=N^{c_*/10}$
+的 \eqref{loc:cap-bound}
+把该帽质量界定在
+$mN^{-Hc_*/10+o(1)}$。
+取 $e_1+\alpha<Hc_*/20$
+即与 \eqref{loc:slab-query-mass}
+矛盾。
+同样，$W$
+中剩余方向里有两个相距至少
+$K^{-1/2}$：取 $L=K^{1/2}$
+的帽界为 $mK^{-H/2}N^{o(1)}$，
+对这个固定的 $\xi>0$
+小于 \eqref{loc:local-plate-query-mass}。
+
+我们说明这两对如何比较实际的板轴。
+薄空间轴为 $n_0$、厚度
+$a_0$、时长 $K_0$
+的 plank 把 $n_0\cdot u$
+限制在长 $O(a_0/K_0)$
+的区间内。其方向平面的法向与
+$(-v_0,n_0)$
+成比例（$v_0$
+为中心法向斜率）。
+由于原始斜率有界，
+该法向规范化后空间分量有正下界。
+于是 $S$
+中的全部方向与其实际方向平面相距
+$N^{-1+O(e_1/h_0)}$；
+$W$
+中的全部方向与其方向平面相距
+$K^{-1+o(1)}$。
+
+设 $v_1,v_2$ 为 $S$
+中分离的丰富对。
+由不存在坏三元组，
+每个丰富方向与其张成相距
+\[
+ O\!\left(\frac{N^{-c_*}}{|v_1\wedge v_2|}\right)=O(N^{-9c_*/10}).
+\]
+$v_1,v_2$
+的张成与实际 $S$
+平面相距
+$N^{-1+O(e_1/h_0)+c_*/10}$。
+若 $w_1,w_2$
+为 $W$ 中分离的丰富对，
+其张成与 $v_1,v_2$
+的张成相距
+$N^{-9c_*/10+\xi/2+o(1)}$，
+与实际 $W$
+平面相距 $K^{-1/2+o(1)}$。
+因此两个实际方向平面相差至多
+\begin{equation}
+ N^{-1+O(e_1/h_0)+c_*/10}
+ +N^{-9c_*/10+\xi/2+o(1)}
+ +N^{-\xi/2+o(1)}.
+ \label{loc:axis-error}
+\end{equation}
+取上述固定选取与 $\xi\ll c_*$，
+这小于 $\theta=N^{-\xi/4}$。
+取平面法线的规范化空间分量
+在这里是一致 Lipschitz
+的映射。故 $W$
+的薄空间轴与该下标被指派的全局板层
+$S$ 的薄空间轴
+（差正负号）相差至多
+$C\theta$。
+
+\paragraph{混合矛盾。}
+对每个原始下标，
+其 $S$
+轴在全部时间上固定。
+于是引理~\ref{lem:anisotropic}
+的假设全局成立：
+$K_1=N$、更细的平坦尺度 $K=N^\xi$。
+前面全部丢弃都是广延的或删去幂小的关联分数。
+固定损失 $e_1$ 与 $\alpha$
+只用于获得询问下界与识别轴；
+它们不是保留关联或包质量的损失。
+经次幂清理与分流后，
+该引理提供的下原始重数因此是
+$m/\theta$，
+不带额外因子 $N^{-e_1-\alpha}$。
+
+现在使用混合指数之间的严格间隙。
+在各向异性聚类界中取
+$(x',y')=(d-1-h_0,1+h_0)$；
+它们满足 $0\leq x'\leq y'$。
+新分辨率是 $N\theta$，
+按原始单位的时间代价仍为
+$\Pi(1)$。
+锋利的混合上估计变为
+\begin{align}
+ m_{\mathrm{new}}
+ &\leexp\Delta_{h_0}\theta^{-(1+h_0)}
+                  (N\theta)^H N^{\Pi(1)}\notag\\
+ &\eqexp m\theta^{H-1-h_0}.
+ \label{loc:hybrid-anisotropic-upper}
+\end{align}
+其与下界 $m/\theta$
+之比为 $\theta^{H-h_0}$，
+是 $N$ 的固定负幂节省，
+因为对这个混合取等 $H-h_0>0$
+与 $\xi>0$ 固定。
+这是矛盾。
+$\xi(H-h_0)$
+可能很小并不构成问题：
+该混合取等与其平坦尺度
+在其实现的分辨率趋于无穷之前已经固定。
+
+\paragraph{过渡到精确取等。}
+$c_*,e_1$
+的选取与 $\alpha$
+的上界只依赖 $h,p,q$
+与外部定理容差，
+不依赖 $h-h_0$。
+这证明了 $h_0\uparrow h$
+时 $\alpha$
+的一致正下界。
+最后，对每个构造，
+\[
+ N^{-(h-h_0)}\Delta_{h_0}\leq\Delta_h\leq\Delta_{h_0},
+\]
+因为每个 plank 检验中
+$1\leq b/a\leq N$。
+于是混合取等指数趋于精确临界指数。
+应用引理~\ref{lem:hybrid-equality}
+的剖面紧性与取等对角线。
+凸代价的下跳会改进临界得分并与锋利上界矛盾，
+故不会破坏取等。
+剖面的一致收敛保持其正的端点下界。
+所得的精确取等有 $F(1)>0$，
+如所断言。
+\end{proof}

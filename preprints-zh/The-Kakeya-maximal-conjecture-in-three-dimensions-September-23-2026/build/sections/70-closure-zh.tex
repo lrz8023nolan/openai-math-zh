@@ -1,0 +1,648 @@
+\section{完成矛盾论证与极大估计}
+\label{sec:closure}
+
+平稳数据包要求极限调整速率
+\(\mathcal M-w(g-d)\) 至少为 \(\tau+B_*\)。
+我们将证明投影约束与这一需求以及 \(g\) 在薄偏移条纹上的界不相容。
+\(v_1\) 的强紧性使我们能够在极限取值为正的集合上使用这些约束。
+这排除了正的临界指数。
+随后我们从临界不等式过渡到极大估计，
+在化归到任意 \(L^3\) 函数的过程中保持遮挡密度幂次。
+
+\subsection{排除平稳速率}
+
+\begin{proposition}[极大端点处的消失]
+\label{prop:critical-vanishing}
+存在任意接近 \(2\) 的值 \(p>2\) 使得
+\(h(p,0)=0\)。
+\end{proposition}
+
+\begin{proof}
+假设不然。选取一个 \(p\)-值的开区间 \(I\)，其下端点
+\(p_{\min}>2\)，在该区间上 \(h(p,0)>0\)。在进行任何后续选取之前先固定
+光滑参数，
+\begin{equation}
+  0<\eta\le
+  \min\left\{\frac1{32},\frac{p_{\min}-2}{16}\right\}.
+  \label{eq:closure-eta}
+\end{equation}
+这一选取是合法的，因为 \(q=0\) 处的临界不等式与 \(\eta\) 无关。
+引理~\ref{lem:critical-point} 给出一个内部可微点，满足 \(h>0\) 与 \(h_z>0\)。
+命题~\ref{prop:canonical} 的构造、命题~\ref{prop:stationary-data}
+与引理~\ref{lem:angular-frostman} 随后给出满足以下条件的固定参数：
+\begin{gather}
+  p>2,\qquad 0\le q<1,\qquad d=2-q,\qquad
+  0<h\le1-q,\qquad x=1-q-h<1, \label{eq:closure-parameters-a}\\
+  0<\tau<1,\qquad \ell=1-\tau,\qquad
+  0<\beta<1,\qquad s_0=1-\beta, \label{eq:closure-parameters-b}\\
+  B_*=h+\ell\bigl(p\beta-\mathcal D(q,\beta)\bigr),\qquad
+  w=h_z+\ell\mathcal D_q(q,\beta),\qquad 0<w\le1.
+  \label{eq:closure-parameters-c}
+\end{gather}
+特别地，引理~\ref{lem:angular-frostman} 给出严格不等式 \(s_0>0\)。
+
+回忆 $g$ 是总矩阵熵速率，$\mathcal M$ 是其按速度加权的速率，
+见 \eqref{eq:entropy-group-rates}。为书写简便，本证明中记
+\begin{equation}
+  b_+=(\beta-q)_+,\qquad T_*=\tau+B_*,\qquad
+  \mathcal Q=\mathcal M-w(g-d),
+  \label{eq:closure-demand-notation}
+\end{equation}
+其中 \(r_+=\max\{r,0\}\)。\eqref{eq:temporal-integrand} 中的光滑定义给出
+\begin{equation}
+  0\le\mathcal D(q,\beta)\le\min\{q,\beta/2\}.
+  \label{eq:closure-cost-bound}
+\end{equation}
+若 \(q<(1/2-\eta)\beta\)，则定义 \(\mathcal D\)
+的被积函数在整个平均区间上等于 \(q\)。于是
+\begin{equation}
+  \mathcal D(q,\beta)=q,\qquad
+  \mathcal D_q(q,\beta)=1,\qquad w>\ell.
+  \label{eq:closure-low-q}
+\end{equation}
+
+我们精确记录将要使用的极限陈述。取紧区间 \(J\subset(0,1)\)。
+命题~\ref{prop:entropy-demand} 与
+引理~\ref{lem:stripe-demand} 蕴含：沿一般偏移 \(a\to0\)，
+\(\mathcal Q(\cdot,a)\) 的每个弱星极限在 \(J\)
+上几乎处处不小于 \(T_*\)。条纹平均的每个弱星极限也满足同样的下界。
+此外，只要相应偏移可用，\(g\) 的右条纹平均至少为 \(d\)，
+而左条纹平均至多为 \(d\)。用公式表达，
+\begin{equation}
+  \frac1\epsilon\int_0^\epsilon g(c,a)\,da\ge d,
+  \qquad
+  \frac1\epsilon\int_{-\epsilon}^0 g(c,a)\,da\le d
+  \label{eq:closure-stripes}
+\end{equation}
+对几乎每个 \(c\in J\) 与足够小的 \(\epsilon>0\) 成立，
+在所使用的单侧区间上。这些不等式可以与每个支集含于 \(J\)
+的非负 \(L^1\) 测试函数积分。这些速率一致有界，因此起初用光滑测试建立的
+弱极限不等式可以通过 \(L^1\) 逼近扩展到这类测试。
+我们将利用这一扩展在 \(J\) 的可测子集上作局域化。
+
+对 \(w<1\)，引理~\ref{lem:velocity-trace} 通过一个固定的全测度
+一般偏移集合给出 \(v_1\) 的强单侧 \(L^1(J)\) 迹。
+相应的条纹平均收敛到同一迹。
+对 \(w=1\)，该引理给出沿每个一般偏移序列的强子列
+\(L^1(J)\) 紧性。我们利用这一强收敛在 \(v_1>0\)
+成立之处将约束局域化；对其余速率弱星收敛已足够。
+
+由推论~\ref{cor:normal-position-rate}，在右侧我们还有
+\begin{equation}
+  a_1\le x=1-q-h<1.
+  \label{eq:closure-x-rate}
+\end{equation}
+特别地由此得到
+\begin{equation}
+  (a_1-s_0)_+\le(\beta-q-h)_+\le b_+.
+  \label{eq:closure-extra-rate}
+\end{equation}
+\eqref{eq:entropy-domain} 中的定义域 \(\mathcal U\)
+在 \(w<1\) 时一致地包含 \(J\) 上两个符号的小偏移，
+在 \(w=1\) 时包含小正偏移。因此
+命题~\ref{prop:projection-rates} 适用于下文使用的每条条纹。
+界 \eqref{eq:closure-x-rate} 在右侧可用。
+
+条纹的选取来自恒等式
+\[
+ \mathcal Q=(\mathcal M-rg)+rd+(r-w)(g-d),
+ \qquad r\in\R.
+\]
+平均之后，\(\mathcal M-rg\) 的上界给出
+\(\mathcal Q\) 的上界：\(r\le w\) 时在右侧，
+\(r\ge w\) 时在左侧。对互异速度，投影不等式把
+\(a_1\) 与 \(y_1\) 配对、\(u_1\) 与 \(v_1\) 配对，
+使得 \(r=\tau/2\) 有用。对应 \(r=0\) 的对 \(\mathcal M\)
+的直接界处理另外两种情形。表~\ref{tab:closure-cases}
+记录了这五种情形。最后一种情形中，紧性首先给出一般切片的
+所有弱极限共有的间隙；随后取平均得到条纹矛盾。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+速度 & 参数情形 & 条纹 & 主比较\\
+\midrule
+互异 & $w\ge\tau/2$ & 右 & $\mathcal M-\tau g/2$\\
+互异 & $w<\tau/2$，$\tau<2\ell$ & 右 & $\mathcal M$\\
+互异 & $w<\tau/2$，$\tau\ge2\ell$ & 左
+ & $\mathcal M-\tau g/2$，$v_1$ 的迹\\
+重合 & $q\ge(1/2-\eta)\beta$ & 右 & $\mathcal M$\\
+重合 & $q<(1/2-\eta)\beta$ & 右
+ & $\mathcal M-g/2$，$v_1$ 的紧性\\
+\bottomrule
+\end{tabular}
+\caption{用于排除平稳速率的比较。
+$g$ 的条纹界只在取平均之后进入。}
+\label{tab:closure-cases}
+\end{table}
+
+\paragraph{互异速度，\(w\ge\tau/2\)。}
+先设 \(\tau\ne\ell\)。用坐标记号，
+\[
+  g=a_1+y_1+u_1+v_1,
+  \qquad \mathcal M=\tau y_1+\ell u_1+v_1.
+\]
+在右侧，命题~\ref{prop:projection-rates} 与
+\eqref{eq:closure-extra-rate} 给出
+\(a_1\ge y_1\)、\(u_1\ge v_1\)，以及 \(u_1,v_1\le b_+\)。于是
+\begin{align}
+  \mathcal M-\frac\tau2g
+   &=-\frac\tau2(a_1-y_1)
+      +\left(\ell-\frac\tau2\right)u_1
+      +\left(1-\frac\tau2\right)v_1
+      \le2\ell b_+.
+      \label{eq:closure-first-pointwise}
+\end{align}
+若 \(\ell-\tau/2\ge0\)，把最后两个速率都用 \(b_+\) 界住。
+若 \(\ell-\tau/2<0\)，先用 \(u_1\ge v_1\)；此时
+\(v_1\) 的系数为 \(\ell+1-\tau=2\ell>0\)。
+无论中间速度如何排序，\eqref{eq:closure-first-pointwise} 都成立。
+由于 \(\tau/2-w\le0\)，\eqref{eq:closure-stripes}
+中的右条纹不等式蕴含 \(\mathcal Q\) 的每个上条纹极限至多为
+\[
+  U_1=\frac\tau2d+2\ell b_+.
+\]
+它低于所需下限的间隙为
+\[
+  T_*-U_1
+   =h+\frac{\tau q}{2}
+      +\ell\bigl(p\beta-\mathcal D(q,\beta)-2b_+\bigr).
+\]
+对 \(q<\beta\)，它不小于
+\(h+\tau q/2+\ell((p-2)\beta+q)>0\)。对 \(q\ge\beta\)，它不
+小于 \(h+\tau q/2+\ell(p-1/2)\beta>0\)。两种情形都与条纹下限
+\(T_*\) 矛盾。
+
+\paragraph{互异速度，\(w<\tau/2\) 且 \(\tau<2\ell\)。}
+此时 \(\ell>1/3\)。若 \(q<(1/2-\eta)\beta\)，
+\eqref{eq:closure-low-q} 将给出 \(w>\ell>\tau/2\)。
+因此必有 \(q\ge(1/2-\eta)\beta\)。在右侧，
+\(y_1\le a_1\le1-q\) 且 \(u_1,v_1\le b_+\)，故
+\[
+  \mathcal M\le U_2:=\tau(1-q)+(1+\ell)b_+.
+\]
+右条纹界与 \(w>0\) 使 \(U_2\) 也是 \(\mathcal Q\)
+的上条纹极限。若 \(q<\beta\)，相减得
+\begin{align*}
+  T_*-U_2
+    &=h+\bigl(\ell(p-1)-1\bigr)\beta
+           -\ell\mathcal D(q,\beta)+2q\\
+    &\ge h+\bigl(\ell(p-3/2)-2\eta\bigr)\beta>0.
+\end{align*}
+最后的不等式来自 \(\ell>1/3\)、\(p>2\) 与
+\(\eta\le1/32\)；其系数大于
+\(1/6-1/16>0\)。若 \(q\ge\beta\)，间隙至少为
+\(h+\tau q+\ell(p-1/2)\beta>0\)。仍与需求矛盾。
+
+\paragraph{互异速度，\(w<\tau/2\) 且 \(\tau\ge2\ell\)。}
+使用左条纹。由于 \(w<\tau/2<1/2\)，其偏移可用，
+且 \(v_1\) 有强左迹，记作 \(v_*\)。
+取左条纹平均的一个弱星极限 \(\bar g\)。投影约束蕴含，
+在 \(v_1>0\) 之处，
+\begin{equation}
+  g\ge2\min\{1,s_0+v_1\}+2v_1.
+  \label{eq:closure-positive-v-lower}
+\end{equation}
+我们给出局域化估计，因为仅凭平均速率的收敛在此处并不足够。
+完整的切片迹蕴含
+\begin{equation}
+ R_\epsilon:=\frac1\epsilon\int_{-\epsilon}^0
+       \|v_1(\cdot,a)-v_*\|_{L^1(J)}\,da\longrightarrow0.
+ \label{eq:closure-mixed-trace-error}
+\end{equation}
+事实上被积函数沿一个固定的全测度偏移集合趋于零，
+故其在 \((-\epsilon,0)\) 上的本性上确界趋于零。
+对 \(E_\delta=\{c\in J:v_*(c)\ge\delta\}\)（\(\delta>0\)），
+令
+\(B_a=E_\delta\cap\{c:v_1(c,a)=0\}\)。则
+\begin{equation}
+ |B_a|\le\delta^{-1}\|v_1(\cdot,a)-v_*\|_{L^1(J)}.
+ \label{eq:closure-bad-zero-set}
+\end{equation}
+函数 \(f_0(t)=2\min\{1,s_0+t\}+2t\)（\(0\le t\le1\)）
+以 \(4\) 为界，Lipschitz 常数至多 \(4\)。
+于是对每个支集含于 \(E_\delta\) 的有界非负测试函数
+\(\varphi\)，\eqref{eq:closure-positive-v-lower}
+与 \(g\ge0\) 给出
+\[
+ \int_J\varphi(c)\frac1\epsilon\int_{-\epsilon}^0g(c,a)\,da\,dc
+ \ge \int_J\varphi(c)f_0(v_*(c))\,dc
+       -4\|\varphi\|_\infty(1+\delta^{-1})R_\epsilon.
+\]
+取条纹弱星极限，再令 \(\delta=1/m\downarrow0\)。
+得到的局域化不等式为
+\[
+  \bar g\ge2\min\{1,s_0+v_*\}+2v_*
+  \quad\hbox{在 }\{v_*>0\}\hbox{ 上几乎处处成立。}
+\]
+另一方面，\(\bar g\le d\le2\)。若 \(s_0+v_*\ge1\)，
+所示下界大于 \(2\)。否则它等于
+\(2-2\beta+4v_*\)。由此得到
+\begin{equation}
+  v_*\le\beta/2\quad\hbox{几乎处处成立，}
+  \label{eq:closure-left-v-trace}
+\end{equation}
+包括迹为零的集合。
+
+由于 \(\ell-\tau/2\le0\)，不等式 \(a_1\ge y_1\)
+与 \(u_1\ge v_1\) 还蕴含
+\[
+  \mathcal M-\frac\tau2g\le2\ell v_1.
+\]
+现在 \(\tau/2-w>0\)。把 \(g\) 的左条纹界与
+\eqref{eq:closure-left-v-trace} 结合，
+\(\mathcal Q\) 的每个上条纹极限以
+\[
+  U_3=\frac\tau2d+\ell\beta
+\]
+为界。但
+\[
+  T_*-U_3
+   =h+\frac{\tau q}{2}
+       +\ell\bigl((p-1)\beta-\mathcal D(q,\beta)\bigr)
+   \ge h+\frac{\tau q}{2}+\ell(p-3/2)\beta>0.
+\]
+这排除了互异速度的最后一种情形，包括 \(\tau=2\ell\)。
+
+\paragraph{重合速度，\(q\ge(1/2-\eta)\beta\)。}
+还需考虑 \(\tau=\ell=1/2\)。记 \(m_1\)
+为中间组速率。则
+\[
+  g=a_1+m_1+v_1,\qquad \mathcal M=m_1/2+v_1.
+\]
+在右侧，命题~\ref{prop:projection-rates} 给出
+\(m_1\le1+b_+\) 与 \(v_1\le b_+\)。因此
+\[
+  \mathcal M\le U_4:=\frac12+\frac32b_+.
+\]
+它同样是 \(\mathcal Q\) 的上条纹极限。对
+\(q<\beta\)，其低于需求的间隙满足
+\[
+  T_*-U_4
+    \ge h+\left(\frac{p-2}{2}-\frac{3\eta}{2}\right)\beta>0.
+\]
+事实上 \eqref{eq:closure-eta} 把该系数下界为
+\(13(p-2)/32\)。对 \(q\ge\beta\)，间隙至少为
+\(h+(p-1/2)\beta/2>0\)。此情形同样不可能。特别地，
+在典范构造之前固定的同一个 \(\eta\)
+独立于其后选出的 \(h,\tau,\ell,\beta\) 而有效。
+
+\paragraph{重合速度，\(q<(1/2-\eta)\beta\)。}
+此时 \(\mathcal D(q,\beta)=q\) 且 \(w>1/2\)。令
+\begin{equation}
+  U_0=\frac12+\frac{\beta-q}{2},\qquad
+  K_0=T_*-U_0=h+\frac{p-1}{2}\beta>0.
+  \label{eq:closure-tied-gap}
+\end{equation}
+取任一趋于零的一般正偏移序列。在固定的紧内部区间
+\(J\) 上取子列，使 \(v_1\to v_*\) 在 \(L^1(J)\)
+中强收敛而其余有界速率弱星收敛。
+在 \(w=1\) 时这也是允许的。记其极限为带横线者。
+需求给出 \(\overline{\mathcal Q}\ge T_*\)。
+
+在 \(E_\delta=\{v_*\ge\delta\}\) 上，沿所选切片序列使用
+\eqref{eq:closure-bad-zero-set}：零集测度至多为
+\(\delta^{-1}\|v_{1,n}-v_*\|_1\to0\)。由于右侧
+\(a_1<1\)，正的 \(v_1\) 与投影约束
+\(v_1\le(a_1-s_0)_+\) 强制
+\(a_1\ge s_0+v_1\)。于是在 \(v_1\)
+为正的部分上，
+\[
+  \mathcal M-g/2=(v_1-a_1)/2\le-s_0/2.
+\]
+明确地，对支集含于 \(E_\delta\) 的有界
+\(\varphi\ge0\)，
+\[
+ \int_J\varphi(a_{1,n}-v_{1,n}-s_0)
+  \ge-s_0\|\varphi\|_\infty\delta^{-1}\|v_{1,n}-v_*\|_1
+  \longrightarrow0\quad\hbox{（从下方）。}
+\]
+\(a_{1,n}\) 的弱星收敛、\(v_{1,n}\) 的强收敛，
+再取 \(\delta=1/m\downarrow0\)，
+使该不等式在 \(\{v_*>0\}\) 上成立。
+取这一局域化极限得到
+\begin{align*}
+  T_*\le\overline{\mathcal Q}
+    &\le\frac d2-\frac{s_0}{2}
+               +(w-1/2)(d-\bar g)\\
+    &=U_0+(w-1/2)(d-\bar g).
+\end{align*}
+于是在 \(\{v_*>0\}\) 上
+\(\bar g\le d-K_0/(w-1/2)\)。
+在 \(\{v_*=0\}\) 上，界 \(m_1\le1+\beta-q\)
+与 \(v_1\) 的强收敛给出
+\(\overline{\mathcal M}\le U_0\)。
+同一需求于是给出
+\(T_*\le U_0+w(d-\bar g)\)，从而
+\(\bar g\le d-K_0/w\)。由于 \(w-1/2<w\)，
+两部分蕴含公共界
+\begin{equation}
+  \bar g\le d-\frac{K_0}{w}
+  \quad\hbox{在 }J\hbox{ 上几乎处处成立。}
+  \label{eq:closure-uniform-tied-gap}
+\end{equation}
+其正间隙只依赖于固定参数，
+与所选序列及子列迹无关。
+
+现在我们把 \eqref{eq:closure-uniform-tied-gap}
+中从任意偏移序列得到的公共间隙转化为条纹矛盾。
+取正积分的非负测试函数 \(\varphi\in L^1(J)\)。
+若存在任意小的一般正偏移满足
+\[
+  \int_J\varphi(c)g(c,a)\,dc
+    >\left(d-\frac{K_0}{2w}\right)\int_J\varphi(c)\,dc,
+\]
+则取其一个趋于零的序列。前述紧性论证将给出违反
+\eqref{eq:closure-uniform-tied-gap} 的弱星极限。
+因此所有足够小的一般正偏移都满足反向不等式。
+将其在 \(0<a<\epsilon\) 上取平均与
+\eqref{eq:closure-stripes} 的第一个不等式矛盾；例外偏移构成零测集。
+
+平稳参数的所有可能选取至此均被排除。
+这与在临界消失性不成立的假设下得到的可微点矛盾，命题得证。
+\end{proof}
+
+\subsection{从临界不等式到极大函数}
+
+下面的化归只使用带下标的模型、其正则化引理，
+以及 \(q=0\) 处的临界不等式。特别地，
+其证明独立于平稳构造与
+命题~\ref{prop:critical-vanishing}。
+
+\begin{proposition}[极大化归]
+\label{prop:maximal-reduction}
+设 \(p>2\) 位于定义~\ref{def:critical}
+的参数范围内，并设 \(h(p,0)=0\)。对每个 \(\kappa>0\)
+存在有限常数 \(C_{p,\kappa}\)，使得对所有
+\(0<\delta<1\) 与所有复值 \(f\in L^3(\R^3)\)，
+\begin{equation}
+  \|K_\delta f\|_{L^3(S^2,\sigma)}
+    \le C_{p,\kappa}\,
+       \delta^{-(p-2)/3-\kappa}\|f\|_{L^3(\R^3)}.
+  \label{eq:closure-quantitative-maximal}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+我们先建立一个一致的离散估计，再建立一个示性函数估计，
+最后证明 \eqref{eq:closure-quantitative-maximal}。
+除非明确标出依赖关系，本证明中所有几何常数均为绝对常数。
+
+\paragraph{一个有界卡内的离散估计。}
+设 \(N\ge2\) 为二进数。考虑一个有界矩阵卡内单位权重的直线族，
+其空间斜率两两相距 \(c/N\)，其中 \(c>0\)
+为固定常数。设 \(A\) 为 \(N^{-1}\)-方块的有限族。
+设 \(n\) 条此类直线中的每一条都至少有
+\(c_1\max\{1,\lambda N\}\) 个带标记的时间仓，
+其中线上的点与 \(A\) 中某个方块的距离在 \(C_1/N\) 之内。
+这里 \(0<\lambda\le1\)，\(c_1,C_1\) 为固定常数。
+则对每个 \(\xi>0\)，
+\begin{equation}
+  |A|\ge c_{p,\xi}\,N^{-\xi} nN
+                    \max\{N^{-1},\lambda\}^{p+1},
+  \label{eq:closure-discrete-set}
+\end{equation}
+其中 \(|A|\) 记方格个数。对卡、分辨率与邻域格容许量作固定有界改变
+只改变常数。
+
+以下是一致性论证。对最细方格单位下宽度为
+\(a,b\) 的全时间板，含于其中的直线的斜率
+位于一个边长为 \(O(a/N)\) 与 \(O(b/N)\)
+的旋转矩形内。这通过比较板的两端截面得到。
+由于 \(1\le a\le b\le N\)，斜率分离将其条数界为
+\(O(ab)\)。于是对原直线族及其所有子族，
+\begin{equation}
+  \Delta_0=\sup_B\frac{n_B}{ab}\le C
+  \label{eq:closure-separated-clustering}
+\end{equation}
+成立。
+
+若 \eqref{eq:closure-discrete-set} 对某固定
+\(\xi>0\) 不一致成立，则取一个违反序列使 \(N\to\infty\)。
+有界的 \(N\) 不可能导致这种失败，因为
+\(n\le CN^2\) 且任何非空 \(A\) 至少含一个方格。
+在每条直线上恰保留 \(k\asymp N\theta\)
+个允许的仓，其中
+\(\theta=\max\{N^{-1},\lambda\}\)；整数舍入无害。
+其事件方格的并含于 \(A\) 的一个固定放大中，
+方格数至多 \(C|A|\)。沿子列写
+\(\theta=N^{-\alpha+o(1)}\)，其中 \(0\le\alpha\le1\)。
+对该带下标的事件图应用引理~\ref{lem:regularization}。
+它按权重计数保留 \(nkN^{-o(1)}\) 个事件，
+并给出极限剖面 \(F\)。每个活跃下标的事件数至多
+\(k\)，而保留的下标质量至多 \(n\)。
+总关联保留率于是迫使该数为指数意义下的
+\(kN^{-o(1)}\)。由此 \(F(1)=\alpha\)。
+保留图的原始重数至少为
+\[
+  \frac{nkN^{-o(1)}}{C|A|}
+      \ge N^{p\alpha+\xi-o(1)}
+\]
+沿某条违反 \eqref{eq:closure-discrete-set} 的序列成立。
+在 \(q=0\) 处，每个剖面的时间代价恰为
+\(\Pi_F(1)=pF(1)=p\alpha\)。
+取 \(h(p,0)=0\) 的临界不等式与
+\eqref{eq:closure-separated-clustering}
+把同一重数界为 \(N^{p\alpha+o(1)}\)，矛盾。
+这证明了 \eqref{eq:closure-discrete-set}
+中的常数对所有所讨论的有限构型一致。
+
+\paragraph{柱体几何与平移。}
+使用一族长为 \(4\)、半径为 \(4/N\)
+的辅助柱体，并令 \(\mathcal K_N\)
+表示其归一化平均对所有中心的、作为方向函数的上确界。
+于是对每个可测集 \(E\) 有
+\(0\le\mathcal K_N\one_E\le1\)。
+设 \(E\) 为固定 \(N^{-1}\)
+网格中方块的有限并，并设其中某柱体上
+\(\one_E\) 的平均大于 \(\lambda>0\)。
+
+用有限多个固定的小方向卡覆盖 \(S^2\)。
+经轴置换（必要时再反向）后，每个卡内的
+时间分量远离零。此类卡内的一个柱体在每个长度与
+\(N^{-1}\) 可比的时间仓内只遇到
+\(O(1)\) 个细空间方格。它与任一仓的交体积为
+\(O(N^{-3})\)，而其全体积与 \(N^{-2}\) 可比。
+因此大于 \(\lambda\) 的平均给出至少
+\(c\lambda N\) 个被占据的时间仓；当该量小于某个常数时
+至少为一。每个此类仓中的中线上的点与 \(E\)
+的某个被占据方格相距在 \(C/N\) 之内。
+这些正是 \eqref{eq:closure-discrete-set}
+所需的事件。
+
+为允许任意平移，把柱体中心按单位网格方块
+\(Q\) 分组。每组内的柱体都含于一个固定放大
+\(Q^*\)，且当 \(Q\) 变化时区域
+\(Q^*\) 具有有界重叠。对一组与一个方向卡，
+所有中线都有有界截距与斜率。
+把它们所在的直线延拓到一个包含其柱体痕迹的固定公共
+时间区间上，再把该区间与空间卡用固定因子平移、
+缩放到带下标的模型。只使用原柱体上带标记的事件。
+可比的二进分辨率与有界的邻域格放大解释了这些固定改变。
+于是 \eqref{eq:closure-discrete-set}
+适用于与 \(Q^*\) 相遇的 \(E\) 的方格，
+常数与 \(Q\) 的位置无关。
+固定卡内的两两角分离，在固定常数意义下等价于
+空间斜率的分离。
+
+\paragraph{方向分布界。}
+对 \(0<\lambda<1\)，令
+\[
+  S_\lambda=\{\omega\in S^2:
+                         \mathcal K_N\one_E(\omega)>\lambda\}.
+\]
+在每个固定卡内，取 \(S_\lambda\)
+的一个极大 \(c/N\)-分离子集，基数记为 \(n\)，
+并为每个选出的方向取一个见证严格不等式的柱体。
+由球面 packing 界，这样的有限极大子集存在。
+以其中元素为中心的 \(C/N\)-球冠覆盖该卡内的高值方向，
+故其测度至多 \(CnN^{-2}\)。
+
+对刚才描述的空间组应用
+\eqref{eq:closure-discrete-set} 并对组求和。
+其环境区域的重叠次数有界，故
+\[
+  N^3|E|
+    \ge c_{p,\xi}N^{-\xi}nN
+                     \max\{N^{-1},\lambda\}^{p+1},
+\]
+其中 \(|E|\) 现在记 Lebesgue 体积。对有限多个方向卡求和。
+球冠测度界给出
+\begin{equation}
+  \sigma(S_\lambda)
+    \le C_{p,\xi}N^\xi |E|
+                    \max\{N^{-1},\lambda\}^{-(p+1)}.
+  \label{eq:closure-indicator-distribution}
+\end{equation}
+特别地，对 \(N^{-1}\le\lambda<1\)，
+\begin{equation}
+  \lambda^3\sigma(S_\lambda)
+       \le C_{p,\xi}N^{p-2+\xi}|E|.
+  \label{eq:closure-weak-three}
+\end{equation}
+因子 \(N^{p-2}\) 来自
+\(\lambda^{2-p}\le N^{p-2}\)。
+因此密度代价在这一化归全程得以保持。
+
+对细网格方格的非空并，\( |E|\ge N^{-3}\)。
+分布公式、\(\sigma(S^2)=4\pi\) 与
+\eqref{eq:closure-weak-three} 蕴含
+\begin{align}
+  \|\mathcal K_N\one_E\|_3^3
+    &=3\int_0^1\lambda^2\sigma(S_\lambda)\,d\lambda \notag\\
+    &\le4\pi N^{-3}
+          +C_{p,\xi}N^{p-2+\xi}|E|
+                                  \int_{1/N}^1\frac{d\lambda}{\lambda}
+       \notag\\
+    &\le C_{p,\xi}N^{p-2+\xi}(1+\log N)|E|.
+    \label{eq:closure-indicator-strong}
+\end{align}
+空集情形是直接的。这单独处理了整个范围
+\(\lambda<N^{-1}\)。
+
+\paragraph{方格平均与一般函数。}
+设 \(f\in L^3(\R^3)\) 为复值。\(f=0\)
+的情形是直接的，齐次性把证明化归到
+\(\|f\|_3=1\)。取二进 \(N\ge2\)
+满足
+\(N^{-1}\le\delta<2N^{-1}\)，并令 \(F_N\)
+为在 \(N^{-1}\) 网格的每个方块上等于
+\(|f|\) 之平均的函数。方块上的 Hölder
+不等式与 Jensen 不等式给出
+\begin{equation}
+  0\le F_N\le N,\qquad \|F_N\|_3\le1.
+  \label{eq:closure-cell-averages}
+\end{equation}
+每个与 \(T_\delta(a,\omega)\)
+相遇的网格方块都含于同一中心、同一方向、
+长为 \(4\)、半径为 \(4/N\)
+的柱体内。事实上其各点与原柱体某点的距离不超过
+\(\sqrt3/N\)，且 \(N\ge2\)。
+把 \(|f|\) 在所有此类方块上的积分相加于是给出
+\[
+  \int_{T_\delta(a,\omega)}|f|
+       \le\int_{\text{放大柱体}}F_N.
+\]
+放大后的体积为 \(64\pi N^{-2}\)，而
+\(\pi\delta^2\ge\pi N^{-2}\)。于是
+\begin{equation}
+  K_\delta f\le64\mathcal K_N F_N.
+  \label{eq:closure-enlargement}
+\end{equation}
+
+\(F_N\) 低于 \(N^{-1}\)
+的部分对 \(\mathcal K_N F_N\)
+的贡献逐点至多 \(N^{-1}\)。对其余取值使用不交水平集
+\[
+  E_j=\{2^j\le F_N<2^{j+1}\},
+  \qquad -\log_2N\le j\le\log_2N.
+\]
+共有 \(J_N=2\log_2N+1\) 个水平。
+每个水平都是细网格方块的有限并：由
+\eqref{eq:closure-cell-averages}
+其体积有限，且每个被占据方格体积为
+\(N^{-3}\)。次线性性、\(L^3(S^2)\)
+中的三角不等式与
+\eqref{eq:closure-indicator-strong} 给出
+\begin{align*}
+  \|\mathcal K_N F_N\|_3
+    &\le (4\pi)^{1/3}N^{-1}
+       +2C_{p,\xi}N^{(p-2+\xi)/3}(1+\log N)^{1/3}
+                      \sum_j2^j|E_j|^{1/3}.
+\end{align*}
+对该有限和使用 Hölder 不等式给出
+\[
+  \sum_j2^j|E_j|^{1/3}
+     \le J_N^{2/3}\left(\sum_j2^{3j}|E_j|\right)^{1/3}
+     \le J_N^{2/3}\|F_N\|_3\le J_N^{2/3}.
+\]
+与 \eqref{eq:closure-enlargement}
+结合，这证明了
+\[
+  \|K_\delta f\|_3
+     \le C_{p,\xi}N^{(p-2+\xi)/3}(1+\log N).
+\]
+给定 \(\kappa>0\)，取 \(\xi=\kappa\)
+并把对数吸收进 \(C_\kappa N^{2\kappa/3}\)。
+由于 \(N<2/\delta\)，对归一化的
+\(f\) 这就是
+\eqref{eq:closure-quantitative-maximal}。
+齐次性给出一般情形。固定有界的分辨率通过放大常数纳入；
+直接地，当 \(\delta\) 有正下界时，
+Hölder 给出 \(K_\delta f\le(\pi\delta^2)^{-1/3}\|f\|_3\)
+且对方向一致。
+
+\paragraph{可测性。}
+为清晰起见，上文用到的所有上确界都定义为方向的可测函数。
+若 \((a_n,\omega_n)\to(a,\omega)\)，
+相应柱体的示性函数在 \(L^{3/2}(\R^3)\)
+中收敛：其边界测度为零，且沿参数的收敛序列其支集
+含于同一有界集。于是 Hölder 不等式表明
+\(|f|\) 在柱体上的积分关于其中心与方向连续。
+对每个固定方向，其关于所有中心的上确界等于其关于可数稠密集
+\(\mathbb Q^3\) 的上确界。这是方向的可测函数的可数上确界，
+因而可测。同样的推理适用于
+\(\mathcal K_N\) 及上文使用的有限体积示性函数。
+它还表明在零测集上改变 \(f\)
+不改变任何管积分。因此所有分布与 \(L^3\)
+估计对所述 \(L^3\) 等价类均有效。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+取定 \(\varepsilon>0\)。命题~\ref{prop:critical-vanishing}
+允许选取 \(p>2\) 使 \(h(p,0)=0\) 且
+\((p-2)/3<\varepsilon/2\)。以
+\(\kappa=\varepsilon/2\)
+应用命题~\ref{prop:maximal-reduction}。由于 \(0<\delta<1\)，
+\[
+  \|K_\delta f\|_{L^3(S^2,\sigma)}
+     \le C_{p,\varepsilon/2}
+               \delta^{-\varepsilon}\|f\|_{L^3(\R^3)}.
+\]
+按 \(\varepsilon\) 一次性选定此 \(p\)，
+并把常数改记为 \(C_\varepsilon\)。它与
+\(\delta\)、复值函数 \(f\)
+以及所有管的中心与方向无关，正如所需。
+\end{proof}

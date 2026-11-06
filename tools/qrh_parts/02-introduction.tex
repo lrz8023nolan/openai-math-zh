@@ -1,0 +1,190 @@
+\section{引言}\label{sec:intro}
+
+对 conductor（导子）为 $q$ 的本原 Dirichlet 特征 $\chi$，
+其对应的 \emph{Dirichlet $L$-函数}在 $\Rea s>1$ 上由公式
+\[
+ L(s,\chi)=\sum_{n\ge1}\frac{\chi(n)}{n^s}, \qquad \Rea s>1,
+\]
+定义，并容许到 $s \in \C$ 的亚纯延拓 \cite[\S4.6]{IK04}。
+当 $\chi$ 是平凡特征时，$L(s, \chi)$ 即黎曼 zeta 函数
+$\zeta(s)$ \cite{Rie59}。
+
+Dirichlet $L$-函数的零点有重要意义，例如它们支配算术数列中
+素数的分布。\emph{广义黎曼猜想}预言 $L(s, \chi)$
+在临界带 $0 < \Rea s < 1$ 中的全部零点都满足
+$\Rea s = 1/2$。
+对 $\zeta(s)$，较弱的断言——存在 $\varepsilon>0$ 使
+$\zeta(s)$ 在 $\Rea s>1-\varepsilon$ 内无零点——
+称为\emph{准黎曼猜想}（quasi-Riemann Hypothesis）
+（如 \cite[\S1]{BG17}、\cite[p.~274]{MS02}
+与 \cite[\S2]{BR18}）。
+对 Dirichlet $L$-函数，我们考虑类似的断言，
+但要求单一的 $\varepsilon>0$
+对每个本原特征 $\chi$ 都成立，
+既不依赖 conductor 也不依赖高度。
+
+
+
+设 $K=\Q(\sqrt{-3})$。本文的主结果如下。
+
+\begin{theorem}\label{thm:main}
+$K$ 上的每个有限阶 Hecke $L$-函数在半平面
+$\Rea s>11/12$ 内没有零点。于是每个 Dirichlet
+$L$-函数（包括 $\zeta(s)$）在 $\Rea s>11/12$
+内没有零点。
+\end{theorem}
+
+第~\ref{sec:reduction} 节在假设命题~\ref{thm:ms}
+的前提下证明该定理；其证明在第~\ref{sec:completion} 节完成。
+
+定理~\ref{thm:main} 是通往 \cite[Theorem~1.1]{OpenAI26}
+建立的更强无零区 $\Rea s>7/8$ 的自然中间步骤。
+为简洁起见，我们在此单独陈述定理~\ref{thm:main}
+及其证明。
+由标准的显式公式论证（见 \cite[Chapters~19--20]{Dav00}），
+定理~\ref{thm:main} 给出算术数列素数定理的如下定量形式。
+
+\begin{corollary}\label{cor:primes-ap}
+设 $\pi(x;q,a)$ 统计满足 $p\le x$ 且
+$p\equiv a\pmod q$ 的素数 $p$。记 $\varphi$
+为欧拉函数。对 $x\ge2$，
+\[
+ \sup_{\substack{1\le q\le x\\(a,q)=1}}
+ \biggl|\pi(x;q,a)-\frac1{\varphi(q)}
+                  \int_2^x\frac{\dd t}{\log t}\biggr|
+ \ll x^{11/12}\log x,
+\]
+其中蕴含常数为绝对且可有效计算的。
+\end{corollary}
+
+定理~\ref{thm:main} 还有若干其他算术推论。
+由 Rodosski\u{\i} 首创的无零区方法 \cite{Rod56}
+（按 \cite[Theorem~13.12]{MV07} 记录的形式），
+模奇素数 $p$ 的最小二次非剩余被 $\log p$
+的某个固定幂界定；这特别证明了 Vinogradov
+猜想 \cite{Vin85}：该非剩余对每个 $\varepsilon>0$
+满足 $\ll_{\varepsilon}p^{\varepsilon}$。
+又见 Bhargava、Ivanyos、Mittal 与 Saxena
+\cite[Theorem~6.7]{BIMS17} 关于固定无零半平面的这一推论。
+从计算数论的角度，这个界使得用 Tonelli--Shanks
+算法可以在 $\log p$ 的多项式时间内确定性求模 $p$
+的平方根（见 \cite[\S2.9]{Galbraith12}）。
+定理~\ref{thm:main} 还给出 Miller 素性检验
+\cite{Mil76} 的确定性多项式时间实现；
+注意多项式时间素性测试此前已由
+Agrawal--Kayal--Saxena 算法无条件实现 \cite{AKS04}。
+对负基本判别式 $D$，把 Littlewood 的短欧拉乘积论证
+\cite{Lit28} 应用于定理~\ref{thm:main}
+的固定无零半平面，结合 Dirichlet 类数公式
+（见 \cite[Chapter~6]{Dav00}），
+给出可有效计算的类数界
+$h(D)\gg\sqrt{|D|}/\log\log|D|$，
+蕴含常数为绝对且可计算的。
+Elsenhans、Kl\"uners 与 Nicolae 的类群计算
+\cite[Theorem~2]{EKN20}（建立在 Weinberger
+\cite{Wei73} 之上）给出：在没有 Landau--Siegel
+零点时，类群指数整除二的虚二次域的完整列表。
+结合 Grube 对 idoneal 数的刻画及其到基本判别式的归约
+\cite{Gru74}（见 \cite[Theorem~6 and \S2.3]{Kani11}），
+这表明定理~\ref{thm:main} 确认了欧拉 65 个
+idoneal 数列表的完备性。
+
+\subsection{先行工作}
+
+为 Dirichlet $L$-函数建立无零区有很长的研究谱系。
+Hadamard 与 de la Vall\'ee Poussin 通过证明
+$\zeta(s)$ 在直线 $\Rea s=1$ 上无零点，
+于 1896 年证明了素数定理 \cite{Had96,VP96}。
+de la Vall\'ee Poussin 随后得到该直线左侧的一个定量无零区
+\cite{VP99}。
+对非主本原 Dirichlet 特征，Gr\"onwall 与 Titchmarsh
+的经典无零区定理 \cite{Gro13,Tit30}
+（现代形式见 \cite[Theorem~5.26]{IK04}，
+另见 \cite[Chapter~14]{Dav00}）
+给出绝对且可有效计算的常数 $c_0>0$，使
+\begin{equation}\label{eq:intro-classical-region}
+ L(\sigma+\mathrm i t,\chi)\ne0
+ \quad\text{若}\quad
+ \sigma>1-\frac{c_0}{\log(q(|t|+3))},
+\end{equation}
+且对每个本原特征至多一个例外。
+任何例外都是单实零点，只可能出现在 $\chi$
+为二次特征时，称为 \emph{Landau--Siegel 零点}。
+定理~\ref{thm:main} 排除了这种零点的存在。
+
+\eqref{eq:intro-classical-region} 中有两个参数：
+conductor $q$ 与高度 $|t|$。即使 $q$ 固定，
+其宽度也随高度趋于零。
+Vinogradov 与 Korobov 发展了方法 \cite{Vin58,Kor58}
+证明：对绝对常数 $c_1>0$
+（Ford \cite{Ford02} 给出 $c_1$ 的显式值），
+\begin{equation}\label{eq:intro-vk-region}
+ \zeta(\sigma+\mathrm i t)\ne0
+ \quad\text{若}\quad
+ \sigma>1-\frac{c_1}
+ { (\log|t|)^{2/3}(\log\log|t|)^{1/3}},\qquad |t|\ge3.
+\end{equation}
+定理~\ref{thm:main} 的断言是一个固定宽度的半平面，
+既不依赖 conductor 也不依赖高度。
+
+正如概览中将看到的，定理~\ref{thm:main}
+的证明汲取了特征大筛与 metaplectic theta
+级数的现代进展。
+特别地，三次 Gauss 和与三次 theta 系数之间的联系
+\cite{Kub69,Pat77} 把该论证与 Heath-Brown
+和 Patterson 关于 Patterson 猜想的工作
+\cite{HBP79}、Heath-Brown \cite{HB00}
+以及 Dunn 与 Radziwi\l\l{} \cite{DR} 联系起来。
+递归大筛论证也建立在 Heath-Brown 对二次大筛不等式的
+证明之上 \cite{HB95}。
+
+\subsection{组织}
+
+第~\ref{sec:outline} 节给出论证的高层概览。
+第~\ref{sec:reduction} 节从扭曲 Möbius 和的均方估计
+导出无零区。
+第~\ref{sec:initialization} 节把该估计化归为以三次
+Gauss 和为系数的对偶均方。
+第~\ref{sec:descent} 节陈述完成的均方估计与转移估计，
+把它们合并成递归不等式，并证明所需的均方界。
+第~\ref{sec:reflection} 与~\ref{sec:transfer-proof} 节
+分别证明完成的估计与剩余立方除子和的界。
+附录~\ref{sec:arithmetic} 提供算术恒等式与详细的
+theta 计算。附录~\ref{app:weights} 记录全文使用的
+光滑分离引理。
+
+\subsection{记号}
+
+写 $\OO=\OO_K=\mathbb Z[\omega]$，其中
+$\omega=e^{2\pi\mathrm i/3}$。
+对 $a\in K$，写 $\NK(a)=a\overline a=|a|^2$
+表示其范数。对非零整理想
+$\mathfrak a\subseteq\OO$，写
+$\NK(\mathfrak a)=\#(\OO/\mathfrak a)$。
+我们用 $\ind_{\mathcal C}$ 表示条件 $\mathcal C$
+的指示函数。对由 $p$ 表示的素理想以及非零元素或理想
+$a$，写 $v_p(a)$ 为 $a$ 在其素因子分解中的指数。
+
+
+我们使用标准的渐近记号：当 $|f|\le Cg$（$g\ge0$，
+$C>0$ 为绝对常数，除非另有说明）时写 $f=O(g)$
+或 $f\ll g$。下标表示蕴含常数可能的依赖：
+例如 $f\ll_{\nu,W,\varepsilon}g$
+表示 $|f|\le C_{\nu,W,\varepsilon}g$，
+常数可依赖 $\nu,W,\varepsilon$，
+但对所有其他变化的参数一致。
+对非负 $f,g$，当 $f\ll g$ 且 $g\ll f$ 时写
+$f\asymp g$。
+二进制范数区间（dyadic range）是满足
+$R\le\NK(a)<2R$ 的区间；对二进制尺度的求和取
+$R=2^j$。
+
+我们用 $D\ge2$ 作为环境规模参数；在主论证中，
+它是下文概览中引入的原始范数尺度。
+辅助尺度可在被 $D$ 的固定幂界住的范围内变动。我们写
+\[
+A\precbd B \quad\text{若}\quad A\ll_\varepsilon D^\varepsilon B
+\qquad\text{对每个 }\varepsilon>0,
+\]
+并在所述范围内对变化的参数一致。
+蕴含常数也可依赖各陈述中指定的固定数据。

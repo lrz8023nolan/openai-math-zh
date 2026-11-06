@@ -1,0 +1,776 @@
+$N_n^{-o(b_n)}$：
+对固定有限个检验，其质量层个数至多以
+$\log N_n$
+与所要求的精度的倒数多项式增长，
+故增大 $N_n$
+使其规范化对数代价小于所选的
+$b_n$ 倍数。
+把删除截止取到该保留值以下、
+但仍有指数 $o(b_n)$。
+还要求 $b_n\log N_n\to\infty$。
+对每个一般性的 $a$，
+用其最近的偏移网格点。
+稳定的全单元与更细标号比较在这次替换处把指数改变
+$o(b_n)$。
+一阶密度估计对每个序列
+$b_n\to0$
+在实际的一般点处成立；
+并没有用到对全部这些点一致的 exempt 可微速率。
+
+一致的联合单元质量现在证明
+\eqref{pr:local-cell-masses}
+本身，而不只是其熵平均。
+例如，并速情形与 $u\le\zeta$，
+\begin{align*}
+ &\mathrm H( U_u,Y_\zeta\mid\mathcal B)
+       -\mathrm H(Y_\zeta\mid\mathcal B)\\
+ &\hspace{25mm}=(m_1-r_Y)u\log D+o(\log D).
+\end{align*}
+被占据的 $Y_\zeta$
+单元内某个被占据 $U_u$
+单元的概率是其联合与边缘概率之比，
+即 $D^{-(m_1-r_Y)u+o(1)}$。
+对不同速度，同样的减法去掉全部干扰项，
+留下 $u$
+乘所选率之和。
+对 $Y,U$
+固定后的 $(X,V)$，
+并速组的贡献相消，
+留下 $(a_1+v_1)u$。
+这些陈述在全部被测中间深度成立。
+有界的方形覆盖与越来越细的深度网格
+在每个中间半径处给出所述的 Frostman 上界。
+
+\paragraph{时间与法向参数。}
+剩下为这些有限实验验证参数假设。
+引理~\ref{lem:angular-frostman}
+与一致的时间分支给出条件于下标与
+$E_0$
+的两个上界。
+非亏的 $E_0$
+单元与其时间块有相同的指数，
+因为每个下标在那里只用次幂多个角向格。
+在选取三角序列之前，
+把这些条件单元及其精炼纳入检验。
+当 $\tau=\ell$ 时，
+把标号从 $c+b$
+加细到 $c+b+ub/\ell$
+使两个相对宽度都乘
+$D^{-u}$。
+时间质量是 $D^{-s_0u+o(1)}$。
+在其每个时间块内，
+法向范围只占次幂多个相应的角向格。
+其非亏的被占据联合单元因此有同一质量指数。
+清理它们给出下界与上界，
+一致到所需的深度。
+全部清理都先于对律的选取；
+后来的偏置从不对单事件单元的失控例外集施加。
+\end{proof}
+
+\subsection{乘积斜率钉扎输入}
+
+当 $\tau=\ell$ 时，
+局部计数公式给出联合的中间率 $m_1$，
+而非两个分开的有序中间率。
+要在这种情形界定 $v_1$，
+在 \eqref{pr:relative-frame}
+的第一个公式中冻结 $Y$
+与 $U$。剩余的投影是
+\[
+ X'=X+(\Delta t\Delta\vartheta)V
+                    +\Delta t\,U+\Delta\vartheta\,Y.
+\]
+后两项在干扰坐标与两个标号固定后是一次平移。
+斜率是两个参数差之积；
+它们各自的 Frostman
+界不断言该乘积非集中。
+下一条引理在控制每个单事件律的改变的同时提供该界。
+
+其陈述中 $D\to\infty$
+是分辨率参数，$\zeta$
+是正深度。二者都不是临界参数。
+有界方形上的概率 $\mu$
+称为到深度 $\zeta_{\max}$
+一致 $s$-正则的，若对每个边长与
+$D^{-u}$ 可比的、被占据的嵌套二进方形
+$Q$，
+\begin{equation}
+ D^{-su-\epsilon_D}\le\mu(Q)\le D^{-su+\epsilon_D},
+ \qquad 0\le u\le\zeta_{\max},\qquad \epsilon_D\longrightarrow0.
+\label{pr:square-regularity}
+\end{equation}
+二进舍入的固定因子可计入
+$D^{\epsilon_D}$。
+在这里这等价于把这些估计施加到间距趋于零的深度网格上：
+单调性给出
+\eqref{pr:square-regularity}
+（误差稍大）。
+对一个集成的一致性指：删除概率趋于零的初始下标集后，
+同一误差对其全部成员有效。
+
+\begin{lemma}[带受控边缘的钉扎]
+\label{lem:pinning}
+固定 $0<s\le1$、$\gamma'>0$、
+$0<\zeta_{\max}\le1$。
+对每个 $D$，设 $I$
+有有限概率分布 $\pi_D$，
+$\mu_i$
+为固定有界方形（坐标 $(t,\vartheta)$）
+上有限支撑的概率。设一致于 $i$，
+\eqref{pr:square-regularity}
+成立，且两个坐标边缘满足
+\begin{equation}
+ \mu_i\{t\in J_r\}\le D^{o(1)}r^s,
+ \qquad
+ \mu_i\{\vartheta\in J_r\}\le D^{o(1)}r^{\gamma'}
+ \quad(D^{-\zeta_{\max}}\le r\le1)
+\label{pr:coordinate-frostman}
+\end{equation}
+对全部半径 $r$
+的区间 $J_r$。
+对每个 $\epsilon>0$，存在子列、固定的有理数
+$\zeta\in(0,\zeta_{\max}]$、
+以及三元组 $(i,\xi,\upsilon)$
+上的概率 $\nu_D$
+（$\xi,\upsilon\in\supp\mu_i$），使得：
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 每个边缘 $(i,\xi)$ 与
+$(i,\upsilon)$
+被 $D^{\epsilon\zeta}\pi_D(di)\mu_i$
+支配；
+\item 对 $\nu_D$-几乎每个
+$(i,\xi)$，
+\[
+ \mathfrak p_\xi(\upsilon)
+   =(t_\upsilon-t_\xi)(\vartheta_\upsilon-\vartheta_\xi)
+\]
+的条件律满足
+\begin{equation}
+ \nu_D\{\mathfrak p_\xi(\upsilon)\in J_r\mid i,\xi\}
+ \le C D^{\epsilon\zeta}r^{s-\epsilon},
+ \qquad D^{-\zeta}\le r\le1.
+\label{pr:pinned-frostman}
+\end{equation}
+\end{enumerate}
+对律可以只用初始下标及其参数测度选取。
+特别地，它不必依赖任何后来的矩阵单元或偏移检验。
+\end{lemma}
+
+引理~\ref{lem:pinning}
+的证明见
+第~\ref{sec:product-pinning-proof} 节。
+
+\subsection{同一下标上的两个事件}
+
+设 $\mu$
+为正则化单事件图上的概率。
+先从其在 $\mu$
+下的边缘抽取 $(I,E_0)$。
+对\emph{普通对律}，条件于 $(I,E_0)$
+从原律独立地抽取 $\xi_0,\xi_1$。
+两个事件都用附着于 $I$
+的矩阵。它们的条件独立性并不使那个矩阵独立于其
+标架标号。
+设 $L_0,L_1$
+为其在 \eqref{pr:fine-label}
+精度处的标号。
+条件于 $(I,E_0,\xi_0)$，
+第二个时间相对第一个的差是
+$s_0$-Frostman 的，
+相应的法向差是 $\gamma$-Frostman
+的（相对单位）。平移不改变任一估计。
+由 $L_0,L_1$
+读出这些差，
+按引理~\ref{lem:pr-relative-frame}
+其改变小于检验分辨率。
+区间的有界放大因此保持其 Frostman
+界。
+
+在并速情形我们还需要一次附加的耦合。
+对给定 $(I,E_0)$
+的下标内参数律应用
+引理~\ref{lem:pinning}（
+$s=s_0$），使用
+引理~\ref{lem:blowup-counts}
+的最后断言。对任意固定的充分小
+$\epsilon>0$，
+它沿进一步的子列给出固定的有理深度
+$\zeta>0$。
+两个单事件边缘都被
+$D^{\epsilon\zeta}$
+倍的原律界定。
+条件于 $(I,E_0,\xi_0)$，
+乘积斜率
+\begin{equation}
+ \Theta_*=(t_1-t_0)(\vartheta_1-\vartheta_0)
+\label{pr:product-slope}
+\end{equation}
+是 $(s_0-\epsilon)$-Frostman
+的，常数 $CD^{\epsilon\zeta}$，
+有效到分辨率 $D^{-\zeta}$。
+这里全部坐标都在 $E_0$
+的相对参数单位中。
+乘积在这个固定有界方形上 Lipschitz，
+故细标号的替换同样保持该估计。
+
+原始图与这些对分布都在询问偏移之前选取。
+我们可以指定可数多个损失容差与投影检验。
+每个可以用进一步的子列；
+其所得满测度偏移集之交仍是满测度集。
+并不断言某一单个对分布对每个容差都有效。
+
+同下标关系迫使在第二个标架中读出的矩阵
+属于该标架原始坐标律的支撑。
+我们将把这个必然事件与其在
+「条件矩阵与标号边缘之积」下的概率比较。
+该乘积下的小概率需要正的互信息。
+下一条估计表明：短的矩阵精炼间隙渐近地包含的信息
+少于这样的比较所需的量。
+它同等地适用于普通与钉扎的对律。
+有限对律可以依赖
+$b,N,I,E_0$，
+但必须在偏移被积分时固定。
+
+\begin{lemma}[精炼间隙上的对信息]
+\label{lem:pair-information}
+设 $K=1+\zeta_{\max}$，
+$J_f$ 为把 $J_0$
+的每个阈值增加 $Kb$
+所得的 $E_0$-标架全观测。
+沿如引理~\ref{lem:blowup-counts}
+的三角子列，对几乎每个容许偏移，
+\begin{equation}
+ \mathrm I(J_f;L_0,L_1\mid E_0,J_0)=o(\log D).
+\label{pr:pair-information}
+\end{equation}
+此处 $J_0,J_f$
+在最近的指定偏移网格点处求值。
+该断言对刚才描述的每个可数对实验成立
+（普通 Shannon 单位）。
+\end{lemma}
+
+\begin{proof}
+给定 $E_0$，
+每个标号 $L_i$
+至多有
+$C N^{C_1b}$
+个可能取值（$C_1$
+依赖 $C_0$
+与固定速度）。这是来自时间与法向网格的字母表界，
+与这些标号的概率无关。
+在任一边缘偏置下仍成立。因此
+\begin{equation}
+ \mathrm H(L_0,L_1\mid E_0)\le C_2(1+b\log N).
+\label{pr:label-alphabet}
+\end{equation}
+
+临时把偏移 $a$
+处的重标网格写作 $J_0(a)$，
+并置
+\[
+ f(a)=\mathrm I(J_0(a);L_0,L_1\mid E_0).
+\]
+它是非降的，因为矩阵网格随 $a$
+增大嵌套。其值域含于
+$[0,C_2(1+b\log N)]$。
+链式法则给出精确恒等式
+\begin{equation}
+ f(a+Kb)-f(a)
+ =\mathrm I(J_0(a+Kb);L_0,L_1\mid E_0,J_0(a)).
+\label{pr:information-increment}
+\end{equation}
+对值域长 $H_*$
+的非降函数，
+\[
+ \int_A^B[f(a+q)-f(a)]\,da\le qH_*
+ \qquad(q>0),
+\]
+既可在两个积分中换元得到，
+也可由积分其非负增量测度得到。
+对满足 $|a_n-a|=o(b_n)$
+的网格替换 $a_n$，
+单调性还把
+\eqref{pr:information-increment}
+的左端界定为
+\[
+ f(a+(K+1)b)-f(a-b)
+\]
+（$n$
+大时）。在一个稍大的邻域仍容许的紧区间上积分。
+\eqref{pr:label-alphabet}
+与 \eqref{pr:information-increment}
+给出
+\begin{equation}
+ \int
+ \frac{\mathrm I(J_f;L_0,L_1\mid E_0,J_0)}{\log D}\,da
+ \le C_3\left(b+\frac1{\log N}\right).
+\label{pr:information-integral}
+\end{equation}
+左端使用逐步选出的网格偏移。
+包含间隙的估计证明该界，
+不论网格原像的尺寸如何。
+
+取 $b_n$
+可求和，并增大
+$N_n$ 使
+$1/\log N_n$
+可求和且满足
+引理~\ref{lem:blowup-counts}
+的全部有限检验。
+对 \eqref{pr:information-integral}
+中的非负函数用 Tonelli
+定理，其和几乎处处有限。
+特别地被加项趋于零，
+证明 \eqref{pr:pair-information}。
+进一步的子列（如钉扎所用的那个）
+保持该结论。对可数多个对实验，
+对每个使用同样的积分论证并取满测度集之交。
+最后用紧区间穷尽容许偏移域。
+\end{proof}
+
+我们接下来显式记录边缘偏置的使用方式。
+把所选对律的第一个单事件边缘记作 $\nu$。
+设
+\begin{equation}
+ \nu\le D^{\epsilon\zeta}\mu.
+\label{pr:marginal-domination}
+\end{equation}
+设 $\mathcal B_0=(E_0,J_0,L_0)$。
+丢弃满足
+$\nu(B)<D^{-\epsilon\zeta}\mu(B)$
+的基值 $B$。
+其总 $\nu$-概率至多
+$D^{-\epsilon\zeta}$。
+对其余每个基，
+把 \eqref{pr:marginal-domination}
+除以其基质量给出
+\begin{equation}
+ \nu(\,\cdot\mid B)
+       \le D^{2\epsilon\zeta}\mu(\,\cdot\mid B).
+\label{pr:conditional-domination}
+\end{equation}
+这对条件矩阵边缘也成立。
+对普通对律，第一个边缘等于
+$\mu$，无需删除基。
+
+\subsection{把耦合与乘积律比较}
+
+对固定的基 $B=(E_0,J_0,L_0)$，
+实际的对实验定义矩阵与
+$L_1$
+的联合律。条件斜率律由对其给定
+$(I,E_0,\xi_0)$
+的诸律混合得到。由于 $J_0$
+由矩阵与 $E_0$
+确定，这一条件作用与混合保持上面的每个一致时间、
+角度或钉扎乘积 Frostman 界。
+我们把联合律与其两个条件边缘的乘积比较。
+独立只在这个比较律中施加。
+
+我们使用的平面估计保留整个方向标号：
+斜率相同的两个标号可能指定不同的目标区间。
+其点测度与标号测度在下述乘积中独立。
+证明见
+第~\ref{sec:robust-projection-proof} 节。
+
+\begin{lemma}[鲁棒平面投影]\label{lem:robust-projection}
+固定
+\[
+ 0<s\le1,\qquad 0<t\le2,\qquad
+ 0\le u<h_{\mathrm{pr}}:=\min\{t,(s+t)/2,1\}.
+\]
+存在 $\kappa_0=\kappa_0(s,t,u)>0$
+具有如下性质。对每个
+$R,C_0\ge1$
+与 $0<\kappa\le\kappa_0$，
+存在 $\delta_0>0$
+使得对 $0<\delta<\delta_0$
+下述成立。设 $\mu$
+为 $[-R,R]^2$
+上的 Borel 子概率测度，
+$\nu$
+为任意有限标号集 $\Lambda$
+上的子概率测度，
+$\vartheta:\Lambda\to[-R,R]$。设
+\begin{equation}\label{eq:robust-projection-frostman}
+ \mu(B(p,r))\le\delta^{-\kappa}r^t,
+ \qquad
+ (\vartheta_*\nu)(B(a,r))\le\delta^{-\kappa}r^s
+ \quad(\delta\le r\le1).
+\end{equation}
+对每个 $\lambda\in\Lambda$，
+设 $A_\lambda$
+为至多 $C_0\delta^{-u}$
+个长度至多 $C_0\delta$
+的区间的并。则
+\begin{equation}\label{eq:robust-projection-product}
+ \sum_{\lambda\in\Lambda}\nu(\{\lambda\})
+ \mu\{(x,y):x+\vartheta(\lambda)y\in A_\lambda\}
+ <\delta^{2\kappa}.
+\end{equation}
+因此不可能存在 $B\subset\Lambda$
+使 $\nu(B)\ge\delta^\kappa$，
+且对每个 $\lambda\in B$
+都有 $\mu$-可测集
+$E_\lambda$ 满足
+\begin{equation}\label{eq:robust-projection-subset}
+ \mu(E_\lambda)\ge\delta^\kappa,
+ \qquad
+ \{x+\vartheta(\lambda)y:(x,y)\in E_\lambda\}
+ \subset A_\lambda.
+\end{equation}
+\end{lemma}
+
+\begin{lemma}[投影界到率的转移]
+\label{lem:pr-projection-transfer}
+固定原始单事件律 $\mu$
+与上文某个同下标对律
+（其条件边缘支配已建立）。
+设在把干扰轴冻结到相对深度
+$\zeta$ 后，两个源坐标的原始条件律是
+Frostman 的（指数 $t>0$、
+次幂常数），有效到分辨率
+$\delta=D^{-\zeta}$，
+在其被占据的干扰纤维上一致。
+设在条件于 $B$
+的对律中，变化的投影斜率有可用的正 Frostman
+指数 $s\le1$。
+在钉扎实验中，「可用」指指数趋于
+$s$、带任意小的固定边缘与 Frostman
+损失。
+再设 $L_1$-标架中的目标坐标
+（条件于 $(E_0,J_0,L_1)$）
+至多有
+$D^{a_*\zeta+o(1)}$
+个宽与 $D^{-\zeta}$
+可比的被占据格。
+则
+\begin{equation}
+ a_*\ge \min\{t,(t+s)/2,1\}.
+\label{pr:projection-transfer}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+设该不等式严格失败。
+取固定的 $0<t_*<t$、
+$0<s_*<s$、$u>a_*$，
+仍满足
+\begin{equation}
+ u<\min\{t_*,(t_*+s_*)/2,1\}.
+\label{pr:strict-projection-margin}
+\end{equation}
+由连续性这些选取可能，且在任何钉扎损失被选取之前做出。
+设 $\kappa>0$
+为引理~\ref{lem:robust-projection}
+对这三个固定指数给出的容许值。
+在钉扎情形把损失容差 $\epsilon$
+取得使
+\begin{equation}
+ \epsilon<s-s_*,\qquad 2\epsilon<\kappa/2.
+\label{pr:loss-order}
+\end{equation}
+以这一容差选取钉扎耦合与其固定正深度
+$\zeta$。
+对普通对律，任意固定的有理数
+$0<\zeta\le\zeta_{\max}$
+都可用。深度随后不随 $D$
+收缩。
+原始单事件估计中的次幂误差因此在除以
+$\zeta$
+之后也趋于零。
+
+\paragraph{乘积概率界。}
+固定好基 $B$，
+先使用\emph{原始}条件矩阵律
+$\mu(\,\cdot\mid B)$，
+独立于对实验的 $L_1$
+条件律。
+在这个原始矩阵律内，
+把干扰格冻结在深度 $\zeta$。
+引理~\ref{lem:blowup-counts}
+在每个被占据纤维中给出指数
+$t_*$
+的点 Frostman 界。
+对充分大的 $D$，
+其常数小于 $\delta^{-\kappa}$。
+指数 $s_*$
+的斜率界有同样的容许常数：
+在钉扎情形它们花费
+$C\delta^{-\epsilon}$，
+对普通对律是次幂。
+
+标架公式 \eqref{pr:relative-frame}
+把目标坐标写成两坐标标量投影
+加上一个依赖被冻结干扰格与完整标号
+$L_1$
+的平移。来自干扰格的误差大小为
+$O(\delta)$（全部系数有界）。
+对每个 $L_1$，
+把其全部容许目标格按该误差放大并减去已知平移。
+其个数至多 $C\delta^{-u}$
+（因为 $u>a_*$）。
+其长度至多 $C\delta$。
+标号可能包含多于投影斜率的信息；
+引理~\ref{lem:robust-projection}
+恰好容许目标区间对整个标号的这种依赖。
+
+在固定的有界坐标图中、对每个原始干扰纤维应用该引理。
+其独立乘积命中概率小于
+$\delta^{2\kappa}$
+（在纤维上一致）。
+对原始干扰分布积分即得对整个原始条件矩阵律的同一界。
+只有此刻才把整个矩阵律换成其偏置边缘。
+\eqref{pr:conditional-domination}
+把新的乘积命中概率界定为
+\begin{equation}
+ \delta^{-2\epsilon}\delta^{2\kappa}
+       \le\delta^{\kappa}
+\label{pr:biased-product-hit}
+\end{equation}
+（$D$
+大时）。对普通对律支配因子为一。
+该论证不假设偏置的干扰纤维有原始的
+Frostman 估计，
+也不假设在实际耦合内部作条件后某个斜率仍独立。
+
+\paragraph{同下标律的支撑事件。}
+在真实耦合下，目标矩阵坐标总属于
+$(E_0,J_0,L_1)$
+的容许支撑。
+两个对边缘都支撑在原始单事件图上，
+且两个事件有完全相同的下标矩阵。
+故该支撑检验在真实耦合中概率为一。
+它在换测度之后不需要目标格的概率下界。
+
+为使其成为有限的信息检验，
+把矩阵换成其 $J_f$
+单元的代表。
+相对坐标误差为
+$O(D^{-(1+\zeta_{\max})})$，
+以固定正幂小于
+$D^{-\zeta}$。
+有界的标架系数与
+$L_0,L_1$
+的精度留下 $O(\delta)$
+误差。再一次放大目标格。
+所得事件 $A_B$
+在固定 $B$
+处只依赖 $(J_f,L_1)$，
+在真实耦合中有条件概率一，
+而在 $J_f$ 与
+$L_1$
+的条件边缘之积下概率仍至多
+$\delta^\kappa$。
+对最后一点：从其条件边缘抽样精确矩阵然后舍入。
+舍入后的命中蕴含再一次有界放大中的精确命中，
+这在前面应用
+引理~\ref{lem:robust-projection}
+时已经容许。
+
+\paragraph{信息矛盾。}
+设 $P_B$
+为 $(J_f,L_1)$
+的条件联合律，$Q_B$
+为其边缘之积。
+相对熵被 $A_B$
+的指示函数数据处理给出
+\[
+ \mathrm I(J_f;L_1\mid B)
+   =\mathrm D_{\mathrm{KL}}(P_B\Vert Q_B)
+   \ge \log\frac1{Q_B(A_B)}
+   \ge \kappa\zeta\log D.
+\]
+好基的对概率由
+\eqref{pr:conditional-domination}
+趋于 一。对最后的不等式平均给出
+\begin{equation}
+ \mathrm I(J_f;L_1\mid E_0,J_0,L_0)
+   \ge (1-o(1))\kappa\zeta\log D.
+\label{pr:information-contradiction}
+\end{equation}
+另一方面链式法则与非负性蕴含
+\[
+ \mathrm I(J_f;L_1\mid E_0,J_0,L_0)
+ \le \mathrm I(J_f;L_0,L_1\mid E_0,J_0)
+ =o(\log D)
+\]
+（引理~\ref{lem:pair-information}）。
+由于 $\kappa\zeta>0$
+固定，这与
+\eqref{pr:information-contradiction}
+矛盾，证明引理。
+\end{proof}
+
+\subsection{导出各个约束}
+
+\begin{proof}[命题~\ref{prop:projection-rates} 的证明]
+固定好的 interior $c$。
+在熵密度、局部计数与对信息结论都成立的偏移处工作。
+任何不等式的严格违例都可以用
+\eqref{pr:strict-projection-margin}--\eqref{pr:loss-order}
+中较小指数与损失容差的有理选取见证。
+这样的选取可数多个，
+故前面的构造在一个公共的满测度偏移集上适用。
+Fubini 随即在 $(c,a)$
+中给出几乎处处的断言。
+
+对不同速度，下文所需的四个检验列于
+表~\ref{tab:pr-tests}。
+每个都用普通对律。
+源指数条件于原始矩阵律中列出的干扰格。
+它们由引理~\ref{lem:blowup-counts}
+中全深度的概率比得到
+（两种速度次序任一均可）。
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+目标 & 源对 & 冻结轴 & 斜率 & 源指数
+ & 目标指数\\
+\midrule
+$X$ & $(X,Y)$ & $U,V$ & $\Delta\vartheta$ & $a_1+y_1$ & $a_1$\\
+$X$ & $(X,U)$ & $Y,V$ & $\Delta t$ & $a_1+u_1$ & $a_1$\\
+$U$ & $(U,V)$ & $X,Y$ & $\Delta\vartheta$ & $u_1+v_1$ & $u_1$\\
+$Y$ & $(Y,V)$ & $X,U$ & $\Delta t$ & $y_1+v_1$ & $y_1$\\
+\bottomrule
+\end{tabular}
+\caption{不同速度的四个普通对检验。
+角度与时间斜率指数分别为
+$\gamma$ 与 $s_0$。}
+\label{tab:pr-tests}
+\end{table}
+
+例如 \eqref{pr:relative-frame}
+的第一个公式（$U,V$
+冻结）为
+\[
+ X'=X+\Delta\vartheta Y
+       +\Delta t U+\Delta t\Delta\vartheta V.
+\]
+后两项是依赖完整标号的平移（差
+$O(D^{-\zeta})$）。
+$Y,V$
+冻结时，同一表达式是
+$X+\Delta t U$
+加这样的平移。
+第二、三个公式给出另外两行。
+于是每行都恰有
+引理~\ref{lem:pr-projection-transfer}
+要求的形式。
+
+把数值含义说明白是有益的。
+对 $0\le a,b\le1$
+与 $s>0$，设源指数
+$a+b>0$
+的检验给出
+\begin{equation}
+ a\ge\min\{a+b,(a+b+s)/2,1\}.
+\label{pr:elementary-test}
+\end{equation}
+若 $a<1$ 且 $b>0$，
+该最小值的第一与第三项都超过
+$a$。故第二项必须至多
+$a$，即 $b\le a-s$。
+若 $b=0$
+则没有进一步的限制。
+两种情形都有
+\begin{equation}
+ a<1\quad\Longrightarrow\quad b\le(a-s)_+.
+\label{pr:elementary-consequence}
+\end{equation}
+当 $a+b=0$
+时，无需应用投影引理即得该结论。
+
+第一行在 $a_1<1$
+时给出 $y_1\le(a_1-\gamma)_+$。
+与 $y_1\le1$
+结合，这也蕴含 $a_1\ge y_1$
+当 $a_1=1$ 时。
+第二行在 $a_1<1$
+时给出
+$u_1\le(a_1-s_0)_+$。
+第三行类似给出
+$u_1\ge v_1$。
+对最后一行，若
+$v_1>0$ 且 $y_1<1$，
+\eqref{pr:elementary-consequence}
+给出 $y_1\ge s_0+v_1$。
+若 $y_1=1$，所需的
+$y_1\ge\min\{1,s_0+v_1\}$
+自动成立。
+这些就是
+\eqref{pr:distinct-constraints}
+的全部断言。
+
+现在设 $\tau=\ell$。置
+\[
+ r_Y=\phi_{\{X,Y\}}-\phi_{\{X\}}.
+\]
+条件熵的单调性与一维字母表界给出
+$0\le r_Y\le1$
+与 $0\le m_1-r_Y\le1$。
+用第二行的时间投影（$Y,V$
+冻结）。
+对每个 $0\le u\le\zeta$，
+并速矩形公式给出条件源指数
+\[
+ t=a_1+(m_1-r_Y).
+\]
+目标指数是 $a_1$，
+斜率指数是 $s_0$。
+\eqref{pr:elementary-consequence}
+（取 $b=m_1-r_Y$）给出
+\[
+ a_1<1\quad\Longrightarrow\quad
+ m_1-r_Y\le(a_1-s_0)_+.
+\]
+由 $r_Y\le1$，
+这证明 \eqref{pr:tied-constraints}
+中 $m_1$
+的界。
+
+最后冻结 $Y,U$
+并使用钉扎的对分布。
+\eqref{pr:relative-frame}
+的第一个公式变为
+\[
+ X'=X+(\Delta t\Delta\vartheta)V
+                 +\Delta t U+\Delta\vartheta Y.
+\]
+源对是 $(X,V)$，
+条件指数 $a_1+v_1$
+（引理~\ref{lem:blowup-counts}）。
+其目标指数是 $a_1$。
+乘积斜率的可用指数为
+$s_0$
+（引理~\ref{lem:pinning}
+与前面的耦合构造）。
+引理~\ref{lem:pr-projection-transfer}
+同时计入其边缘偏置与其小的方向损失。
+于是 \eqref{pr:elementary-consequence}
+在 $a_1<1$
+时给出
+$v_1\le(a_1-s_0)_+$，
+如所需。
+
+上面的每个构造都发生在
+\eqref{eq:entropy-domain}
+中 $\mathcal U$
+的紧子集上。
+事实上四个未移位阈值的最小与最大分别是
+\[
+ (1-w)(1-c)+a,\qquad 1-w(1-c)+a.
+\]
+若 $w<1$，
+紧的 interior $c$
+-区间容许两种符号的充分小偏移，
+且 $O(b)$
+的重标与精炼平移保持在范围内。
+若 $w=1$，
+只有正的小偏移是 interior 的。
+这证明对每个容许符号的所述结论，
+完成命题。
+\end{proof}

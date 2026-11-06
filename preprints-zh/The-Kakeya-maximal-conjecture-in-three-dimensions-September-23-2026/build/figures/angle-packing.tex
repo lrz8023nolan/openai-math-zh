@@ -1,0 +1,45 @@
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1.05cm,>=Stealth,font=\small]
+\begin{scope}
+\draw[dashed,gray] (-2.15,-.76) rectangle (2.15,.76);
+\filldraw[fill=linkblue!12,draw=linkblue] (-2,-.10) rectangle (2,.10);
+\begin{scope}[rotate=18]
+\filldraw[fill=orange!15,draw=orange!80!black] (-2,-.10) rectangle (2,.10);
+\end{scope}
+\fill (0,0) circle (1.5pt);
+\draw[->] (.7,0) arc[start angle=0,end angle=18,radius=.7];
+\node at (1.03,.16) {$\theta$};
+\draw[<->] (-2.15,-1.05)--(2.15,-1.05)
+ node[midway,below] {$b$};
+\draw[<->] (-2.45,-.76)--(-2.45,.76)
+ node[midway,left] {$\theta b$};
+\node at (0,1.15) {包围宽度};
+\end{scope}
+\begin{scope}[xshift=7cm]
+\filldraw[fill=linkblue!12,draw=linkblue] (-2,-.10) rectangle (2,.10);
+\begin{scope}[rotate=18]
+\filldraw[fill=orange!15,draw=orange!80!black] (-2,-.10) rectangle (2,.10);
+\end{scope}
+\filldraw[fill=linkblue!40,draw=linkblue!80!black]
+ (-.6314,-.1)--(.0158,-.1)--(.6314,.1)--(-.0158,.1)--cycle;
+\draw[dashed,gray] (-.66,-.13) rectangle (.66,.13);
+\draw[<->] (-.66,-.55)--(.66,-.55)
+ node[midway,below] {$a/\theta$};
+\draw (2.3,-.1)--(2.3,.1);
+\draw (2.23,-.1)--(2.37,-.1);
+\draw (2.23,.1)--(2.37,.1);
+\node[right] at (2.37,0) {$a$};
+\node at (0,1.15) {相交宽度};
+\end{scope}
+\end{tikzpicture}
+\caption{相邻数据包估计中的横向几何，
+示意性地画在可比较的尺度上。一个共同的指派仿射下标
+把各数据包的中心联系在一起；左图中的点表示其痕迹。
+对 $\theta\gg a/b$，包围法向宽度为
+$\theta b$ 量级，而两条细条的相交长度为
+$a/\theta$ 量级。端点外推与相邻尺度改变
+在证明中贡献 $N^{O(\delta)}$ 因子。
+图中所有尺寸均按常数因子意义理解。}
+\label{fig:angle-packing}
+\end{figure}

@@ -1,0 +1,908 @@
+\section{运动标架中的熵增量}
+\label{sec:entropy}
+
+平稳包的质量决定每个尺度处有多少「事件--矩阵」单元被
+占据。我们用四个矩阵坐标中获得或丢失的信息表达该
+计数的变化。它们的宽度以不同速率变化，
+因此每个坐标都必须在条件于已观测坐标之后度量。
+所得的熵需求将在第~\ref{sec:projections} 节
+与平面投影约束比较。
+
+用熵增量记录跨尺度投影增长的做法与
+\citet{HS2012}
+的局部熵平均方法相关。
+这里我们在平稳的运动标架中使用有限的条件熵。
+
+\subsection{极限熵函数}
+
+使用命题~\ref{prop:stationary-data}
+的加权事件律。每个保留的折叠对
+$(i,I_1)$ 有权 $\omega_i$，
+概率由除以这些对的总权得到。
+于是下标边缘与 $\omega_i$
+乘其保留对数成比例；条件于下标，
+那些对等可能。被抽样下标的矩阵记作 $M$。
+本节全部有限熵都是 Shannon 熵（自然对数）。
+我们写
+\[
+ \mathrm H_N(Z\mid W)=\frac{\mathrm H(Z\mid W)}{\log N},
+ \qquad
+ \mathrm I_N(Z;Z'\mid W)=\frac{\mathrm I(Z;Z'\mid W)}{\log N}.
+\]
+取下文的子列后，$\mathrm H_\infty$
+与 $\mathrm I_\infty$
+表示其极限。把任一观测换成互有界重叠的分划，
+其通常熵改变 $O(1)$，
+从而其极限规范化熵改变为零。
+
+阈值 $r$
+处的标量观测指长度 $N^{-r}$
+的嵌套二进网格中的量化（二进深度取整）。
+回忆 $X,U$
+是法向位置与法向速度形式，
+$Y,V$
+是固定空间图中第二位置与速度分量。
+特别地，$V$
+是绝对速度观测，不随事件标架改变。
+包宽 \eqref{eq:estimate-widths}
+给出阈值
+\begin{equation}
+ (k_X,k_Y,k_U,k_V)=(0,\tau,\ell,1),\qquad
+ r_i(c,a)=\rho+(w-k_i)c+a.
+ \label{eq:entropy-thresholds}
+\end{equation}
+增大偏移 $a$
+同等加细四个坐标。增大 $c$
+以速率 $w-k_i$
+改变坐标 $i$
+的阈值。设 $Q(c,a)$
+为它们在这些阈值处、在事件标号 $e_c$
+的某个固定代表的标架中的联合观测。
+代表可以取格中心。在每个紧区间
+$c\in(0,1)$ 上，
+对充分小的正偏移 $a$，
+全部四个阈值严格落在 $0$
+与 $1$ 之间。$w<1$
+时也容许负偏移。更明确地，
+interior 全单元检验的定义域是
+\begin{equation}
+ \mathcal U=\{(c,a):0<c<1,
+       -\rho(1-c)<a<w(1-c)\}.
+ \label{eq:entropy-domain}
+\end{equation}
+当 $w=1$ 时，偏移零是这个定义域的左边界。
+
+把引理~\ref{lem:regularization}
+也应用于来自 $c$、偏移、附加标号深度、
+以及全部或部分坐标观测的可数稠密族的联合观测。
+纳入不同深度的观测与前面的全单元。
+其被占据的联合单元有公共质量指数，
+其条件精炼计数有公共指数。
+因此极限条件熵也是相应典型条件计数的极限对数。
+这就是后面的熵恒等式能给出覆盖与球质量估计的原因。
+仅有平均熵不会给出那些结论。
+每个有限阶段只有有限多个检验。
+可以在选下一个足够大的 $N$
+之前加入新的有限清单。
+正则化与不足删除保持全部较早的极限与平稳包数据。
+本节全程使用这条慢对角线。
+
+以下是把极限全单元检验延拓到连续参数的比较估计。
+标架改变 $(\Delta t,\Delta\vartheta)$
+按下式改变诸形式（包括其在矩阵差上的取值）：
+\begin{align}
+ V'&=V,& U'&=U+\Delta\vartheta V,&
+ Y'&=Y+\Delta t V,\nonumber\\
+ X'&=X+\Delta t U+\Delta\vartheta Y
+                      +\Delta t\Delta\vartheta V.
+ \label{eq:entropy-frame-change}
+\end{align}
+若两个标架标号都加细同一粗标号 $e_c$，
+则 $|\Delta t|\lesssim N^{-\ell c}$
+且 $|\Delta\vartheta|\lesssim N^{-\tau c}$。
+这些因子恰是
+\eqref{eq:entropy-thresholds}
+中宽度之比。条件于公共的更细标号，
+一个标架中的每个全单元与另一标架中的
+有界多个全单元相遇。
+把阈值或标号精度改变至多
+$\epsilon$ 花费
+$O(\epsilon)+o(1)$
+的规范化熵：附加标号与网格精炼至多有
+$N^{O(\epsilon)}$
+种可能。
+
+部分坐标检验需要稍强的比较。
+从全单元内部出发，给两个标架附加标号精度
+$\sigma>0$。对尺寸 $b$、
+$b\ll\min\{\ell,\tau\}\sigma$
+的精炼间隙，
+\eqref{eq:entropy-frame-change}
+中未观测坐标的误差小于所要求的宽度。
+已知坐标只造成已知的平移，
+不影响相交计数。
+于是部分矩形检验在邻近参数下有同样的稳定比较。
+下文全部连续部分检验都在这一体制中使用。
+先取 $N$
+的极限（$\sigma$
+固定），再令导数间隙趋于零，
+最后才让 $\sigma$
+趋于零。
+
+稳定的全单元比较定义一个局部 Lipschitz
+函数
+\begin{equation}
+ \mathscr H(c,a)=
+       \lim_{N\to\infty}\mathrm H_N(e_c,Q(c,a)).
+ \label{eq:entropy-function}
+\end{equation}
+在偏移零处，每个饱和包只占次幂多个联合
+「事件--矩阵」单元。
+局部上质量界给出反向计数，
+故平稳质量公式确定其熵：
+\begin{equation}
+ \mathscr H(c,0)=\lim_{N\to\infty}\log_N(n/n_c)+s_0\ell c,
+ \qquad
+ \partial_c\mathscr H(c,0)=dw-B_*-\tau+s_0\ell.
+ \label{eq:entropy-central-value}
+\end{equation}
+为看第一个等式的两个方向：
+由局部界，全矩阵单元的活跃下标质量至多
+$n_cN^{o(1)}$，
+而尺度 $c$
+的时间格在每个下标上的相对质量至多
+$N^{-s_0\ell c+o(1)}$。
+于是每个被占据的联合单元的事件概率至多
+$(n_c/n)N^{-s_0\ell c+o(1)}$。
+反之，每个时间块处不相交的被指派包质量按指数至少
+$n_c$。
+把它们的被指派质量求和、再把正则时间计数求和，
+给出至多
+$(n/n_c)N^{s_0\ell c+o(1)}$
+个被占据的联合单元。
+每个包只分拆到次幂多个相应网格单元与法向标号中。
+两个估计证明该等式。对
+\eqref{eq:stationary-packet-mass}
+求导即得其导数公式。
+
+对四个宽度乘以 $N^{-a}$
+的单元应用同样的局部界给出
+\begin{equation}
+ \mathscr H(c,a)\ge\mathscr H(c,0)+da
+ \label{eq:entropy-offset-bound}
+\end{equation}
+只要被测宽度仍在范围内。
+这用到其总齐次性 $x+y=d$。
+$w<1$
+时它在零两侧适用，$w=1$
+时在正侧适用。写
+$g=\partial_a\mathscr H$
+（几乎处处定义）。
+
+\subsection{熵间隙的一个微分引理}
+
+接下来表达 $\mathscr H$
+随 $c$
+增大的变化。尺度增量 $b$
+至少加入 $s_0\ell b$
+的时间信息，并把四个矩阵阈值改变
+$(w-k_i)b$。
+我们将对等速坐标的组 $G$
+构造条件率 $j_G$，并证明
+\[
+ \partial_c\mathscr H\ge s_0\ell+\sum_G(w-k_G)j_G.
+\]
+这里 $j_G$
+度量在较小 $k_i$
+的组被观测之后 $G$
+中的附加信息。等速必须放在一起，
+因为它们的精炼发生在相同深度。
+
+在这一计算有效之前必须解决两个问题。
+坐标阈值移动的量不同，
+需要对深度不等的矩形的一阶公式，
+且在收缩邻域的所有区间上一致。
+另外，标架改变会混合坐标；
+我们先条件于更细的事件标号以控制这种混合，
+再去除那份额外信息。
+下一条引理为矩形观测提供所需的均匀微分。
+
+\begin{lemma}[超可加间隙核的均匀微分]
+\label{lem:gap-density}
+设 $K(s,t)$（区间内 $s<t$）
+是满足
+\[
+ K(s,u)\ge K(s,t)+K(t,u),\qquad
+ 0\le K(s,t)\le C(t-s)
+\]
+的非负核。存在可测的 $\phi$
+（$0\le\phi\le C$），
+使得对几乎每个 $a$
+与每个固定的 $C_0<\infty$，
+\begin{equation}
+ \sup_{[s,t]\subset[a-C_0b,a+C_0b]}
+ \bigl|K(s,t)-\phi(a)(t-s)\bigr|=o(b)
+       \quad(b\downarrow0).
+ \label{eq:gap-uniform-density}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+对 $[s,t]$
+的有限分划 $\mathcal P$，
+把 $K$
+在其区间上的值求和，并置
+\[
+ m(s,t)=\inf_{\mathcal P}\sum_{[u,v]\in\mathcal P}K(u,v).
+\]
+分划的拼接给出
+$m(s,u)\le m(s,t)+m(t,u)$。
+把 $t$
+插入 $[s,u]$
+的任一分划只会减小其和（由 $K$
+的超可加性）。取下确界给出反向不等式。
+于是 $m$
+可加且 $0\le m(s,t)\le C(t-s)$。
+它是绝对连续测度的区间函数，
+故 $m(s,t)=\int_s^t\phi(r)\,dr$
+（某个 $0\le\phi\le C$）。
+
+超出量 $E=K-m$
+非负且超可加。其分划和的下确界在每个区间上为零。
+固定紧区间 $J$
+与 $\epsilon>0$。
+考虑其内部允许任意小的中心化区间
+$I$ 满足 $E(I)>\epsilon|I|$
+的点。
+取 $J$
+的分划使超出量之和小于任意
+$\eta>0$。
+除其有限多个端点外，
+小检验区间可以限制在单个分划单元内。
+Vitali 覆盖定理给出这些区间的不相交可数选取，
+覆盖例外集至多差一个零测集。
+对每个有限选取，超可加性与非负性给出
+\[
+ \epsilon\sum_I|I|<\sum_I E(I)
+             \le\sum_{J'\in\mathcal P}E(J')<\eta.
+\]
+取可数并。其长度（从而例外集的测度）至多
+$\eta/\epsilon$。
+由于 $\eta$
+任意，该集是零测的。
+用紧区间穷尽定义域并取可数多个正有理
+$\epsilon$。
+由此，中心化区间上的超出量几乎处处上密度为零。
+
+在具有该性质且也是 $\phi$
+的 Lebesgue 点的点处，
+$[a-C_0b,a+C_0b]$
+的任一子区间上的超出量
+被整个外围区间上的超出量界定。
+可加部分的误差至多为
+\[
+ \int_{a-C_0b}^{a+C_0b}|\phi(r)-\phi(a)|\,dr=o(b).
+\]
+这证明 \eqref{eq:gap-uniform-density}，
+先对正整数 $C_0$，
+故对每个固定 $C_0$。
+\end{proof}
+
+固定 $c$
+与满足 $c+\sigma<1$
+的附加标号深度 $\sigma>0$。
+在 $e_{c+\sigma}$
+标架中工作并条件于该标号。
+对轴子集 $S$，
+设 $S_t$
+表示其在偏移 $t$
+处的观测，$Q_s$
+表示偏移 $s$
+处的全观测（阈值基都是 $c$）。
+定义
+\begin{equation}
+ K_S^\sigma(s,t)=\mathrm H_\infty
+          (S_t\mid Q_s,e_{c+\sigma}),\qquad s<t.
+ \label{eq:entropy-gap-kernel}
+\end{equation}
+与上文一样，只用与 $\sigma$
+相比短的偏移区间。
+该核介于零与 $|S|(t-s)$
+之间，且超可加。
+事实上，把 $S_t$
+处的熵在 $S_u\mid Q_s$
+处分裂；再把第二个增量进一步条件于
+$Q_t$
+的其余坐标。
+引理~\ref{lem:gap-density}
+给出带一致展开
+\eqref{eq:gap-uniform-density}
+的密度 $\phi_S^\sigma(c,a)$。
+
+这给出矩形分层规则。
+从 $a_0$
+处的全观测出发。要揭示一个矩形精炼，
+走过其所需轴集发生改变的有限多个深度。
+在一层 $[d_1,d_2]$
+上，称所需轴为 $S$。
+已有信息包含完整的起始单元与
+$S_{d_1}$，
+且含于 $d_1$
+处的全观测。因此该层贡献的熵介于
+\begin{equation}
+ K_S^\sigma(d_1,d_2)\quad\hbox{与}\quad
+ K_S^\sigma(a_0,d_2)-K_S^\sigma(a_0,d_1)
+ \label{eq:rectangular-layer-bounds}
+\end{equation}
+之间。若全部深度与可微点 $a$
+相差 $O(b)$，
+两个界都等于
+$\phi_S^\sigma(c,a)(d_2-d_1)+o(b)$。
+可以对有限多个层求和，
+或把两个这样的矩形熵公式相减。
+后一操作允许干扰坐标在不同的深度上被条件化。
+误差在这些矩形于固定 $O(b)$
+窗口内的端点上一致。
+
+\subsection{去除附加事件精度}
+
+深度 $\sigma$
+的附加标号的总信息是
+$O(\sigma)$。
+当 $b$
+先趋于零时，这不能控制熵增量除以其长度
+$b$。我们改为在同一收缩区间上
+界定附加标号的信息。其密度将随
+$\sigma$
+减小而趋于零。
+
+\begin{lemma}[标号条件作用的局部去除]
+\label{lem:remove-label}
+设 $\sigma\downarrow0$
+沿固定的可数附加标号深度序列。
+对几乎每个 $(c,a)$，
+全部率 $\phi_S^\sigma(c,a)$
+收敛到率 $\phi_S(c,a)$。
+矩形分层规则以这些极限率成立（极限次序如上）。
+而且
+\begin{equation}
+ \phi_\varnothing=0,\qquad
+ \phi_{\{X,Y,U,V\}}=g.
+ \label{eq:entropy-full-rate}
+\end{equation}
+对两个嵌套的附加标号，
+条件增量的变化由一次全观测在包含间隙上的增量互信息
+控制。当总附加标号深度趋于零时，
+其密度几乎处处趋于零。
+\end{lemma}
+
+\begin{proof}
+先用固定的 $e_c$
+标架并定义
+\[
+ F_\sigma(a)=\mathrm I_\infty
+                 (Q(c,a);e_{c+\sigma}\mid e_c).
+\]
+嵌套网格与链式法则表明 $F_\sigma$
+非降，且其在 $[a_1,a_2]$
+上的增量恰为
+\begin{equation}
+ F_\sigma(a_2)-F_\sigma(a_1)
+  =\mathrm I_\infty
+    (Q(c,a_2);e_{c+\sigma}\mid Q(c,a_1),e_c).
+ \label{eq:label-increment-information}
+\end{equation}
+它被 $4(a_2-a_1)$
+界定，且在任意固定 interior
+区间上的全变差至多
+$\mathrm H_\infty(e_{c+\sigma}\mid e_c)=O(\sigma)$。
+若 $\sigma_1\le\sigma_2$，
+由链式法则与标号嵌套，
+$\sigma_1$
+的增量测度至多是 $\sigma_2$
+的。其有界密度因此沿
+$\sigma\downarrow0$
+有递减版本。其积分趋于零，
+故其密度极限几乎处处为零。
+这一单调性正是结论几乎处处成立（而非仅
+$L^1$）的原因。
+
+我们详细说明如何对部分观测使用这一测度，
+因为互信息在任意条件下不必递减。
+写 $L_0=e_c$，
+取嵌套附加标号 $L_1=e_{c+\sigma_1}$、
+$L_2=e_{c+\sigma_2}$
+（$0<\sigma_1\le\sigma_2$）。
+先对每个部分观测使用 $L_1$
+标架。设 $A$
+由完整的起始单元与任何先前的干扰观测组成，
+$Z$ 为正被揭示的部分增量。
+取包含性的全 $L_0$-标架观测
+$R=Q(c,a-Cb)$
+与 $T=Q(c,a+Cb)$。
+给定 $L_1$，观测 $A$
+确定 $R$，而 $(T,L_1)$
+确定 $(A,Z)$
+（差有界重叠）。
+以通常熵代价 $O(1)$
+添上那些有界重叠的观测。
+链式法则给出
+\begin{align}
+ \mathrm I(Z;L_2\mid A,L_1)
+ &\le \mathrm I(T;L_2\mid R,L_1)+O(1)\nonumber\\
+ &\le \mathrm I(T;L_2\mid R,L_0)+O(1).
+ \label{eq:label-containing-chain}
+\end{align}
+第二个不等式用 $L_1\subset L_2$：
+其差是
+非负项 $\mathrm I(T;L_1\mid R,L_0)$。
+除以 $\log N$
+并取极限后，最后一行是
+$F_{\sigma_2}(a+Cb)-F_{\sigma_2}(a-Cb)$。
+第一行恰好界定加 $L_2$
+时 $\mathrm H(Z\mid A,L_1)$
+的改变。因此允许干扰数据，
+因为它们由包含性的完整终止网格与更旧的标号确定；
+没有使用任意条件作用的断言。
+矩形熵之差按其有限多个项应用此界处理。
+
+只有在对 $L_2$
+作条件之后，才把部分观测换到
+$L_2$ 标架。
+两个标架中的完整起始单元互有有界重叠。
+对部分精炼，保留这个完整的基单元并取
+$b\ll\min\{\ell,\tau\}\sigma_1$。
+\eqref{eq:entropy-frame-change}
+中未解析的基坐标获得额外因子
+$N^{-\ell\sigma_1}$
+或 $N^{-\tau\sigma_1}$，
+把它们全部的误差放进终止宽度之内。
+已知坐标中心只造成已知平移。
+于是联合部分检验在给定
+$L_2$
+与基单元时互有有界重叠。
+该比较花费 $O(1)$
+的通常熵，在任何除以 $b$
+之前就在 $N$
+极限中消失。
+
+应用引理~\ref{lem:gap-density}
+并在信息密度的公共 Lebesgue
+点处求导。两个 $\sigma$
+率之差被常数乘其总标号精炼的信息密度界定。
+该密度几乎处处趋于零。
+率在那些点处是 Cauchy 的，
+证明收敛与极限分层规则。
+对全子集，条件增量与
+$\mathscr H(c,a)$
+增量之差恰是
+\eqref{eq:label-increment-information}
+中的信息。
+这证明 \eqref{eq:entropy-full-rate}。
+对子集、附加深度与稳定检验取可数交，
+再用 $c$
+中的 Fubini，即得
+$(c,a)$
+中几乎处处的断言。
+稳定比较估计给出这里用到的全部函数的可测版本。
+\end{proof}
+
+按速度 $k_i$
+递增排列坐标（并速保持在一起）。
+设这些组为 $G_1,\ldots,G_m$，
+$S_j=G_1\cup\cdots\cup G_j$，
+$S_0=\varnothing$。定义
+\begin{equation}
+ j_{G_j}=\phi_{S_j}-\phi_{S_{j-1}},\qquad
+ \mathcal M=\sum_{j=1}^m k_{G_j}j_{G_j}.
+ \label{eq:entropy-group-rates}
+\end{equation}
+这些率中的条件作用可直接从链式法则读出。
+在 $e_{c+\sigma}$
+标架中，对充分小的 $r>0$，
+\begin{align}
+ &K_{S_j}^\sigma(a,a+r)-K_{S_{j-1}}^\sigma(a,a+r)\nonumber\\
+ &\qquad=\mathrm H_\infty\bigl((G_j)_{a+r}\mid
+             Q_a,(S_{j-1})_{a+r},e_{c+\sigma}\bigr).
+ \label{eq:entropy-group-conditioning}
+\end{align}
+除以 $r$，再令
+$r\downarrow0$，最后
+$\sigma\downarrow0$，
+给出 $j_{G_j}$。
+于是这个率度量在完整的旧单元与全部更早组的精炼
+已知之后 $G_j$
+中的新信息。特别地，
+\begin{equation}
+ 0\le j_{G_j}\le|G_j|,\qquad \sum_j j_{G_j}=g.
+ \label{eq:entropy-rate-bounds}
+\end{equation}
+每种情形都写 $a_1=j_X$、
+$v_1=j_V$。对不同的速度，
+置 $y_1=j_Y$、$u_1=j_U$。
+若 $\tau=\ell=1/2$，
+把中间对放在一起，记其率为
+$m_1=j_{\{Y,U\}}$。
+每种情形的最后一组都是单轴 $V$。
+
+第~\ref{sec:stationary-estimates} 节
+的几何估计现在有按第一个率的直接解读。
+
+\begin{corollary}[法向位置率]\label{cor:normal-position-rate}
+对几乎每个满足 $0<c<1$、
+$0<a<w(1-c)$ 的
+$(c,a)$，
+\begin{equation}
+ a_1(c,a)\le x=d-1-h<1.
+ \label{eq:entropy-normal-position-rate}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+固定满足 $c+\sigma<1$
+的附加标号深度 $\sigma>0$。
+引理~\ref{lem:conditional-X}
+在 $N\to\infty$
+极限中把每个充分小固定间隙 $r$
+处的规范化条件 $X$
+熵界定在 $xr$。
+其基单元是 $e_c$
+标架中的 $Q(c,a)$。
+给定 $e_{c+\sigma}$，
+这个全单元与更细标架中的全单元
+$Q_a$
+差有界重叠地互相确定
+（\eqref{eq:entropy-frame-change}）。
+换基单元因此改变通常条件熵
+$O(1)$，在除以 $r$
+之前就在 $N$
+极限中消失。
+所得熵恰是
+$K_{\{X\}}^\sigma(a,a+r)$。
+除以 $r$ 并令
+$r\downarrow0$
+在几乎每点给出
+$\phi_{\{X\}}^\sigma\le x$。
+最后，引理~\ref{lem:remove-label}
+（$\sigma\downarrow0$）
+给出 $a_1=\phi_{\{X\}}\le x$。
+正偏移范围正是
+引理~\ref{lem:conditional-X}
+要求的范围。
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{proposition}[熵需求]
+\label{prop:entropy-demand}
+在 $\mathcal U$
+的几乎每点，
+\begin{equation}
+ \partial_c\mathscr H(c,a)\ge s_0\ell+wg-\mathcal M.
+ \label{eq:entropy-demand}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+对 $b>0$，
+标号嵌套给出精确的规范化极限恒等式
+\begin{align}
+ \mathscr H(c+b,a)-\mathscr H(c,a)
+ ={}&\mathrm H_\infty(e_{c+b}\mid e_c,Q(c,a))\nonumber\\
+ &+\mathrm H_\infty(Q(c+b,a)\mid e_{c+b})
+       -\mathrm H_\infty(Q(c,a)\mid e_{c+b}).
+ \label{eq:entropy-demand-chain}
+\end{align}
+把第一个熵再条件于下标。
+旧矩阵单元于是由该下标与
+$e_c$
+确定。
+\eqref{eq:stationary-time-branching}
+的时间分支贡献至少
+$s_0\ell b$。
+旧时间格中一个下标上的法向范围只有次幂多个粗角向
+选取，故条件于旧联合标号不损失该时间分支的正指数。
+有限正则化纳入这些条件标号检验。
+这证明第一项的所述下界。
+
+现在固定 $\sigma>b$，
+把剩余两项再条件于
+$e_{c+\sigma}$。
+给定 $e_{c+b}$，
+两个全观测被 $c$
+标架中偏移 $a-Cb$
+与 $a+Cb$
+处的全观测夹住（差有界重叠）；
+四个速度都有界。
+其熵差的改变被该包含间隙上的附加标号信息界定
+（引理~\ref{lem:remove-label}
+已证）。在公共可微点处，
+它至多是 $b$
+乘一个随 $\sigma\downarrow0$
+趋于零的量，再加
+$o(b)$。
+
+在公共更细标架中，
+把 $c$
+换成 $c+b$
+使四个阈值改变 $(w-k_i)b$。
+用低于全部阈值的公共完整起始偏移，
+并把两个矩形分层公式相减。
+较小 $k_i$
+的轴延伸更远。
+贡献因此是
+\[
+ b\sum_G(w-k_G)j_G^\sigma+o(b).
+\]
+令 $b\downarrow0$（
+$\sigma$
+固定），再令
+$\sigma\downarrow0$。
+把该表达式与标号贡献结合，
+给出 \eqref{eq:entropy-demand}。
+\end{proof}
+
+\subsection{最后一个坐标的强迹}
+
+投影约束将区分 $v_1$
+为正或为零的集合。
+当偏移趋于零时，
+仅弱收敛不保持这一区分。
+因此我们对 $v_1$
+证明强紧性，
+利用 $V$
+不随标架改变这一事实。
+
+保持其绝对阈值固定。
+$c$
+增大时，标号与其他三个坐标的观测变得更细。
+我们将表明这些后来的数据差有界重叠地确定较早的
+条件作用，而 $V$
+增量本身不变。
+其条件熵率因此在每条固定阈值上非增，
+给出所需的紧性。
+
+\begin{lemma}[沿固定阈值的速度率]
+\label{lem:velocity-trace}
+函数 $v_1(c,a)$
+在
+\[
+ \lambda=\rho+(w-1)c+a
+\]
+固定的直线上随 $c$
+增大有本质非增的版本。
+若 $w<1$，
+它经一个满测度的偏移集在
+$a=0$
+处有 $L^1_{\mathrm{loc}}(dc)$
+中的强单侧迹。
+其单侧条带平均有同样的强极限。
+若 $w=1$，
+每个趋于零的一般性正偏移序列都有子列使
+$v_1(\cdot,a)$
+在 $L^1_{\mathrm{loc}}(dc)$
+中强收敛。
+\end{lemma}
+
+\begin{proof}
+在固定 $\lambda$
+处，最后一个条件率（去除附加标号之前）是
+\begin{equation}
+ \mathrm H_\infty\bigl(V_{\lambda+r}\mid
+    V_\lambda,X_{\lambda+c+r},Y_{\lambda+\ell c+r},
+    U_{\lambda+\tau c+r},e_{c+\sigma}\bigr)
+ \label{eq:velocity-conditional-rate}
+\end{equation}
+在 $r=0+$
+处的导数。这由把前三个轴的矩形熵从全部四轴的
+矩形熵中减去得到
+（用 \eqref{eq:rectangular-layer-bounds}）。
+比较同一 $\lambda$
+的两个 $c$
+值，在两处都用附加精度
+$\sigma$。更晚的标号加细更早的标号。
+更晚的其他坐标阈值也更细。
+在从晚标架换到早标架时，
+$V$
+超出 $V_\lambda$
+的未知部分进入
+$Y,U,X$
+的因子分别被
+\[
+ O(N^{-\ell(c+\sigma)}),\qquad
+ O(N^{-\tau(c+\sigma)}),\qquad O(N^{-(c+\sigma)})
+\]
+界定（$c$
+为较早位置）。
+当 $r\ll\min\{\ell,\tau\}\sigma$
+时这些误差容于较早的终格。
+为清楚起见，把两个位置写成
+$c_1<c_2$
+并置 $\Delta c=c_2-c_1$。
+在换算
+\[
+ X_1=X_2-\Delta t\,U_2-\Delta\vartheta\,Y_2
+                         +\Delta t\Delta\vartheta V
+\]
+中，四个不确定项除以较早的
+$X$-格宽
+$N^{-\lambda-c_1-r}$
+后分别被常数乘
+\[
+ N^{-\Delta c},\quad
+ N^{-\tau\Delta c-\ell\sigma},\quad
+ N^{-\ell\Delta c-\tau\sigma},\quad N^{r-\sigma}
+\]
+界定。
+$Y_1$ 与 $U_1$
+中未解析的 $V$
+项除以其各自较早宽度后分别被
+$O(N^{r-\ell\sigma})$
+与 $O(N^{r-\tau\sigma})$
+界定。
+其余被观测坐标的误差更小。
+故较晚的条件作用数据差有界重叠地确定较早的条件作用
+数据。变量 $V$
+本身在两个标架中相同。
+加入信息时条件熵下降，
+证明对
+\eqref{eq:velocity-conditional-rate}
+所需的不等式。
+先对 $r$
+求导，再用
+引理~\ref{lem:remove-label}
+去除附加标号。
+公共阈值与两个位置上的 Fubini
+给出本质单调性断言。
+更明确地，换元
+$(c,a)\mapsto(c,\lambda)$
+是可逆剪切，其 interior
+定义域为 $c>0$、
+$\lambda>0$、$c+\lambda<1$。
+率存在性与标号去除的零测集在这些变量中仍是零测。
+对可数多个附加精度取交后，
+Fubini 给出：对几乎每个 $\lambda$，
+对几乎每个有序对 $c_1<c_2$
+的比较。在 Lebesgue
+点的两个有序小邻域上积分并收缩，
+即得该直线上每对 Lebesgue
+点的比较。
+用单侧极限延拓得到单调版本。
+取单侧局部平均的极限给出这些版本的联合可测选取。
+
+对迹陈述，设 $\alpha_0=1-w>0$，
+置 $f(c,a)=v_1(c,a)$。
+在紧 interior 条带上定义
+\[
+ h(r,a)=f(r+a/\alpha_0,a).
+\]
+这里公共阈值是
+$\rho-\alpha_0r$。
+对几乎每个 $r$，
+函数 $a\mapsto h(r,a)$
+有有界的非增版本，
+从而在零处有单侧极限
+$h_+(r)$、$h_-(r)$。
+控制收敛给出任一侧紧 $r$
+区间上的强 $L^1$
+收敛。对 $J\Subset J'\Subset(0,1)$，
+撤销剪切，在合适一侧的小
+$|a|$ 处，
+\begin{align*}
+ \|f(\cdot,a)-h_\pm\|_{L^1(J)}
+ \le{}&\|h(\cdot,a)-h_\pm\|_{L^1(J')}\\
+      &+\|h_\pm(\cdot-a/\alpha_0)-h_\pm\|_{L^1(J)}\longrightarrow0.
+\end{align*}
+最后一项由 $L^1$
+中平移的连续性趋于零。
+Fubini 给出一个满测度的偏移集，
+其原始切片几乎处处与这些代表一致。
+因此沿该集合中的每个序列都收敛。
+把 $L^1$
+估计对单侧条带平均即得条带平均的同一极限。
+
+若 $w=1$，
+固定阈值的直线是常偏移直线。
+每个一般性切片都是 $c$
+的有界单调函数。
+Helly 选取定理（随后控制收敛）
+给出每个紧 $c$
+区间上的强 $L^1$
+紧性。紧穷竭与子列对角给出
+强 $L^1_{\mathrm{loc}}$
+紧性。两种情形都不需要在例外偏移切片上选取值。
+\end{proof}
+
+\subsection{细条带上的需求}
+
+\begin{lemma}[需求的条带极限]
+\label{lem:stripe-demand}
+固定 $J\Subset(0,1)$。
+对充分小的 $\epsilon>0$，
+$g$
+的右条带平均在 $J$
+上几乎处处至少 $d$：
+\begin{equation}
+ \frac1\epsilon\int_0^\epsilon g(c,a)\,da\ge d.
+ \label{eq:entropy-right-stripe}
+\end{equation}
+若 $w<1$，左条带平均满足
+\begin{equation}
+ \frac1\epsilon\int_{-\epsilon}^0g(c,a)\,da\le d.
+ \label{eq:entropy-left-stripe}
+\end{equation}
+沿任何趋于零的一般性容许偏移序列，
+\begin{equation}
+ \partial_c\mathscr H(\cdot,a)
+    \overset{*}{\rightharpoonup}dw-B_*-\tau+s_0\ell
+           \quad\hbox{在 }L^\infty(J)\text{ 中}.
+ \label{eq:entropy-boundary-derivative}
+\end{equation}
+因此
+\begin{equation}
+ \mathcal M-w(g-d)
+ \label{eq:entropy-adjusted-demand}
+\end{equation}
+的每个弱星子列极限在
+$J$
+上几乎处处至少
+$\tau+B_*$。
+该结论对一般性偏移切片与单侧条带平均都成立。
+全部这些极限不等式都可以对任意非负
+$L^1(J)$
+函数检验。
+\end{lemma}
+
+\begin{proof}
+偏移变量中的微积分基本定理与
+\eqref{eq:entropy-offset-bound}
+给出
+\[
+ \mathscr H(c,\epsilon)-\mathscr H(c,0)
+           =\int_0^\epsilon g(c,a)\,da\ge d\epsilon.
+\]
+在左侧，同一不等式在
+$a=-\epsilon$
+处给出
+$\mathscr H(c,0)-\mathscr H(c,-\epsilon)\le d\epsilon$。
+这证明两个条带界；
+它们不是关于 $g$
+的个体偏移切片的断言。
+
+局部 Lipschitz 连续性给出
+$J$
+上的一致收敛
+$\mathscr H(\cdot,a)\to\mathscr H(\cdot,0)$
+与 $c$
+导数的公共界。
+对光滑紧支撑的测试函数 $\psi$，
+分部积分给出
+\[
+ \int_J\psi(c)\partial_c\mathscr H(c,a)\,dc
+ =-\int_J\psi'(c)\mathscr H(c,a)\,dc
+ \longrightarrow
+ (dw-B_*-\tau+s_0\ell)\int_J\psi(c)\,dc.
+\]
+公共的 $L^\infty$
+界与 $L^1$
+逼近把此延拓到全部
+$L^1$ 测试，
+证明 \eqref{eq:entropy-boundary-derivative}。
+它也证明条带平均的相应陈述。
+最后，命题~\ref{prop:entropy-demand}
+整理为
+\[
+ \mathcal M-w(g-d)\ge s_0\ell+wd-\partial_c\mathscr H.
+\]
+右端弱星收敛到
+$\tau+B_*$。
+非负 $L^1$
+检验在每个弱星子列极限下保持该不等式，
+证明断言。
+\end{proof}
+
+弱条带界与 $v_1$
+的强迹之间的区分将在收尾论证中起作用。
+引理~\ref{lem:velocity-trace}
+允许定位到极限速度率为正或为零的集合，
+而引理~\ref{lem:stripe-demand}
+在这些可测集上提供同样的下需求。

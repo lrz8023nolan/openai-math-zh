@@ -1,0 +1,205 @@
+\section{算术恒等式与 theta 计算}\label{sec:arithmetic}
+
+\subsection{互反性与 Gauss 和}\label{app:gauss-identities}
+
+\begin{proof}[引理~\ref{lem:arithmetic} 的证明]
+\par\noindent\textit{\eqref{eq:gj} 的证明。}\quad
+对无平方因子的 $n$，置 $G(n)=\overline{\chi_n(4)}\gamma_3(n)$。
+其对固定 ray class 的依赖将在下文验证。
+固定 $S$ 之外、模 $3$ 同余于 $1$
+的 primary 素数 $p$。对 $(\OO/(p))^\times$
+的乘性特征 $A,B$（在 $0$ 处补零延拓），写
+\[
+J(A,B)=\sum_{x\bmod p}A(x)B(1-x).
+\]
+对每个 $y\in\OO/(p)$，代换 $u=2x-1$ 给出
+\[
+ \#\{x\bmod p:4x(1-x)=y\} =\#\{u\bmod p:u^2=1-y\} =1+\chi_p^3(1-y),
+\]
+因为 $p\nmid2$ 而 $\chi_p^3$
+是二次特征（在 $0$ 处补零延拓）。于是
+\[
+ \chi_p(4)J(\chi_p,\chi_p) =\sum_{x\bmod p}\chi_p\bigl(4x(1-x)\bigr) =\sum_{y\bmod p}\chi_p(y)\bigl(1+\chi_p^3(1-y)\bigr) =J(\chi_p,\chi_p^3).
+\]
+Gauss--Jacobi 恒等式（参见 \cite[(3.18)]{IK04}）给出
+\[
+ \frac{\gamma_1(p)\gamma_3(p)}{\gamma_4(p)}
+ =\frac{J(\chi_p,\chi_p^3)}{\sqrt{\NK(p)}}
+ =\chi_p(4)\frac{J(\chi_p,\chi_p)}{\sqrt{\NK(p)}}
+ =\chi_p(4)\frac{\gamma_1(p)^2}{\gamma_2(p)}.
+\]
+对 $j\not\equiv0\pmod6$，规范化 Gauss 和满足
+\[
+ \gamma_j(p)\gamma_{-j}(p)=\chi_p(-1)^j.
+\]
+取 $j=2$ 得 $\gamma_2(p)\gamma_4(p)=\chi_p^2(-1)=1$
+（$\chi_p^2$ 是三次的）。
+把它与上面的 Gauss--Jacobi
+关系结合，消去 $\gamma_1(p)$ 并整理，得
+\[
+\gamma_1(p)\gamma_2(p)=\overline{\chi_p(4)}\gamma_3(p)\gamma_2(p)^3.
+\]
+
+为完成 \eqref{eq:gj} 的素数情形，
+还需求值 $\gamma_2(p)^3$。我们通过计算
+$J(\chi_p^2,\chi_p^2)$ 来做。置 $q=\NK(p)$。
+我们有 $J(\chi_p^2,\chi_p^2)\in\OO$
+且 $\NK\bigl(J(\chi_p^2,\chi_p^2)\bigr)=q$。
+对 $0\le\ell\le(q-1)/3$，指数 $(q-1)/3+\ell$
+严格落在 $0$ 与 $q-1$ 之间，
+故在 $\OO/(p)$ 中
+$\sum_{x\bmod p}x^{(q-1)/3+\ell}=0$。
+模 $p$ 化简并展开二项式，因此给出
+\[
+ \begin{aligned}
+ J(\chi_p^2,\chi_p^2)
+ &\equiv\sum_{x\bmod p}x^{(q-1)/3}(1-x)^{(q-1)/3}\\
+ &=\sum_{\ell=0}^{(q-1)/3}(-1)^\ell\binom{(q-1)/3}{\ell}
+       \sum_{x\bmod p}x^{(q-1)/3+\ell}
+ =0\pmod p.
+ \end{aligned}
+\]
+于是 $J(\chi_p^2,\chi_p^2)/p\in\OO$
+的范数为一，故 $J(\chi_p^2,\chi_p^2)$
+是 $p$ 的单位倍。
+为确定该单位，对
+$x\in\OO/(p)\setminus\{0,1\}$
+写 $\chi_p^2(x(1-x))=\omega^{j_x}$
+（$j_x\in\{0,1,2\}$）。则
+\[
+ \prod_{x\ne0,1}x(1-x)=1
+ \quad\Longrightarrow\quad
+ \sum_{x\ne0,1}j_x\equiv0\pmod3.
+\]
+由于 $(\omega-1)^2$ 生成 $(3)$，
+模该理想展开给出
+\[
+ J(\chi_p^2,\chi_p^2) =\sum_{x\ne0,1}\omega^{j_x} \equiv(q-2)+(\omega-1)\sum_{x\ne0,1}j_x \equiv-1\pmod3.
+\]
+结合 $p\equiv1\pmod3$，这确定了单位：
+\[
+ J(\chi_p^2,\chi_p^2)=-p.
+\]
+因此
+\[
+ \gamma_2(p)^3
+ =\frac{\gamma_2(p)^2}{\gamma_4(p)}
+ =\frac{J(\chi_p^2,\chi_p^2)}{\sqrt{\NK(p)}}
+ =-\alpha(p).
+\]
+中国剩余定理把这些素模恒等式
+延拓到无平方因子 $n$ 的 \eqref{eq:gj}，
+每个素因子一个负号恰好解释 $\mu(n)$。
+\par\noindent\textit{\eqref{eq:crt-a} 的证明。}\quad
+对互素、无平方因子且与 $S$
+互素的 primary $a,b$，中国剩余定理给出
+\[
+ \gamma_2(ab)=\gamma_2(a)\gamma_2(b)
+                    \chi_a(b)^2\chi_b(a)^2,
+\]
+而三次互反律给出
+$\chi_a(b)^2=\chi_b(a)^2$。
+乘以 $\overline{\alpha(ab)}\xi(ab)$
+即证明 \eqref{eq:crt-a}。
+
+\par\noindent\textit{\eqref{eq:recip} 的证明。}\quad
+我们现在证明 \eqref{eq:recip}
+与 \eqref{eq:g} 中 $G(n)$ 的公式，
+包括其对固定 ray class 的依赖。
+先求值规范化的二次 Gauss 和。
+对与 $2$ 互素的 $c\in\OO$，我们将证明
+\begin{equation}\label{eq:quadratic-gaussian}
+ \Gamma_{\rm quad}(c):=|c|^{-1}\sum_{x\bmod c}e(x^2/c)
+       =\frac12\sum_{y\bmod2\OO}e(-cy^2/4).
+\end{equation}
+为证明 \eqref{eq:quadratic-gaussian}，
+对 $z\in\OO$ 上的函数
+$e(z^2/c)e^{-\pi\eta|z|^2}$（$\eta>0$）
+应用 Poisson 求和。
+Gaussian 使和收敛。乘积的 Fourier 变换是
+\[
+ \frac{|c|}{2\sqrt{r_\eta}}
+ e^{-\pi\eta \NK(c)|y|^2/(4r_\eta)}e(-cy^2/(4r_\eta)),
+ \qquad r_\eta=1+3\NK(c)\eta^2/16.
+\]
+两边同除以 Gaussian 质量
+\[
+ \sum_{z\in\OO}e^{-\pi\eta|z|^2}\asymp\eta^{-1}.
+\]
+在 Fourier 侧，把 $r_\eta$ 换成 $1$
+的总误差为
+\[
+ O_c\!\biggl(\eta^2\sum_{y\in\OO}|y|^2e^{-C_c\eta|y|^2}\biggr)
+ =O_c(1),
+\]
+其中 $C_c>0$ 固定。归一化后的误差因此是
+$O_c(\eta)\to0$。
+把原始和按模 $c$ 分组、Fourier
+和按模 $2\OO$ 分组，再令 $\eta\downarrow0$，
+即得 \eqref{eq:quadratic-gaussian}。
+
+对 $c=a+b\omega$，公式
+\eqref{eq:quadratic-gaussian} 变为
+\[
+ \Gamma_{\rm quad}(a+b\omega)=\frac{1+\mathrm i^{-b}+\mathrm i^a+\mathrm i^{b-a}}2.
+\]
+于是 $\Gamma_{\rm quad}(c)$ 只依赖
+$c\bmod4\OO$，且在乘以
+$(\OO/4\OO)^\times$ 中平方之下不变。
+四个平方类的代表及其取值为
+\[
+ \begin{array}{c|rrrr}
+ c&1&-1&\lambda&-\lambda\\ \hline
+ \Gamma_{\rm quad}(c)&1&1&\mathrm i&-\mathrm i
+ \end{array}.
+\]
+因此这些平方类上的函数
+\[
+ \mathcal R(c_1,c_2):=\frac{\Gamma_{\rm quad}(c_1c_2)}{\Gamma_{\rm quad}(c_1)\Gamma_{\rm quad}(c_2)}
+\]
+满足
+\[
+ \mathcal R((-1)^e\lambda^f,(-1)^g\lambda^h)=(-1)^{eh+fg+fh},
+ \qquad e,f,g,h\in\{0,1\},
+\]
+且是对称双特征。
+对素数 $p$，每个 $y\in\OO/(p)$
+有 $1+\chi_p^3(y)$ 个平方根。
+按 $y=x^2$ 分组给出
+\[
+ \Gamma_{\rm quad}(p)
+ =\frac1{|p|}\sum_{y\bmod p}\bigl(1+\chi_p^3(y)\bigr)e(y/p)
+ =\gamma_3(p),
+\]
+因为 $\sum_{y\bmod p}e(y/p)=0$。
+中国剩余定理把该等式延拓到无平方因子的 $n$。
+结合三次互反律，它把上述 $\mathcal R$
+等同于互素 primary $a,b$
+的商 $\chi_b(a)/\chi_a(b)$。
+此外 $\chi_c(4)=(-2/c)_3=(c/(-2))_3$
+是模 $2$ 的特征。
+因此 $G(c)=\overline{\chi_c(4)}\Gamma_{\rm quad}(c)$
+经过一个固定 ray class 群分解，
+并满足 \eqref{eq:recip}（$\mathcal R(c,c)=\chi_c(-1)$）。
+
+\par\noindent\textit{\eqref{eq:quotient} 的证明。}\quad
+在固定 ray class 群中，$G$
+的乘性关系给出
+\[
+ G(a^{-1})=\chi_a(-1)\overline{G(a)}.
+\]
+用 $\mathcal R$ 的对称性与乘性，得
+\[
+ G(ba^{-1}) =G(b)G(a^{-1})\mathcal R(b,a^{-1}) =\chi_a(-1)\overline{G(a)}G(b)\mathcal R(a,b),
+\]
+即 \eqref{eq:quotient}。
+
+\par\noindent\textit{\eqref{eq:convert1}--\eqref{eq:convert2} 的证明。}\quad
+\eqref{eq:g} 中第二个恒等式来自逆特征 Gauss
+恒等式：$\gamma_1(n)\gamma_{-1}(n)=\chi_n(-1)$。
+剩下证明 \eqref{eq:convert1}--\eqref{eq:convert2}。
+把 \eqref{eq:gj} 的第二个恒等式乘以
+$\overline{\alpha(n)}$ 得 \eqref{eq:convert1}；
+再与这条逆特征恒等式结合得
+\eqref{eq:convert2}。
+\end{proof}

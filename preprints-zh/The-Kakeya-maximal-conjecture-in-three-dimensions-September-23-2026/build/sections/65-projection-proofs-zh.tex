@@ -1,0 +1,775 @@
+\section{平面投影与乘积钉扎的证明}
+\label{sec:projection-proofs}
+
+本节证明第~\ref{sec:projections} 节使用的两个平面命题。
+我们先从定量 Furstenberg 定理导出鲁棒投影界。
+随后用该界构造乘积斜率非集中的对律。
+
+\subsection{鲁棒投影界}
+\label{sec:robust-projection-proof}
+
+我们证明引理~\ref{lem:robust-projection}。
+其参数 $s,t,u$
+固定，$h_{\mathrm{pr}}=\min\{t,(s+t)/2,1\}$
+为平面投影指数。
+正的乘积命中概率会产生管数过少的 Furstenberg
+构造：可比的斜率质量与关联计数给出所需的定量点与
+方向界。
+
+\begin{proof}
+置 $\Delta=h_{\mathrm{pr}}-u>0$、
+$\varepsilon=\Delta/4$。设
+$\eta_{\mathrm{pr}}=\eta_{\mathrm{pr}}(\varepsilon,s,t)>0$
+为 \citet[Theorem~4.1]{RW2025}
+中的 Frostman 容差。可取
+\begin{equation}\label{eq:robust-projection-kappa}
+ \kappa_0=\min\{1/20,\Delta/16,\eta_{\mathrm{pr}}/12\}.
+\end{equation}
+下文全部常数可以依赖 $R,C_0,s,t$，
+但不依赖标号个数或其权。我们把
+$\delta_0$
+有限多次调小。
+
+先把关联放到二进管所用的有界坐标中。
+置 $B_0=R+1$ 且
+\[
+ v=\frac{y+B_0}{2B_0},\qquad
+ w=\frac{x+B_0}{2B_0^2},\qquad
+ a_\lambda=-\frac{\vartheta(\lambda)}{B_0}.
+\]
+则 $(v,w)\in(0,1)^2$、
+$a_\lambda\in(-1,1)$，且
+\[
+ w-a_\lambda v
+ =\frac{x+\vartheta(\lambda)y+B_0(1+\vartheta(\lambda))}
+        {2B_0^2}.
+\]
+对该仿射变换作用于 $A_\lambda$
+的结果记作 $J_\lambda$。
+每个 $J_\lambda$
+至多有 $C\delta^{-u}$
+个长度至多 $C\delta$
+的组成区间。变换后的点与斜率测度满足
+\eqref{eq:robust-projection-frostman}
+（多一个固定因子 $C$）。
+变换后的点测度仍记 $\mu$。
+
+取二进数 $\varrho$（
+$\delta\le\varrho<2\delta$），置
+\[
+ L=8\lceil\log_2(1/\delta)\rceil+8,
+ \qquad q_*=\delta^{2\kappa}.
+\]
+设 \eqref{eq:robust-projection-product}
+的左端至少 $q_*$。写
+$f(\lambda)=\mu\{(v,w):w-a_\lambda v\in J_\lambda\}$。
+把斜率分划成二进 $\varrho$
+-区间 $I$。给 $I$
+其总标号权
+$W_I=\nu\{\lambda:a_\lambda\in I\}$，
+并选取在该区间中最大化 $f$
+的标号 $\lambda_I$。
+标号有限，故
+\begin{equation}\label{eq:robust-projection-aggregate}
+ \sum_I W_If(\lambda_I)\ge q_*.
+\end{equation}
+被占据的斜率区间至多
+$C\delta^{-1}$ 个。
+丢弃 $W_I<\delta^4$
+者至多从
+\eqref{eq:robust-projection-aggregate}
+损失 $C\delta^3\le q_*/2$。
+剩余的权至多 $L$
+个二进层级。某个层级（由 $n$
+个斜率区间组成）满足
+\[
+ H_*:=\sum_{I\text{ 在该层级}}W_If(\lambda_I)
+ \ge\frac{q_*}{2L}.
+\]
+设该层级上 $a_* =\sum_I W_I$。
+其权相差至多二倍，且
+$H_*\le a_*\le1$。
+因此其斜率区间的均匀分布满足
+\begin{equation}\label{eq:robust-projection-slopes}
+ \frac{\#\{I:I\cap B(b,r)\ne\varnothing\}}n
+ \le CL\delta^{-3\kappa}r^s
+ \quad(\varrho\le r\le1).
+\end{equation}
+事实上，相对计数至多花费
+$2/a_*$
+乘该球固定放大的原始斜率质量，
+而 $a_*\ge q_*/(2L)$。
+对超过一的放大半径，
+同一界由总质量界得到。
+
+设 $d(p)$
+为 $p=(v,w)$
+满足的被选代表检验数。
+斜率权的可比性给出
+\[
+ \int\frac{d(p)}n\,d\mu(p)
+ \ge\frac{H_*}{2a_*}\ge\frac{q_*}{4L}.
+\]
+由 $0\le d(p)/n\le1$
+与 $\mu(\R^2)\le1$，
+集合 $G_0=\{p:d(p)\ge q_*n/(8L)\}$
+质量至少 $q_*/(8L)$。
+把其正整数度数抽屉原理分到至多
+$L$ 个二进层级。
+给出 Borel 集 $G\subset G_0$
+与整数 $M\ge1$：
+\begin{equation}\label{eq:robust-projection-degrees}
+ \mu(G)\ge\frac{q_*}{8L^2},\qquad
+ M\le d(p)<2M\ (p\in G),\qquad
+ M\ge\frac{q_*n}{16L}.
+\end{equation}
+
+把点方形分划成二进 $\varrho$
+-方形，给 $Q$
+权 $\mu(G\cap Q)$。
+方形至多 $C\delta^{-2}$ 个。
+丢弃低于 $\delta^4$
+的权；其总量至多
+$C\delta^2\le q_*/(16L^2)$。
+二进权抽屉原理给出权可比、保留总质量
+\begin{equation}\label{eq:robust-projection-point-mass}
+ b_*\ge\frac{q_*}{16L^3}
+\end{equation}
+的方形族 $\mathcal P$。
+对每个 $Q\in\mathcal P$
+选 $p_Q\in G\cap Q$。
+计数与这些可比单元权之间的比较表明
+$\mathcal P$
+有相对 $t$-Frostman
+常数
+\begin{equation}\label{eq:robust-projection-point-constant}
+ CL^3\delta^{-3\kappa}
+\end{equation}
+下探到 $\varrho$：
+过渡到相对计数至多花费
+$2/b_*$，
+而原始测度界定每个检验球固定放大的质量。
+
+此处二进 $\varrho$-管
+是直线 $w=av+b$
+（$(a,b)$
+取遍边长 $\varrho$
+的固定二进参数方形）之并。
+对每条被选斜率代表 $a_I$
+与每个 $b'\in J_{\lambda_I}$，
+纳入其参数方形包含
+$(a_I,b')$
+的管。称所得族为 $\mathcal T$。
+每个 $J_{\lambda_I}$
+只与至多 $C\delta^{-u}$
+个截距区间相遇，故
+\begin{equation}\label{eq:robust-projection-tube-upper}
+ |\mathcal T|\le Cn\delta^{-u}.
+\end{equation}
+对 $Q\in\mathcal P$
+与 $p_Q=(v_Q,w_Q)$
+满足的每个代表检验，
+选出参数单元包含
+$(a_I,w_Q-a_Iv_Q)$
+的管。该管与 $Q$
+相交。不同的斜率单元给出不同的管。
+记该纤维为 $\mathcal T(Q)$；
+则 $M\le|\mathcal T(Q)|<2M$。
+
+管参数空间中半径 $r$
+的球把其斜率坐标限制到可比半径的区间。
+由 \eqref{eq:robust-projection-slopes}
+与 \eqref{eq:robust-projection-degrees}，
+\begin{equation}\label{eq:robust-projection-fiber-constant}
+ \frac{\#\{\mathcal T(Q)
+                     \text{ 与 }B(z,r)\text{ 相遇的参数单元}\}}
+      {|\mathcal T(Q)|}
+ \le CL^2\delta^{-5\kappa}r^s
+ \quad(\varrho\le r\le1).
+\end{equation}
+于是基单元与被选的入射纤维恰构成
+\citet[Definition~3.1 and Theorem~4.1]{RW2025}
+的定量构造。被选纤维基数介于
+$M$ 与 $2M$
+之间，如所引定理容许。
+对充分小的 $\delta$，
+\eqref{eq:robust-projection-point-constant}
+与 \eqref{eq:robust-projection-fiber-constant}
+中的常数至多
+$\varrho^{-\eta_{\mathrm{pr}}}$。
+细节：安排 $CL^3\le\delta^{-\kappa}$，
+并用 $6\kappa\le\eta_{\mathrm{pr}}/2$
+与 $\varrho<2\delta$。
+
+所引定理随即给出
+\[
+ |\mathcal T|\ge c_\varepsilon M\varrho^{-h_{\mathrm{pr}}+\varepsilon}
+ \ge\frac{c'_\varepsilon}{16L}
+             n\delta^{-h_{\mathrm{pr}}+\varepsilon+2\kappa}.
+\]
+与 \eqref{eq:robust-projection-tube-upper}
+结合给出
+\[
+ 1\ge\frac{c''_\varepsilon}{L}
+             \delta^{-(\Delta-\varepsilon-2\kappa)}.
+\]
+但 \eqref{eq:robust-projection-kappa}
+蕴含 $\Delta-\varepsilon-2\kappa\ge5\Delta/8>0$，
+故右端趋于无穷。这证明
+\eqref{eq:robust-projection-product}。
+最后，
+\eqref{eq:robust-projection-subset}
+将使乘积命中概率至少
+$\nu(B)\delta^\kappa\ge\delta^{2\kappa}$，
+矛盾。
+\end{proof}
+
+\begin{remark}[测度、标号与固定图]
+\label{rem:robust-projection-extensions}
+点测度不必是原子的：
+有限点族只在受限单元质量被抽屉原理之后出现。
+若斜率映射与「标号--点」空间乘积中的目标关联集
+联合可测，
+该陈述对一般的可测标号空间也成立。
+在每个有限多个斜率单元中，
+选一个命中概率至少为条件平均一半的标号。
+这把
+\eqref{eq:robust-projection-aggregate}
+换成带因子 $1/2$
+的同一不等式，由证明中的常数吸收。
+
+容许固定有限多个有界投影图：
+违例的乘积命中概率必在某一图中占固定分数，
+而限制后仍是子概率测度。
+固定的仿射坐标变换、目标随标号的平移、
+以及上有界且下远离零的标量规范化，
+同样只改变固定常数与小尺度阈值。
+
+在局部尺度 $\delta=(\delta')^{h_1}$ 处，
+继承的界 $(\delta')^{-a}r^t$
+在 $a\le\kappa h_1$
+时适合
+\eqref{eq:robust-projection-frostman}。
+这显式决定了在每个固定有限深度梯上损失要取得多小。
+若被检验的测度被独立乘积的
+$\delta^{-b}$
+倍从上方界定（$b<2\kappa$），
+其命中概率至多
+$\delta^{2\kappa-b}$。
+不断言与前一个耦合对测度的独立性。
+\end{remark}
+
+
+\subsection{构造乘积钉扎律}
+\label{sec:product-pinning-proof}
+
+现在证明引理~\ref{lem:pinning}。
+有两种可能。
+若细的线邻域携带可观的质量，
+坐标 Frostman 界使其直线避开坐标方向；
+在该簇上乘积映射是时间的非退化二次式。
+否则，避开线邻域给出初始正的射线指数。
+反复的平面投影估计把该指数朝参数测度的维数改进。
+
+这一射线改进论证改造了
+\citet{SW2025} 的投影自举
+（由 \citet{OSW2024} 进一步发展）。
+我们证明此处所需的有限尺度形式，
+包括乘积映射与两个单事件边缘的界。
+
+我们使用无向方向及其通常的角度度量，并写
+\[
+ R_\xi(\upsilon)=[\upsilon-\xi]\in\mathbb P^1(\R)
+ \qquad(\upsilon\ne\xi).
+\]
+下一条引理提供证明的非线性部分。
+绝对的截面质量（而非规范化的条件概率）
+使对称与删除估计透明。
+射线改进与随后的钉扎迭代受
+Orponen--Shmerkin--Wang
+的细管自举启发
+\citep[Section~1.3, Lemma~2.8 and Corollary~2.18]{OSW2024}。
+正则的有限尺度与乘积钉扎论证在此证明，
+使用单独致谢的 Ren--Wang
+投影输入；这些接口不作为所引自举的推论被调用。
+
+\begin{lemma}[改进射线截面]
+\label{lem:pr-ray-improvement}
+设 $0<s\le1$、$\delta\to0$。
+对每个 $\delta$，设 $\mu$
+为有界方形上有限支撑的概率，
+使固定嵌套二进网格（边长与
+$\delta^u$ 可比）中每个被占据方形
+有质量 $\delta^{su+o(1)}$
+（对 $0\le u\le1$
+一致）。设
+$G\subset\supp\mu\times\supp\mu$
+对称、$\mu^2(G)=1-o(1)$，
+且对某个 $0<\sigma<s$，
+\begin{equation}
+ \mu\{\upsilon:(\xi,\upsilon)\in G,
+             R_\xi(\upsilon)\in B_r\}
+ \le\delta^{-o(1)}r^\sigma
+ \qquad(\delta\le r\le1)
+\label{pr:old-ray-bound}
+\end{equation}
+对每个锚 $\xi$
+与每个方向球 $B_r$。
+对每个
+\[
+ 0<\sigma_*<\min\{s,(s+\sigma)/2\},
+\]
+可以限制到概率 $1-o(1)$
+的对称关系 $G_*\subset G$，
+在其上
+\eqref{pr:old-ray-bound}
+以 $\sigma_*$
+替代 $\sigma$
+成立。也可以对
+$\mathfrak p_\xi(\upsilon)$
+得到同样的绝对截面界
+（用区间替代方向球）。
+全部断言对一致满足假设的集成一致。
+\end{lemma}
+
+\begin{proof}
+我们把第二个点局部化到一个小方形，
+并在那里对输出映射线性化。
+对称性给出从第二点到锚的反向射线；
+这些射线提供平面投影估计所需的方向。
+联合修剪使局部估计可以在有限深度梯上迭代。
+
+取
+\begin{equation}
+ \sigma_*<\sigma_m<\min\{s,(s+\sigma)/2\}.
+\label{pr:intermediate-exponent}
+\end{equation}
+先在固定深度 $T\in(0,1]$
+处证明该界。
+取小起始深度 $d_0>0$
+与有限梯
+\begin{equation}
+ d_0<d_1<\cdots<d_n=T,
+ \qquad d_{j+1}<2d_j.
+\label{pr:ladder}
+\end{equation}
+$d_0$
+与另一个小参数 $\lambda>0$
+的选取将在下文给出。
+删除距离小于 $\delta^\lambda$
+的对。按方形质量上界，
+其概率至多
+$\delta^{s\lambda-o(1)}$。
+
+\paragraph{局部投影估计。}
+考虑梯的一步 $d_1\to d_2$，
+置 $h_1=d_2-d_1$。
+取 $\lambda$
+足够小使
+\begin{equation}
+ d_1-\lambda>h_1,
+ \qquad 2d_1-2\lambda>d_2.
+\label{pr:geometric-margins}
+\end{equation}
+设 $J$
+为边长 $\delta^{d_1}$
+的被占据方形，$\mu_J=\mu|_J/\mu(J)$
+重标到有界的单位方形。
+对 $0\le u\le h_1$，
+孩子与父质量之比为
+$\delta^{su+o(1)}$。
+有界方形覆盖因此使
+$\mu_J$
+成为下探到分辨率
+\[
+ \delta_J=\delta^{h_1}
+\]
+的 $s$-Frostman
+概率。这同时用 $\mu(J)$
+的下界与其孩子的上界。
+
+对固定的 $\upsilon\in J$，
+考虑被旧关系与 $\upsilon$
+配对且满足分离条件的锚 $\xi$。
+对称性与 \eqref{pr:old-ray-bound}
+给出其反向射线的绝对
+$\sigma$-Frostman
+界。把 $\upsilon$
+换成 $J$
+的中心改变方向
+$O(\delta^{d_1-\lambda})$。
+由 \eqref{pr:geometric-margins}，
+它小于 $\delta_J$。
+于是同样的绝对界对垂直于这些锚到
+$J$ 中心射线的方向成立。
+
+以分辨率 $\delta_J$
+应用引理~\ref{lem:robust-projection}：
+点指数 $s$、方向指数
+$\sigma$、目标指数
+$\sigma_m$。固定其正幂容许值
+$\kappa$。
+质量小于
+$\delta_J^{\kappa/4}$
+的反向截面可以丢弃，
+总对代价至多
+$\delta_J^{\kappa/4}$。
+对更大的截面，
+规范化至多使 Frostman
+常数增大
+$\delta_J^{-\kappa/4}$。
+由于 $h_1$
+固定，全部继承的次幂常数对充分小的
+$\delta$
+都小于
+$\delta_J^{-\kappa/4}$。
+必要时减小 $\kappa$
+留出投影引理所需的损失。
+
+对每个方向，称宽 $\delta_J$
+的投影格为重的，若其
+$\mu_J$-质量超过
+$\delta_J^{\sigma_m}$。
+重格至多 $O(\delta_J^{-\sigma_m})$ 个。
+鲁棒投影引理蕴含：其并质量至少
+$\delta_J^\kappa$
+的方向，在每个规范化反向截面中
+至多占 $\delta_J$
+的固定正幂。
+可以用该引理的乘积界与 Markov
+不等式；收缩 $\kappa$
+容纳常数。
+称这些方向对 $J$
+例外。
+
+这里有两种不同的删除。
+先删除锚方向对包含另一点的单元为例外的对。
+对固定的 $\upsilon$，
+其反向锚质量是幂小的；
+对 $\mu(d\upsilon)$
+积分给出幂小的总损失。
+其次，对每个非例外的
+$(\xi,J)$，
+删除 $J$
+中落在重投影格内的点。
+其\emph{无条件}的
+$\mu$-质量至多
+$\delta_J^\kappa\mu(J)$。
+对 $\xi$
+积分并对不相交的单元 $J$
+求和，同样给出幂小的损失。
+例外性是 $J$
+与锚方向的检验，
+与 $J$
+内的点无关。两种删除都不假设旧关系
+$G$
+上的独立性。
+
+对射线映射，其在 $J$
+上的导数是垂直标量投影
+乘以到锚距离的倒数。
+该乘子有正的下界，
+因为环境方形有界。
+其二次误差是
+$O(\delta^{2d_1-2\lambda})$。
+于是
+\eqref{pr:geometric-margins}
+蕴含以下对存活截面的局部界：
+\begin{equation}
+ \mu\{\upsilon\in J:(\xi,\upsilon)\text{ 存活},
+                R_\xi(\upsilon)\in B_{\delta^{d_2}}\}
+ \le C\delta^{\sigma_m h_1}\mu(J).
+\label{pr:local-ray}
+\end{equation}
+有限的角度图与重叠的投影网格只改变
+$C$。
+
+对乘积映射，其导数是
+\begin{equation}
+ \nabla_\upsilon\mathfrak p_\xi(\upsilon)
+   =(\vartheta_\upsilon-\vartheta_\xi,
+                         t_\upsilon-t_\xi).
+\label{pr:product-gradient}
+\end{equation}
+其方向是交换后的射线，
+其方向律有同样的 Frostman 指数。
+因此乘积检验仍用旧射线界作为其方向输入；
+它不需要先前的乘积界。
+其大小至少 $\delta^\lambda$。
+于是宽 $\delta^{d_2}$
+的输出区间在分辨率
+$\delta_J$
+处至多用
+$\delta^{-O(\lambda)}$
+个投影格。二次误差是
+$O(\delta^{2d_1})$。
+故 \eqref{pr:local-ray}
+的乘积版本右端为
+$C\delta^{\sigma_mh_1-C\lambda}\mu(J)$。
+下文这个稍弱的界对两个映射都适用。
+
+\paragraph{修剪与迭代。}
+对被测梯的有限并中的每一步执行这些删除，
+也交换两条腿执行。
+全部删除之后，
+对每个被测层级与两条腿执行一次联合修剪：
+若对某个锚与被测单元 $J$，
+剩余的非空截面质量小于
+$\delta^\lambda\mu(J)$，删除之。
+在任一条腿上继续，直到任何被测层级都不再有不足的
+截面。每个「锚--单元」组合至多被计费一次，
+因为删除后它变空。
+对锚积分、对 $J$
+求和，把花费界定为每个被测层级与每条腿
+$\delta^\lambda$，
+即便删除引起级联。
+层级有限，故总损失趋于零。
+在有限支撑的测度上全部操作有限。
+任何满足全部截面阈值的子关系
+在每次删除中存活，
+故终止关系是带这些阈值的唯一最大子关系。
+交换两条腿保持初始关系与检验；
+故终止关系对称。
+
+对最终关系，设 $Q(d)$
+为半径 $\delta^d$
+的输出球中的最大绝对截面质量。
+$J$
+的非空锚截面中的保留质量现在至少
+$\delta^\lambda\mu(J)$。
+局部估计除以这一下界是该截面质量的
+\[
+ C\delta^{\sigma_mh_1-C_1\lambda}
+\]
+倍。若该截面在某个选定的细球中有输出，
+其全部输出都落在半径
+$O(\delta^{d_1-\lambda})$
+的放大父球内。
+该球可被
+$\delta^{-O(\lambda)}$
+个半径 $\delta^{d_1}$
+的球覆盖。
+单元不相交，故对其截面质量求和给出递推
+\begin{equation}
+ Q(d_2)\le C\delta^{\sigma_m(d_2-d_1)-C_2\lambda}Q(d_1).
+\label{pr:ladder-recurrence}
+\end{equation}
+在其他层级所做的限制保持每个上界。
+
+从 $Q(d_0)\le1$
+出发，梯给出
+\[
+ Q(T)\le C^n
+       \delta^{\sigma_m(T-d_0)-C_2n\lambda-o(1)}.
+\]
+先取 $d_0$
+使
+$\sigma_m d_0<(\sigma_m-\sigma_*)T/4$。
+固定梯之后，取 $\lambda$
+使
+$C_2n\lambda<(\sigma_m-\sigma_*)T/4$
+且全部严格不等式
+\eqref{pr:geometric-margins}
+成立。
+剩余的正余量吸收
+$C^n$
+与次幂误差。
+这证明对小的 $\delta$
+有 $Q(T)\le\delta^{\sigma_*T}$。
+
+同一构造对同时的有限多个目标深度有效：
+取其梯之并，
+把全部损失参数取得低于其有限多个正容差的最小值。
+要得到全部尺度，
+取目标深度的逐次更细的有限有理网格。
+对每个固定网格，
+先取 $\delta$
+足够小使其有限的投影与删除界成立、
+其总删除质量如规定地小。
+再让网格足够慢地加细。
+在被测深度之间单调性至多花费
+$\delta^{-\sigma_*e}$
+（$e$
+为网格间距）；在低于首个网格点的深度处，
+平凡质量界有同样代价。
+由 $e\to0$，
+这在全部半径处给出所述的次幂常数。
+这一次序从不把失控误差与收缩的梯步比较。
+上面用到的全部界对规定的集成一致。
+\end{proof}
+
+\begin{proof}[引理~\ref{lem:pinning} 的证明]
+只需对小的 $\epsilon<s/10$
+证明断言；我们为每个规范化保留
+$\epsilon$
+的固定分数。
+取小常数 $\eta_0>0$
+（依赖 $s,\gamma',\epsilon$），
+在下文第一种情形中固定。
+
+\paragraph{线簇。}
+先设对某个固定有理
+$\zeta\in(0,\zeta_{\max}]$，
+一个概率有正下界的初始下标集
+有宽 $\delta=D^{-\zeta}$
+的线邻域携带质量至少
+$\delta^{\eta_0}$。
+过渡到该子列，把初始下标限制在那里，
+并在每个下标上选一个这样的簇
+$C_i$。
+初始下标律的规范化花费固定因子。
+
+设 $(v_t,v_\vartheta)$
+为与其直线平行的单位向量。
+簇的时间与法向坐标范围长度至多
+$C(|v_t|+\delta)$
+与 $C(|v_\vartheta|+\delta)$。
+坐标界与其质量下界蕴含：对小
+$\delta$，
+\[
+ |v_t|\ge\delta^{C\eta_0},\qquad
+ |v_\vartheta|\ge\delta^{C\eta_0}
+\]
+（$C$
+只依赖固定指数）。
+故其斜率 $k_i=v_\vartheta/v_t$
+满足
+\begin{equation}
+ \delta^{C\eta_0}\le |k_i|\le\delta^{-C\eta_0},
+ \qquad
+ \vartheta=k_i t+b_i+O(\delta^{1-C\eta_0})
+ \quad\hbox{在 }C_i\text{ 上}.
+\label{pr:cluster-slope}
+\end{equation}
+此处次幂常数已通过稍增大
+$C$
+被吸收。取 $K$
+使 $Ks>3$，
+并在 $\eta_0$
+的常设选取中要求
+$K\eta_0<1$。
+从规范化簇中抽两个点，限制到
+\[
+ |t_\upsilon-t_\xi|\ge\delta^{K\eta_0}.
+\]
+对每个锚，被拒的条件质量至多
+$\delta^{(Ks-1)\eta_0-o(1)}=o(1)$。
+可以对可以对称地规范化。
+两个边缘被
+$(1-o(1))^{-1}\mu_i/\mu_i(C_i)$
+界定。
+
+在这些对上，
+\[
+ \mathfrak p_\xi(\upsilon)
+  =k_i(t_\upsilon-t_\xi)^2
+       +O(\delta^{1-C\eta_0}).
+\]
+二次式在每个分离的分支上单调，
+其导数在该处大小至少
+$\delta^{C'\eta_0}$。
+对每个 $r\ge\delta$，
+半径 $r$
+的输出区间的前像含于至多两个时间区间，
+总长
+\[
+ C(r+\delta^{1-C\eta_0})\delta^{-C'\eta_0}
+ \le Cr\delta^{-C''\eta_0}.
+\]
+在规范化簇之前使用时间 Frostman
+界证明
+\begin{equation}
+ \Prob\{\mathfrak p_\xi(\upsilon)\in J_r\mid i,\xi\}
+   \le C\delta^{-C'''\eta_0-o(1)}r^s
+   \qquad(\delta\le r\le1).
+\label{pr:cluster-final}
+\end{equation}
+该估计包括 $r=\delta$：
+更大的逼近误差花费所示的小幂，
+后者没有被压制。
+取 $\eta_0$
+与 $\epsilon$
+及上面全部常数相比充分小，再取
+$D$
+大。\eqref{pr:cluster-final}
+蕴含 \eqref{pr:pinned-frostman}；
+两个边缘损失（含初始下标限制）至多
+$D^{\epsilon\zeta}$。
+
+\paragraph{无线簇。}
+在另一情形，
+有这种簇的下标比例在每个固定有理深度处趋于零。
+检验有限深度网格并丢弃其例外下标、
+然后才加细网格，给出在保留的下标上一致地
+\begin{equation}
+ \mu_i(\{\dist(\cdot,L)\le r\})
+     \le D^{o(1)}r^{\eta_0}
+ \quad(D^{-\zeta_{\max}}\le r\le1)
+\label{pr:no-line-cluster}
+\end{equation}
+对全部直线 $L$。
+为验证插值：把半径换成下一个更大的被测半径；
+若深度网格间距为 $e$，
+损失至多 $D^{\eta_0e}$。
+被丢弃的下标概率可以趋于零而
+$e\to0$，
+因为每个固定有限检验的例外概率趋于零。
+
+取任意有理 $0<\zeta\le\zeta_{\max}$
+并置 $\delta=D^{-\zeta}$。
+过锚的射线方向球含于宽可比的线邻域。
+\eqref{pr:no-line-cluster}
+因此提供带正指数的
+\eqref{pr:old-ray-bound}
+（必要时减小 $\eta_0$
+使其小于 $s$）。
+从全部相异对出发。
+其概率趋于 一，
+因为一个点的质量至多是其方形在分辨率
+$\delta$
+处的质量，即
+$\delta^{s-o(1)}$。
+
+反复应用引理~\ref{lem:pr-ray-improvement}。
+例如，把下一个指数取在旧指数与
+$\min\{s,(s+\sigma)/2\}$
+的中间，其到 $s$
+的距离按固定因子缩小。
+有限多次迭代给出任意接近
+$s$
+的射线指数。
+再应用一次乘积版本，
+在概率 $1-o(1)$
+的对称关系上得到绝对乘积截面指数大于
+$s-\epsilon/2$
+（带次幂常数）。
+
+先限制到存活截面质量至少
+$1/2$
+的锚，再在其截面上规范化。
+被丢弃的锚质量趋于零。
+第一个边缘被常数乘
+$\mu_i$
+界定。第二个边缘同样：其密度是
+被 $2$
+界定的截面密度对一个被常数乘
+$\mu_i$
+界定的第一锚律的积分。
+乘积截面界在这些规范化后存活。
+一致性使同一构造在每个保留的初始下标上可能；
+初始下标规范化为
+$1+o(1)$。
+全部固定与次幂常数在 $D$
+充分大时都落入保留的
+$D^{\epsilon\zeta}$
+容差之内。
+这证明该引理及其对后续偏移检验的独立性。
+\end{proof}
+
+
+两个辅助输入至此证毕。
+连同同下标的信息论证，
+它们建立
+命题~\ref{prop:projection-rates}
+中的全部约束。
+我们转向它们与平稳熵需求的不相容性。

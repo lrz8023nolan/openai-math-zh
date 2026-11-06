@@ -1,0 +1,233 @@
+\section{Poisson 求和与对偶均方}\label{sec:initialization}
+
+我们现在转向命题~\ref{thm:ms} 中的均方估计。
+沿概览的第 3 步，展开平方并对行变量 $u$
+应用 Poisson 求和。特征的有限 Fourier 变换给出
+Gauss 和。算术恒等式随后把这些 Gauss 和
+与原始的 Möbius 系数结合，
+产生 theta 函数中出现的规范化三次 Gauss 和系数。
+
+展开平方产生的列下标不必互素。我们先提取其公因子，
+再用 Möbius 反演分离剩余的互素条件。
+这些操作引入一个辅助扭曲下标与一个排除理想。
+下面的比较在不改变行范围与「列与辅助尺度之积」的
+前提下去掉排除。
+
+我们先记录算术恒等式与 Poisson 恒等式，再定义该族。
+命题~\ref{prop:poisson-reduction} 陈述对它的估计——
+足以证明 \eqref{eq:ms} 的估计；本节其余部分证明该蕴含。
+
+\subsection{算术恒等式}
+我们先记录在 Möbius 系数与规范化三次 Gauss 和
+之间转换的恒等式。回忆对满足 $(n,S)=1$
+的无平方因子 primary 元素 $n$，
+\[
+ \alpha(n)=\frac{n}{|n|},\qquad
+ \gamma_j(n)=\frac{1}{\sqrt{\NK(n)}}
+       \sum_{x\bmod n}\chi_n(x)^j e(x/n)\quad(j\in\mathbb Z),
+\]
+其中 $e(z)=\exp(4\pi\mathrm i\,\operatorname{Im}z/\sqrt3)$，
+如 \eqref{eq:intro-gauss-sum}。置
+\[
+ a_\xi(n)=\overline{\alpha(n)}\gamma_2(n)\xi(n)
+ \qquad(n\text{ 无平方因子}),
+\]
+其中 $\xi$ 是固定的 ray class 特征。
+特征 $\xi$ 承担原始的扭曲 $\nu$
+以及下述恒等式中的剩余类因子。
+
+由特征正交性 \cite[\S3.1]{IK04}，
+我们可以把固定 ray class 群上的函数吸收进有限个扭曲
+$\xi$ 的和。选取一个固定模：支撑在 $S$ 上、
+被 $\nu$ 的 conductor 整除、
+且足够大使得下文所有互反因子只依赖相应的 ray
+class。然后我们在该有限群的特征中展开这些因子。
+
+下面的引理汇集了 Gauss--Jacobi 恒等式、二次 Gauss
+和求值以及互反性的标准推论。
+
+\begin{lemma}\label{lem:arithmetic}
+在一个固定 ray class 群上，存在取值于
+$\{z\in\mathbb C:|z|=1\}$ 的函数 $G$
+与对称的、取值于 $\{\pm1\}$ 的双特征 $\mathcal R$。
+后者意味着 $\mathcal R(a,b)=\mathcal R(b,a)$
+且 $\mathcal R$ 在每个变量上分别乘性：
+\[
+ \begin{aligned}
+ \mathcal R(aa',b)&=\mathcal R(a,b)\mathcal R(a',b),\\
+ \mathcal R(a,bb')&=\mathcal R(a,b)\mathcal R(a,b'),
+ \end{aligned}
+\]
+对 ray class 群中的所有类 $a,a',b,b'$ 成立。
+这些函数有如下性质。设 $a,b,n$ 为与 $S$
+互素的 primary 元素，$(a,b)=1$，
+$n$ 无平方因子。则
+\begin{align}
+ \chi_b(a)&=\mathcal R(a,b)\chi_a(b),&
+ G(ab)&=G(a)G(b)\mathcal R(a,b),                                      \label{eq:recip}\\
+ \gamma_2(n)^3&=\mu(n)\alpha(n),&
+ \gamma_1(n)\gamma_2(n)&=\mu(n)\alpha(n)G(n),                 \label{eq:gj}\\
+ G(n)&=\overline{\chi_n(4)}\gamma_3(n),&
+ \gamma_1(n)\gamma_{-1}(n)&=\chi_n(-1).                     \label{eq:g}
+\end{align}
+从而
+\begin{align}
+ \overline{\alpha(n)}\gamma_2(n)\gamma_1(n)&=\mu(n)G(n),\label{eq:convert1}\\
+ \mu(n)\gamma_{-1}(n)
+ &=\chi_n(-1)G(n)^{-1}\overline{\alpha(n)}\gamma_2(n),\label{eq:convert2}\\
+ a_\xi(ab)&=a_\xi(a)a_\xi(b)\chi_b(a)^4,                     \label{eq:crt-a}\\
+ \chi_a(-1)\overline{G(a)}G(b)\mathcal R(a,b)&=G(ba^{-1}).            \label{eq:quotient}
+\end{align}
+在 \eqref{eq:crt-a} 中，$a,b$ 也是无平方因子的。
+\eqref{eq:recip} 中 $G(ab)$
+的恒等式可延拓到固定 ray class
+群的所有类；\eqref{eq:quotient}
+中的商在该群中取。
+\end{lemma}
+证明（包括 $G$ 与 $\mathcal R$
+对固定 ray class 的依赖）见
+附录~\ref{app:gauss-identities}。
+在 Poisson 求和下，\eqref{eq:convert2}
+把 Möbius 系数（差固定 ray class 因子）转换为
+$a_\xi(n)$，而 \eqref{eq:convert1} 把它转换回去。
+
+\subsection{带被排除素数的 Poisson 求和}
+我们要对其应用 Poisson 求和的行和带一个额外的互素限制。
+我们把该公式连同该限制一起记录，使其对 Fourier
+频率与规范化的影响显式化。
+
+对非零理想 $\mathfrak r$，写 $\rad \mathfrak r$
+为其互异素因子之积。我们使用第 3 步引入的加性特征 $e$。
+在商与 Gauss 和中，对每个理想使用一个固定生成元，
+当理想与 $3$ 互素时取 primary 的。
+
+\begin{lemma}\label{lem:poisson}
+设 $\mathcal H>0$，$\mathfrak r$ 为非零理想，
+$\Phi(\NK(k)/\mathcal H)$ 是行格上的光滑径向 Schwartz 权。
+设 $\chi$ 是 $(\OO/\mathfrak m)^\times$
+的本原乘性特征，通过模 $\mathfrak m$
+的约化并在非单位上补零延拓，
+视为 $\OO$ 上的函数。
+写
+\[
+\gamma(\chi)=\NK(\mathfrak m)^{-1/2}
+\sum_{x\bmod\mathfrak m}\chi(x)e(x/\mathfrak m)
+\]
+为其规范化 Gauss 和。由于 $\chi$
+是本原的，其模 $\mathfrak m$ 由 $\chi$
+确定，在记号中省略。则
+\begin{equation}\label{eq:poisson}
+ \begin{aligned}
+ &\sum_k\chi(k)\ind_{(k,\mathfrak r)=1}\Phi(\NK(k)/\mathcal{H})\\
+ &\quad=\frac{\mathcal{H}\gamma(\chi)}{\sqrt{\NK(\mathfrak m)}}
+   \sum_{d\mid\rad \mathfrak r}\frac{\mu(d)\chi(d)}{\NK(d)}
+   \sum_h\overline{\chi(h)}
+        \widehat\Phi\!\Bigl(\frac{\mathcal{H}\NK(h)}{\NK(d)\NK(\mathfrak m)}\Bigr).
+ \end{aligned}
+\end{equation}
+这里 $\widehat\Phi$ 定义为
+\[
+ \widehat\Phi(|w|^2)=\frac2{\sqrt3}\int_{\mathbb C}
+       \Phi(|z|^2)e(-zw)\,dx\,dy,\qquad z=x+\mathrm i y.
+\]
+测度规范化使 $\OO$ 的共体积为一。
+这里 $k,h\in\OO$，$h$ 是 Fourier 频率。我们有
+\[
+ \chi\text{ 非主}\quad\Longrightarrow\quad
+ \overline{\chi(0)}=0.
+\]
+对主本原特征（$\chi=\mathbf1$，$\mathfrak m=1$），
+零频贡献是
+\[
+ \mathcal H\widehat\Phi(0)
+   \prod_{\mathfrak p\mid \mathfrak r}\Bigl(1-\frac1{\NK(\mathfrak p)}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+容斥后作 $k=d\ell$，得
+\[
+ \sum_k\chi(k)\ind_{(k,\mathfrak r)=1}\Phi(\NK(k)/\mathcal{H})
+ =\sum_{d\mid\rad \mathfrak r}\mu(d)\chi(d)
+       \sum_\ell\chi(\ell)\Phi\!\Bigl(\frac{\NK(\ell)}{\mathcal{H}/\NK(d)}\Bigr).
+\]
+对 $\ell$ 在模 $\mathfrak m$
+的剩余类上、尺度 $\mathcal H/\NK(d)$
+应用格点 Poisson 求和 \cite[Theorem~4.5]{IK04}。
+本原 Gauss 和恒等式 \cite[(3.12)]{IK04}
+对每个 $h$ 把有限 Fourier 变换求值为
+$\sqrt{\NK(\mathfrak m)}\gamma(\chi)\overline{\chi(h)}$，
+给出 \eqref{eq:poisson}。
+对非主本原特征，$\overline{\chi(0)}=0$，
+故零频项为零。
+对主特征，对 $d\mid\rad \mathfrak r$
+把 $\mu(d)/\NK(d)$ 求和，
+得到所示的零频贡献。
+\end{proof}
+
+\subsection{对偶均方}
+我们对带系数 $a_\xi(n)$ 的列和使用如下均方。
+
+\begin{definition}
+参数 $\mathcal H$、$X$、$F$
+分别是 $k$、$n$、$f$ 的范数尺度。
+这里 $k$ 遍历 $\OO$ 中的元素，
+星号把和限制到与 $S$ 互素、由 primary
+生成元表示的无平方因子理想。
+对 $(0,\infty)$ 上的光滑紧支撑权 $W$，
+定义\emph{对偶均方}
+\begin{equation}\label{eq:energy}
+ \begin{aligned}
+ &\E(\mathcal{H},X,F;\xi,W)\\
+ &\qquad=\frac1{XF}
+ \sum_{\substack{F\le\NK(f)<2F\\(f,S)=1}}^*\sum_{0<\NK(k)\le \mathcal{H}}
+ \Bigl|\sum_{(n,S)=1}^*a_\xi(n)\chi_n(k)\chi_n(f)^4
+                  W(\NK(n)/X)\Bigr|^2.
+ \end{aligned}
+\end{equation}
+\end{definition}
+
+下文中，$\xi$ 取遍上文选取的固定 ray class
+群的全部特征——$\nu$、$G$ 与 $\mathcal R$
+都经过它分解。
+
+记 $\E_{\mathfrak r}$ 为加上限制 $(n,\mathfrak r)=1$
+后的同一表达式。该记号只在 Poisson
+化归中需要；下面的比较回到 $\E$。
+
+\begin{lemma}\label{lem:remove-exclusions}
+设 $r_0$ 为 $\mathfrak r$ 在 $S$
+之外的素因子之积。对 $\mathcal H,X>0$、$F\ge1$
+与光滑紧支撑的 $W$，
+\begin{equation}\label{eq:remove-exclusions}
+ \E_{\mathfrak r}(\mathcal H,X,F;\xi,W)
+ \le\tau_{\mathrm{div}}(r_0)
+ \sum_{d\mid r_0}\E\!\Bigl(\mathcal H,\frac X{\NK(d)},F\NK(d);\xi,W\Bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+设 $C_{\mathfrak r}(X;k,f)$ 为定义
+$\E_{\mathfrak r}$ 的内层列和（固定 $\xi,W$）。
+容斥、$n=dm$ 与 \eqref{eq:crt-a} 给出
+\[
+ \begin{aligned}
+ C_{\mathfrak r}(X;k,f)
+ &=\sum_{d\mid r_0}\mu(d)
+   \sum_{\substack{(n,S)=1\\d\mid n}}^*
+   a_\xi(n)\chi_n(k)\chi_n(f)^4W(\NK(n)/X)\\
+ &=\sum_{\substack{d\mid r_0\\(d,f)=1}}
+   \mu(d)a_\xi(d)\chi_d(k)\chi_d(f)^4
+   C_1(X/\NK(d);k,df).
+ \end{aligned}
+\]
+事实上，$\chi_m(d)^4$ 强制 $(m,d)=1$
+并与 $\chi_m(f)^4$ 结合；
+$(d,f)\ne1$ 的项为零。
+每个外层系数的模至多为一。
+对 $d$ 用 Cauchy--Schwarz，
+再把单射像 $f\mapsto df$
+放大到无平方因子范围
+$F\NK(d)\le\NK(df)<2F\NK(d)$。
+归一化乘积不变：
+$(X/\NK(d))(F\NK(d))=XF$。
+\end{proof}

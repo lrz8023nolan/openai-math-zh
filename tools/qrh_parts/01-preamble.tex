@@ -1,0 +1,65 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本文件为 openai/math 仓库 preprints/The-Quasi-Riemann-Hypothesis-October-5-2026
+% 中 paper2.tex 的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs}
+\usepackage{array,booktabs,tabularx,longtable}
+\usepackage[expansion=false]{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The Quasi-Riemann Hypothesis},pdfauthor={OpenAI},pdfsubject={A cubic theta argument with a fixed ray class character}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{slogan}[theorem]{口号}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\NK}{\mathrm N_{K/\Q}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\mf}{\mathfrak}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\sfstar}{\sideset{}{^*}\sum}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\dd}{\,d}
+\newcommand{\precbd}{\preccurlyeq}
+
+
+\title{准黎曼猜想\\[0.6em]
+ {\large\textmd{The Quasi-Riemann Hypothesis}}\\[0.2em]
+ {\small\textmd{（非官方中文对照翻译，以英文原文为准）}}}
+\author{OpenAI}
+\date{2026 年 10 月 5 日}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+我们建立准黎曼猜想：证明每个 Dirichlet $L$-函数（包括黎曼 zeta
+函数）在半平面 $\Rea s>11/12$ 内没有零点。更一般地，
+我们对 $K=\Q(\sqrt{-3})$ 上的每个有限阶 Hecke $L$-函数证明
+同样的无零点半平面。特别地，这排除了 Landau--Siegel 零点的存在。
+\end{abstract}
+
+\tableofcontents

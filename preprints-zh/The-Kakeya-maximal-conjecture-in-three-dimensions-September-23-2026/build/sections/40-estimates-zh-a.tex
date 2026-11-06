@@ -1,0 +1,507 @@
+\section{平稳构造的两个估计}
+\label{sec:stationary-estimates}
+
+我们使用命题~\ref{prop:stationary-data}
+的底层取等与折叠事件律。二者用途不同：
+plank 界始终统计原始活跃下标的继承权，
+而下文的概率是带下标事件的概率。
+特别地，限制事件标号并不限制 plank
+检验中的参考下标质量。
+
+我们证明两个估计。
+引理~\ref{lem:angular-frostman}
+界定法向标号沿下标的集中性并给出
+$\beta<1$。
+引理~\ref{lem:conditional-X}
+界定在条件于更细的事件标号后、
+矩阵单元内附加的法向位置熵。
+第一个估计由把角度集中转化为时间亏损过大的构造得到。
+第二个中，我们把询问包的质量与其矩阵单元中的原始
+活跃下标质量比较，
+再把该比较转换为熵。
+
+本节始终置
+\[
+ P=P_{p,q},\qquad x=d-1-h,\qquad y=1+h,
+ \qquad x+y=d,\qquad y-h=1.
+\]
+参数 $0<\tau,\ell<1$、$\tau+\ell=1$、$v>0$、
+$\beta=v/\ell\le1$、$0<w\le1$
+固定。于是 $\beta>v$，
+包括在排除 $\beta=1$
+之前。
+
+回忆 \eqref{eq:estimate-widths}
+的四个矩阵宽度
+$L_X(c),L_Y(c),L_U(c),L_V(c)$。
+对粗事件标号 $e_c=(t_c,\vartheta_c)$，
+在其所选中心处求值四个形式。
+对实偏移 $a$，设 $Q(c,a)$
+为这些形式在上述宽度乘 $N^{-a}$
+处的联合矩阵单元标号。网格是二进的，
+在舍入尺度处有通常的有界放大。
+条件于 $e_c$，这是矩阵下标的一个分划；
+同一矩阵处的重复保持各自的权。
+全部极限先固定尺度参数与任何严格的指数余量，
+再令 $N\to\infty$。
+此类检验的有限清单先于可数对角线。
+
+\subsection{选取的质量记账}
+
+两个证明都先选事件、再填满其所遇到的被占据时间块。
+我们必须在同一选取下保持包质量并控制时间剖面的改变。
+下面形式的有限清理即使在选取有固定幂损失时也能做到。
+其本质区分在于：作为损失度量基准的原始包质量，
+与计算新概率标号的受限图。
+
+\begin{lemma}[登记事件的清理]
+\label{lem:estimate-cleaning}
+设一个有限的加权事件图有总权 $W$，
+一个限制保留权至少 $N^{-E+o(1)}W$。
+固定图的有限多个分划。单元可以包括包指派、
+「下标--时间块」、以及联合标号。
+再经一次次幂代价的限制后，
+每个分划的每个存活单元保留其原始权的至少
+$N^{-E-o(1)}$。把每个原始单元分拆到次幂多张
+登记的图中后，同样的断言成立（该个数计入误差）。
+
+再设原始时间树在 $[0,\Lambda]$
+（$\log N$ 单位）的对数区间上有公共剖面 $F$，
+且每个原始下标与起始区间只经由次幂多张图分流。
+若受限的树被均匀化、剖面为 $G$，则
+\begin{equation}
+ G(t)-G(s)\ge F(t)-F(s),\qquad
+ 0\le G(\Lambda)-F(\Lambda)\le E,
+ \quad 0\le s<t\le\Lambda.
+\label{eq:estimate-branch-loss}
+\end{equation}
+特别地，广延的限制保持剖面，且
+\begin{equation}
+ 0\le \int_0^\Lambda P(G')-\int_0^\Lambda P(F')\le pE.
+\label{eq:estimate-cost-loss}
+\end{equation}
+这些断言针对继承的下标权。
+\end{lemma}
+
+\begin{proof}
+清理中区分两个参考图。
+对新的齐次化检验使用
+引理~\ref{lem:regularization}
+的有限标号构造：即其下标内的整数计数与带多项式多个
+孩子的条件概率检验。在计算标号之前执行其可忽略的
+条件概率尾部删除。
+任意基数的原始包分划只作为清理检验保留；
+不对其单元施加绝对权标号。
+设 $W$
+为原始事件权，$R$
+为那些尾部删除之后、有限标号被选出之前的受限分流图。
+写 $M_0=|R|$；于是
+$M_0\ge N^{-E-o(1)}W$。
+在 $R$
+上计算指定的舍入标号，
+包括条件计数的联合与区域检验，
+并保留一个公共的有限标号清单。
+此处及下文登记规则中以
+$|\cdot|$
+记的图质量都是加权事件质量。
+记该标号类为 $A$，$M=|A|$。
+标号清单个数是次幂的，
+故 $M\ge N^{-o(1)}M_0\ge N^{-E-o(1)}W$。
+下标纤维内的计数是事件计数，
+其比值中继承的下标权相消。
+不需要对不同的加权下标个数加界。
+
+有两类参考质量。
+原始的包、下标--时间与图检验使用其在原始图中的质量；
+这些参考之和至多 $L_{\rm old}W$。
+新的正则化检验使用其在 $R$
+（计算其标号的图）中的质量；
+其参考之和至多 $L_{\rm new}M_0$。
+这里 $L_{\rm old},L_{\rm new}=N^{o(1)}$
+包括分划的有限个数与任何次幂的图副本。
+特别地，若不重新计算标号，
+就不能用标注后可能小得多的单元质量
+替代一个 $R$ 参考。
+
+取 $\epsilon_N\downarrow0$
+足够慢，使其支配标号损失
+$\log_N(M_0/M)$、
+$M\ge N^{-E-o(1)}W$
+中的误差、以及
+$\log_N L_{\rm old}$ 与
+$\log_N L_{\rm new}$，
+且乘以 $\log N$
+后的余量趋于无穷。
+从 $A$
+出发，当某个不足的原始参考单元的当前质量小于该参考的
+$N^{-E-\epsilon_N}$ 倍时，
+删除其中的全部事件。
+对新的正则化单元或区域，改用其 $R$
+参考的 $N^{-\epsilon_N}$ 倍。
+两类删除都继续到不再有不足的单元。
+一个单元只被计费一次，
+因为删除后它变空。
+即便有级联，两类总花费至多
+\[
+ L_{\rm old}N^{-E-\epsilon_N}W=o(M),\qquad
+ L_{\rm new}N^{-\epsilon_N}M_0=o(M).
+\]
+最终图的质量为 $(1-o(1))M$。
+每个存活的旧单元保留其原始质量的至少
+$N^{-E-o(1)}$。
+每个存活的新单元保留其 $R$
+质量的 $N^{-o(1)}$，
+且是那个单元的子集，
+故从 $R$
+选出的舍入指数保持有效，
+包括由联合与区域质量之比得到的条件指数。
+这证明质量断言：新标号在原损失 $E$
+之外只有次幂损失。
+有限检验对角线允许进一步指定的检验。
+
+对剖面断言，固定时间尺度的有限网格并在其间隙上
+均匀化分支计数。
+子树在任一间隙上的孩子数不能多于原始树。
+由于 $[s,t]$
+上的分支指数是 $(t-s)-(F(t)-F(s))$，
+这证明 \eqref{eq:estimate-branch-loss}
+的第一个不等式。
+分流后可用的总下标权至多是原值的
+$N^{o(1)}$ 倍。
+把它与保留的加权事件数比较，
+表明每个存活的均匀下标的事件数至少是原始数的
+$N^{-E-o(1)}$ 倍。
+这证明端点不等式。
+仅在这些比较成立之后才加细固定网格。
+Lipschitz 剖面的极限在每段区间上给出
+\eqref{eq:estimate-branch-loss}，
+从而几乎处处 $G'\ge F'$
+且 $\int(G'-F')\le E$。
+函数 $P$ 递增且 Lipschitz
+常数至多 $p$，
+这证明 \eqref{eq:estimate-cost-loss}。
+\end{proof}
+
+下面是后文使用的登记规则。
+在任何限制之前，
+被指派下标上的被占据时间块 $J$
+有公共数 $m_J=N^{\kappa+o(1)}$
+个更细事件（在所考虑的块上一致）。
+给定更细事件的选定集合，
+先登记它击中的每个被占据代币 $(i,J)$，
+赋权 $\omega_i$，并补全其块。
+谓词依赖的任何预先指定的图或其他标号
+仍是其代币的一部分；
+补全不改变该标号。
+次幂多个这样的标记只把原始参考总量放大次幂倍。
+设 $T_0$
+为原始代币权，$T$
+为登记代币的权，则
+\[
+ |\text{被选的更细事件}|
+ \le N^{\kappa+o(1)}T,\qquad
+ |\text{原始的更细事件}|=N^{\kappa+o(1)}T_0.
+\]
+因此更细事件权为 $N^{-E-o(1)}$
+的限制登记至少
+$N^{-E-o(1)}T_0$
+的代币权。补全这些代币先于图分裂，
+不再有进一步损失。
+整条代币经由其几何图分流；
+每个原始下标与起始块只有次幂多张这样的图。
+若需要修剪图的片段，
+应把它们与这个受限的、补全后的代币图中的质量比较，
+而非与原始未受限块的更细事件质量比较。
+低于其受限未分裂参考的
+$N^{-\epsilon_N}$
+的片段在慢选 $\epsilon_N$
+后总权为 $o(T)$。
+在 $(i,J)$
+上取常值的谓词不因补全或后续填充而改变。
+原始包参考仍是无限制的被指派代币质量，
+并在前面双预算清理中保持
+$N^{-E-o(1)}$ 阈值。
+于是这一登记同时保留原始包下界与单一的事件保留损失
+$E$。
+
+\subsection{角度非集中}
+
+\begin{lemma}[角度 Frostman 界]
+\label{lem:angular-frostman}
+存在 $\gamma>0$
+（只依赖固定的平稳参数）具有如下性质。
+对每个固定的 $0<c<b\le1$，
+在一个事件概率趋于零的
+「下标--$I_c$」纤维集之外，
+每个长度 $\Theta_b$
+的角向区间 $J$ 满足
+\begin{equation}
+ \frac{\#\{e\text{ 在 }i\text{ 上}:t(e)\in I_c,
+                         \ \vartheta(e)\in J\}}
+      {\#\{e\text{ 在 }i\text{ 上}:t(e)\in I_c\}}
+ \le N^{-\gamma\tau(b-c)+o(1)}.
+\label{eq:angular-frostman}
+\end{equation}
+检验经有界放大的固定网格即够。
+该界在条件于纤维中典型的非亏
+$e_c$ 格时也成立，
+并在广延正则精炼后仍成立。特别地
+\begin{equation}
+ 0<\beta<1,\qquad s_0=1-\beta>0.
+\label{eq:positive-time-dimension}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+角度集中会产生规范化时间亏损至少
+$\beta$
+的构造。由 $\beta>v=-h_p$，
+减小 $p$
+使该构造的临界上界严格小于其包下界。
+我们量化选取一个窄角向格后两个界仍保持多近：
+选取损失 $E$
+按指数把包质量最多降低 $E$、
+把其时间代价最多提高 $pE$。
+
+写 $g=b-c>0$ 与
+\[
+ S=n_bN^{-\tau b},\qquad K'=N^{b-\ell c},
+ \qquad\theta=\Theta_b=N^{-\tau b}.
+\]
+先过渡到与 $B_b$
+相伴的各向同性外父格（如
+引理~\ref{lem:nested-cuts}）。
+其有效分辨率计数是 $N^b$。
+被指派的 $B_b$
+板在这些格单位下的时间与长空间长度为
+$N^{\tau b}$、薄宽为单位、
+质量至少 $SN^{\tau b-o(1)}$。
+在更长的区间 $I_c$
+（此模型中有 $K'$
+个格）上，
+命题~\ref{prop:local-bound}
+的局部界拉回为
+\begin{equation}
+ n(\text{宽 }a_1,b_1\text{ 的 plank})
+ \le N^{o(1)}
+ S N^{-\ell gP(\beta)}(K')^{-h}a_1^xb_1^y.
+\label{eq:angular-parent-bound}
+\end{equation}
+例如，各向同性的物理格宽按原始格单位是
+$N^{w(1-b)}$。代入原始局部界给出系数
+\[
+ mN^{-\ell(1-c)P(\beta)}N^{-h(1-\ell c)}
+       N^{dw(1-b)}
+ = S N^{-\ell gP(\beta)}(K')^{-h}
+\]
+（按指数；用
+$m\eqexp\Delta_hN^{B_*}$
+与 \eqref{eq:stationary-packet-mass}）。
+于是 \eqref{eq:angular-parent-bound}
+统计原始活跃下标；
+它不只是对占据某个选定角向格的下标的界。
+
+设违反 \eqref{eq:angular-frostman}
+的纤维构成广延的事件片段。
+在每个这样的下标与 $I_c$
+上选一个违反的格并保留其事件。
+除一个消失的误差外，
+其对数概率代价至多
+\[
+ E=\gamma\tau g.
+\]
+先登记并补全该选取击中的每个被占据
+$I_b$
+代币（在任何图片段截止之前）。
+前面的登记规则给出代币权至少为原始代币图的
+$N^{-E-o(1)}$。
+其被指派 $B_b$
+包的法向在选定格的
+$\Theta_bN^{o(1)}$
+之内，因为该包包含登记代币的事件
+且其法向标号在代币上取常值。
+补全块不改变其包所有者。
+把这些整条代币经外父格与格选取分流。
+每包只有次幂多个相关选取，
+$I_c$
+上每个下标只有次幂多张图。
+不足的图片段相对这个受限代币图被修剪。
+现在应用引理~\ref{lem:estimate-cleaning}
+的双预算清理：原始包与时间树参考用损失
+$E$，而登记与分流之后计算的新齐次化参考
+只用次幂损失。
+最终的代币图仍有原权的
+$N^{-E-o(1)}$，
+每个存活包有原始被指派质量至少
+\begin{equation}
+ SN^{\tau b-E-o(1)}.
+\label{eq:angular-selected-packet}
+\end{equation}
+一致的代币树是 $I_c$
+以下原始被占据 $I_b$
+树的子树，带次幂多份分流副本。
+故其端点亏损损失至多 $E$、
+代价增加至多 $pE$。
+包损失 $E$
+与代价增加 $pE$
+是同一保留图的两个后果；该选取不再执行第二次。
+
+在 $I_c$
+上以角度宽度 $\theta$
+应用引理~\ref{lem:anisotropic}
+证明中的几何构造。
+这里只用其有界图分流、矩形拉回与单元计数计算。
+该计算对包质量是线性的，
+而此处包质量是
+\eqref{eq:angular-selected-packet}
+的缩减值 $SN^{\tau b-E-o(1)}$。
+我们不把那条引理的剖面保持结论用于广延图：
+端点损失 $E$
+与代价增加 $pE$
+已由引理~\ref{lem:estimate-cleaning}
+证明，并在下文
+\eqref{eq:angular-cost}
+中显式使用。所得规范化的分辨率为
+\begin{equation}
+ N_{\mathrm{new}}=K'\theta=N^{\ell g}.
+\label{eq:angular-new-resolution}
+\end{equation}
+被选的板成为有界单元的包：
+其旧时间与长空间长度乘以
+$\theta$
+后为一，其取向误差为
+$N^{o(1)}\theta$。
+在此规范化之前填满其被占据的
+$I_b$
+块，因此聚合原始重数至少为
+\eqref{eq:angular-selected-packet}
+中的量。新模型的全 plank
+参数至多
+\begin{equation}
+ \Delta_{\mathrm{new},h}
+ \le N^{o(1)}S N^{-\ell gP(\beta)}(K')^{-h}\theta^{-y}.
+\label{eq:angular-new-clustering}
+\end{equation}
+这里因子 $\theta^{-y}$
+来自拉回一个矩形：其面积放大
+$\theta^{-1}$ 倍、
+其最大宽度放大至多 $\theta^{-1}$
+倍，且 $a^xb^y=(ab)^xb^{y-x}$（$0\le x\le y$）。
+
+接下来量化时间代价。
+选取之前，$I_c$
+以下被占据的 $I_b$
+块在对数区间长 $\ell g$
+上有常值亏损斜率 $\beta$。
+填充再规范化只去掉其下的平坦范围。
+受限的一致时间树不能在任何固定间隙上获得分支。
+其规范化亏损 $\alpha_{\mathrm{new}}$
+因此至少 $\beta$。
+由 \eqref{eq:estimate-cost-loss}，
+其按 $\log N$
+单位表达的代价至多为
+\begin{equation}
+ \ell gP(\beta)+pE+o(1).
+\label{eq:angular-cost}
+\end{equation}
+该比较使用整个分流集成：
+每个原始下标与 $I_c$
+的图副本数是次幂的，
+故总分支损失至多 $E$
+（如引理~\ref{lem:estimate-cleaning}
+的证明）。
+
+没有这些受控损失时，
+定义~\ref{def:critical}
+的锋利上界与
+\eqref{eq:angular-new-clustering}
+恰与 $SN^{\tau b}$
+相配。
+事实上其相对 $S$
+的指数是
+\begin{align*}
+ -\ell gP(\beta)-h(b-\ell c)+y\tau b
+       +h\ell g+\ell gP(\beta)
+ &=\tau b.
+\end{align*}
+于是 \eqref{eq:angular-selected-packet}
+与 \eqref{eq:angular-cost}
+把新模型放到了其锋利上界的
+$(p+1)E+o(1)$
+之内（$\log N$
+单位）。
+
+取小固定 $t_*>0$
+使 $p-t_*>2$ 且
+\begin{equation}
+ 0\le h(p-t_*,z)-h(p,z)
+ \le \frac{v+\beta}{2}\,t_*.
+\label{eq:angular-p-perturbation}
+\end{equation}
+由可微性与 $\beta>v$
+这是可能的。
+固定 $d$
+时增大 $h$
+不能增大 plank
+参数，因为其在一个 plank
+上的取值被乘以
+$(a_1/b_1)^{h'-h}\le1$。
+又 $P_{p-t_*,q}(e)=P_{p,q}(e)-t_*e$。
+以 $(p-t_*,z)$
+对同样的模型应用临界界因此相对旧的锋利上估计
+节省至少
+\[
+ N_{\mathrm{new}}^{(\beta-v)t_*/2}.
+\]
+一劳永逸地选
+\begin{equation}
+ 0<\gamma<\min\left\{
+ \frac12,\frac{\ell(\beta-v)t_*}{8(p+1)\tau}
+ \right\}.
+\label{eq:angular-gamma-choice}
+\end{equation}
+该节省随即严格超过误差
+$(p+1)E$。
+这与聚合下重数矛盾。
+对有界父图的一致性来自全构造一致的临界界；
+否则一个父格子列将违反那个界。
+
+于是违例的纤维不是广延片段。
+特别地其概率趋于零。
+这证明对每个固定间隙的
+\eqref{eq:angular-frostman}。
+选取 \eqref{eq:angular-gamma-choice}
+与 $b-c$
+无关：规范化之前，
+选取损失与严格节省都与该间隙成比例。
+先固定有限多个间隙并吸收其误差；
+对角线约定随即给出全部所需的尺度检验。
+
+在一个下标与 $I_c$
+内部，法向只占次幂多个
+$e_c$ 格。
+按同样的不足论证删除保留纤维次幂分数以下的格。
+除以其剩余质量只把
+\eqref{eq:angular-frostman}
+改变次幂倍。
+后续的广延正则精炼由
+引理~\ref{lem:estimate-cleaning}
+具有同样性质。
+
+最后设 $\beta=1$。
+对任意固定的 $0<c<1$，
+一个被占据的
+「下标--$I_c$」纤维由
+\eqref{eq:stationary-time-branching}
+只有 $N^{o(1)}$
+个被占据的 $I_1$
+块，而每个这样的块有一个折叠事件。
+宽 $\Theta_1$
+的一个角向格因此至少有其事件质量的
+$N^{-o(1)}$。
+这与 $b=1$
+处的 \eqref{eq:angular-frostman}
+矛盾（$\gamma\tau(1-c)>0$）。
+故 $\beta<1$；
+正性来自 $v>0$。
+\end{proof}

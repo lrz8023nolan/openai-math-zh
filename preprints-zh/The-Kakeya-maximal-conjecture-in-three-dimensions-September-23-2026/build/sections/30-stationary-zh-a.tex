@@ -1,0 +1,327 @@
+\section{平稳取等的构造}
+\label{sec:stationary}
+
+我们在引理~\ref{lem:critical-point}
+提供的可微点处工作，并使用
+引理~\ref{lem:positive-deficit}
+的精确正亏损取等。于是上界指数与
+plank 参数中的指数都是 $h$。本节始终有
+\[
+ x=d-1-h\ge0,\qquad y=1+h,\qquad x+y=d,
+ \qquad y-x=q+2h>0.
+\]
+「取等」一词指第~\ref{sec:critical} 节
+规范化对数意义下的实现序列。全部局部质量保留
+原始下标权。特别地，取广延的正则精炼
+不会重新规范化这些权。
+
+第~\ref{sec:local} 节的两次重标保留时间剖面的
+互补部分。各向同性切割保持选定块以上的尺度，
+并在其下嫁接完整时间；各向异性切割保持该块内的尺度
+并删除一段初始平坦区间。
+在精确临界处，饱和包使两次重标都达到锋利不等式。
+我们把所得的模型称为外取等与内取等。
+
+参数导数先选取包的形状，一个装箱论证使其法向
+足够相干以进行内重标。
+随后比较两个所得剖面的延迟与亏损。
+这迫使一个先平后线性的剖面，
+其规范化的外模型再现同一剖面。
+这一自再现，连同包宽度的常数变化率，
+就是本节构造的平稳性。
+
+\subsection{导数捕捉与外取等模型}
+
+在对数尺度 $\kappa$ 处，置 $K=N^\kappa$，
+把命题~\ref{prop:local-bound}
+的局部界写为
+\begin{equation}
+ T(\kappa,a,b)
+ =mN^{-\Pi(\kappa)}K^{-h}a^xb^y,
+ \qquad 1\le a\le b\le K.
+ \label{eq:stationary-local-threshold}
+\end{equation}
+该尺度处的饱和指派是：在每个 $K$-块上，
+把活跃下标不相交地指派到 plank，
+使其被占据包的质量 $\eqexp T(\kappa,a,b)$，
+且用同一宽度类型。不相交性针对固定时间块上
+被指派的下标；几何 plank 不必不相交。
+
+此处及下文，「前缀」指对数尺度区间
+$[0,\kappa]$ 在每个被占据的物理 $K$-块上的实现；
+它不只指从时刻零开始的物理区间。
+下一条引理用临界参数的改变选取饱和形状。
+$p$ 导数度量时间亏损，
+$z$ 导数还探测薄空间宽度。
+
+\begin{lemma}[导数捕捉]
+\label{lem:derivative-capture}
+每个取等剖面的亏损 $\alpha\le v=-h_p$。
+特别地 $v>0$。固定一个取等、一个前缀
+$\kappa>0$ 与一个扰动方向 $(\dot p,\dot z)$。
+在某个广延精炼上，存在饱和指派，其极限形状参数
+\[
+ \mathfrak a=\log_N a,\qquad
+ \mathfrak u=\log_N(K/b),\qquad
+ \chi=\mathfrak a+\mathfrak u,
+\]
+满足
+\begin{equation}
+ \bigl(F(\kappa)-v\chi\bigr)\dot p
+ +\left(h_z\chi+
+   \int_0^\kappa\mathcal D_q(q,F'(s))\,ds
+   -\mathfrak a\right)\dot z\ge0.
+ \label{eq:derivative-capture}
+\end{equation}
+因此存在 $\chi\le F(\kappa)/v$
+的选取，也存在 $\chi\ge F(\kappa)/v$
+的选取。这些断言在任何先前施加的广延正则精炼之后
+仍然成立。
+\end{lemma}
+
+\begin{proof}
+把 $p$ 减小正量 $\varepsilon$。
+可微性给出
+$h(p-\varepsilon,z)=h+v\varepsilon+o(\varepsilon)$
+（$v\ge0$）。
+增大聚类指数不会增大 $\Delta_h$：
+对每个 plank，其对该指数的依赖经由
+$(a/b)^h$。代价改变
+$-\alpha\varepsilon$。
+把扰动后的上界应用于某个取等即给出
+$\alpha\le v$。由正亏损取等的存在性，
+$v>0$。
+
+对局部断言，先固定扰动尺寸。
+用撇号记邻近参数，$\Pi'$
+记用改变的被积函数与同一剖面时的代价。
+在每个前缀块上，贪心地指派并移除质量至少为
+\begin{equation}
+ mN^{-\mathrm{tol}-\Pi'(\kappa)}K^{-h'}
+       a^{d'-1-h'}b^{1+h'}.
+ \label{eq:perturbed-capture-threshold}
+\end{equation}
+的 plank 中的剩余活跃下标。
+此处 $\mathrm{tol}>0$
+在该操作期间固定。若被捕捉的事件不广延，
+则剩余是广延的。把该剩余正则化到其继承剖面，
+在前缀块与有界空间图上分别应用扰动后的临界界。
+其 plank 参数被贪心移除所用阈值界定，
+故该界给出聚合原始重数至多
+$mN^{-\mathrm{tol}+o(1)}$。
+广延剩余的聚合原始重数至少
+$mN^{-o(1)}$，矛盾。
+空间图可以按块中心处的位置指派；
+有界斜率使支撑计数的有界重叠成立。
+
+被捕捉的图因此广延。
+对公共二进宽度类型抽屉原理，并用
+引理~\ref{lem:regularization}
+保持包的下计数。
+把 \eqref{eq:perturbed-capture-threshold}
+与 \eqref{eq:stationary-local-threshold}
+比较给出
+\begin{equation}
+ \Pi'(\kappa)-\Pi(\kappa)
+ +(h'-h)\chi-(d'-d)\mathfrak a\ge-\mathrm{tol}.
+ \label{eq:finite-parameter-capture}
+\end{equation}
+第一项记录时间代价的改变。
+其余项记录切割损失的分辨率及其薄宽度指数的改变。
+形状落在紧三角形
+$\mathfrak a,\mathfrak u\ge0$、
+$\mathfrak a+\mathfrak u\le\kappa$
+中。沿指定方向取扰动趋于零（
+$\mathrm{tol}$
+为更低阶），并取形状的收敛序列。
+在每个固定扰动处先把分辨率取得充分大，
+使前面的指数误差小于
+$\mathrm{tol}$。
+被捕捉的质量在极限中被挤到饱和。
+
+由 $z=-q$ 与 $d=2+z$，
+\[
+ \partial_p\Pi(\kappa)=F(\kappa),\qquad
+ \partial_z\Pi(\kappa)
+   =\int_0^\kappa\mathcal D_q(q,F'(s))\,ds,
+ \qquad d_z=1.
+\]
+$\mathcal D$
+中的平均使其 $q$ 导数在使用中的
+interior 参数处可用。
+对 \eqref{eq:finite-parameter-capture}
+求导证明 \eqref{eq:derivative-capture}。
+取 $(\dot p,\dot z)=(1,0)$
+与 $(-1,0)$ 给出两个最终选取。
+同样的论证适用于先前的广延正则精炼，
+因为其剖面、取等指数与继承的局部上界不变。
+\end{proof}
+
+我们显式记录由一次饱和得到的取等。
+这也固定迭代的尺度记账。
+若 $\chi<1$，
+命题~\ref{prop:local-bound}
+的各向同性父构造有分辨率
+\[
+ N_{\mathrm{out}}=\frac{Nb}{Ka}=N^{1-\chi}.
+\]
+其按旧格单位的物理格宽是
+$a=N^{\mathfrak a}$。
+饱和包提供的原始重数是
+\begin{equation}
+ T(\kappa,a,b)\frac ab
+ =mN^{-\Pi(\kappa)-h\chi+d\mathfrak a}
+ \leexp m_{\mathrm{out}}.
+ \label{eq:outer-multiplicity}
+\end{equation}
+把任意的全时段 plank
+拉回使两个宽度（按格单位）乘以 $a$，
+故其参数至多 $\Delta_h a^d$。
+填满选定的 $K$-块恰去掉 $\kappa$
+以下的代价。于是临界上估计是
+\[
+ \Delta_h a^dN_{\mathrm{out}}^h
+       N^{\Pi(1)-\Pi(\kappa)}
+ =mN^{-\Pi(\kappa)-h\chi+d\mathfrak a}.
+\]
+因此外模型是一个取等。
+在规范化对数坐标中其剖面为
+\begin{equation}
+ F_{\mathrm{out}}(r)=
+ \begin{cases}
+ 0,&0\le r\le(\kappa-\chi)/(1-\chi),\\[2mm]
+ \displaystyle
+ \frac{F(\chi+(1-\chi)r)-F(\kappa)}{1-\chi},
+    &(\kappa-\chi)/(1-\chi)\le r\le1.
+ \end{cases}
+ \label{eq:outer-profile}
+\end{equation}
+特别地其亏损为
+$(\alpha-F(\kappa))/(1-\chi)$。
+全时段各向同性父格每下标一个所有者。
+后面的局部 plank
+界以同样的宽度乘法拉回，
+其活跃下标属于相应的物理块。
+
+\subsection{有限链与取向控制}
+
+若取等的总亏损 $F(1)$ 为正，则称其非平凡。
+由引理~\ref{lem:flat-delay}，
+这样的取等有初始平坦区间，
+其端点 $\tau$ 满足 $0<\tau<1$。
+
+\begin{lemma}[相容的有限切割]
+\label{lem:nested-cuts}
+固定一个非平凡取等与一个有限递增网格
+$\tau=\kappa_0<\kappa_1<\cdots<\kappa_J<1$。
+存在一个广延精炼，在这些物理前缀处同时有饱和指派。
+其累积形状参数在 $\mathfrak a$
+与 $\mathfrak u$ 中有非负增量，
+且可选取使
+\begin{equation}
+ \Delta\chi_i\le
+ \frac{F(\kappa_i)-F(\kappa_{i-1})}{v},
+ \qquad
+ \chi_i\le F(\kappa_i)/v.
+ \label{eq:chain-shape-bound}
+\end{equation}
+在每个前缀处，指派在每个物理块上不相交地拥有下标。
+每个保留的事件携带其全部指派。
+即便把有限链拉回原始事件图，
+其使用的包质量也有饱和指数。
+任意固定清单的附加分划检验可同时施加。
+\end{lemma}
+
+\begin{proof}
+在初始平坦前缀处，引理~\ref{lem:derivative-capture}
+给出 $\chi_0=0$。
+于是 $a=1$、$b=N^\tau$，
+包是质量 $\eqexp mN^\tau$
+的板。切割到外模型，
+保留其带继承权的矩阵父格的完整集成，
+而非选单个父格。
+在该集成的下一个物理前缀处应用导数捕捉并继续。
+
+一步的参数计算解释了切割的选取。
+设前面的累积参数为
+$(\mathfrak a_{\rm old},\mathfrak u_{\rm old})$，
+$\chi_{\rm old}=\mathfrak a_{\rm old}+\mathfrak u_{\rm old}$，
+置 $L=1-\chi_{\rm old}$。
+若规范化外模型中的下一次切割形状为
+$(\mathfrak a',\mathfrak u')$，
+其拉回为
+\[
+ (\mathfrak a,\mathfrak u)
+   =(\mathfrak a_{\rm old},\mathfrak u_{\rm old})
+      +L(\mathfrak a',\mathfrak u').
+\]
+事实上空间格宽相乘。
+物理时间不变，但在新格单位下
+\[
+ K_{\rm new}=K N^{-\chi_{\rm old}},\qquad
+ b_{\rm new}=b N^{-\mathfrak a_{\rm old}},\qquad
+ \frac{K_{\rm new}}{b_{\rm new}}
+   =\frac Kb N^{-\mathfrak u_{\rm old}}.
+\]
+这也给出 $\mathfrak u$
+的所述增量；两个增量都非负。
+若前面的物理切割在 $\kappa_{\rm old}$，
+则由 \eqref{eq:outer-profile}，
+到下一个物理尺度 $\kappa$
+的外亏损为
+$[F(\kappa)-F(\kappa_{\rm old})]/L$。
+引理~\ref{lem:derivative-capture}
+的第一个选取因此给出
+\[
+ \chi-\chi_{\rm old}\le [F(\kappa)-F(\kappa_{\rm old})]/v.
+\]
+迭代给出 \eqref{eq:chain-shape-bound}。
+由 $F$ 是 $1$-Lipschitz
+且 $v>0$ 固定，
+两个形状参数的相邻变化被常数乘网格尺寸界定。
+
+我们对一步及其拉回给出保留细节。
+每个当前父格有有界的规范化矩阵坐标、公共剖面与
+继承的上界。把不同父格分别计数地加总支撑计数，
+保持 \eqref{eq:outer-multiplicity}
+的聚合下重数。
+引理~\ref{lem:derivative-capture}
+的贪心论证以这个公共原始阈值在每个父格与物理块中适用。
+若它不能捕捉集成的一个广延片段，
+对剩余（在父格上求和）的一致扰动上界
+将与该聚合下估计矛盾。
+在被捕捉的包中保留公共宽度类型，
+并把每个下标的选定块重新并入其当前的全时段父格。
+每个下标只有一个这样的父格，
+故这一重并不复制其权。
+正则化保持剖面与包质量，
+随后定义下一个各向同性父变换。
+
+在下一阶段使用的全部导出块，
+都比已填满的块更粗。
+一个被填的时刻之所以出现，
+是因为其下标占据了更早、更细的块。
+故导出块中的活跃性蕴含同一物理块中的原始活跃性。
+拉回的上界因此统计原始活跃下标的子集，
+正如命题~\ref{prop:local-bound}
+所要求。
+
+对拉回，考虑一个较早登记的对：
+一个下标与其被占据的切割块。
+填充之前，这一对按指数提供一个公共的被选事件数；
+填充并重新分格后，提供另一个公共数。
+下标权不变。
+后面事件的广延选取因此击中这些对的广延权。
+保留每个被击中对的全部前面的被选事件。
+后面的指派在那对较早的对上取常值：
+其时间块是同一嵌套二进网格的更粗成员，
+其归属决策关乎该下标在该块上的归属。
+于是这一拉回保持全部后面的指派成员关系。
+重复该操作恢复一个携带有限链全部指派的
+原始事件的广延图。
+
+还必须保持较早包被使用部分的质量。
+在任何固定的较早层级，其指派在每个物理块上不相交，
+且每个被指派的下标在那里按指数有相同的事件计数。
+包的事件质量因而是其下标质量的公共倍数。
+把每个较早层级的包分划纳入

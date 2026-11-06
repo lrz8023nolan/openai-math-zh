@@ -1,0 +1,738 @@
+\section{局部界、平面填充与正的时间亏损}
+\label{sec:local}
+
+我们在引理~\ref{lem:critical-point}
+的固定临界参数点处工作。
+本节的论证先应用于引理~\ref{lem:hybrid-equality}
+的混合取等，其中
+\[
+ 0<h_0<H\leq h,\qquad
+ m\eqexp\Delta_{h_0}N^{H+\Pi_F(1)}.
+\]
+它们也适用于精确取等（$H=h_0=h>0$）。
+我们的目标是得到总亏损为正、且初始区间亏损为零的
+精确取等。零亏损指指数意义上的完全时间分支；
+时间块的真正填满将是单独的操作。
+
+论证有两个几何阶段。
+多线性挂谷与平面 Furstenberg
+估计控制填满短时间块的支撑代价，
+迫使每个取等剖面出现初始平坦区间。
+加权集合估计随即捕捉在那些平坦尺度上达到局部质量界的
+板包。对齐板的各向异性重标，
+排除 $h$ 附近混合取等的任意小总亏损。
+其严格增益来自 $H-h_0>0$；
+当 $H=h_0$ 时，同样的重标将在
+第~\ref{sec:stationary} 节的更短时间区间上
+产生新的精确取等。
+
+我们把 $\Pi_F$ 简写作 $\Pi$，并置
+\[
+ p_*=p-\tfrac12>\tfrac32,\qquad
+ x_H=d-1-H,\quad y_H=1+H.
+\]
+于是 $x_H+y_H=d$、$x_H\geq0$，且
+\begin{equation}
+ \Pi(u)\geq p_*F(u),\qquad
+ \Pi(1)\geq p\alpha-q.
+ \label{loc:cost-lower}
+\end{equation}
+第一个不等式来自
+$\mathcal D(q,e)\leq e/2$，
+第二个来自 $\mathcal D(q,e)\leq q$。
+
+全部聚类与重数估计使用继承权 $\omega_i$。
+平面 Frostman 论证中的概率测度将展示其规范化分母。
+广延的正则精炼按指数保持 $F$、$m$
+与 $\Delta_{h_0}$（引理~\ref{lem:hybrid-equality}）；
+其锋利界比较在 $H=h_0=h$
+时同样适用。在慢对角线的每个固定阶段，
+我们在有限多次限制中的每一次之后使用这一稳定性。
+
+在局部几何论证中，长度 $a,b,K$
+以原始细格为单位。因此 $K$
+格的时间块的真实时长是 $K/N$，
+横向宽度 $a$ 指真实宽度 $a/N$。
+一个下标在某块上包含于 plank，
+总指其在该块上的完整仿射线段包含于其中。
+
+\subsection{局部质量界与各向同性尺度切割}
+
+一个下标在一个时间块上活跃，若该块含其某个保留的
+被标记格。块上的包（packet）
+是被指派到一个 plank
+的一组活跃下标——该 plank
+包含它们在该块上的完整仿射线段。
+其质量是它们继承权之和。
+不相交的包指派指每个块上被指派的下标集互不相交；
+其包含的 plank 可以重叠。
+
+\begin{proposition}[局部界]
+\label{prop:local-bound}
+经广延的正则限制后，宽度
+$1\leq a\leq b\leq K$ 的任意 plank
+在 $K=N^\kappa$
+个格的二进时间块上所含活跃原始下标的质量满足
+\begin{equation}
+ n_{I,W}\leexp T(\kappa,a,b),\qquad
+ T(\kappa,a,b)=
+ mN^{-\Pi(\kappa)}K^{-H}a^{d-1-H}b^{1+H}.
+ \label{loc:mass-bound}
+\end{equation}
+按第~\ref{sec:critical} 节的有限检验与慢对角线约定，
+这些界在每个固定极限尺度与形状处同时成立，
+并被进一步限制继承。
+
+反之，设在一个广延图上，
+到公共宽度 $a,b$
+的 plank 的不相交「下标--块」指派按指数有质量至少
+$T(\kappa,a,b)$。置
+\begin{equation}
+ \mathfrak a=\log_N a,
+ \qquad \mathfrak u=\log_N(K/b),
+ \qquad \chi=\mathfrak a+\mathfrak u.
+ \label{loc:cut-loss}
+\end{equation}
+若 $\chi<1$，下文描述的各向同性尺度切割给出分辨率
+$N'=Nb/(Ka)=N^{1-\chi}$
+的集成，其上下锋利界相配。
+在 $H=h_0=h$ 处，
+这是精确临界取等的集成，
+可从中选出实现的代表序列。
+其时间剖面为
+\begin{equation}
+ G(v)=
+ \begin{cases}
+  0,&0\leq v\leq(\kappa-\chi)/(1-\chi),\\[2pt]
+  \displaystyle
+  \frac{F(\chi+(1-\chi)v)-F(\kappa)}{1-\chi},
+     &(\kappa-\chi)/(1-\chi)\leq v\leq1.
+ \end{cases}
+ \label{loc:cut-profile}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{重标及其单元计数。}
+先描述决定阈值 $T$
+的操作。设选定的 $K$-块上的活跃下标已被指派到宽度
+$a,b$ 的包。再设每个包的下标落在矩阵空间中边长
+$b/K$ 的各向同性网格的某个单元内；
+称该单元为其全时段父格。
+减去父格中心矩阵、空间除以 $b/K$，
+时间不变。使用分辨率
+\begin{equation}
+ N'=\frac{Nb}{Ka}.
+ \label{loc:isotropic-resolution}
+\end{equation}
+新矩阵落在有界的块中。一个新空间细格对应
+$a$ 个旧空间细格，一个原 $K$-块含
+$b/a$ 个新时间格。
+
+把每个选定块用那些新格填满，
+把同一原始下标的全部选定块保持在同一个全时段父格中。
+包现在的横向宽度是 $1,b/a$。
+它占据至多 $C(b/a)^2$
+个时空单元：每格至多 $Cb/a$
+个空间单元，共至多 $Cb/a$
+个格。若其继承的下标质量为 $M$，
+其关联质量至少 $cMb/a$。
+于是质量至少为 $M$
+的不相交「下标--块」指派的集合，
+其聚合原始重数至少是常数乘 $Ma/b$。
+我们对不同父格分别计数支撑，
+把每个并界定为其包支撑之和。
+父格内部的重叠只会改进这一下界。
+
+这一计算解释了下文比较中的因子 $a/b$。
+要使用锋利上界，还须保持尺度 $K$
+以上的原始时间树。
+我们现在构造使该剖面比较有效的广延父集成。
+
+\paragraph{捕捉与分流过量的族。}
+固定提议的超额 $N^\varepsilon$
+与有限的尺度、形状检验。
+在每个时间块上，贪心地指派质量大于
+$N^\varepsilon T(\kappa,a,b)$
+的 plank 中的全部剩余活跃下标，
+并删去其在该块上的事件。
+继续直到不再有这样的 plank。
+plank 检验可以加网格并按固定因子加粗，
+故程序有限。其指派在每个块上按原始下标不相交。
+设被删的事件构成广延图。
+对二进宽度抽屉原理只花次幂，
+保留公共的一对 $a,b$。
+
+线段保持在同一局部 plank
+内的两个矩阵，其空间斜率相差
+$O(b/K)$：在块的端点处求差的值，
+把其 $O(b/N)$
+的横向直径除以时长 $K/N$。
+其截距同样相差 $O(b/K)$，
+因为全部原始时间属于一个有界区间。
+每个包因此只与有界多个边长 $b/K$
+的全时段各向同性矩阵网格父格相交。
+把其下标分划到那些父格中。
+对固定的宽度类型，每个原始矩阵只有一个父格，
+故下标不会因每个选定块而重复。
+
+在这一细分之前，每个被指派的下标--块贡献
+$KN^{-F(\kappa)+o(1)}$
+个事件。把指派单元及其父格细分纳入正则化检验。
+引理~\ref{lem:regularization}
+与推论~\ref{cor:active-weight-cleaning}
+的继承权清理在存活包上保持阈值
+$N^{\varepsilon-o(1)}T$：
+删除保留其原始关联不足一个逆次幂分数的活跃包，
+保留不亏的父格细分。
+上分支在每个原始下标与起始块上被继承。
+总关联保留与有界分流随即在父集成上保持整个剖面
+$F$。
+
+应用刚才描述的重标与填充。
+其单元计数给出聚合原始重数至少
+\begin{equation}
+ N^{\varepsilon-o(1)}T(\kappa,a,b)\frac{a}{b}.
+ \label{loc:isotropic-lower}
+\end{equation}
+
+\paragraph{锋利上界。}
+宽为 $A,B$
+的新全时段 plank
+在原始细单位下拉回为宽 $aA,aB$
+的 plank。这些是合法的原始检验：
+$1\leq aA\leq aB\leq aN'=Nb/K\leq N$。
+由于 $\Delta_{h_0}$
+的形状指数之和为 $d$，
+每个父格的原始参数满足
+\begin{equation}
+ \Delta_{h_0,\mathrm{new}}\leexp a^d\Delta_{h_0}.
+ \label{loc:isotropic-parameter}
+\end{equation}
+尺度 $K$ 以上的旧被占据时间树不变；
+其下我们嫁接了 $b/a$
+个格的完整时间区间。
+剖面在规范化对数坐标中恰是
+\eqref{loc:cut-profile}。
+特别地，其按原始 $\log N$
+单位计的时间代价是 $\Pi(1)-\Pi(\kappa)$。
+
+每个父格中的锋利混合上界因此至多
+\begin{align}
+ a^d\Delta_{h_0}(N')^H
+       N^{\Pi(1)-\Pi(\kappa)}
+ &\eqexp mN^{-\Pi(\kappa)}K^{-H}a^{d-H}b^H \notag\\
+ &=T(\kappa,a,b)\frac{a}{b}.
+ \label{loc:isotropic-upper}
+\end{align}
+同样的上界对集成一致成立。
+否则，失败的父格代表序列在正则化到其公共极限剖面后
+将与锋利指数的定义矛盾。
+这与 \eqref{loc:isotropic-lower}
+矛盾。
+
+若 $N'=N^{o(1)}$，则 $\chi\to1$。
+由 $\chi\leq\kappa\leq1$，
+有 $\kappa\to1$ 与
+$\Pi(1)-\Pi(\kappa)=o(1)$。
+父格中的整框质量界（至多
+$a^d\Delta_{h_0}(N')^d$）
+提供与 \eqref{loc:isotropic-upper}
+相同的指数上界。因此该端点也不能携带提议的固定超额。
+
+于是移除过量指派不损失任何广延片段。
+对尺度与形状的有限网格依次执行这些移除，
+每次移除后正则化。
+本节开头的观察为下一个检验保持取等。
+邻近的指数由放大宽度并延拓到邻近的嵌套时间块控制；
+端点外推只花指定的网格误差。
+让网格与误差容差按所述次序趋于零。
+这证明 \eqref{loc:mass-bound}。
+
+对逆命题，从陈述中的广延饱和指派出发，
+执行同样的分流、重标与填充，
+包质量按指数至少为 $T$
+且无固定超额。
+下界现在是 $Ta/b$，
+上界恰是同一表达式。
+当 $\chi<1$ 时，
+导出的分辨率按正指数增长，
+\eqref{loc:cut-profile}
+中的剖面良定义。
+集成界的取等提供集成表述或实现的代表。
+在 $H=h_0=h$ 处，
+这些是原始临界问题的取等。
+\end{proof}
+
+\subsection{多线性松弛与每个短块上的公共平面}
+
+我们先分离局部界的两个几何推论。
+它们将既用于平坦延迟论证，也用于后面的对齐论证。
+
+\begin{lemma}[松弛与帽质量]
+\label{loc:slack-caps}
+所考虑的每个取等满足
+\begin{equation}
+ N^{H+(p-2)\alpha}\leexp\frac{k^2m}{n}.
+ \label{loc:multilinear-slack}
+\end{equation}
+在细关联处，方向落在半径 $C/L$
+的任意帽中的活跃线的原始质量（$1\leq L\leq N$）
+至多为
+\begin{equation}
+ N^{o(1)}mL^{-H}N^{-\Pi(\log_N L)}.
+ \label{loc:cap-bound}
+\end{equation}
+常数 $C$ 固定；指数误差在有限检验约定下一致。
+\end{lemma}
+
+\begin{proof}
+完整的有界块被有界多个、两个宽度都与 $N$
+可比的 plank 覆盖，故
+$n\leexp\Delta_{h_0}N^d$。
+由 $k\eqexp N^{1-\alpha}$
+与 $m\eqexp\Delta_{h_0}N^{H+\Pi(1)}$，
+\eqref{loc:multilinear-slack}
+中的比值按指数至少为
+$N^{q+H+\Pi(1)-2\alpha}$。
+不等式 \eqref{loc:cost-lower}
+给出结论。
+
+与某固定细格相交、斜率直径 $O(1/L)$
+的直线，在包含该格的二进 $L$-块
+全程保持在其中一根直线的有界宽度 plank
+内。它们在该块上活跃。
+以 $a,b=O(1)$ 应用
+\eqref{loc:mass-bound}，
+用有界覆盖处理固定放大。
+有界斜率图把空间斜率直径与球面方向直径
+差常数地等同。
+这证明 \eqref{loc:cap-bound}。
+\end{proof}
+
+方向在一张平面附近的集中，
+正是 \citet{KLT2000}
+熟悉的平面性原理；另见
+\citet[Corollary~1.4]{Guth2010}
+的相关多线性推论。
+为填满时间块，我们需要方向平面沿每条参考线在整块内
+保持固定。我们通过在块尺度的球上应用多线性估计
+得到这一控制；
+正的松弛使「三个丰富横向方向的球中的关联」可忽略。
+
+\begin{lemma}[公共短块平面]
+\label{loc:short-block-plane}
+存在 $\kappa_{\mathrm{ml}}>0$，
+只依赖 \eqref{loc:multilinear-slack}
+的正松弛与多线性输入，
+具有如下性质。对每个固定的
+$0<\kappa<\kappa_{\mathrm{ml}}$，
+置 $K=N^\kappa$。
+在一个广延的正则中心关联图上，
+每个活跃的参考下标--块可被指派一个方向平面，使得：
+\begin{enumerate}
+ \item 在其全部保留时刻使用同一平面；
+ \item 在每个这样的时刻，
+ 存在原始邻居关联质量至少
+ $mN^{-o(1)}$，方向在该平面的
+ $O(K^{-1})$ 之内；
+ \item 在丢弃该邻居质量的可忽略部分之后，
+ 邻居方向与参考方向相距至少
+ $N^{-o(1)}$。
+\end{enumerate}
+该块上的全部参考与邻居线段
+落在细单位计尺寸 $C\times CK\times CK$
+的公共板内。邻居下标保留其原始被标记时间的着色
+与其继承的原始帽界。
+\end{lemma}
+
+\begin{proof}
+用细时空单位下半径为 $K$
+的充分大固定倍数的球的格覆盖。
+其重叠有界。半径足够大，
+使指派给一个参考下标--块的某个球
+包含其整条线段以及在该格处与它相交的每条有界斜率直线的
+整个 $K$-块线段。
+对任一下标--块只需有界多次选取。
+
+由 \eqref{loc:mass-bound}，
+这样一个球附近的活跃质量至多
+$mK^{C_0}$（$C_0$
+为绝对常数）：其时间范围用有界多个
+$K$-块覆盖，横向范围用有界多个
+$a,b\asymp K$
+的 plank 覆盖。
+乘以每条活跃线至多 $CK$
+个事件，给出该球的关联上界
+$mK^{C_0+1}$。
+
+把方向分成半径 $K^{-20}$
+的帽，称一个帽在该球处丰富，
+若其那里的活跃质量至少
+$mK^{-100}$。帽有 $O(K^{40})$
+个。若三个丰富帽的方向行列式至少
+$K^{-10}$，称该球为坏的。
+以空间分辨率 $K/N$
+对未着色的管应用
+定理~\ref{thm:multilinear-input}，
+对可能的帽三元组求和。
+横向性损失、帽数与阈值都是 $K$
+的固定幂。因此，对固定常数 $C_1$
+与任意固定 $\varepsilon>0$，
+\begin{equation}
+ \#\{\text{坏球}\}
+ \lesssim_\varepsilon N^\varepsilon K^{C_1}(n/m)^{3/2}.
+ \label{loc:bad-balls}
+\end{equation}
+事实上，被测球处的多线性被加项至少
+$(mK^{-100})^{3/2}$，
+而三根满管质量之积至多 $n^{3/2}$。
+球与立方之间的有界比较不改变该估计。
+
+于是坏球中全部加权关联的分数至多为
+\[
+ N^\varepsilon K^{C_2}
+       \left(\frac{n}{k^2m}\right)^{1/2}.
+\]
+先取 $\kappa_{\mathrm{ml}}$
+足够小，使因子 $K^{C_2}$
+用掉正松弛指数的四分之一以下，
+再取更小的 $\varepsilon$。
+由 \eqref{loc:multilinear-slack}，
+坏球携带的关联分数是幂小的。
+同样的估计适用于刚才使用的有界放大与球的选取。
+
+在剩下的球处，任意三个丰富方向的行列式为
+$O(K^{-10})$。选一个极大分离的对。
+若其分离至多 $K^{-1}$，
+则全部丰富方向与包含其中之一的任一平面相距
+$O(K^{-1})$。否则该对的叉积范数被
+$c/K$ 从下方界定，
+把行列式界除以该范数即把每个丰富方向放到其张成平面的
+$O(K^{-9})$ 之内。
+无论哪种情形，都存在具有所述
+$O(K^{-1})$ 容差的单一平面。
+其法向的空间分量有正下界：
+它与形如 $(1,u)$（$u$
+有界）的方向近似垂直。
+
+该球处轻帽中的总质量至多
+$CmK^{-60}$。
+原始重数小于 $mN^{-\varepsilon_1}$
+的单元至多携带 $N^{-\varepsilon_1}$
+的关联，因为其个数至多 $|E|$。
+让 $\varepsilon_1$
+缓慢降到零。删去需要坏球的中心关联、
+以及被指派球轻帽中的中心关联。
+在每个相关细格处，轻帽界与
+$mN^{-o(1)}$
+相比可忽略；可能相邻球的有界个数不改变该结论。
+对每个保留的参考下标--块选定一次球，
+并在其全部时刻保持该选取。
+正则化这一中心图，保持 $F$。
+
+对某个保留时刻的邻居，
+使用该细格处的原始丰富关联。
+其总质量至少 $mN^{-o(1)}$。
+半径 $N^{-\gamma}$
+的帽界表明：与参考夹角在该角度内的邻居质量至多
+$mN^{-H\gamma+o(1)}$。
+先取任意固定的小 $\gamma>0$，
+再在先前误差更小后对角化
+$\gamma\downarrow0$。
+这留下至少 $N^{-o(1)}$
+的分离，且不使用失控收缩尺度处的估计。
+
+最后，所有这些方向与所选平面相距
+$O(K^{-1})$，
+且每个邻居与参考在有界细距离内相遇。
+在长度 $K$
+的块上，它们垂直于过参考的仿射平面的位移保持有界。
+其切向与时间位移是 $O(K)$。
+所述尺寸的板包含它们全部，
+包括填满的参考线段。邻居着色在这一步未被限制，
+故其原始剖面与帽上界仍然可用。
+\end{proof}
+
+\subsection{平面填充与平坦延迟}
+
+公共短块平面提供包含每条完整参考线段的板。
+我们将用其邻居着色表明原并在此板中有实质密度，
+然后填满参考线段。两个估计控制这一操作增加的支撑。
+平面 Furstenberg 定理提供板密度；
+下面的极大估计把该密度转换为对全部被填线段之并的界。
+
+\begin{lemma}[板 Nikodym 界]
+\label{lem:plate-nikodym}
+设 $K\geq2$，$\mathcal N_K$
+是尺寸 $1\times K\times K$、
+任意取向与平移的矩形板上的极大平均算子，
+其平均板包含询问点。
+容许这些尺寸的固定改变。则
+\begin{equation}
+ \|\mathcal N_K f\|_{L^2(\R^3)}^2
+       \lesssim(1+\log K)\|f\|_{L^2(\R^3)}^2.
+ \label{loc:nikodym-l2}
+\end{equation}
+因此，若可测集 $E^+$
+的每点都属于一张 $E$
+在其中密度至少 $\rho>0$
+的这样的板，则
+\begin{equation}
+ |E^+|\lesssim \rho^{-2}(1+\log K)|E|.
+ \label{loc:nikodym-density}
+\end{equation}
+经有界加粗后，同样的陈述对细格计数成立。
+\end{lemma}
+
+\begin{proof}
+任取包含 $x$
+的平均板的可测线性化选取 $P_x$，并置
+\[
+ Af(x)=\frac1{|P_x|}\int_{P_x}f(z)\,dz.
+\]
+$AA^*$
+的对称核是
+\[
+ \mathcal K(x,y)=\frac{|P_x\cap P_y|}{|P_x||P_y|}.
+\]
+设 $\vartheta\in[0,\pi/2]$
+为两板无向中平面法线的夹角。
+相交两个单位板给出横向横截面积
+$O(1/\sin\vartheta)$，
+而沿其交线的可用范围是 $O(K)$。
+平凡的重叠界是 $O(K^2)$。于是
+\begin{equation}
+ |P_x\cap P_y|\lesssim
+       \min(K^2,K/\vartheta)
+       \lesssim\frac{K^2}{1+K\vartheta}.
+ \label{loc:plate-overlap}
+\end{equation}
+
+固定 $P_x$，设 $\mathcal P_x$
+为其中心平面。若两板相交，
+在其交中取一点。由 $y\in P_y$，
+从该点到 $y$
+的、相对 $\mathcal P_x$
+度量的法向位移至多 $C(1+K\vartheta)$。
+因此
+\[
+ \dist(y,\mathcal P_x)\leq C(1+K\vartheta).
+\]
+又 $|x-y|\leq CK$，
+因为两板都包含各自的询问点且有公共点。
+由 $|P_x|,|P_y|\asymp K^2$
+与 \eqref{loc:plate-overlap}，
+\begin{equation}
+ 0\leq\mathcal K(x,y)
+ \lesssim
+ \frac{\one_{\{|x-y|\leq CK\}}}
+      {K^2(1+\dist(y,\mathcal P_x))}.
+ \label{loc:schur-kernel}
+\end{equation}
+在与 $\mathcal P_x$
+相切与法向的坐标中，该球内的切向面积是
+$O(K^2)$。对法向坐标积分因此证明
+\[
+ \sup_x\int\mathcal K(x,y)\,dy\lesssim1+\log K.
+\]
+对称性给出同样的列界。
+Schur 检验给出
+$\|AA^*\|_{2\to2}\lesssim1+\log K$，
+一致于线性化地证明所述的平方范数界。
+
+对板参数的有限族，在每个点可测地选一个最大化的板。
+一致界传到该族的上确界。
+对局部可积函数，板积分在平移与旋转下连续，
+故可数稠密集即够，
+再用单调收敛给出 \eqref{loc:nikodym-l2}。
+取 $f=\one_E$ 并在
+$E^+$ 上用 $\mathcal N_K\one_E\geq\rho$
+得到 \eqref{loc:nikodym-density}。
+把计数的单元换成其单位立方、
+容许板的固定放大，即得离散版本。
+\end{proof}
+
+为得到板密度，抽样一个被标记的参考时刻，
+再在该时刻抽一条分离的邻居线。
+若时间分布有 Frostman 指数 $s$、
+条件方向分布有指数 $a_{\mathrm{ang}}$，
+则其联合线参数律有指数 $t=s+a_{\mathrm{ang}}$。
+平面定理对并的大小贡献
+$\mu=\min\{1,(s+t)/2,t\}$。
+下一条引理把由此产生的填充支撑代价
+与填充所消除的时间代价 $\Pi(\kappa)$
+比较。
+
+\begin{lemma}[平面延伸]
+\label{lem:prefix-extension}
+设 $0<\kappa<\kappa_{\mathrm{ml}}$
+如引理~\ref{loc:short-block-plane}
+固定，置 $K=N^\kappa$。设存在常数
+$s\in(0,1]$ 与 $\gamma\geq0$ 使
+\begin{equation}
+ F(\kappa)-F(u)\leq(1-s)(\kappa-u),
+ \qquad F(u)\geq\gamma u
+ \quad(0\leq u\leq\kappa).
+ \label{loc:prefix-assumptions}
+\end{equation}
+置
+\begin{equation}
+ a_{\mathrm{ang}}=H+p_*\gamma,
+ \qquad t=s+a_{\mathrm{ang}},
+ \qquad \mu=\min\{1,(s+t)/2,t\}.
+ \label{loc:prefix-exponents}
+\end{equation}
+则 $a_{\mathrm{ang}}\leq1$，
+故 $0<t\leq2$。所考虑的每个取等构造必须满足
+\begin{equation}
+ \Pi(\kappa)\leq F(\kappa)+2\kappa(1-\mu).
+ \label{loc:prefix-necessary}
+\end{equation}
+特别地，严格的反向不等式给出矛盾。
+不要求 $\gamma$ 或 $F(\kappa)/\kappa$
+有正下界。
+小尺度范围在 $H$
+被固定正常数下界住的取等上一致。
+\end{lemma}
+
+\begin{proof}
+\emph{平面邻居测度。}
+使用引理~\ref{loc:short-block-plane}
+的中心图与固定的块平面。
+选一个保留的参考下标--块。
+把其块长规范化为一，并正交投影到相应的仿射平面上。
+投影使其相关的单位方向改变可加的
+$O(K^{-1})$。
+参考--邻居分离为 $N^{-o(1)}$，
+对这个固定的 $\kappa>0$
+远大于 $K^{-1}$；因此该分离
+差固定因子地保持。
+而且，投影方向直径 $O(r)$
+蕴含原始方向直径 $O(r+K^{-1})=O(r)$
+（只要 $r\geq K^{-1}$）。
+
+我们用物理时间（而非沿参考的距离）
+作为该平面上的图坐标。经一次平移，
+设其单位法线为
+$\nu=(\nu_0,\nu_{\mathrm{sp}})$，
+$|\nu_{\mathrm{sp}}|\geq c>0$。
+置 $n_{\mathrm{sp}}=\nu_{\mathrm{sp}}/|\nu_{\mathrm{sp}}|$
+并取与其垂直的单位空间向量
+$e_{\mathrm{sp}}$。
+平面上的坐标 $(\sigma,y)=(t,e_{\mathrm{sp}}\cdot x)$
+有逆
+\[
+ (t,x)=\left(\sigma,
+ y e_{\mathrm{sp}}-
+ \frac{\nu_0}{|\nu_{\mathrm{sp}}|}\sigma n_{\mathrm{sp}}\right),
+\]
+故一致双 Lipschitz。
+对相关的原始方向 $(1,u)$，
+投影后的时间分量是
+$1-\nu_0\nu\cdot(1,u)=1+O(K^{-1})$，
+其投影后的 $y$ 分量是
+$e_{\mathrm{sp}}\cdot u$。
+因此全部投影后的直线在这些坐标中是有界斜率的图。
+这也差固定因子地保持长度、时间分辨率与着色计数。
+
+首先，参考块上的被标记时间概率分布在分辨率
+$K^{-1}$ 处是 $s$-Frostman 的。
+为验证：相对长度 $r\in[K^{-1},1]$
+的区间被有界多个含 $L\asymp rK$
+个格的二进块覆盖。置 $u=\log_N L$。
+它包含的参考事件的相对个数至多为
+\begin{equation}
+ N^{o(1)}\frac{LN^{-F(u)}}{KN^{-F(\kappa)}}
+ \leq N^{o(1)}r^s,
+ \label{loc:time-frostman}
+\end{equation}
+由 \eqref{loc:prefix-assumptions}。
+同样的估计对该块上每条邻居线的原始被标记时刻成立。
+因为 $\kappa>0$
+固定，误差是 $K$
+的次幂。
+
+如下在平面邻居直线上构造概率测度。
+按上述分布选一个被标记的参考时刻，
+再按其在该细格处的原始原始权成比例的概率，
+选其共面分离邻居之一。
+规范化的邻居质量至少 $mN^{-o(1)}$。
+对半径 $r\in[K^{-1},1]$
+的任意帽，用
+\eqref{loc:cap-bound}（$L\asymp1/r$）
+与 \eqref{loc:cost-lower}
+得到条件概率界
+\begin{equation}
+ \Prob(\text{邻居方向在该帽中}\mid\text{时刻})
+ \leq N^{o(1)}r^H
+       N^{-p_*F(\log_N(1/r))}
+ \leq N^{o(1)}r^{a_{\mathrm{ang}}}.
+ \label{loc:conditional-cap}
+\end{equation}
+共面方向容于 $O(K)$
+个半径 $K^{-1}$
+的帽。其规范化质量为一，
+故在该半径处对
+\eqref{loc:conditional-cap}
+求和给出
+$1\leq N^{o(1)}K^{1-a_{\mathrm{ang}}}$。
+于是极限中 $a_{\mathrm{ang}}\leq1$。
+
+我们断言所得的平面线参数概率测度是
+$t$-Frostman 的。
+半径 $r$
+的线参数球把投影斜率限制到大小 $O(r)$
+的区间，从而把原始三维方向限制到大小
+$O(r)$ 的帽：
+丢失的法向分量只是
+$O(K^{-1})\leq O(r)$。
+它还把与参考的相遇时刻限制到长度
+$N^{o(1)}r$ 的区间。
+对后一断言，在刚定义的物理时间坐标中，
+用有界剪切减去投影后参考的仿射图，
+把投影后的邻居写成 $y=c+v\sigma$。
+邻居与参考的夹角至少
+$N^{-o(1)}$，故 $|v|\geq N^{-o(1)}$。
+相遇条件是 $|c+v\sigma|\lesssim K^{-1}$。
+只要该球小于 $|v|$
+的固定分数，在 $r$-球中变动
+$(c,v)$
+至多把 $-c/v$ 改变
+$N^{o(1)}r$。
+对更大的球，同一断言由时间区间上的平凡单位界得到。
+细的相遇误差至多贡献
+$N^{o(1)}K^{-1}\leq N^{o(1)}r$。
+
+对该相遇区间用
+\eqref{loc:time-frostman}，
+在每个容许时刻用
+\eqref{loc:conditional-cap}。
+其乘积至多
+$N^{o(1)}r^{s+a_{\mathrm{ang}}}$，
+如所需。这一论证是条件概率后接积分；
+它不假设相遇时刻与方向独立。
+
+\paragraph{板密度与填充后的支撑。}
+线参数测度现在是 $t$-Frostman 的。
+我们对邻居的着色应用平面定理，
+并用所得板密度填满参考块。
+每个邻居下标在当前整块上携带其原始着色。
+它由 $KN^{-F(\kappa)+o(1)}$
+个单元组成，带 $s$-Frostman
+界 \eqref{loc:time-frostman}。
+同一邻居经不同抽样时刻的重复只是增加其线权；
+不会缩短这一着色。
+有界的投影保持其单元计数与 Frostman
+估计。
+于是推论~\ref{cor:weighted-furstenberg}
+的加权与重复线表述适用于该概率律与这些着色。
+它给出至少
+\begin{equation}
+ N^{-F(\kappa)+o(1)}K^{1+\mu}
+ \label{loc:planar-union-count}
+\end{equation}
+个其并中的平面单元。
+更明确地：先固定任意小的定理损失，
+在该容差下纳入全部所需的单元与条件质量检验，
+然后让损失下降。下面检验的

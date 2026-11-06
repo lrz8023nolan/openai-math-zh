@@ -1,0 +1,522 @@
+\section{几何输入及其加权形式}\label{sec:inputs}
+
+局部论证使用三个几何估计。挂谷集合定理的加权形式
+控制充分稠密着色的重数。多线性挂谷控制三个横向方向的
+关联。平面 Furstenberg 定理界定投影到一张平面后着色的并。
+我们陈述这些输入，并导出第~\ref{sec:critical} 节
+带下标构造所需的加权形式；投影推论在
+第~\ref{sec:projections} 节展开。
+
+权与着色始终附着于单个下标，包括迹相同的下标。
+与有界坐标卡相关联的全部常数固定，与分辨率无关。
+我们用 $\eta_{\mathrm{in}}$ 记下述输入定理中的容差；
+它与时间代价中固定的光滑宽度 $\eta$ 无关。
+
+对有界集 $E\subset\R^j$，设 $\mathcal N_\delta(E)$
+为固定网格 $\delta\mathbb Z^j$ 中与 $E$
+相交的半开立方体个数。把该网格换成平移后的网格，
+或用可比半径的球，只按一个维数常数改变覆盖数。
+我们称概率测度 $\mu$ \emph{下探到 $\delta$
+为 $(s,C)$-Frostman 的}，若
+\begin{equation}\label{eq:input-frostman}
+ \mu(B(x,r))\le Cr^s\qquad(\delta\le r\le1).
+\end{equation}
+对有限的分离集，这指其均匀概率测度。
+在有界线图（line chart）上，我们用
+「斜率--截距」参数之间的欧氏距离。
+\eqref{eq:input-frostman}
+中的常数在下文使用的有界坐标变换下可改变一个固定因子。
+
+\subsection{集合估计与凸聚类}
+
+$\delta$-管是长度一的线段的 $\delta$
+-邻域。在这一约定与引言中的柱体之间切换只付出长度与
+半径的固定改变。着色是可测子集 $Y(T)\subset T$。
+对这样的管的有限集，置
+\[
+ \Delta_{\max}(\mathbb T)
+ =\sup_{K\ \mathrm{convex}}
+   \frac{\sum_{T\in\mathbb T:T\subset K}|T|}{|K|},
+ \qquad
+ \lambda(\mathbb T,Y)
+ =\frac{\sum_{T\in\mathbb T}|Y(T)|}
+        {\sum_{T\in\mathbb T}|T|}.
+\]
+上确界中只有含一根管、体积为正的凸体才重要。
+
+\begin{theorem}[挂谷集合估计]\label{thm:set-input}
+对每个 $\varepsilon>0$，存在
+$\eta_{\mathrm{in}}>0$ 与 $\delta_0>0$，
+使得若 $0<\delta<\delta_0$、
+\[
+ \Delta_{\max}(\mathbb T)\le\delta^{-\eta_{\mathrm{in}}},
+ \qquad \lambda(\mathbb T,Y)\ge\delta^{\eta_{\mathrm{in}}},
+\]
+则
+\begin{equation}\label{eq:set-input}
+ \left|\bigcup_{T\in\mathbb T}Y(T)\right|
+ \ge\delta^\varepsilon\sum_{T\in\mathbb T}|T|.
+\end{equation}
+\end{theorem}
+
+这是 \citet[Theorem~1.1]{GWZ2026}。
+假设关心的是凸聚类，而非方向的分离。
+密度阈值是陈述的一部分，在每次使用中都保留。
+
+我们首先把该估计推广到加权的带下标族。特别地，
+管相同的两个下标可以有不同的着色。
+
+\begin{lemma}[加权凸聚类]\label{lem:weighted-convex-set}
+固定 $R\ge1$。对每个 $\varepsilon>0$，存在
+$\eta_{\mathrm{in}}>0$ 与 $C<\infty$
+具有如下性质。设 $(T_i)_i$ 是 $B(0,R)$
+中有限多根 $\delta$-管（$0<\delta<1$），
+允许重复。设 $\omega_i>0$，$Y_i\subset T_i$
+为可测着色。设
+\begin{equation}\label{eq:weighted-convex-hyp}
+ \sum_{i:T_i\subset K}\omega_i|T_i|\le A|K|
+ \quad\hbox{对每个凸体 }K,
+ \qquad |Y_i|\ge\delta^{\eta_{\mathrm{in}}}|T_i|.
+\end{equation}
+则
+\begin{equation}\label{eq:weighted-convex-conclusion}
+ \sum_i\omega_i|Y_i|
+ \le C A\delta^{-\varepsilon}\left|\bigcup_iY_i\right|.
+\end{equation}
+常数与下标个数及其权无关。
+\end{lemma}
+
+\begin{proof}
+按规范化后的权对下标抽样。一族有限的方框检验将以
+对数损失控制样本中全部凸聚类。
+
+记 $v_\delta$ 为公共管体积，把权规范化为
+$v_i=\omega_i/A$。用凸体 $T_i$ 检验给出
+$v_i\le1$。用包含该族的固定球检验给出
+\[
+ S:=\sum_i v_i\le C_R\delta^{-2}.
+\]
+以概率 $v_i$ 独立选取每个下标。
+被选中下标数的期望是 $S$。
+
+我们先把全部凸检验化归到有限多个方框检验。
+若凸体 $K$ 含族中一根管，置
+$K_R=K\cap\overline{B(0,R)}$；
+该交集含 $K$ 中计入的每根管。
+把 $K_R$ 的内切 John 椭球放大一个维数因子，
+得到包含 $K_R$ 的椭球：其体积至多是维数常数乘
+$|K|$，最长轴 $O_R(1)$，
+且每条轴至少是常数乘 $\delta$
+（该体包含半径 $\delta$ 的球）。
+其外接矩形框有相同性质。
+以精度 $c_R\delta^2$
+量化其中心、轴长与正交标架，每边放大
+$C_R\delta^2$。
+于是存在至多 $C_R\delta^{-C_R}$
+个凸方框组成的集 $\mathcal B_\delta$，
+使每个相关的 $K_R$ 含于某个
+$Q\in\mathcal B_\delta$，且
+\[
+ |Q|\le C_R|K|,\qquad |Q|/v_\delta\ge c_R.
+\]
+量化误差小于最短边的固定分数；
+这同时证明包含关系与体积比较。
+
+对 $Q\in\mathcal B_\delta$，
+管落在 $Q$ 中的被选下标数 $Z_Q$
+是独立 Bernoulli 变量之和，
+而 \eqref{eq:weighted-convex-hyp} 给出
+\[
+ \E Z_Q\le |Q|/v_\delta.
+\]
+初等的指数矩界
+\[
+ \Prob(Z_Q\ge t)
+ \le \inf_{a>0}\exp\bigl((e^a-1)\E Z_Q-at\bigr)
+\]
+表明，对足够大的固定 $L_R$，以至少 $3/4$
+的概率同时成立
+\begin{equation}\label{eq:sample-box-bound}
+ Z_Q\le L_R(1+\log(1/\delta))\,|Q|/v_\delta
+ \qquad(Q\in\mathcal B_\delta).
+\end{equation}
+事实上每个失败概率可取得小于
+$\delta^{C_R+2}$，再用联合界。
+若 $S\ge L_R(1+\log(1/\delta))$，
+Bernoulli 下尾界
+\[
+ \Prob(N_{\rm sample}<S/2)\le e^{-S/8}
+\]
+给出至少 $S/2$ 个被选下标（概率至少
+$3/4$），必要时增大 $L_R$。
+该下尾估计由对 $e^{-aN_{\rm sample}}$
+应用指数矩法得到。固定一个兼具两种性质的样本。
+
+由方框比较，其凸聚类为
+$O_R(1+\log(1/\delta))$。
+任何重复管的重数被同一量界定，
+因为体积 $O(v_\delta)$
+的方框含该管。对每根不同的管保留一个被选下标。
+所得集合至少有
+$c_RS/(1+\log(1/\delta))$
+个成员，且每个保留的着色仍有所需的最小密度。
+不必把重复管上的不同着色等同。
+
+以目标损失 $\varepsilon/2$
+应用定理~\ref{thm:set-input}，
+并取 $\eta_{\mathrm{in}}$
+不超过其密度容差。对充分小的 $\delta$，
+对数聚类界满足该定理的假设。因此
+\[
+ \left|\bigcup_iY_i\right|
+ \ge \frac{c_RS v_\delta\delta^{\varepsilon/2}}
+             {1+\log(1/\delta)}.
+\]
+由 $\sum_i\omega_i|Y_i|\le ASv_\delta$，
+这证明 \eqref{eq:weighted-convex-conclusion}。
+若 $S<L_R(1+\log(1/\delta))$，
+改用逐点界
+$\sum_i\omega_i\one_{Y_i}\le AS$
+并吸收对数。剩余的有界 $\delta$
+范围由 $\sum_i\omega_i\le C_RA\delta^{-2}$
+覆盖（常数更大）。
+\end{proof}
+
+\subsection{全时段 plank 与带下标的着色}
+
+临界问题度量包含完整仿射迹的 plank
+中的集中性。我们现在把这一 plank
+条件转换成前一引理的凸聚类条件，
+同时只统计着色中的被标记时段。
+
+设 $M_i(t)=b_i+tu_i\in\R^2$（$0\le t\le1$），
+$b_i,u_i$ 落在固定的有界方框内。
+置 $\delta=D^{-1}$（$D\ge1$）。
+以格单位计宽度 $a,b$
+的\emph{全时段 plank} 是集合
+\begin{equation}\label{eq:input-plank}
+ \left\{(t,x):0\le t\le1,
+   |\langle x-c-tv,e_1\rangle|\le a\delta,
+   |\langle x-c-tv,e_2\rangle|\le b\delta\right\},
+\end{equation}
+其中 $(e_1,e_2)$
+是正交空间标架，$c,v\in\R^2$。
+当一个下标的完整迹落在 plank
+内时，称该下标属于它。
+
+\begin{lemma}[线图中的加权集合估计]\label{lem:weighted-set}
+固定一个有界线图与对网格单元容许放大的固定界。
+对每个 $\varepsilon>0$，存在
+$\eta_{\mathrm{in}}>0$ 与 $C<\infty$
+如下。设下标带权 $\omega_i>0$，
+且每个全时段 plank 满足
+\begin{equation}\label{eq:input-plank-bound}
+ \sum_{i:M_i\subset P}\omega_i\le Aab
+ \qquad(1\le a\le b\le D).
+\end{equation}
+在每个下标上标记一组长度 $D^{-1}$
+的时间格 $J_i$，满足
+$\#J_i\ge D^{1-\eta_{\mathrm{in}}}$。
+设 $E$ 为在这些格中心处到访的网格单元
+（或其固定放大）的并。则
+\begin{equation}\label{eq:weighted-chart-conclusion}
+ \sum_i\omega_i\#J_i\le C A D^\varepsilon\#E.
+\end{equation}
+特别地，当每个下标有 $k$
+个被标记格且 $n=\sum_i\omega_i$ 时，
+其原始平均重数满足
+$nk/\#E\le C A D^\varepsilon$。
+\end{lemma}
+
+对固定伸缩与介于 $1$ 与 $D$
+固定倍数之间的宽度，plank
+界在 $A$ 的固定乘性改变下也成立。
+这由证明中的端点分划得到，不是额外假设。
+
+\begin{proof}
+有两个几何步骤：一个 plank
+界控制加粗迹的加权凸聚类，
+而被标记格中心处的不交球把关联计数转换为着色体积。
+
+在 \eqref{eq:input-plank-bound}
+中允许 $a,b$ 到 $D$ 的固定倍数是无害的。
+更大的空间坐标可以这样处理：把其在 $t=0$
+与 $t=1$ 处的两个端点值分划成物理单位下固定长度的
+区间。线性插值把每一部分放进一个容许的全时段
+plank。部分个数有界（依赖坐标卡）。
+对每个部分应用给定的界；
+其面积因子之和至多是 $ab$
+的固定倍数。下宽度截止的固定下降由放大处理，
+面积因子付出固定代价。
+
+把每条迹包进半径 $C_0\delta$
+的管 $T_i$ 与公共固定欧氏长度 $L$。
+取 $L$ 足够大，使迹以及其各点处半径
+$C_0\delta$ 的球都远离端帽。
+两个常数只依赖有界坐标卡。
+
+我们对这些管检验加权凸聚类。
+设 $K$ 包含其中一些，把 $K$
+与包含全部 $T_i$ 的固定环境球相交，
+并通过放大内切 John 椭球取体积
+$O(|K|)$ 的外接椭球 $\mathcal E$。
+其直径有界。其水平切片有仿射中心与一对固定的主轴；
+其半轴是最大切片半轴的公共标量倍。
+$\mathcal E$ 的时间直径至少为一，
+因为每根被计入的管包含其完整的图迹。
+椭球体积是维数常数乘该时间直径乘最大切片面积。
+于是该面积为 $O(|K|)$。
+
+在最大水平切片外接一个矩形并把它平移到每片切片的
+仿射中心。所得的全时段 plank
+包含全部被计入的迹，横截面积至多 $C|K|$。
+其空间宽度至少是常数乘 $\delta$，
+因为被计入的管在图的每个时刻包含一个可比半径的
+空间圆盘。对 \eqref{eq:input-plank-bound}
+应用之即得
+\[
+ \sum_{i:T_i\subset K}\omega_i\le C A\delta^{-2}|K|.
+\]
+由 $|T_i|\asymp\delta^2$，
+该族的加权凸聚类至多 $CA$。
+
+在每个被标记格中心处、在迹上放一个半径
+$c_0\delta$ 的球（$c_0>0$
+固定且小）。同一指标不同格的球互不相交。
+其并 $Y_i\subset T_i$
+的体积与 $\#J_i\delta^3$
+可比；其在 $T_i$ 中的密度至少
+$c\delta^{\eta_{\mathrm{in}}}$。而且
+\[
+ \left|\bigcup_iY_i\right|\le C\delta^3\#E.
+\]
+把公共长度 $L$ 重标为一并应用
+引理~\ref{lem:weighted-convex-set}。
+取这里的 $\eta_{\mathrm{in}}$
+小于该引理密度容差的一半，
+使固定的长度与密度常数在小 $\delta$
+时被吸收。消去 $\delta^3$
+即对大的 $D$ 证明
+\eqref{eq:weighted-chart-conclusion}。
+对有界的 $D$，一组固定的最宽 plank
+把总权界定在 $CA D^2$；
+在此有界范围内，用这一总权的逐点重数界
+并在增大 $C$ 后给出结论。
+\end{proof}
+
+\subsection{平面 Furstenberg 估计}
+
+平面输入将应用于近平面构造中一条参考线的邻居。
+每个邻居保留其被标记时段，因此我们需要一个把着色
+单元数保留为因子的下界。以下定量平面定理的对偶形式
+正是如此。
+
+\begin{theorem}[定量平面 Furstenberg 估计]
+\label{thm:furstenberg-input}
+固定 $0<s\le1$、$0<t\le2$
+与一个有界线图。对每个 $\varepsilon>0$，存在
+$\eta_{\mathrm{in}}>0$、$c>0$、$\delta_0>0$
+具有如下性质。设 $\mathcal L$
+是有限多条 $\delta$-分离的直线组成的族，
+其一致的参数分布在 $\delta$
+之上为 $(t,\delta^{-\eta_{\mathrm{in}}})$-Frostman 的。
+对每条 $\lambda\in\mathcal L$，
+设 $Y(\lambda)$ 为 $\lambda$
+的某个固定有界部分中的 $\delta$-分离子集，
+满足
+\[
+ k\le\#Y(\lambda)\le2k,
+\]
+且其均匀分布在 $\delta$
+之上为 $(s,\delta^{-\eta_{\mathrm{in}}})$-Frostman 的。
+则对 $0<\delta<\delta_0$，
+\begin{equation}\label{eq:furstenberg-input}
+ \mathcal N_\delta\left(\bigcup_{\lambda\in\mathcal L}Y(\lambda)\right)
+ \ge c k\delta^{-\min\{t,(s+t)/2,1\}+\varepsilon}.
+\end{equation}
+对与直线相距 $\delta$
+固定倍数之内的网格单元着色，
+同样的断言在常数固定改变下成立。
+\end{theorem}
+
+这由 \citet[Theorem~4.1 and Definitions~1.3, 2.3, 3.1]{RW2025}
+经点--线对偶得到。把翻译说明白：在
+$\lambda$ 有方程 $y=ax+b$
+的坐标中，它对应参数点 $(a,b)$，
+而着色点 $(x,y)$ 对应对偶直线
+$b=y-ax$。关联保持。
+沿有界斜率的原直线，着色坐标 $x$
+与弧长双 Lipschitz，
+故其 Frostman 界恰是入射对偶方向所需的界。
+离散化只引入单元尺寸的固定改变与有界重叠。
+事实上，一个参数单元只含有限多条分离的原直线，
+一个对偶参数单元对任一原直线只含有限多个分离的
+着色点。保留代表以固定因子保持相对 Frostman
+计数。因此 Ren--Wang
+的好构造在每个基单元处有 $M\asymp k$
+根被选的入射管；不同对偶参数单元的个数与
+\eqref{eq:furstenberg-input}
+中的覆盖数可比。取所示
+$\eta_{\mathrm{in}}$
+小于源定理容差的一半以吸收固定因子。
+分成有限多个坐标卡处理全部有界平面块。
+其定理容许常数 $\delta^{-\eta_{\mathrm{in}}}$；
+这一定量容差正是此处允许次幂损失的原因。
+
+所引定理在二进尺度陈述。可比的二进尺度只按固定因子
+改变网格尺寸与覆盖数，它们被所示常数吸收。
+
+\citet[Theorem~0.6, Equation~(0.8)]{WW2024}
+的等价着色管表述给出同一指数。
+事实上其密度参数是 $\lambda\asymp k\delta$；
+把面积界除以 $\delta^2$
+给出 \eqref{eq:furstenberg-input}
+中的因子 $k$。
+
+\begin{corollary}[加权平面族]\label{cor:weighted-furstenberg}
+固定 $0<s\le1$、$0<t\le2$
+与一个有界线图。对每个 $\varepsilon>0$，存在
+$\eta_{\mathrm{in}}>0$、$c>0$、$\delta_0>0$
+如下。设 $0<\delta<\delta_0$，
+并设有限多条（可重复）直线指标 $i$
+带正权 $\omega_i$。设其规范化的直线参数测度在
+$\delta$ 之上为
+$(t,\delta^{-\eta_{\mathrm{in}}})$-Frostman 的。
+对每个指标 $i$，设 $Y_i$
+为其直线在固定有界图中的 $\delta$-分离着色，
+满足 $k\le\#Y_i\le2k$
+且其均匀分布在 $\delta$
+之上为 $(s,\delta^{-\eta_{\mathrm{in}}})$-Frostman 的。则
+\[
+ \mathcal N_\delta\left(\bigcup_iY_i\right)
+ \ge c k\delta^{-\min\{t,(s+t)/2,1\}+\varepsilon}.
+\]
+常数与下标个数、重复情况及权无关。
+\end{corollary}
+
+\begin{proof}
+只需选出分离的直线参数，使均匀分布继承加权的
+Frostman 界，并在每个选定参数处保留一个原始着色。
+
+把规范化权推到 $O(\delta^{-2})$
+个参数单元上。丢弃质量低于 $\delta^4$
+的单元；对小 $\delta$，损失的质量小于
+$1/2$。剩下的二进质量层级只有
+$O(1+\log(1/\delta))$ 个，
+故某层级质量至少
+$c/(1+\log(1/\delta))$。
+在该层级上，被占据单元的均匀分布的 Frostman
+常数至多
+$C\delta^{-\eta_{\mathrm{in}}}(1+\log(1/\delta))$：
+把放大球内诸单元的可比质量与原概率比较。
+把参数网格按 $J$
+个同余类着色（$J$
+为固定常数），保留一个含至少 $1/J$
+个保留单元的类。从每个保留单元中选一条真实直线
+及其原始着色。所得直线参数分离，
+着色保持其 Frostman 界，
+其并含于原并。
+应用定理~\ref{thm:furstenberg-input}
+（已取此处 $\eta_{\mathrm{in}}$
+小于其容许容差的一半）。
+\end{proof}
+
+\begin{remark}\label{rem:input-subpower-shadings}
+当着色基数只在 $\delta^{-1}$
+的次幂范围内可比时，
+在规范化对数估计中同样的结论成立。
+把每个着色削薄到公共最小基数。
+其相对 Frostman 常数至多增大新旧基数之比。
+该比值，以及刚才用于正则化直线权的改变，
+都是次幂，被定理~\ref{thm:furstenberg-input}
+中固定的正容差吸收。
+$t<s$ 的情形包含在内：此时
+\eqref{eq:furstenberg-input}
+中的最小值是 $t$。
+\end{remark}
+
+\subsection{带定量横向性的多线性挂谷}
+
+剩下的输入限制三个横向方向族之间的重叠。
+我们保留其对这些方向行列式的依赖，
+因为局部论证容许该行列式随分辨率下降。
+
+\begin{theorem}[端点多线性挂谷]\label{thm:multilinear-input}
+对 $j=1,2,3$，设 $T_{j,a}$
+为 $\R^3$ 中有限多根半径一的无穷柱体，
+单位轴向 $v_{j,a}$。设
+\[
+ |\det(v_{1,a_1},v_{2,a_2},v_{3,a_3})|\ge\theta>0
+ \quad\hbox{对每个 }(a_1,a_2,a_3).
+\]
+对非负权 $\omega_{j,a}$，置
+$\mu_j=\sum_a\omega_{j,a}\one_{T_{j,a}}$
+与 $M_j=\sum_a\omega_{j,a}$。则
+\begin{equation}\label{eq:weighted-multilinear}
+ \int_{\R^3}(\mu_1\mu_2\mu_3)^{1/2}
+ \le C\theta^{-1/2}(M_1M_2M_3)^{1/2}.
+\end{equation}
+特别地，这对长度 $D$
+的有限管成立，且对 $D$
+无额外依赖。
+\end{theorem}
+
+\begin{proof}
+对单位权，这是
+\citet[Theorem~1.3, p.~264]{Guth2010}
+（\citet[Theorem~1.15]{BCT2006}
+引入的多线性挂谷的端点形式）。
+整数权用重复表示。
+没有互异性要求；或者可以先用趋于零的不同平行平移
+把重复柱体分开，再用 Fatou 引理：
+在边界之外，指示子收敛到重复指示子，
+方向不变。
+
+对有理权，在三个族中分别通分；
+这些因子在 \eqref{eq:weighted-multilinear}
+两边相消。用有理权从下方单调逼近实权。
+单调收敛证明所示估计。
+截断柱体只会减小被积函数。
+\end{proof}
+
+\begin{corollary}[立方计数与小帽]\label{cor:multilinear-cubes}
+对单位网格立方 $Q$，令
+$m_j(Q)=\sum_{a:T_{j,a}\cap Q\ne\varnothing}\omega_{j,a}$。
+在定理~\ref{thm:multilinear-input}
+的假设下，
+\begin{equation}\label{eq:multilinear-cubes}
+ \sum_Q(m_1(Q)m_2(Q)m_3(Q))^{1/2}
+ \le C\theta^{-1/2}(M_1M_2M_3)^{1/2}.
+\end{equation}
+若方向落在半径至多 $c\theta$
+的帽中、帽中心的行列式至少 $\theta$，
+则当 $c$ 充分小时，
+同样的结论以另一个绝对常数成立。
+\end{corollary}
+
+\begin{proof}
+把每根柱体的半径增大到 $1+\sqrt3$。
+与原柱体相交的每个立方整体落在放大后的柱体内，
+故放大的重数在 $Q$
+上处处控制 $m_j(Q)$。
+在不相交的立方上积分并使用
+定理~\ref{thm:multilinear-input}，
+随后做固定半径的重标。
+最后，三个单位向量的行列式
+至多以常数乘其扰动之和的方式改变。
+因此当 $c$ 足够小时，
+半径 $c\theta$
+的帽给出至少 $\theta/2$
+的跨族行列式。
+\end{proof}
+
+供后文使用：网格 $r$
+的帽分划有 $O(r^{-2})$
+个成员。对帽的三元组求和
+\eqref{eq:multilinear-cubes}
+至多花费 $O(r^{-6})$。
+于是取 $r$ 为 $\theta$
+的固定正幂只引入 $\theta^{-1}$
+的多项式损失；特别地，
+当 $\theta\to0$
+时取 $r=\theta^2$ 是容许的。

@@ -1,0 +1,275 @@
+\subsection{第 5 步：去掉立方因子}
+现在从 $T_h(X)$ 的均方界过渡到 $X^{-1/2}B_h(X)$
+的均方界，两个平均都取在 $h$ 上。注意不能简单丢弃
+$b\ne1$ 的项，因为不同 $b$ 的贡献可以相消。
+我们先用 Möbius 反演撤销立方因子的添加。
+相关的补全见于 Patterson \cite[Theorem~6.1]{Pat77}
+与 Heath-Brown \cite[\S3]{HB00}；
+Dunn 与 Radziwi\l\l\ \cite[Proposition~5.3 and (8.2)]{DR}
+用 Möbius 反演显式地去掉了立方因子。
+
+固定 $h$ 与 $\xi$，记 $P_h(X)=X^{-1/2}B_h(X)$
+为 $T_h(X)$ 的 $b=1$ 部分。
+把系数公式 \eqref{eq:intro-theta-coefficients}
+代入 \eqref{eq:intro-completed-theta-sum} 给出
+\begin{equation}\label{eq:intro-cube-completion}
+ T_h(X)=\sum_{\substack{b\in\OO\\b\equiv1\ (3)}}\frac{w_h(b)}{\NK(b)}\,
+                  P_h\!\Bigl(\frac{X}{\NK(b)^3}\Bigr),
+\end{equation}
+其中
+\begin{equation}\label{eq:intro-cube-weight}
+ w_h(b)=\overline{\alpha(b)}^{\,3}\xi(b)^3\chi_b(h)^3.
+\end{equation}
+\eqref{eq:intro-cube-weight} 中每个因子对 $b$
+都是完全乘性的。于是即使 $b,c$ 共享素因子也有
+$w_h(bc)=w_h(b)w_h(c)$，且 $|w_h(b)|\le1$。
+Möbius 反演（参见 \cite[\S1.3]{IK04}）给出
+\begin{equation}\label{eq:intro-cube-inversion}
+ P_h(X)=\sum_{\substack{d\in\OO\\d\equiv1\ (3)}}\frac{\mu(d)w_h(d)}{\NK(d)}\,
+                  T_h\!\Bigl(\frac{X}{\NK(d)^3}\Bigr).
+\end{equation}
+事实上，把 \eqref{eq:intro-cube-completion}
+代入 \eqref{eq:intro-cube-inversion}
+并按总立方下标 $b$ 分组，给出因子
+$w_h(b)\sum_{d\mid b}\mu(d)$，
+它在 $b=1$ 时为 $1$，否则为 $0$。
+
+
+现在目标变成 $P_h$ 的估计，而非完成的和 $T_h$。
+对简化族与第 3 步产生的参数范围，所需的界是
+
+\begin{equation}\label{eq:intro-cube-target}
+ \sum_{0<\NK(h)\ll\mathcal H}|P_h(X)|^2
+       \ll_{\varepsilon,\xi,U}(\mathcal H X)^\varepsilon X.
+\end{equation}
+由于 $B_h(X)=\sqrt X\,P_h(X)$，
+这等价于 $B_h(X)$ 的均方（差同一小幂）被 $X^2$
+量级的量界定。
+
+对 $1\le H_c\le X^{1/3}$，设 $P_{h,\le H_c}(X)$
+为 \eqref{eq:intro-cube-inversion} 中
+$\NK(d)\le H_c$ 的部分。
+对每个固定的 $h$ 用加权 Cauchy--Schwarz，
+再对 $h$ 求和并使用 \eqref{eq:intro-completed-ms}，得
+\[
+ \begin{aligned}
+ &\sum_{0<\NK(h)\ll\mathcal H}|P_{h,\le H_c}(X)|^2\\
+ &\quad\le\Bigl(\sum_{\NK(e)\le H_c}\frac1{\NK(e)}\Bigr)
+       \Bigl(\sum_{\NK(d)\le H_c}\frac1{\NK(d)}
+       \sum_{0<\NK(h)\ll\mathcal H}
+       |T_h\!\bigl(X/\NK(d)^3\bigr)|^2\Bigr)\\
+ &\quad\precbd\sum_{\NK(d)\le H_c}\frac1{\NK(d)}
+       \Bigl(\mathcal H+\frac{\mathcal H^2\NK(d)^3}{X}\Bigr)
+       \precbd\mathcal H+\frac{\mathcal H^2H_c^3}{X}.
+ \end{aligned}
+\]
+于是
+\begin{equation}\label{eq:intro-short-cube-ms}
+ \sum_{0<\NK(h)\ll\mathcal H}|P_{h,\le H_c}(X)|^2
+ \ll_{\varepsilon,\xi,U}(\mathcal H X)^\varepsilon
+       \Bigl(\mathcal H+\frac{\mathcal H^2H_c^3}{X}\Bigr).
+\end{equation}
+对 $\mathcal H\le X$，只要
+$\mathcal H^2H_c^3/X\le X$，
+估计 \eqref{eq:intro-short-cube-ms}
+就落在目标 \eqref{eq:intro-cube-target} 之内。
+因此我们只在截止到
+\begin{equation}\label{eq:intro-cube-cutoff}
+ H_c=\min\!\biggl\{X^{1/3},
+                \Bigl(\frac{X}{\mathcal H}\Bigr)^{2/3}\biggr\}
+\end{equation}
+之前直接使用完成的均方界。
+在第 3 步的基本尺度处，
+\[
+ X\asymp D,\qquad \mathcal H\asymp D^{1-\vartheta},
+ \qquad H_c\asymp D^{2\vartheta/3}.
+\]
+反演和可以延伸到 $\NK(d)\asymp D^{1/3}$，
+所以我们仍须控制更大的除子。
+
+写 $\tau_{\mathrm{div}}(b)$ 表示 $(b)$
+的非零整理想除子个数。
+设 $P_{h,>H_c}(X)$ 表示
+\eqref{eq:intro-cube-inversion} 中
+$\NK(d)>H_c$ 的项，并置 $L_b=X/\NK(b)^3$。
+把 \eqref{eq:intro-cube-completion}
+代入由 \eqref{eq:intro-cube-inversion}
+得到的 $P_{h,>H_c}(X)$ 的截断反演公式，
+并按 $b=dc$ 分组，给出
+\[
+ \begin{aligned}
+ P_{h,>H_c}(X)
+ &=\sum_{\NK(d)>H_c}\sum_c
+   \frac{\mu(d)w_h(d)w_h(c)}{\NK(d)\NK(c)}
+   P_h\!\Bigl(\frac{X}{\NK(dc)^3}\Bigr)\\
+ &=\sum_{\NK(b)>H_c}
+   \frac{\beta_0(b)\chi_b(h)^3}{\NK(b)}P_h(L_b),
+ \end{aligned}
+\]
+其中所有下标都是 primary 的，且
+\[
+ \beta_0(b)=\overline{\alpha(b)}^{\,3}\xi(b)^3
+       \sum_{\substack{d\mid b\\\NK(d)>H_c}}\mu(d),
+ \qquad |\beta_0(b)|\le\tau_{\mathrm{div}}(b).
+\]
+$U$ 的支撑限制 $\NK(b)\ll_U X^{1/3}$。
+对每个 $h$ 用加权 Cauchy--Schwarz 后求和，给出
+\begin{equation}\label{eq:intro-long-cube-ms}
+ \begin{aligned}
+ \sum_{0<\NK(h)\ll\mathcal H}|P_{h,>H_c}(X)|^2
+ &\le\Bigl(\sum_b\frac{\tau_{\mathrm{div}}(b)}{\NK(b)}\Bigr)
+ \sum_b\frac{\tau_{\mathrm{div}}(b)}{\NK(b)}
+ \sum_{0<\NK(h)\ll\mathcal H}|P_h(L_b)|^2\\
+ &\precbd\sup_b\sum_{0<\NK(h)\ll\mathcal H}|P_h(L_b)|^2.
+ \end{aligned}
+\end{equation}
+置 $a_\xi(n)=\overline{\alpha(n)}\gamma_2(n)\xi(n)$。
+写
+\[
+ E(\mathcal H,X)
+ :=\frac1X\sum_{0<\NK(h)\ll\mathcal H}
+ \Bigl|\sum_n^*a_\xi(n)\chi_n(h)U(\NK(n)/X)\Bigr|^2.
+\]
+星号把下标限制到无平方因子的 primary 元素。
+由 \eqref{eq:intro-gauss-family} 与 $P_h$
+的定义，
+\[
+ E(\mathcal H,X)
+ =\frac1X\sum_{0<\NK(h)\ll\mathcal H}|B_h(X)|^2
+ =\sum_{0<\NK(h)\ll\mathcal H}|P_h(X)|^2.
+\]
+在第 3 步的尺度处，我们的目标是证明
+\begin{equation}\label{eq:intro-energy-target}
+ E(\mathcal H,X)\precbd X.
+\end{equation}
+在 $X=D$ 处，这恰是 $B_h(D)$ 的均方界
+\eqref{eq:intro-dual-ms}。代入 Poisson 比较
+\eqref{eq:intro-poisson-comparison}
+随即给出所需的原始均方估计 \eqref{eq:intro-ms}。
+把 $P_{h,\le H_c}$（$\NK(d)\le H_c$
+的项）的 \eqref{eq:intro-short-cube-ms}
+与 $P_{h,>H_c}$（$\NK(d)>H_c$ 的项）的
+\eqref{eq:intro-long-cube-ms}
+结合，配以截止 \eqref{eq:intro-cube-cutoff}，给出
+ \[
+ E(\mathcal H,X)\precbd X + \sup_{b:\,1\le L_b\le X/H_c^3}E(\mathcal H,L_b).
+ \]
+因此剩下要对 $1<L_b\le X/H_c^3$
+证明 $E(\mathcal H,L_b)\precbd X$。
+这里行范围 $\mathcal H$ 保持固定，
+而尽管列尺度已降到 $L_b$，所需界仍是 $X$
+量级的。
+
+现在像之前一样展开平方并对 $h$ 应用 Poisson 求和；
+我们把证明记录为关于 $E(\mathcal H,L_b)$ 的形式。
+Gauss 和系数变成 Möbius 系数，
+新的行变量 $y$ 的范数至多约 $L_b^2/\mathcal H$。
+分离权之后，示意性地给出
+\[
+ \begin{aligned}
+ E(\mathcal H,L_b)
+ &\precbd X+\frac{\mathcal H}{L_b^2}
+ \sum_{0<\NK(y)\ll L_b^2/\mathcal H}|M(y)|^2,\\
+ M(y)&=\sum_{\NK(n)\asymp L_b}^*
+ \mu(n)\xi_1(n)\overline{\chi_n(y)}U_1(\NK(n)/L_b).
+ \end{aligned}
+\]
+这里 $\xi_1$ 是另一个固定的 ray class
+特征，$U_1$ 是分离变量后产生的光滑紧支撑权。
+项 $X$ 包括对角与零频贡献，使用
+$\mathcal H\le X$。
+
+由 $L_b=X/\NK(b)^3\le X$，我们可以把 $y$
+上的非负和放大到
+\[
+ \NK(y)\ll Y,\qquad
+ Y=\frac{XL_b}{\mathcal H}\ge\frac{L_b^2}{\mathcal H}.
+\]
+放大的目的在于：第二次 Poisson 求和给出更短的行范围
+\[
+ \mathcal H'=\frac{L_b^2}{Y}=\frac{\mathcal HL_b}{X}.
+\]
+系数回到三次 Gauss 和系数，且
+\[
+ \sum_{0<\NK(y)\ll Y}|M(y)|^2
+ \precbd YL_b+Y E'(\mathcal H',L_b).
+\]
+这里 $E'$ 与 $E$ 形式相同，
+光滑权与固定特征可能不同；
+$YL_b$ 计入零频贡献。于是
+\[
+ E(\mathcal H,L_b)
+ \precbd X+\frac X{L_b} E'\!\Bigl(\frac{\mathcal HL_b}{X},L_b\Bigr),
+ \qquad
+ \frac{E(\mathcal H,L_b)}X
+ \precbd 1+\frac{E'(\mathcal HL_b/X,L_b)}{L_b}.
+\]
+因此只需证明
+\[
+ E'\!\Bigl(\frac{\mathcal HL_b}{X},L_b\Bigr)\precbd L_b.
+\]
+这是更小参数处原始类型的估计：
+\[
+ (\mathcal H',X')
+ =\Bigl(\frac{\mathcal H}{\NK(b)^3},
+         \frac{X}{\NK(b)^3}\Bigr),
+ \qquad
+ \frac{\mathcal H'}{X'}=\frac{\mathcal H}{X}.
+\]
+两个尺度都下降而比值不变。
+前一不等式中的因子 $X/L_b$ 恰好把新的目标界 $L_b$
+换算成所需的界 $X$。
+这两次 Poisson 求和给出\emph{转移估计}（transfer
+estimate）：用同类型的新均方界定剩余均方。
+关于放大求和范围的相关用法，
+见 Goldmakher--Louvel
+\cite[Lemma~4.4 and the proof of Theorem~4.1]{GL}
+（沿袭 Heath-Brown \cite[Lemma~9]{HB95}）。
+
+
+把第 5 步前半部分的界
+\eqref{eq:intro-short-cube-ms} 与
+\eqref{eq:intro-long-cube-ms}
+与上面的转移估计结合，给出递归界
+\[
+ \frac{E(\mathcal H,X)}{X}
+ \precbd 1+\sup_{\substack{\NK(b)>H_c\\L_b>1}}\frac{E'(\mathcal H',X')}{X'},
+ \qquad X'=L_b,\quad \mathcal H'=\frac{\mathcal H L_b}{X}.
+\]
+对该上确界中的每个 $b$，截止
+\eqref{eq:intro-cube-cutoff}
+给出 $\mathcal H'<\mathcal H(\mathcal H/X)^2
+\ll D^{-2\vartheta}\mathcal H$。
+由 $\mathcal H'/X'=\mathcal H/X$，
+同样的收缩在每一步都适用。
+经 $O_\vartheta(1)$ 步之后，每个所得的均方
+要么剩余为空，要么行参数至多 $1$，
+此时计数在其约化尺度处给出所需的界。
+把递归不等式回代经过这些步，即对原始的
+$E(\mathcal H,X)$ 证明
+\eqref{eq:intro-energy-target}，
+完成证明概览。
+
+前面的概览为说明起见省略了辅助扭曲与公因子。
+要在包含辅助扭曲的情况下执行该论证，
+我们使用族
+\[
+ \mathcal E(\mathcal H,X,F)
+ =\frac1{XF}\sum_{\NK(f)\asymp F}^*
+   \sum_{0<\NK(k)\ll\mathcal H}
+ \Bigl|\sum_n^*a_\xi(n)\chi_n(k)\chi_n(f)^4
+                      U(\NK(n)/X)\Bigr|^2
+\]
+并在命题~\ref{prop:canonical}
+的参数范围内证明
+$\mathcal E(\mathcal H,X,F)\precbd XF$。
+与上面的概览不同，完整论证还须处理公因子及其导致的
+二进制范围。
+精确的族定义见 \eqref{eq:energy}，
+命题~\ref{prop:transfer} 陈述转移估计。
+把它与第 5 步中反演和两部分的界结合，
+在每一步收缩行范围。
+第~\ref{sec:descent} 节用有限迭代证明所需的界，
+沿袭 Heath-Brown 的容许指数法
+\cite[Lemma~8 and \S8]{HB95}、\cite[Lemma~9]{HB00}；
+另见 \cite[Theorem~4.1]{GL} 与 \cite[\S3.2]{BGL}。

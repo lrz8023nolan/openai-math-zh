@@ -1,0 +1,400 @@
+\subsection{限制与换尺下的时间代价}
+
+正则化提供了施加临界不等式所用的剖面。
+我们现在检验它们的代价在用于构造取等序列的限制、
+极限与换尺下的行为。
+
+\begin{lemma}[代价性质]\label{lem:profile-cost}
+代价 $\Pi_F$
+在对数尺度区间上是可加的，在平坦区间上为零。
+除 \eqref{eq:cost-elementary-bounds}
+外，它还有如下性质。
+\begin{enumerate}[label=(\roman*)]
+\item 若 $F_j\to F$
+一致，则对每个固定的 $t$，
+$\Pi_F(t)\le\liminf_j\Pi_{F_j}(t)$。
+\item 若 $G$ 如引理~\ref{lem:regularization}
+那样得到、损失指数至多 $e$，则
+\[
+ 0\le\Pi_G(1)-\Pi_F(1)\le pe.
+\]
+同样的估计在尺度子区间上连同其相应的损失记账成立。
+\item 若尺度区间 $[a,a+L]$
+上的剖面经 $G(s)=[F(a+Ls)-F(a)]/L$
+规范化，则
+\[
+ \Pi_G(1)=\frac1L\int_a^{a+L}P_{p,q}(F'(u))\,du.
+\]
+在切口之下嫁接完全被占据的时间即嫁接一段平坦区间，
+在该处不增加代价。
+\end{enumerate}
+此外 $\partial_p\Pi_F(1)=F(1)$。对 $q>0$，
+\begin{equation}\label{eq:cost-z-derivative}
+ \partial_z\Pi_F(t)=\int_0^t\mathcal D_q(q,F'(u))\,du,
+ \qquad
+ \mathcal D_q(q,e)=\frac1\eta\int_{1/2-\eta}^{1/2}
+                  \one_{\{q<re\}}\,dr.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+对分划 $0=t_0<\cdots<t_J=t$，
+Jensen 不等式给出
+\[
+ \sum_{j=1}^J(t_j-t_{j-1})
+ P_{p,q}\!\left(\frac{F(t_j)-F(t_{j-1})}{t_j-t_{j-1}}\right)
+ \le\Pi_F(t).
+\]
+对加细的二进分划取上确界等于
+$\Pi_F(t)$：有界函数 $F'$
+的区间平均在 $L^1$
+中收敛于它，而 $P$ 是 Lipschitz 的。
+每个有限和对一致收敛意义下的 $F$
+连续，证明~(i)。
+由~\eqref{eq:branching-domination}，
+$G-F$ 非降且 Lipschitz，
+故几乎处处 $G'\ge F'$。
+斜率界给出
+\[
+ 0\le\int_0^1[P(G')-P(F')]\le
+ p\int_0^1(G'-F')\le pe,
+\]
+证明~(ii)。换元证明~(iii)。
+
+$p$ 导数是直接的。
+对 $q>0$，$\mathcal D_q$
+所示的平均在 $e=0$
+时也存在；对 $e>0$，
+其在 $r$ 积分中可能的取等集测度为零。
+它对 $(q,e)$（$q>0$）连续，
+介于零与一之间。控制收敛给出
+\eqref{eq:cost-z-derivative}，
+正号来自 $z=-q$。
+\end{proof}
+
+\paragraph{填满被占据的块。}
+把每个被占据的 $N^\kappa$-块
+用其全部细时间格填满，
+保持被占据块的原始集合。
+按原始对数单位，其新剖面为
+\[
+ F^{\mathrm{fill}}(s)=
+ \begin{cases}
+ 0,&0\le s\le\kappa,\\
+ F(s)-F(\kappa),&\kappa\le s\le1.
+ \end{cases}
+\]
+在切口上方，数原来的被占据切口块并乘以每块的全部
+$N^\kappa$ 个格；切口下方每个被占据块都是满的。
+在任何进一步的对数尺度仿射改变之前，
+其代价恰是 $\Pi_F(1)-\Pi_F(\kappa)$。
+重新分格必须使用同一嵌套块的细分。
+
+\subsection{集成的统一界}
+
+我们精确记录序列界如何在局部问题族上使用。
+设某个公共上界估计对每个有指定极限剖面的有界图序列成立，
+且一个集成的每个成员都有该剖面（误差一致）、
+相同的分辨率指数（有正下界）、
+以及其原始 plank
+参数的公共上界。
+若该估计一致地以固定幂失败，
+在每个分辨率处选一个违例成员即给出被禁的序列。
+因此该估计对整个集成一致成立。
+把其关联质量与单独计数的支撑尺寸相加，
+即对聚合集成给出同样的上重数估计。
+这一论证不改变权，也不断言不同父支的支撑之间有界重叠。
+
+当上界以其自身的代价写出时，
+同样的推理对趋于紧极限的剖面有效。
+事实上，沿 $F_j\to F$
+的固定幂失败，由
+引理~\ref{lem:profile-cost}(i)，
+在选取足够精确的有限实现后
+给出代价至少 $\Pi_F(1)$
+的失败。这将与 $F$
+的全序列界矛盾。
+每当在原分辨率固定之后才选局部图或代表时，
+都会用到这些观察。
+
+把支撑拆分到不同的坐标卡不必保持平均重数。
+在刚才描述的聚合中，支撑尺寸按坐标卡分别计数；
+因此每次应用都必须对该集成证明下重数界。
+
+\subsection{由失败强制的可微点}
+所想要的界在 $z=0$
+处的失败将提供一个 interior
+参数点，使 $h$ 与其 $z$
+导数同时为正。$h$
+在该点的两个导数将控制
+第~\ref{sec:stationary} 节选取的时间亏损与 plank
+形状。
+
+\begin{lemma}[临界参数点]\label{lem:critical-point}
+函数 $h(p,z)-z$
+分别对 $p$ 与 $z$ 非增。
+它在参数域 interior
+中几乎处处完全可微。
+若 $I$ 是使 $h(p,0)>0$
+的 $p>2$ 的开区间，则存在
+$(p,z)\in I\times(-1,0)$
+使 $h$ 完全可微且
+\[
+ h(p,z)>0,\qquad h_z(p,z)>0.
+\]
+在这样的点处 $h_p\le0$、$h_z\le1$。
+\end{lemma}
+
+\begin{proof}
+增大 $p$ 增大代价，故不能增大 $h$。
+对 $z_2=z_1+s$（$s>0$），
+维数参数增加 $s$。
+从 $z_1$ 处的有效候选 $A$
+出发，在 $z_2$ 处用 $A+s$。
+其 $a$ 指数不变，$b$
+指数增加 $s$。临时把维数写成下标：
+\[
+ \Delta_{A+s,d+s}\ge N^{-s}\Delta_{A,d}.
+\]
+且 $q$ 减小，故 $P_{p,q}$
+逐点增大。
+~\eqref{eq:critical-bound}
+的新右端因此不小于旧右端。
+候选仍在范围内，因为
+$A+s\le d+s-1$。于是
+\begin{equation}\label{eq:critical-z-monotonicity}
+ h(p,z+s)\le h(p,z)+s,
+\end{equation}
+包括容许端点。
+这证明 $g(p,z)=h(p,z)-z$
+的分别单调性。
+
+下面是从这一单调性到所述可微性的过渡。
+在每个 interior 紧矩形上 $g$
+有界，其在坐标线上的变差被其值域界定。
+沿这些线的积分表明两个分布意义下的一阶导数
+都是有限测度。于是 $g$
+局部有界变差。
+我们使用 BV
+函数的近似可微性定理
+\citep[Theorem~3.83]{AFP2000}：
+在某个零测集之外，存在一个值与一个线性映射，
+在密度为一的集合上给出一阶逼近。
+逐坐标的单调性把该逼近升级为通常的完全可微性，如下。
+
+在这样的点 $x$ 处，固定误差容差
+与近似线性估计成立的密度一集合。
+对大小为 $r$
+的位移 $u$ 与任意固定 $\varepsilon>0$，
+考虑按坐标位于 $x+u$
+正上方与正下方、边长与
+$\varepsilon r$ 可比的小正方形。
+它们距 $x$ 在 $O(r)$
+之内。对充分小的 $r$，
+其面积大于该邻域中密度一集合的坏部分，
+故每个正方形含一个线性估计成立的比较点。
+单调性把 $g(x+u)$
+夹在两个比较值之间。
+比较位移与 $u$ 相差
+$O(\varepsilon r)$。
+同样的夹逼先把实际值 $g(x)$
+与其近似值等同。
+把所得误差除以 $r$，令 $r\to0$，
+再令逼近容差与 $\varepsilon$
+趋于零。这就是 $x$
+处的完全可微性。
+
+对固定的 $p\in I$，
+递减函数 $z\mapsto g(p,z)$
+只有非正的奇异变差。
+其通常导数因此满足
+\[
+ g(p,b)-g(p,a)\le\int_a^b g_z(p,z)\,dz.
+\]
+加上 $b-a$
+即对 $h$ 的增量与 $h_z$
+的积分得到同样的不等式。
+在 $z=0$
+处没有丢失的上跳：
+\eqref{eq:critical-z-monotonicity}
+给出 $h(p,-t)\ge h(p,0)-t$。
+在另一端点，
+$0\le h(p,z)\le1+z$
+且 $h(p,-1)=0$。
+令 $a\downarrow-1$、$b\uparrow0$
+从而给出
+\[
+ 0<h(p,0)\le\int_{-1}^0h_z(p,z)\,dz.
+\]
+Fubini 与几乎处处完全可微性给出一个
+$h_z>0$
+的完全可微 interior 点。
+在 $h=0$
+的可微点处，$h$
+的非负性会迫使其梯度为零。
+因此所选的点也有 $h>0$。
+导数符号来自两个单调比较。
+\end{proof}
+
+若对任意接近二的 $p>2$
+都没有 $h(p,0)=0$，
+其非负性给出二上方的一个区间使其为正。
+取开子区间 $I$（
+$p_{\min}=\inf I>2$）并固定
+\begin{equation}\label{eq:smoothing-choice}
+ 0<\eta\le\min\left\{\frac1{32},\frac{p_{\min}-2}{16}\right\}.
+\end{equation}
+这一选取不是循环的：在 $q=0$
+处代价与临界指数都和 $\eta$
+无关。
+引理~\ref{lem:critical-point}
+随即为该固定光滑提供 interior 点。
+为下文的矛盾固定该点并置
+\begin{equation}\label{eq:critical-point-notation}
+ h=h(p,z),\qquad x=d-1-h,
+ \qquad y=1+h,\qquad v=-h_p(p,z).
+\end{equation}
+于是 $h>0$、$h_z>0$、$v\ge0$、
+$0\le x\le y$、$x+y=d$。
+$v$ 的严格正性将由正亏损取等与
+第~\ref{sec:stationary} 节的参数检验得到。
+
+\subsection{混合取等与紧性}
+
+我们把 plank
+参数中的形状指数冻结在略低于 $h$
+处，只优化 $N$
+的额外幂。所得的取等序列在广延精炼下保持尖锐。
+保持两个指数不同，
+还使第~\ref{sec:local} 节的各向异性论证能在我们
+过渡到精确临界取等之前强制正的时间亏损。
+
+\begin{lemma}[混合取等序列]\label{lem:hybrid-equality}
+固定 $p,z,\eta$ 使
+$h=h(p,z)>0$，并设 $0\le h_0<h$。
+存在锋利数 $H$，满足
+\[
+ h_0<H\le h
+\]
+使得每个一致剖面 $F$
+的序列都满足
+\begin{equation}\label{eq:hybrid-upper}
+ m\leexp \Delta_{h_0}N^{H+\Pi_F(1)}.
+\end{equation}
+存在一致剖面的序列在
+\eqref{eq:hybrid-upper}
+中取等。
+
+在此类取等序列的任何广延精炼（随后正则化）上，
+剖面不变，且
+\begin{equation}\label{eq:equality-refinement}
+ m'\eqexp m,\qquad \Delta'_{h_0}\eqexp\Delta_{h_0}.
+\end{equation}
+这些比较指带下标的图在任何单独的几何坐标变换之前的
+精炼。
+
+最后，设 $h_{0,j}\uparrow h$
+且对每个 $j$，
+一个混合取等有剖面 $F_j$。
+取子列并取足够精确的实现后，
+得到一个一致剖面 $F$
+的序列满足
+\begin{equation}\label{eq:exact-critical-equality}
+ m\eqexp\Delta_hN^{h+\Pi_F(1)}.
+\end{equation}
+若 $F_j(1)\ge\alpha_*>0$，
+则 $F(1)\ge\alpha_*$。
+\end{lemma}
+
+\begin{proof}
+对每个一致剖面序列作得分
+\[
+ \limsup_{N\to\infty}
+ \left\{\log_N(m/\Delta_{h_0})-\Pi_F(1)\right\},
+\]
+设 $H$ 为这些得分的上确界。
+$h$ 处的临界界与
+$\Delta_h\le\Delta_{h_0}$
+给出 $H\le h$。
+若 $H\le h_0$，
+则定义 $h$
+的界将在 $h_0$
+处对每个序列成立，与
+$h_0<h$ 矛盾。于是
+$H>h_0$。上确界定义也在
+$H$ 处证明~\eqref{eq:hybrid-upper}。
+
+对每个整数 $j$，选一个剖面 $F_j$、
+得分至少 $H-1/j$
+的序列。剖面在一致收敛下构成紧集；
+取子列使 $F_j\to F$。
+从第 $j$ 个序列选取一个分辨率足够大的实现：
+使其相对 $F_j$
+的一致剖面计数误差在全部被占据下标与全部二进时间尺度上
+至多 $1/j$、所选分辨率递增，且
+\[
+ \log_N(m/\Delta_{h_0})\ge H+\Pi_{F_j}(1)-2/j.
+\]
+任何其他指定检验的有限清单都在这一选取之前容纳。
+所选的对角序列有一致剖面 $F$。
+代价的下半连续性给出
+\[
+ \liminf\log_N(m/\Delta_{h_0})\ge H+\Pi_F(1).
+\]
+普适上界~\eqref{eq:hybrid-upper}
+给出反向的 limsup。取等随之。
+这一论证也解释了为何代价在剖面极限处的下跳
+不会造成极值化子的丢失：
+那反而会改进得分，而同一锋利上界禁止这一点。
+若想要规范化的实现，
+允许把所有权乘以 $\Delta_{h_0}^{-1}$。
+
+对广延的图精炼，
+其关联质量只损失次幂，
+其支撑是旧支撑的子集。
+故 $m\leexp m'$。
+其 plank 质量不会增大，
+故 $\Delta'_{h_0}\le\Delta_{h_0}$。
+由引理~\ref{lem:regularization}
+其剖面仍是 $F$。
+对精炼应用~\eqref{eq:hybrid-upper}
+把两个量夹住：
+\[
+ m\leexp m'\leexp
+ N^{H+\Pi_F(1)}\Delta'_{h_0}
+ \le N^{H+\Pi_F(1)}\Delta_{h_0}\eqexp m.
+\]
+这证明~\eqref{eq:equality-refinement}。
+
+对最后的断言，设 $H_j$
+为相应的锋利混合幂。
+由~\eqref{eq:plank-exponent-Lipschitz}，
+\[
+ 0\le\log_N(\Delta_{h_{0,j}}/\Delta_h)\le h-h_{0,j},
+ \qquad h_{0,j}<H_j\le h.
+\]
+于是第 $j$ 个混合取等的足够精确的实现有
+\[
+ \log_N(m/\Delta_h)-h-\Pi_{F_j}(1)
+ =o_j(1),
+\]
+其中先把该实现沿其序列取得足够远即可使误差趋于零。
+取 $F_j$
+的一致收敛子列与如上的有限检验对角线。
+下半连续性给出
+\eqref{eq:exact-critical-equality}
+的下界；$h$
+处的临界界给出其上界。
+一致收敛也保持下端点亏损界
+$F_j(1)\ge\alpha_*$。
+\end{proof}
+
+第~\ref{sec:local} 节将从
+第~\ref{sec:inputs} 节收集的几何输入
+得到混合亏损的这一一致正下界。
+在此之前，$H$ 与 $h_0$
+在全部局部估计中保持不同。
+一旦引理~\ref{lem:positive-deficit}
+被证明，
+引理~\ref{lem:hybrid-equality}
+在固定可微点处给出带正亏损的精确取等。

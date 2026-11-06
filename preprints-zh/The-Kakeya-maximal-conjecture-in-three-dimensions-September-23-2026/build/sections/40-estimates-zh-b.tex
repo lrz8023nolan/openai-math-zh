@@ -1,0 +1,658 @@
+\subsection{法向位置中的条件集中}
+
+接下来把询问包与其矩阵单元中的原始活跃下标质量比较。
+这一参考质量包括着色不带询问的更细事件标号的
+下标。尽管如此，这样的参考质量的下界
+仍能界定询问的熵：熵至多是相对任何正参考概率的
+交叉熵。证明先建立几何质量界，
+再把该不等式应用于法向位置观测。
+
+对有限随机变量写
+$\mathrm H_N(Z\mid L)=\mathrm H(Z\mid L)/\log N$
+（自然对数）。若 $L=e_{c+\sigma}$，
+设 $X_L$
+为在该更细标号中心处求值的法向位置形式。令
+\[
+ [X_L]_{c,a+\Delta}
+\]
+表示其在宽度 $L_X(c)N^{-a-\Delta}$
+处的网格格。其网格可被由 $Q(c,a)$
+与 $L$
+决定的量平移；在这样的网格之间切换
+改变条件熵 $O(1)$。
+
+\begin{lemma}[条件 $X$ 估计]
+\label{lem:conditional-X}
+固定 $0<c<1$、$0<a<w(1-c)$、
+$\sigma>0$（$c+\sigma\le1$）。
+对所有充分小的固定 $\Delta>0$，
+\begin{equation}
+ \limsup_{N\to\infty}
+ \mathrm H_N\bigl([X_{e_{c+\sigma}}]_{c,a+\Delta}
+                  \mid Q(c,a),e_{c+\sigma}\bigr)
+ \le x\Delta.
+\label{eq:conditional-X-bound}
+\end{equation}
+例如取
+\begin{equation}
+ 0<\Delta<\frac14\min\left\{
+ a,\ w(1-c)-a,\ \frac{\tau a}{w},\
+ \min(\tau,\ell)\sigma
+ \right\}
+\label{eq:conditional-X-admissible}
+\end{equation}
+即可。
+该断言对任何广延正则精炼上的事件律成立，
+原始活跃下标质量仍可用作参考质量。
+$N$ 中的极限先于 $\Delta$
+或 $\sigma$
+中的极限。
+\end{lemma}
+
+\begin{proof}
+几何论证使用登记图中的粗矩阵单元。
+我们将把每个单元换成其中心、
+以该单元中的全部原始活跃下标质量加权，
+并把被选的原始下标视为其孩子。
+选出孩子质量对代表质量的公共比值后，
+二者的规范化事件律可比。
+临界界界定代表的重数，
+而包饱和给出典型空间单元中孩子质量的下界。
+这些界迫使典型的包包含其询问单元参考质量的
+足够大比例。我们先构造进行该比较的图。
+
+置
+\begin{equation}
+ g=b-c=\frac{a+\Delta}{w},\qquad
+ D_0=N^g,\qquad D=N^\Delta,\qquad
+ Z'=N^{\tau g},\qquad S'=\frac{n_b}{Z'}.
+\label{eq:X-test-parameters}
+\end{equation}
+条件 \eqref{eq:conditional-X-admissible}
+蕴含 $c<b<1$
+与 $\Delta<\tau g$，
+故下文时间填充仍有正的平坦范围。
+
+\paragraph{图几何。}
+固定 $e_c$
+与其区间 $I_c$。
+在其冻结标架中，时间按 $R_c$
+规范化，空间法向与横向位置按
+$R_c\Theta_c,R_c$
+规范化，速度按相应空间单位除以
+$R_c$。在这些坐标中，
+$Q(c,a)$
+单元的各向同性矩阵直径（差维数常数）为
+\[
+ N^{-\rho(1-c)-a}.
+\]
+取直径 $N^{-\rho(1-b)}$
+的各向同性矩阵父格，减去其中心，
+把空间与速度坐标除以该直径。
+所得的图有界且分辨率为
+$D_0^{-1}$。在每个这样的父格中，
+$Q(c,a)$
+单元的直径是
+\begin{equation}
+ N^{-\rho(b-c)-a}=N^{-g+\Delta}=D/D_0.
+\label{eq:X-cell-diameter}
+\end{equation}
+在等式中用了 $wg=a+\Delta$。
+可以选相容的嵌套网格；若指定的单元碰到父格边界，
+把它分拆到有界多个父格最后只加
+$O(1)$ 熵。
+下文中 $C$
+指其在登记图中所得的单元（必要时含此细分）。
+
+$B_b$ 包容于次幂多张这样的图。
+其使用法向落在
+$\Theta_bN^{o(1)}$
+中，从而落在次幂多个 $e_c$
+格中，而其从 $I_b$
+外推到 $I_c$
+的四个宽度界在 $I_c$
+规范化下矩阵直径至多
+$N^{-\rho(1-b)+o(1)}$。
+在父格规范化后，下文四个宽度用包自己的法向与其自己的
+时间中心。其负对数指数为
+\begin{equation}
+ (g,\ell g,\tau g,0).
+\label{eq:X-normalized-packet-widths}
+\end{equation}
+在规范化的 $I_c$
+图中，法向的改变是
+$(\vartheta_P-\vartheta_c)/\Theta_c=O(1)$，
+时间中心的改变是
+$(t_P-t_c)/R_c=O(1)$。
+这些是有界剪切。
+它们不必保持冻结 $e_c$
+标架中的四个坐标宽度；
+它们差固定因子地保持以下几何界。
+在分辨率 $D_0$
+处，包是薄空间宽一格、
+长空间宽 $Z'$、
+时间长度 $Z'$
+格的板，原始被指派质量至少
+$S'Z'N^{-o(1)}$。
+每个下标与 $I_c$
+只在次幂多张登记的图中。
+图分裂后，引理~\ref{lem:estimate-cleaning}
+在典型被占据片段上保持这些包质量。
+
+\paragraph{参考质量断言。}
+对登记图中的每个单元 $C$ 定义
+\begin{equation}
+ n_C=\sum_{\substack{i\text{ 在原 }I_c\text{ 上活跃}\\M_i\in C}}
+                   \omega_i.
+\label{eq:X-reference-mass}
+\end{equation}
+对 $I_b$
+块上的包 $P=B_b$，
+写 $n(C\cap P)$
+为其落在 $C$
+中被指派活跃下标的继承质量。
+我们将证明：在一个概率趋于零的询问事件集之外，
+\begin{equation}
+ n(C\cap P)\ge n_C D^{-x-o(1)}.
+\label{eq:X-reference-packet}
+\end{equation}
+若询问事件先被限制到一个广延的正则片段，
+该断言也成立，
+而 \eqref{eq:X-reference-mass}
+中的原始活跃质量仍是全部。
+这一参考质量属于刚才定义的图单元 $C$。
+
+临界比较使用如下继承界。
+设 $\Delta_0$
+为这些有界规范化图之一中的全时段 plank
+参数（指数 $x,y$）。
+其按原始格单位的物理法向格宽是
+$N^{w(1-b)}$；
+横向格宽是
+$\Theta_c^{-1}N^{w(1-b)}$。
+拉回任意取向的矩形使其面积乘
+$N^{2w(1-b)}\Theta_c^{-1}$、
+其最大宽度至多乘
+$N^{w(1-b)}\Theta_c^{-1}$。
+由 $0\le x\le y$，
+原始局部估计给出
+\begin{align}
+ \Delta_0
+ &\le N^{o(1)}mN^{-\ell(1-c)P(\beta)}
+       N^{-h(1-\ell c)}N^{dw(1-b)}\Theta_c^{-y}
+       \notag\\
+ &\eqexp S'D_0^{-B_*}.
+\label{eq:X-chart-clustering}
+\end{align}
+对最后的等式，其相对
+$\Delta_h$
+的指数是
+$cB_*+\tau c+dw(1-b)$；
+用 \eqref{eq:stationary-packet-mass}
+从 $S'D_0^{-B_*}$
+得到同一指数。
+这些界统计在 $I_c$
+上活跃的原始下标，
+无论这些下标是否携带用于命名图的那个特定法向标号。
+子集的上界因此在不改变参考权的情况下被继承。
+
+\paragraph{登记失败的询问。}
+设参考质量断言失败。
+取子列后，对某个固定 $\epsilon>0$，
+满足
+\begin{equation}
+ n(C\cap P)<n_CD^{-x}N^{-\epsilon}
+\label{eq:X-bad-predicate}
+\end{equation}
+的事件构成广延片段。
+登记元组 $(i,\mathfrak c,J)$：
+$\mathfrak c$
+指定图（含 $e_c,I_c$
+与父格），$J=I_b$
+被占据。给每个元组权
+$\omega_i$。
+单元 $C$
+由 $(i,\mathfrak c)$
+固定，其包所有者由
+$(i,\mathfrak c,J)$
+固定（命题~\ref{prop:stationary-data}(iv)）。
+因此 \eqref{eq:X-bad-predicate}
+在元组上取常值。
+这一常值性正是把其更细事件换成代币、
+稍后填充 $J$
+不会改变失败检验的原因。
+
+选取之前，每个被占据的 $J$
+按指数有公共的原始事件数。
+登记坏询问击中的每个元组
+$(i,\mathfrak c,J)$，
+并在图片段修剪之前、在固定图中补全其
+$J$ 块。
+图的分量全程保留：
+失败的谓词依赖它。
+由于谓词在该元组上常值，
+补全保持它。
+因此坏元组在原始代币图中有广延的继承权。
+任何图截止都相对受限的补全代币图取；
+每个下标与 $I_c$
+只有次幂多张图片段。
+清理包分划：
+包参考用原始代币质量，
+新的正则化参考用计算标号的图。
+则每个存活包在一张图中的登记被指派质量至少
+$S'Z'N^{-o(1)}$。
+对固定的图与 $J$，
+被指派的下标集不相交。
+
+\paragraph{频率选取。}
+接下来用一个公共因子使被选的孩子质量与参考质量
+可比。这将允许把在代表律下抽样的重数估计
+用于孩子事件。
+在保留的元组图上定义
+\[
+ \mathsf w(C,J)=
+   \sum_{\substack{(i,\mathfrak c,J)\text{ 保留}\\M_i\in C}}
+         \omega_i.
+\]
+它至多 $n_C$。
+在集成上选出 $\mathsf w(C,J)/n_C$
+的一个公共指数。
+即便原始权任意不均匀，也有如下的有限论证。
+图、单元与时间块有多项式多个，
+每个 $n_C\le n$。
+若其总个数至多 $N^A$，
+低于 $N^{-A-3}$
+的比值对元组权的贡献至多
+$N^{-3}n$，可被丢弃。
+广延的原始代币图有至少
+$nN^{-o(1)}$
+的权：每个原始下标有公共的总事件计数，
+而限制不能为每个下标制造更多事件。
+把剩余的对数比值在
+$[0,A+3]$
+中按缓慢趋于零的网格分划。
+层级是次幂多个，
+故某层级保留广延的一份。
+进一步清理 $(C,J)$
+单元（以它们在该层级的质量为参考）后，
+存在指数 $r\ge0$ 使
+\begin{equation}
+ \frac{\mathsf w(C,J)}{n_C}=N^{-r+o(1)}
+\label{eq:X-frequency}
+\end{equation}
+在全部存活对上一致。
+用于这次不足删除的参考是所选的
+$\mathsf w(C,J)$，
+不是 $n_C$。
+因此这个清理分划中参考质量之和是元组权，
+而非可能大得多的 $n_C$
+之和。把包单元与全部指定的时间树
+检验纳入同一删除过程。
+包下质量、比值
+\eqref{eq:X-frequency}
+与继承的一致孩子分支随之同时成立。
+
+\paragraph{代表及其事件律。}
+把每个登记的元组在其整个区间 $J$
+上填满，并在更粗分辨率
+\[
+ (D_0/D)^{-1}
+\]
+处重新分格时间。
+每个 $J$
+含 $Z'/D$
+个这样的格（差无害的二进舍入），
+且该数有正指数。
+该操作只丢掉嫁接在 $J$
+以下的完全分支范围的一部分。
+对每个被占据的 $C$
+在其中心放一个权为 $n_C$
+的代表矩阵。
+让该代表在属于某个登记对
+$(C,J)$
+的每个粗时间格处被占据。
+图分别计数。粗格处的孩子元组被指派到其代表在该格中心
+击中的空间单元；
+这是论证中使用的散列。
+
+在每个代表事件处其孩子的总权为
+$\mathsf w(C,J)$。
+由 \eqref{eq:X-frequency}，
+该权对代表权之比为
+$N^{-r+o(1)}$（一致）。
+同一公共因子比较总质量。
+于是两个规范化事件律差次幂因子地互相支配。
+特别地，代表事件的广延集
+拉回为插值孩子事件的广延集。
+该陈述不把个体下标权 $n_C$
+与孩子权等同。
+
+\paragraph{代表重数界。}
+对这个代表构造应用临界不等式。
+其 plank
+参数继承自参考下标；其时间代价将用被选的孩子界定。
+这个代表模型的全 plank
+参数至多
+\begin{equation}
+ \Delta_{\mathrm{rep},h}
+ \le N^{o(1)} S'D_0^{-B_*}D^d.
+\label{eq:X-representative-clustering}
+\end{equation}
+事实上由 \eqref{eq:X-cell-diameter}，
+$n_C$
+中计入的每条原始线在整个规范化时间区间上
+始终留在代表的某个有界粗单元内。
+因此包含代表的粗 plank
+经有界放大后包含全部这些线。
+在旧 $D_0$
+格单位下其宽度至多是
+$Da_1,Db_1$
+的常数倍。单元 $C$
+把一张图内的原始活跃下标分划，
+故其权之和不重复任何该图内的下标。
+应用 \eqref{eq:X-chart-clustering}
+并用 $x+y=d$ 得
+\eqref{eq:X-representative-clustering}。
+
+我们断言：典型散列时空单元中被占据代表权之和至多为
+\begin{equation}
+ S'D^{d-h}N^{o(1)}.
+\label{eq:X-representative-multiplicity}
+\end{equation}
+若有严格超出的单元携带广延的代表关联权，
+限制到那些单元。
+其聚合支撑至多是其加权关联数除以提议的超出阈值。
+把代表时间剖面在集成上均匀化，
+保留广延片段。
+
+剩下界定这一剖面的代价。
+在创建代表之前，
+全部选取（坏谓词、图分流、频率层级选取及其正则化）
+都是继承权孩子代币的广延限制。
+定义频率比所用的参考质量 $n_C$
+从不成为孩子下标权。
+填充每个登记的 $J$
+为每条代币添加相同的
+$Z'/D$
+个粗事件。
+由引理~\ref{lem:estimate-cleaning}，
+在每个被测间隙上，
+插值孩子的剖面为
+\begin{equation}
+ F_{\mathrm{ch}}(\kappa)
+ =\beta\bigl(\kappa-(\tau g-\Delta)\bigr)_+,
+ \qquad 0\le\kappa\le g-\Delta.
+\label{eq:X-child-profile}
+\end{equation}
+底部区间被填满、代价为零，
+剩余区间长 $\ell g$。
+
+从此固定广延受限并正则化的代表图。
+把其事件限制拉回到孩子。
+\eqref{eq:X-frequency}
+在每个事件上差次幂因子地比较规范化代表与孩子事件权，
+故该拉回是孩子图的广延限制。
+再把这些孩子广延地均匀化，
+由同一引理保留其剖面。
+最后一次修剪只删孩子事件；
+不改变已经一致的代表图。
+因此每个存活的孩子块在那个固定的代表图中
+仍被占据。
+后代包含可以在每个被测间隙上、
+在同一块内比较，
+不论同一代表的不同孩子在修剪前是否占据不相交的
+分支。
+
+每个存活的孩子下标留在其图中的一格 $C$
+内。其存活时间构成该代表存活时间的子树。
+在任意固定对数间隙处，
+取这个孩子的某个被占据块。
+一致性表明该代表的此块被占据后代数
+有其公共的代表分支指数；
+它至少是孩子的数目。
+因此，若 $G_{\mathrm{rep}}$
+为同一对数单位下代表的亏损剖面，
+\[
+ G_{\mathrm{rep}}(t)-G_{\mathrm{rep}}(s)
+ \le F_{\mathrm{ch}}(t)-F_{\mathrm{ch}}(s)
+ \qquad(0\le s<t\le g-\Delta).
+\]
+先在被测的有限间隙上做此比较，
+再用 Lipschitz
+剖面极限。它蕴含几乎处处
+$G_{\mathrm{rep}}'\le F_{\mathrm{ch}}'$。
+由 $P$ 递增，
+代表的代价至多为
+\begin{equation}
+ \int_0^{g-\Delta}P(G_{\mathrm{rep}}')
+ \le \ell gP(\beta).
+\label{eq:X-representative-cost}
+\end{equation}
+这一比较在每个间隙上使用孩子，
+而非只用其事件总数。
+
+以分辨率 $D_0/D$
+应用锋利临界界，
+用 \eqref{eq:X-representative-clustering}
+与 \eqref{eq:X-representative-cost}。
+所得原始平均重数上界为
+\begin{align*}
+ &N^{o(1)}
+   \bigl[S'D_0^{-B_*}D^d\bigr]
+   (D_0/D)^h N^{\ell gP(\beta)}\\
+ &\hspace{25mm}=S'D^{d-h}N^{o(1)},
+\end{align*}
+因为 $B_*=h+\ell P(\beta)$。
+这与受限支撑上的严格超出矛盾。
+故 \eqref{eq:X-representative-multiplicity}
+典型成立。在每个固定超出余量处其例外分数是幂小的
+（约定~\ref{conv:slow-diagonal}）。
+两个事件律的次幂比较因此使它对孩子事件也可忽略。
+
+\paragraph{包比较。}
+固定一个存活包及其一个被填的粗时间格。
+其质量至少 $S'Z'N^{-o(1)}$。
+其孩子位置落在 $D_0$
+格单位下薄宽一、长宽 $Z'$
+的矩形内。由
+\eqref{eq:X-cell-diameter}，
+把孩子换成其代表使其移动
+$O(D)$
+个这样的单位。
+故此时刻该包散列到至多
+\[
+ N^{o(1)}O(Z'/D)
+\]
+个空间单元。在其典型散列单元中，
+其被指派的孩子质量因此至少
+$S'DN^{-o(1)}$。
+为使这一典型性明确：
+包质量低于 $S'DN^{-\epsilon/4}$
+的单元在此时刻总权至多
+$N^{o(1)}(Z'/D)S'DN^{-\epsilon/4}$，
+是其包质量的消失分数。
+把该估计对包与被填格求和；
+指派在每个块上不相交。
+
+检验中剩下的每个孩子都满足
+\eqref{eq:X-bad-predicate}。
+按 $C$
+分划一个包在某个散列单元中的质量。
+其来自 $C$
+的贡献至多是原始的
+$n(C\cap P)$，
+故至多
+$n_CD^{-x}N^{-\epsilon}$。
+全部合格的 $C$
+代表在该散列单元中被占据。
+在代表例外集之外，其总
+$n_C$
+至多 $S'D^{d-h}N^{\epsilon/4}$。
+该单元中的包质量因此至多
+\[
+ S'D^{d-h-x}N^{-3\epsilon/4}
+ =S'DN^{-3\epsilon/4},
+\]
+用 $d-h-x=1$。
+这与前面对概率趋于
+一的孩子事件集的下界矛盾。
+它证明 \eqref{eq:X-reference-packet}。
+经慢对角线选严格余量给出其
+$o(1)$ 形式与消失的例外事件分数。
+全部选取只用广延限制与原始上界，
+故同一证明适用于询问律的任何广延正则精炼之后。
+
+\paragraph{从参考质量到法向位置。}
+参考质量断言已证明。
+我们用全时段包的包含关系，
+把这些参考下标放到更细标号的法向位置格中
+靠近询问的位置，再应用交叉熵。
+回到原始坐标。设 $M$
+为被询问的矩阵，$\widetilde M$
+为 \eqref{eq:X-reference-packet}
+中计入的 $C\cap P$
+内的任一参考下标。
+写 $C_j=L_j(c)N^{-a}$
+为四个格宽。
+在 $I_b$
+上的全时段包含给出，在实际询问时刻 $t$
+与包法向 $\vartheta_P$ 处，
+\[
+ |(1,\vartheta_P)\cdot(M-\widetilde M)(t)|
+ \le N^{-\rho-wb+o(1)}
+ = C_XN^{-\Delta+o(1)}.
+\]
+这用的是每条被指派线在整个
+$I_b$
+上的包含，
+而非其着色都与询问时刻相遇的假设。
+
+在 $C$
+内部，把其冻结标架换成实际的
+$e\in e_c$
+只按维数常数改变差的界：恒等式
+\begin{equation}
+X_{t_c+\delta t,\vartheta_c+\delta\vartheta}
+ =X_{t_c,\vartheta_c}+\delta t\,U_{t_c,\vartheta_c}
+       +\delta\vartheta\,Y_{t_c,\vartheta_c}
+       +\delta t\,\delta\vartheta\,V
+\label{eq:X-frame-identity}
+\end{equation}
+有 $|\delta t|\lesssim R_c$、
+$|\delta\vartheta|\lesssim\Theta_c$、
+$C_U=C_X/R_c$、$C_Y=C_X/\Theta_c$、
+$C_V=C_X/(R_c\Theta_c)$。
+把 $\vartheta_P$
+换成询问法向至多加
+$\Theta_bN^{o(1)}C_Y$，
+其与 $C_X$
+之比为 $N^{-\tau g+o(1)}$。
+把询问换成 $L=e_{c+\sigma}$
+的中心相对 $C_X$
+至多加
+\begin{equation}
+ N^{-\tau\sigma+o(1)}
+ +N^{-\ell\sigma+o(1)}+N^{-\sigma+o(1)}.
+\label{eq:X-finer-frame-errors}
+\end{equation}
+三项是 \eqref{eq:X-frame-identity}
+的法向、时间与混合项。
+我们的选取使
+$\tau g,\tau\sigma,\ell\sigma$
+严格大于 $\Delta$。
+因此 \eqref{eq:X-reference-packet}
+计入的全部参考下标
+都落在询问格的次幂多个附加精度的
+$X_L$ 格之内。
+
+\paragraph{参考交叉熵。}
+对每个固定的基 $(C,L)$，
+设 $p_{C,L}$
+为对 \eqref{eq:X-reference-mass}
+中的\emph{全部}下标求值
+$X_L$
+（权除以 $n_C$）
+得到的直方图。
+设 $q_{C,L}$
+为询问格在事件律下的实际条件分布。
+这两个分布不必一致。
+前面的几何与
+\eqref{eq:X-reference-packet}
+表明：在一个消失的事件分数之外，
+询问格的次幂放大中
+$p_{C,L}$
+的质量至少
+$D^{-x-o(1)}$。
+
+选整数 $r_N=N^{o(1)}$
+足够大以覆盖好事件上的那次放大。
+把 $p_{C,L}$
+换成它与
+$\{-r_N,\ldots,r_N\}$
+上均匀分布的卷积。
+在好的询问格处新概率至少
+$D^{-x}N^{-o(1)}$。
+一个完整 $C$
+在 $X_L$
+下的像有长度 $O(C_X)$
+（\eqref{eq:X-frame-identity}）；
+故包括放大在内只有
+$N^{\Delta+o(1)}$
+个可能的格。取卷积直方图与此有限支撑上均匀律的
+等权混合，记为
+$\widetilde p_{C,L}$。
+它在每个可能的询问格上是正的参考概率。
+在好事件上
+\[
+ -\log\widetilde p_{C,L}(X_L)
+ \le (x\Delta+o(1))\log N,
+\]
+而在每个事件上是
+$O(\log N)$。
+消失的例外分数因此有消失的规范化贡献。
+
+相对熵的非负性在每个条件基上给出
+\begin{align*}
+ \mathrm H\bigl([X_L]_{c,a+\Delta}\mid C,L\bigr)
+ &\le
+ \E\bigl[-\log\widetilde p_{C,L}
+                    ([X_L]_{c,a+\Delta})\bigr]\\
+ &\le (x\Delta+o(1))\log N.
+\end{align*}
+辅助的条件现在可以用条件计数去除，
+而非用图的全局个数。
+给定 $Q(c,a)$
+与 $L$，更粗标号 $e_c$
+与其区间 $I_c$
+被确定。
+在这一固定规范化下，
+$Q(c,a)$
+单元的直径是其各向同性父格直径的
+$N^{-g+\Delta}$ 倍，
+故只与有界多个父格相遇。
+可能的网格与边界选取有同样性质；
+任何进一步的次幂分流重数只贡献
+$o(\log N)$。
+故其给定 $Q(c,a),L$
+的条件熵是 $o(\log N)$，
+即便父格的全局集是多项式的。
+参考交叉熵没有对 $I_b$
+或包所有者标号作条件：
+那些标号只用于证明参考质量不等式，
+直方图本身只用 $C,L$。
+链式法则随即给出带所述确切条件作用的
+\eqref{eq:conditional-X-bound}。
+没有使用矩阵与更细事件标号的独立性。
+\end{proof}
+
+两个引理都以固定正间隙表述。
+其常数与严格余量可以先在任意有限的尺度与偏移检验
+集合上施加。
+清理程序与平稳构造随后允许可数对角线，
+误差在被测间隙收缩之前趋于零。
+特别地，
+引理~\ref{lem:conditional-X}
+提供条件熵增量的上界；
+若没有下文使用的附加联合单元正则化，
+它并不把该增量等同于一个 Frostman
+指数。

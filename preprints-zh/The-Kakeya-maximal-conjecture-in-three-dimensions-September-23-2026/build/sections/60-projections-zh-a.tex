@@ -1,0 +1,378 @@
+\section{来自双标架的投影约束}
+\label{sec:projections}
+
+我们保留命题~\ref{prop:stationary-data}
+的平稳数据与第~\ref{sec:entropy} 节的熵率。于是
+\[
+ 0<\tau<1,\qquad \ell=1-\tau,\qquad
+ s_0=1-\beta>0,\qquad
+ (k_X,k_Y,k_U,k_V)=(0,\tau,\ell,1).
+\]
+引理~\ref{lem:angular-frostman}
+提供的角度指数记作 $\gamma>0$。
+下文全部条件概率都指带下标的事件概率
+（带其继承权）。
+
+\begin{proposition}[投影约束]
+\label{prop:projection-rates}
+在 full-cell
+阈值落在容许范围内的几乎每个 interior
+点 $(c,a)$ 处，以下断言成立。
+每种情形都写 $a_1=j_X$、$v_1=j_V$。
+若 $\tau\ne\ell$，写 $y_1=j_Y$、$u_1=j_U$
+（条件率按速度 $k_i$
+递增排列）。各率都属于 $[0,1]$，且
+\begin{equation}
+\begin{split}
+ a_1&\ge y_1,\qquad u_1\ge v_1,\\
+ v_1>0&\ \Longrightarrow\ y_1\ge\min\{1,s_0+v_1\},\\
+ a_1<1&\ \Longrightarrow\ u_1\le(a_1-s_0)_+.
+\end{split}
+\label{pr:distinct-constraints}
+\end{equation}
+若 $\tau=\ell$，置 $m_1=j_{\{Y,U\}}$。
+则 $a_1,v_1\in[0,1]$、$m_1\in[0,2]$，且
+\begin{equation}
+ a_1<1\quad\Longrightarrow\quad
+ m_1\le1+(a_1-s_0)_+,
+ \qquad v_1\le(a_1-s_0)_+.
+\label{pr:tied-constraints}
+\end{equation}
+这些结论对两种符号的偏移都成立
+（只要那些偏移在容许范围内）。
+\end{proposition}
+
+几何检验比较同一矩阵的两个标架。
+写 $\Delta t$ 与
+$\Delta\vartheta$
+为二者之间时间与法向参数的改变。
+改时间把速度加进位置，改法向把横向分量加进法向分量。
+例如 $Y'=Y+\Delta t\,V$
+把对 $(Y,V)$ 投影到一条直线上。
+若第二标架坐标占据的格太少，
+平面投影界会迫使标架标号揭示正的矩阵信息量。
+一个平均的信息估计将排除这一点。
+
+我们先把这些检验放到短尺度间隔的单位中。
+两个中间速度的重合需要一次附加投影，
+其斜率为 $\Delta t\Delta\vartheta$。
+在选取对律之前我们陈述该检验的钉扎输入。
+其证明，连同这里使用的平面投影论证，
+见第~\ref{sec:projection-proofs} 节。
+
+\subsection{局部矩阵实验}
+
+固定一个 interior 的 $c$
+（熵结论在其几乎每个偏移处成立），
+并在容许偏移的紧区间上工作。
+我们的基单元将错开四个坐标精炼区间：
+不同速度的坐标在互不相交的深度区间上加细。
+这使第~\ref{sec:entropy} 节的有序条件率
+成为下文源对的维数。
+我们令 $b\downarrow0$，写
+\[
+ E_0=e_{c+b},\qquad D=N^b.
+\]
+在 $E_0$-标架中，设 $J_0$
+为阈值
+\begin{equation}
+ r_i^0=\rho+(w-k_i)c+a+(1-k_i)b,
+ \qquad i\in\{X,Y,U,V\}
+\label{pr:rebase-thresholds}
+\end{equation}
+处的全矩阵单元。
+等价地，这是基于 $c+b$、
+偏移 $a+(1-w)b$
+的全单元。单元分划随 $a$
+增大而嵌套。
+
+取固定的有理数 $\zeta_{\max}>0$
+小于每个非零差 $|k_i-k_j|$。
+取固定的 $C_0>1$
+充分大，并置
+\begin{equation}
+ L=e_{c+C_0b}.
+\label{pr:fine-label}
+\end{equation}
+$b$
+小时全部标号仍在原尺度区间内。
+写 $\mathfrak s_i=N^{-r_i^0}$
+为四个物理格宽。减去 $J_0$
+的一个固定矩阵中心，把每个形式用其相应的单位
+$\mathfrak s_i$
+表示。这里 $X,Y$
+是法向与横向位置，$U,V$
+是相应的速度坐标（如
+\eqref{eq:stationary-matrix-forms}）。
+中心化后的坐标在每个标号落在
+$E_0$
+内的标架中都留在固定有界集内。
+改时间把
+$\left(\begin{smallmatrix}X&Y\\ U&V\end{smallmatrix}\right)$
+的速度行的倍数加进位置行；
+改法向把其横向列的倍数加进法向列。
+二者的复合给出下式中的混合项。
+
+\begin{lemma}[相对单位下的换标架]
+\label{lem:pr-relative-frame}
+若 $E_0$
+中的两个标架标号分别以单位
+$R_{c+b}$ 与
+$\Theta_{c+b}$
+度量差 $\Delta t$、
+$\Delta\vartheta$，则其中心化的相对坐标满足
+\begin{equation}
+ (X,Y,U,V)\longmapsto
+ \bigl(X+\Delta t\,U+\Delta\vartheta\,Y
+                 +\Delta t\Delta\vartheta\,V,
+       Y+\Delta t\,V,
+       U+\Delta\vartheta\,V,V\bigr).
+\label{pr:relative-frame}
+\end{equation}
+全部系数有界。用标号 $L$
+读出标架在有界坐标上引入相对误差
+$O(D^{-\min(\ell,\tau)(C_0-1)})$。
+于是可以固定 $C_0$
+使这些误差以固定正幂小于
+$D^{-\zeta_{\max}}$。
+\end{lemma}
+
+\begin{proof}
+\eqref{pr:rebase-thresholds}
+中的宽度满足
+\begin{equation}
+ \frac{\mathfrak s_X}{\mathfrak s_U}=R_{c+b},\quad
+ \frac{\mathfrak s_X}{\mathfrak s_Y}=\Theta_{c+b},\quad
+ \frac{\mathfrak s_Y}{\mathfrak s_V}=R_{c+b},\quad
+ \frac{\mathfrak s_U}{\mathfrak s_V}=\Theta_{c+b},\quad
+ \frac{\mathfrak s_X}{\mathfrak s_V}=R_{c+b}\Theta_{c+b}.
+\label{pr:width-ratios}
+\end{equation}
+最后的等式用 $\tau+\ell=1$。
+把这些比值代入四个线性形式的精确改变即得
+\eqref{pr:relative-frame}。
+用未中心化的形式只添加已知平移。
+$L$ 相对 $E_0$
+的时间与角度误差分别是
+$D^{-\ell(C_0-1)}$
+与 $D^{-\tau(C_0-1)}$。
+该公式在有界的坐标与系数集上给出所述误差界。
+可以用真实的二进宽度作单位，
+或全程保留有界的舍入因子。
+\end{proof}
+
+对 $\mathbf u=(u_X,u_Y,u_U,u_V)$
+（$0\le u_i\le\zeta_{\max}$），
+设 $\mathcal O_{\mathbf u}$
+在 $L$-标架中以相对深度 $u_i$
+（即阈值 $r_i^0+bu_i$）
+观测轴 $i$。在 $E_0,J_0,L$
+已知后，深度零的观测至多携带有界的附加熵。
+图~\ref{fig:entropy-layers}
+展示全部四个深度都等于固定
+$\zeta\in(0,\zeta_{\max}]$
+时的精炼区间。
+
+\input{figures/entropy-layers}
+
+\begin{lemma}[局部计数与条件 Frostman 律]
+\label{lem:blowup-counts}
+存在三角选取 $b_n\downarrow0$、
+$N_n\to\infty$
+（$D_n=N_n^{b_n}\to\infty$）
+以及单事件图的一致精炼（独立于询问偏移地选取），
+在几乎每个容许偏移 $a$
+处有如下性质。在第 $n$
+阶段，在指定的网格偏移 $a_n$
+（$|a_n-a|=o(b_n)$）
+处求值有限实验；
+下文全部率都在极限点 $(c,a)$
+处求值。条件于
+\[
+ \mathcal B=(E_0,J_0,L),
+\]
+$\mathcal O_{\mathbf u}$
+的熵除以 $\log D$
+为
+\begin{equation}
+ \mathcal R(\mathbf u)+o(1).
+\label{pr:local-entropy-formula}
+\end{equation}
+对不同的速度，
+\[
+ \mathcal R(\mathbf u)=\sum_i j_i u_i.
+\]
+对并速的中间对，置
+\[
+ r_Y=\phi_{\{X,Y\}}-\phi_{\{X\}},\qquad
+ r_U=\phi_{\{X,U\}}-\phi_{\{X\}}.
+\]
+则
+\begin{equation}
+ \mathcal R(\mathbf u)
+   =a_1u_X+v_1u_V+
+ \begin{cases}
+    r_Y(u_Y-u_U)+m_1u_U,&u_Y\ge u_U,\\
+    r_U(u_U-u_Y)+m_1u_Y,&u_U\ge u_Y.
+ \end{cases}
+\label{pr:tied-rectangle}
+\end{equation}
+这些公式对联合与不同深度的观测成立。
+其被占据的条件单元有概率
+\begin{equation}
+ \Prob(\mathcal O_{\mathbf u}=o\mid\mathcal B)
+      =D^{-\mathcal R(\mathbf u)+o(1)}
+\label{pr:local-cell-masses}
+\end{equation}
+（在正则化图上于每个被测深度一致）。
+联合与条件单元概率之比给出相应的条件公式。
+
+特别地，把干扰轴固定在相对深度
+$\zeta$，把选定的一对观测到任意深度
+$0\le u\le\zeta$。
+对不同速度，其条件点律是 Frostman 的，
+指数等于两个所选率之和，常数为次幂，
+一直有效到分辨率 $D^{-\zeta}$。
+对并速的中间对，把 $Y$
+观测到深度 $\zeta$
+后的附加 $U$-率是
+$m_1-r_Y$；固定
+$Y,U$ 后对 $(X,V)$
+的指数是 $a_1+v_1$。
+
+同一三角选取还给出（条件于原始下标与
+$E_0$）、相对单位下指数分别为
+$s_0$ 与 $\gamma$
+的时间与法向参数 Frostman 界。
+当 $\tau=\ell$ 时，
+联合参数方单元对
+$0\le u\le\zeta_{\max}$
+有质量 $D^{-s_0u+o(1)}$。
+\end{lemma}
+
+\begin{proof}
+我们先证明矩形熵公式。
+再把这些取值实现为一致的有限单元质量，
+并验证选第二个事件所需的时间与法向律。
+
+\paragraph{矩形熵增量。}
+固定 $\sigma>0$，
+临时取 $b$
+使 $C_0b<\sigma$
+且 $c+\sigma<1$。
+再条件于 $e_{c+\sigma}$
+并在那个更细标架中读出全部形式。
+给定 $L$，
+引理~\ref{lem:pr-relative-frame}
+表明两个标架中所需的观测差有界重叠地互相确定。
+完整的起始单元包含在这一比较中；
+未观测分量的误差低于最细的被测宽度。
+
+应用引理~\ref{lem:gap-density}
+的矩形分层结论。
+四个增量区间的起始偏移是
+\[
+ a+(1-k_i)b.
+\]
+属于不同速度组的区间互不相交，
+因为 $\zeta_{\max}<|k_i-k_j|$。
+在速度为 $k$
+的组的区间期间，每个更小速度的组已经被要求到
+超过该区间的深度——甚至在其\emph{基}观测中。
+每个更大速度的组在该区间以下结束。
+设 $S$
+为更小速度组的并、$G$
+为当前组，
+从精炼矩形中减去基矩形留下密度
+$\phi_{S\cup G}^{\sigma}-\phi_S^{\sigma}=:j_G^{\sigma}$。
+于是该组的贡献是其有序条件率乘其精炼深度。
+这一推理既适用于次序 $X,Y,U,V$（
+$\tau<\ell$），也适用于
+$X,U,Y,V$（$\ell<\tau$）。
+它给出带 $\sigma$
+条件率的 \eqref{pr:local-entropy-formula}，
+熵除以 $\log N$
+的误差为 $o(b)$。
+
+对并速组，先把 $Y$
+与 $U$
+一起揭示到二者中较浅的深度；
+然后只加细更深的坐标。
+公共部分花费 $m_1$
+乘该深度。剩余增量按更深的坐标使用
+$r_Y$ 或 $r_U$。
+这给出 \eqref{pr:tied-rectangle}
+（同样先带 $\sigma$
+条件率）。
+等价地，可以对一个联合矩形与其条件矩形
+把分层公式相减。
+它们的全部阈值都落在固定
+$C$ 的 $a\pm Cb$
+之内。
+
+接着去除附加标号。
+给定 $L$，
+所论的联合与条件观测被
+$e_c$-标架中偏移
+$a-Cb$ 与 $a+Cb$
+处的全观测夹住（差有界重叠）。
+由引理~\ref{lem:remove-label}，
+加 $e_{c+\sigma}$
+时条件增量的改变
+被这个全单元区间上的增量标号信息界定。
+对几乎每个 $a$，
+其一阶密度随
+$\sigma\downarrow0$
+趋于零。
+因此当 $b\to0$（
+$\sigma$
+固定）时误差除以 $b$
+的 limsup
+被常数乘该密度界定。
+再沿可数序列令
+$\sigma\downarrow0$。
+率收敛到 $\phi_S$
+与 $j_G$，误差为
+$o(b)$。
+这证明所断言的极限规范化熵公式，
+而不需要对所有 $a$
+一致的收敛速率。
+
+\paragraph{一致的有限单元质量。}
+以下是在有限构造上的同步实现。
+固定可求和的正有理序列
+$b_n\downarrow0$。
+在第 $n$
+阶段，在所考虑的紧区间上指定间距
+$o(b_n)$
+的有限偏移网格，以及相对深度的有限网格
+（其并在 $[0,\zeta_{\max}]$
+中稠密）。把以下各项纳入可数检验族：
+$E_0,J_0,L$；等深与不等深的全部轴观测子集；
+其联合与条件单元；刚用的全单元夹逼；
+以及带固定附加标号
+$e_{c+\sigma}$
+的同样观测。
+还纳入下文描述的下标内参数单元检验。
+
+每次对有限多个检验使用
+引理~\ref{lem:regularization}，
+包括相对其原始质量的不足单元删除。
+这使联合与条件单元质量按指数一致。
+先前已一致的检验保持其极限：
+存活单元在指定的次幂因子内保留其原始质量，
+总限制有同阶损失。
+于是已定义的稳定熵函数及其率不变。
+先在这个可数族上取子列极限。
+它们的取值满足上面以固定
+$\sigma$、随后
+$\sigma\downarrow0$
+建立的估计。
+
+最后沿所得构造取 $N_n$
+充分大，使前 $n$
+个有限检验集合在以
+$\log N_n$
+规范化的指数中误差为
+$o(b_n)$。
+有限抽屉原理与清理的总损失可为

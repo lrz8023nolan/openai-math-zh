@@ -1,0 +1,245 @@
+\section{引言}\label{sec:introduction}
+
+对 \(a\in\R^3\)、\(\omega\in S^2\) 与
+\(0<\delta<1\)，令
+\[
+T_\delta(a,\omega)=
+\left\{a+t\omega+u:
+ |t|\le\tfrac12,\quad u\cdot\omega=0,\quad |u|\le\delta\right\}.
+\]
+于是 \(T_\delta(a,\omega)\) 的体积为 \(\pi\delta^2\)。定义
+\[
+K_\delta f(\omega)=
+\sup_{a\in\R^3}\frac1{\pi\delta^2}
+\int_{T_\delta(a,\omega)}|f(x)|\,dx .
+\]
+下文 \(S^2\) 上的测度为其通常的曲面测度。
+
+\begin{theorem}\label{thm:main}
+对每个 \(\varepsilon>0\)，存在有限常数
+\(C_\varepsilon\)，使得对每个 \(0<\delta<1\)
+与每个 \(f\in L^3(\R^3)\)，
+\[
+\|K_\delta f\|_{L^3(S^2)}
+\le C_\varepsilon\delta^{-\varepsilon}
+     \|f\|_{L^3(\R^3)}.
+\]
+\end{theorem}
+
+定理~\ref{thm:main} 肯定地解决了三维挂谷极大猜想。
+其本质的定量特征是对「每个管上函数取大值部分之密度」的一致性。
+在描述证明之前，我们先解释这一特征。
+
+\subsection{集合问题与极大问题}
+
+挂谷集（Kakeya set）在每个方向上都含一条单位线段。
+该问题源于研究在小平面区域内移动一根针；早期的凸表述见
+\citet[Section~10]{FujiwaraKakeya1917}。Besicovitch
+的构造表明，在每个方向都有线段的集合测度可以为零，
+且连续的针反转可以在任意小面积的区域内实现
+\citep{Besicovitch1928,Davies1971}。这是两个不同的要求。
+维数猜想问的是：方向的包含是否仍然迫使集合具有满 Hausdorff
+维数。Davies 证明了平面情形 \citep{Davies1971}；
+C\'ordoba 的平面极大估计给出了定量的分析对应
+~\citep{Cordoba1977}。
+
+这里相关的区分对特征函数已经可见。设 \(\mathcal T\)
+是固定有界区域内的一族单位 \(\delta\)-管，
+方向 \(\delta\)-分离，并设一个\emph{着色}（shading）
+为每根管指派可测子集 \(Y(T)\subset T\)。
+若 \(|Y(T)|\ge\lambda|T|\)，极大问题问的是并集估计中的
+三次密度幂
+\begin{equation}\label{eq:intro-density}
+\left|\bigcup_{T\in\mathcal T}Y(T)\right|
+\gtrsim_\varepsilon
+\delta^\varepsilon\lambda^3\sum_{T\in\mathcal T}|T|,
+\qquad 0<\lambda\le1.
+\end{equation}
+\(\delta\) 的幂损失可以任意小，且对 \(\lambda\) 一致。
+集合维数结论可以由对 \(\lambda\) 更弱的依赖推出。
+特别地，Wang 与 Zahl 的集合定理给出幂为
+\(\lambda^{K(\varepsilon)}\) 的这种形式的估计；
+在他们的定理之后明确指出了需要把它换成
+\(\lambda^3\) \citep[Theorem~1.2]{WZ2025}。
+第~\ref{sec:closure} 节的最终化归在从着色过渡到任意
+\(L^3\) 函数时保持密度幂。
+
+同样的管重叠构造也出现在 Fourier 限制与求和问题中。
+Fefferman 的球乘子反例使这一联系变得具体
+\citep{Fefferman1971}。Bourgain
+发展了高维极大估计及其 Fourier 分析应用
+\citep{Bourgain1991}，而 Wolff 的毛刷论证给出了蕴含
+\(\R^n\) 中 Hausdorff 维数界 \((n+2)/2\)
+的极大估计 \citep{Wolff1995}。三维时即 \(5/2\)。
+Katz、{\L}aba 与 Tao 对上 Minkowski
+维数得到严格改进，并分析了近极值管族中三种反复出现的结构：
+相邻的管跨尺度保持成组（stickiness，粘性）、
+在一点附近相交的管其方向近平面（planiness，平面性），
+以及它们的并组织成薄的平面碎片（graininess，粒状性）
+\citep{KLT2000}。Katz 与 Zahl
+随后得到对 \(5/2\) 的严格 Hausdorff 维数改进
+\citep{KatzZahl2019}。
+
+三维集合问题经由 Wang 与 Zahl 的一系列工作得到解决。
+其粘性挂谷定理之后是完整的 Assouad
+维数定理，再后是任意挂谷集的 Hausdorff
+与 Minkowski 维数定理
+\citep{WZSticky2026,WZAssouad2025,WZ2025}。
+相应的预印本分别出现于 2022、2024 与 2025 年。
+Guth、Wang 与 Zahl 的精简证明提供了本文使用的集合估计
+\citep[Theorem~1.1]{GWZ2026}。
+它在凸聚类界与着色密度阈值 \(\lambda\ge\delta^\eta\)
+（\(\eta>0\) 由所要的体积指数选取）下适用。
+凸聚类界住一个凸体内能容纳多少根完整的管；
+这是一个在本节所需的限制与换尺之后仍然有用的表述。
+任务是在这些操作中保持
+\eqref{eq:intro-density} 所需的更尖锐的密度依赖。
+关于极大表述及其与集合问题关系的更全面叙述，
+见 \citet[Conjecture~$1.3^{\prime\prime}$ and Section~3.3]{Zahl2025}。
+
+证明中还要用到两个几何估计。
+Bennett、Carbery 与 Tao 的多线性挂谷定理
+\citep[Theorem~1.15]{BCT2006}（由 Guth
+锐化到端点 \citep[Theorem~1.3]{Guth2010}）
+控制三个横向的管族。
+Ren 与 Wang 的平面 Furstenberg 定理
+\citep[Theorem~4.1]{RW2025}
+（按 Wang 与 Wu 记录的等价着色管表述
+\citep[Theorem~0.6]{WW2024}）
+控制平面关联与投影构造。
+我们在第~\ref{sec:inputs} 节陈述这些输入并证明此处使用的
+加权形式。
+
+\subsection{证明的几何}
+
+\paragraph{一个对密度敏感的极值问题。}
+在一个有界的坐标卡中工作，其中每根管沿仿射图
+\(M_i(t)=b_i+t u_i\)
+（\(b_i,u_i\in\R^2\)）行进。
+在分辨率 \(N=\delta^{-1}\) 处，
+其着色是一组被标记的时间格。我们保留原始下标 \(i\)
+及其在限制下的权，即使两个下标有相同的仿射图。
+一个全时段 plank（板条）统计其完整迹所含的下标数；
+被标记的格转而确定被占据的单元及其重数。
+这一分离使集合输入可以在重标之后使用，
+而不必把同一迹上的不同着色等同起来。
+
+仅凭总着色密度无法描述尺度切割之后发生的事。
+一个时间亏损剖面（temporal deficit profile）
+以对数单位记录每个被占据块内被标记格数
+相对完全分支的不足。
+我们引入一族重数不等式，其时间代价依赖该剖面、
+其聚类项依赖两个 plank 宽度。在给出极大定理的参数处，
+代价化归为总密度惩罚。
+临界指数是使该不等式对每个构造都成立所需的、
+\(N\) 的最小额外幂。
+正的临界指数会产生在极限处取等的构造。
+我们研究它们的几何，允许只损失加权关联的次幂分数的限制。
+
+\paragraph{从取等到相容的板。}
+取等的构造不能包含质量过大的局部包（packet）：
+对这样的包重标会改进临界指数。
+所得的局部界与多线性挂谷一起，
+迫使典型短块上的方向靠近一张公共平面。
+平面 Furstenberg 估计提供包含参考线段的板内部的密度。
+板 Nikodym 估计随即控制填补其缺失时段的支撑代价。
+因此取等迫使在对数尺度的初始区间上完全的时间分支。
+在这些尺度上，加权的集合定理捕捉饱和的板：
+它们的质量达到局部界。
+对齐的板经一次各向异性重标，
+排除总时间亏损任意小的取等。
+
+这些局部平面与板正是当前极值论证所需的
+平面性与粒状性的形态。它们跨尺度的相容性仍需证明。
+我们变动临界不等式中的两个参数以选取饱和的形状，
+然后比较切割取等构造的两种方式。
+外切去掉初始尺度；内切在对齐其板之后保留一个细尺度模型。
+一个最小延迟论证迫使典型的时间剖面为
+\[F(s)=\beta(s-\tau)_+,\]
+即一段平坦区间接常数亏损斜率。
+重复外切再现该剖面与同样的规范化包几何。
+这就是下文使用的平稳性（stationarity）。
+
+\paragraph{四个坐标与两个标架。}
+一个包有一个时间区间与一个近常数的法向参数
+\(\vartheta\)。在该标架中，写
+\[X=M_i(t)_1+\vartheta M_i(t)_2,\qquad Y=M_i(t)_2,
+\qquad U=u_{i,1}+\vartheta u_{i,2},\qquad V=u_{i,2}.\]
+于是 \(X,Y\) 描述位置，\(U,V\)
+描述速度；每对中的第一个坐标度量法向分量。
+它们的容许宽度按四个规定的速率变化，
+由平稳的时间与角度尺度决定。
+包的质量规定这四个坐标必须携带多少信息。
+条件熵（以 \(\log N\) 规范化）
+把该信息度量为对数的单元计数。
+
+现在在同一原始下标上选取两个被标记的事件。
+它们给出同一仿射图的两个标架。
+若其时间差与法向差为 \(\Delta t\)
+与 \(\Delta\vartheta\)，则
+\[ \begin{pmatrix}X'&Y'\\ U'&V'\end{pmatrix}
+=
+\begin{pmatrix}1&\Delta t\\0&1\end{pmatrix}
+\begin{pmatrix}X&Y\\U&V\end{pmatrix}
+\begin{pmatrix}1&0\\\Delta\vartheta&1\end{pmatrix}.
+\]
+改时间把速度加进位置；改法向混合两个空间分量。
+由此得到的标量投影通过平面 Furstenberg
+定理约束坐标熵率。
+当两个中间速度一致时，尺度增量直接提供的只有它们的联合率。
+冻结中间坐标后，剩下系数
+\(\Delta t\,\Delta\vartheta\)
+乘以 \(X'\) 中的 \(V\)；
+这正是需要钉扎（pinning）估计的乘积斜率。
+
+钉扎论证改造了 Shmerkin 与 Wang
+\citep[Section~5.4]{SW2025}
+以及 Orponen、Shmerkin 与 Wang
+\citep[Section~1.3]{OSW2024}
+的径向投影自举。
+在小单元上，平面投影估计改进连接参数点的射线的
+非集中性；该改进随后可以迭代。
+第~\ref{sec:projection-proofs} 节证明此处使用的
+有限尺度乘积斜率估计，包括对两个单事件边缘的控制。
+
+两个事件共享一个下标，故其矩阵与斜率一般不独立。
+为应用投影定理，我们把它们的实际联合律
+与其条件矩阵和标号边缘的乘积比较。
+实际律总落在第二个事件记录的支撑内。
+若某个坐标率约束失效，乘积律会以多项式小的概率
+落在那里。这样的差异需要正的互信息量。
+一个平均的短间距估计表明可用信息更小。
+所得的投影约束与平稳包的熵需求矛盾，
+排除正的临界指数。
+
+\subsection{推论与组织}
+
+该定理还给出 \(\R^3\) 中以及三维常截面曲率流形局部的
+Nikodym 极大估计，以及满足 Bourgain
+条件的固定非退化平移不变相位的局部弯曲挂谷估计。
+这些由 Gao、Liu 与 Xi 的转移
+\citep{GLX2025} 得到；
+其完整假设与插值范围见
+第~\ref{sec:consequences} 节。经由球面 Fourier
+延拓通往同一强挂谷极大估计的独立路径见
+\citet[Corollary~1.3]{OpenAISphere2026}。
+
+第~\ref{sec:critical} 节定义带下标的模型，
+解释密度化归，构造临界不等式与取等序列。
+第~\ref{sec:inputs} 节提供几何输入。
+第~\ref{sec:local} 与~\ref{sec:stationary} 节
+建立局部几何、典型剖面与平稳包。
+第~\ref{sec:stationary-estimates} 节证明角度非集中性与
+条件法向位置估计。
+
+第~\ref{sec:entropy} 节构造坐标熵率，
+证明其下界需求，并在中心偏移处取得所需的速度迹。
+第~\ref{sec:projections} 节从双标架实验导出投影约束；
+第~\ref{sec:projection-proofs} 节证明其辅助投影与
+钉扎估计。第~\ref{sec:closure} 节完成矛盾，
+并从密度估计过渡到完整的极大定理。
+
+全部极限指数都来自有限构造。在每个有限阶段，
+所需的尺度、分划与条件检验都在提高分辨率之前
+一并施加。第~\ref{sec:critical} 节的正则化结果
+给出后文构造中使用的损失与极限次序。

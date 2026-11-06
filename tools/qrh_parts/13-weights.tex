@@ -1,0 +1,190 @@
+\section{光滑权中变量的分离}\label{app:weights}
+本附录为第~\ref{sec:reflection} 节完成的均方估计中
+光滑权的分离，以及
+第~\ref{sec:initialization}
+与~\ref{sec:transfer-proof} 节 Poisson
+化归中依赖行的核的处理提供依据。
+
+\subsection{分离变量}
+我们用 Mellin 反演分离光滑权的变量，
+系数界由有限多个导数控制。
+
+\begin{lemma}\label{lem:smooth}
+固定方框 $\mathcal I=I_1\times\cdots\times I_d$
+（每个 $I_j$ 是 $(0,\infty)$ 中的紧区间）。
+每个支撑在 $\mathcal I$ 中的
+$\mathcal K\in C_c^\infty((0,\infty)^d)$
+有表示
+\begin{equation}\label{eq:smooth-separation}
+ \mathcal K(\mathbf x)=\int_{\mathbb R^d}b(\mathbf t)
+       \prod_{j=1}^d x_j^{\mathrm i t_j}\dd\mathbf t,
+ \qquad x_j>0.
+\end{equation}
+对 $J\ge0$ 与每个偶整数 $q>J+d$，系数满足
+\[
+ \int_{\mathbb R^d}|b(\mathbf t)|(1+|\mathbf t|)^J\dd\mathbf t
+ \ll_{\mathcal I,J,q,d}\|\mathcal K\|_{C^q(\mathcal I)}.
+\]
+\end{lemma}
+\begin{proof}
+在对数坐标下取 Fourier 变换：
+\[
+ b(\mathbf t)=\frac1{(2\pi)^d}\int_{\mathbb R^d}
+ \mathcal K(e^{y_1},\ldots,e^{y_d})
+ e^{-\mathrm i\mathbf t\cdot\mathbf y}\dd\mathbf y.
+\]
+对其作 Fourier 反演即得
+\eqref{eq:smooth-separation}。
+由于区间 $I_j$ 固定且与零保持距离，
+对数坐标下的 $C^q$
+范数被一个常数乘
+$\|\mathcal K\|_{C^q(\mathcal I)}$
+界定。因此在积分号下应用
+$(1-\Delta_{\mathbf y})^{q/2}$ 给出
+\[
+ |b(\mathbf t)|\ll_{\mathcal I,q,d}
+ (1+|\mathbf t|)^{-q}\|\mathcal K\|_{C^q(\mathcal I)}
+ \qquad(q\ge0\text{ 偶}).
+\]
+乘以 $(1+|\mathbf t|)^J$
+并积分，在 $q>J+d$
+时证明该界。另见 \cite[\S10.1, (130)--(131)]{PY19}
+的多元 Mellin 表述。
+\end{proof}
+
+在我们的应用中，权有更具体的形式
+\[
+ \mathcal K_R(\mathbf x)=\prod_{j=1}^dW_j(x_j)
+ F\Bigl(R\prod_{j=1}^d x_j^{a_j}\Bigr),\qquad R>0,
+\]
+其中指数 $a_j$ 为固定实数，
+$W_j\in C_c^\infty((0,\infty))$
+支撑在 $I_j$ 中。设 $F\in C^\infty((0,\infty))$
+满足
+\[
+ \|F\|_{A,q}:=\max_{0\le m\le q}\sup_{u>0}
+ (1+u)^A\bigl|(u\partial_u)^mF(u)\bigr|<\infty
+ \qquad(A\ge0,\ q\in\mathbb Z_{\ge0}).
+\]
+在固定方框 $\mathcal I$ 上，$F$
+的自变量与 $R$ 可比。
+链式法则与证明中的逐点界给出满足下述条件的系数
+$b_R$：对 $A\ge0$ 与偶数 $q\ge0$，
+\begin{equation}\label{eq:smooth-pointwise}
+ |b_R(\mathbf t)|
+ \ll (1+R)^{-A}(1+|\mathbf t|)^{-q}\|F\|_{A,q}
+       \prod_{j=1}^d\|W_j\|_{C^q(I_j)}.
+\end{equation}
+因此，对 $J\ge0$ 与偶数 $q>J+d$，
+\begin{equation}\label{eq:smooth-weight-bound}
+ \int_{\mathbb R^d}|b_R(\mathbf t)|(1+|\mathbf t|)^J\dd\mathbf t
+ \ll (1+R)^{-A}\|F\|_{A,q}
+       \prod_{j=1}^d\|W_j\|_{C^q(I_j)}.
+\end{equation}
+常数只依赖 $A,J,q,d$、区间 $I_j$
+与指数 $a_j$。于是分离保持 $R$
+中的衰减，其代价由原始权的有限多个导数控制。
+
+\subsection{依赖行的权}
+下一条引理把对公共测试函数的均方界延拓到依赖行的
+光滑核，损失由其导数的一致界控制。
+
+固定 $(0,\infty)$ 中的紧区间
+$I\subset\operatorname{int}I_*$
+与整数 $m\ge0$。
+
+\begin{lemma}\label{lem:smooth-mean-square}
+考虑两个有限和族
+\[
+ S_{j,r}(U)=\sum_n a_{j,r}(n)U(x_{j,r,n}),\qquad
+ j=1,2,\quad x_{j,r,n}>0,
+\]
+带有限的行集 $r$ 与非负权 $w_r$。
+设对每个 $U\in C_c^\infty(I_*)$，
+\[
+ \sum_r w_r|S_{j,r}(U)|^2\le M_j\|U\|_{C^m(I_*)}^2,
+ \qquad j=1,2.
+\]
+则对任意 $|c_r|\le w_r$
+与支撑在 $I^2$
+中的光滑核 $\mathcal K_r$，
+\begin{equation}\label{eq:coupled-mean-square}
+ \Bigl|\sum_r c_r\sum_{n_1,n_2}
+ a_{1,r}(n_1)\overline{a_{2,r}(n_2)}
+ \mathcal K_r(x_{1,r,n_1},x_{2,r,n_2})\Bigr|
+ \ll_{I,I_*,m}\sqrt{M_1M_2}\,
+       \sup_r\|\mathcal K_r\|_{C^{2m+4}(I^2)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+取实的 $V\in C_c^\infty(I_*)$
+在 $I$ 上等于一，并置 $U_t(x)=V(x)x^{\mathrm i t}$。
+对每个 $\mathcal K_r$
+以 $d=2$、$\mathcal I=I^2$
+应用引理~\ref{lem:smooth}
+的 \eqref{eq:smooth-separation}。
+把第二个 Mellin 变量换成其相反数并乘以
+$V(x)V(y)$（其在 $\mathcal K_r$
+的支撑上等于一），给出
+\[
+ \mathcal K_r(x,y)=\int_{\mathbb R^2}b_r(s,t)
+ U_s(x)\overline{U_t(y)}\,ds\,dt,
+\]
+带如下一致界——由引理~\ref{lem:smooth}
+证明中的逐点系数估计（$d=2$、
+$\mathcal I=I^2$）得到：
+\[
+ \sup_r|b_r(s,t)|\ll_{I,q}
+ \frac{\sup_r\|\mathcal K_r\|_{C^q(I^2)}}{(1+|s|+|t|)^q}
+ \qquad(q\ge0\text{ 偶}).
+\]
+假设适用于每个 $U_t$，且
+$\|U_t\|_{C^m(I_*)}\ll_{I,I_*,m}(1+|t|)^m$。
+在积分前先取 $b_r$
+的公共界，并对 $r$
+用 Cauchy--Schwarz，
+即把 \eqref{eq:coupled-mean-square}
+的绝对值界定为一个依赖 $I,I_*,m,q$
+的常数乘
+\begin{equation}\label{eq:kernel-bilinear-integral}
+ \sqrt{M_1M_2}\sup_r\|\mathcal K_r\|_{C^q(I^2)}
+ \int_{\mathbb R^2}
+ \frac{(1+|s|)^m(1+|t|)^m}{(1+|s|+|t|)^q}\,ds\,dt.
+\end{equation}
+取 $q=2m+4$ 使积分收敛，证明断言。
+\end{proof}
+
+\subsection{重新组合分离后的和}
+我们用加权 Cauchy--Schwarz
+从分离后的和的均方界过渡到其加权积分的界。
+
+\begin{lemma}\label{lem:recombine}
+设 $r,\iota$ 遍历有限集，$d\ge1$，$w_r\ge0$。
+设可测系数 $c_{\iota,r}$ 满足
+\[
+ |c_{\iota,r}(\mathbf t)|\le b_\iota(\mathbf t),\qquad
+ M:=\sum_\iota\int_{\mathbb R^d}b_\iota(\mathbf t)\dd\mathbf t<\infty,
+\]
+其中 $b_\iota:\mathbb R^d\to[0,\infty)$。
+对可测的 $F_{\iota,\mathbf t}(r)$，
+只要右端有限，就有
+\begin{equation}\label{eq:integral-mean-square}
+ \sum_r w_r\Bigl|\sum_\iota\int c_{\iota,r}(\mathbf t)
+ F_{\iota,\mathbf t}(r)\dd\mathbf t\Bigr|^2
+ \le M\sum_\iota\int b_\iota(\mathbf t)
+       \sum_r w_r|F_{\iota,\mathbf t}(r)|^2\dd\mathbf t.
+\end{equation}
+把积分换成有限和时同样的断言成立。
+\end{lemma}
+\begin{proof}
+对每个固定的 $r$，加权 Cauchy--Schwarz 给出
+\[
+ \Bigl|\sum_\iota\int c_{\iota,r}(\mathbf t)
+ F_{\iota,\mathbf t}(r)\dd\mathbf t\Bigr|^2
+ \le M\sum_\iota\int b_\iota(\mathbf t)
+ |F_{\iota,\mathbf t}(r)|^2\dd\mathbf t.
+\]
+乘以 $w_r$ 并对 $r$
+求和即得 \eqref{eq:integral-mean-square}。
+把积分换成和的同样论证证明有限版本。
+\end{proof}

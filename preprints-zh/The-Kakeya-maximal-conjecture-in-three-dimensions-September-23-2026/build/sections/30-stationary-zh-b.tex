@@ -1,0 +1,754 @@
+引理~\ref{lem:regularization}
+的不足删除。对有限清单，
+把删除截止取为小于总保留比例、但仍次幂。
+每个分划的花费至多是其截止乘原始总事件质量。
+对该有限清单迭代不足单元删除，
+留下广延图并保持每个包的下质量指数。
+任何其他固定检验的有限清单都纳入同一删除程序。
+当只需要一个上装箱计数时，
+也可以保留整个较早的被指派下标集——
+它仍是原始局部界的有效活跃集。
+由导数极限得到的选取在下次切割之前完成：
+对每个固定扰动与容差执行有限选取，
+再取达到其极限形状的子列。
+本引理中只出现有限多次这样的选取。
+在需要纯外取等（而非其完整集成）的阶段，
+可以选一个代表父格子列：
+继承的上界在某个固定的正剩余长度处一致，
+且至少一个父格按指数达到聚合下估计。
+构造本身继续使用集成。
+最后，每个 $\kappa_i<1$ 与
+$\chi_i\le\kappa_i$
+都留下正的外长度，
+因此不使用零长度迭代。
+\end{proof}
+
+下文中，向更细网格的极限总有如下次序。
+固定有限多个尺度、检验与比较容差；
+执行引理~\ref{lem:nested-cuts}；
+然后取分辨率足够大以吸收其指数误差。
+只在后续的慢对角线中增加有限清单并加细网格。
+因此没有估计要求预先指定的分辨率误差
+同时小于每个收缩的尺度间隙。
+
+在尺度 $s$
+的切割处，包的长宽比指数是 $s-\chi$。
+所选的界 $\chi\le F(s)/v$
+使其至少为 $s-F(s)/v$。
+下面的装箱论证表明：相应的角度容差
+控制该步中包法向能改变多少。
+沿一条链，最大的容差（即最小的长宽比指数）
+控制总改变。这就是内重标中出现运行最小值的原因。
+
+\begin{lemma}[装箱与内取等]
+\label{lem:angle-packing}
+对有延迟 $\tau$
+的非平凡取等，固定 $\tau<\kappa<1$
+并置
+\begin{equation}
+ D_*(\kappa)=\min_{\tau\le s\le\kappa}
+                   \bigl(s-F(s)/v\bigr).
+ \label{eq:running-orientation-exponent}
+\end{equation}
+则 $0\le D_*(\kappa)\le\tau$。
+在某个广延精炼上，一个下标在
+$\kappa$-块中使用的被指派初始板的法向，
+对该下标与块而言，彼此相差在
+$N^{-D_*(\kappa)+o(1)}$
+之内。若 $\kappa-D_*(\kappa)>0$，
+存在有效长度指数 $\kappa-D_*(\kappa)$
+的内取等，初始延迟
+\begin{equation}
+ \frac{\tau-D_*(\kappa)}{\kappa-D_*(\kappa)},
+ \qquad\text{亏损}\qquad
+ \frac{F(\kappa)}{\kappa-D_*(\kappa)}.
+ \label{eq:inner-delay-deficit}
+\end{equation}
+在端点前缀处，相应的结论由在所需正长度内取极限得到。
+\end{lemma}
+
+\begin{proof}
+\emph{相邻包的装箱。}
+使用引理~\ref{lem:nested-cuts}
+的有限链。记其网格尺寸为 $\delta$。
+考虑一根宽度为 $(a,b)$
+的较小块包，以及沿被指派下标与它相遇、
+二进角度 $\theta\gg a/b$
+的较大块包。相邻宽度相差
+$N^{O(\delta)}$。
+每次相遇由一条同属两个包的仿射下标见证，
+故其中心在整个较小块上被系到同一线段。
+在固定时刻，长度与 $b$
+可比、倾斜 $\theta$
+的条带相对较小包有法向散布
+$O(a+\theta b)=O(\theta b)$。
+把共享线段外推到较大块再花一个因子
+$N^{O(\delta)}$。
+于是所有这些较大的包落在与较小包对齐、宽度
+$N^{O(\delta)}(\theta b,b)$
+的 plank 内。它们在较大块上被指派的下标集不相交。
+把这个包围 plank
+的局部上质量除以其饱和质量，
+把其个数界定为
+\[
+ N^{O(\delta)+o(1)}\theta^x(b/a)^x.
+\]
+在较小块上，两个薄条件把沿其交线的横向运动界定在
+$O(a/\theta)$：解两条带不等式
+即除以其夹角的正弦。
+其交因此含于宽度
+$N^{O(\delta)}(a,a/\theta)$
+的 plank 内。图~\ref{fig:angle-packing}
+给出两个宽度计算。
+再次应用局部上界并除以较小包的饱和质量。
+在这个角度处被计入的被指派下标分数至多为
+\begin{equation}
+ N^{O(\delta)+o(1)}
+ \left[\theta^x(b/a)^x\right]
+ \frac{a^x(a/\theta)^y}{a^xb^y}
+ =N^{O(\delta)+o(1)}
+       \left(\frac{a}{\theta b}\right)^{y-x}.
+\label{eq:adjacent-angle-packing}
+\end{equation}
+
+\input{figures/angle-packing}
+
+所示商中省略的因子是跨一个网格步的时间长度、
+剖面代价与宽度类型的改变；其对数为
+$O(\delta)$。
+若外推宽度超过全部空间尺寸，
+用相应的 $N^{O(\delta)}$
+个有界 plank 覆盖它。
+同样的界对事件质量成立，
+因为包中的活跃下标在其块上有一致的事件计数。
+
+由 $y-x>0$，
+比 $a/b$
+大固定正指数的角度可以以幂小的损失丢弃
+（先把 $\delta$
+取得足够小）。把前面的包分划纳入后续清理。
+在切割 $i$
+处，长宽比指数是 $\kappa_i-\chi_i$，
+至少为 $\kappa_i-F(\kappa_i)/v$。
+沿有限链对角度误差求积
+（而非对其指数求和），
+把总角度界定在
+$N^{-D_*(\kappa)+O(\delta)+o(1)}$。
+最终的包在其物理块上每下标一个所有者，
+故该下标在块上全部保留的初始板
+与同一最终法向比较。
+按指定次序令网格趋于零即证明取向断言。
+
+\paragraph{内取等。}
+引理~\ref{lem:derivative-capture}
+的反向选取有 $\chi\ge F(s)/v$，
+而每个容许形状有 $\chi\le s$。
+因此 $s-F(s)/v\ge0$。
+其在 $s=\tau$
+处的取值是 $\tau$，
+证明 $D_*$
+的界。在 $N^\kappa$-块上
+以角度尺度 $\theta=N^{-D_*}$
+应用引理~\ref{lem:anisotropic}。
+其细的被指派板是长度 $N^\tau$
+的平坦前缀板，而 $D_*\le\tau$
+保证 $\theta\ge N^{-\tau}$。
+有效分辨率是 $N^{\kappa-D_*}$，
+原始下重数是
+$mN^{D_*-o(1)}$。
+由局部上界，其全时段 plank
+参数至多
+\[
+ mN^{-h\kappa-\Pi(\kappa)+yD_*}.
+\]
+只删去了长度 $D_*$
+的初始平坦对数区间。
+把这个参数乘以临界因子
+$N^{h(\kappa-D_*)+\Pi(\kappa)}$
+给出 $mN^{(y-h)D_*}=mN^{D_*}$，
+恰为下指数。规范化剖面于是给出
+\eqref{eq:inner-delay-deficit}。
+与外父格一样，
+每当本陈述作为关于取等剖面的事实时，
+都可以从聚合图集成中抽取一个代表取等。
+\end{proof}
+
+\subsection{正的最小延迟与典型剖面}
+
+\begin{proposition}[典型取等剖面]
+\label{prop:canonical}
+存在剖面为
+\begin{equation}
+ F(\kappa)=\beta(\kappa-\tau)_+,
+ \qquad 0<\tau<1,\qquad
+ \ell=1-\tau,\qquad \beta=v/\ell\le1.
+ \label{eq:canonical-profile}
+\end{equation}
+的精确取等。其亏损为 $v$，
+且 $\tau$
+是全部亏损为 $v$
+的取等中最小的初始延迟。
+\end{proposition}
+
+\begin{proof}
+\emph{达到最大亏损。}
+首先，亏损为 $v$
+的取等存在。
+从任一正亏损取等出发，置
+$g(s)=s-F(s)/v$。
+若从 $\tau$
+出发的 $g$
+的运行最小值在其非平凡部分全程保持等于
+$\tau$，则把
+引理~\ref{lem:angle-packing}
+应用于有正亏损的前缀
+会产生初始延迟为零的非平凡取等，
+与引理~\ref{lem:flat-delay}
+矛盾。于是存在新的最小值 $D<\tau$，
+在某个 $g(\kappa)=D$
+的前缀 $\kappa$
+处达到。在该前缀处内亏损为
+\[
+ \frac{F(\kappa)}{\kappa-D}=v.
+\]
+设 $\mathcal E_v$
+为亏损 $v$
+的取等剖面的非空类，置
+\[
+ \tau_* =\inf_{F\in\mathcal E_v}
+             \sup\{r:F=0\text{ 在 }[0,r]\text{ 上}\}.
+\]
+
+\paragraph{延迟的正下界。}
+断言 $\tau_*>0$。
+否则，取 $\mathcal E_v$
+中初始延迟 $\tau_j\to0$
+的 $F_j$。
+如引理~\ref{lem:hybrid-equality}
+的取等紧性给出子列一致收敛到亏损
+$v>0$
+的取等 $F_\infty$。
+代价下半连续；严格下跳会违反临界不等式，
+故该极限构造仍是取等。
+由引理~\ref{lem:flat-delay}，
+$F_\infty$
+有正长度的平坦区间。
+
+支撑引理~\ref{lem:prefix-extension}
+的小前缀多线性论证，
+其松弛只依赖固定的临界参数。
+特别地，其容许的前缀长度可以独立于取等剖面选取：
+那里使用的估计是
+\begin{equation}
+ \frac{k^2m}{n}
+ \ge N^{h+q+\Pi(1)-2\alpha-o(1)}
+ \ge N^{h+(p-2)\alpha-o(1)}
+ \ge N^{h-o(1)}.
+ \label{eq:uniform-prefix-slack}
+\end{equation}
+事实上 $n\leexp\Delta_hN^d$、
+$m\eqexp\Delta_hN^{h+\Pi(1)}$，
+且 $\Pi(1)\ge p\alpha-q$。
+在该容许前缀范围与
+$F_\infty$
+的平坦区间内取固定的
+$0<a_0<b_0$。
+
+对充分靠后的 $j$，
+\[
+ \tau_j<a_0,\qquad
+ F_j(b_0)<\frac h4(b_0-a_0).
+\]
+取 $F_j(u)-(h/4)u$
+在 $[0,b_0]$
+上的最小值点 $\kappa_j$。
+该函数在 $b_0$
+处严格小于 $-ha_0/4$，
+而对 $u\le a_0$
+它至少是 $-ha_0/4$。
+故 $\kappa_j>a_0>\tau_j$，
+于是 $\delta_j=F_j(\kappa_j)>0$。
+最小值性质给出
+\begin{equation}
+ F_j(\kappa_j)-F_j(u)
+ \le\frac h4(\kappa_j-u),\qquad 0\le u\le\kappa_j.
+ \label{eq:late-prefix-record}
+\end{equation}
+在过渡到实现分辨率序列之前，
+固定这个 $j$、其前缀
+$\kappa_j$ 与其正的
+$\delta_j$。
+
+对这个固定的取等与前缀应用
+引理~\ref{lem:prefix-extension}，
+取 $s=1-h/4$、$\gamma=0$。
+由 $b_0$
+的选取，其一致的小前缀范围包含
+$\kappa_j$。
+记录不等式
+\eqref{eq:late-prefix-record}
+恰是其时间假设；另一假设只是
+$F_j\ge0$。
+其角度指数是 $h$，故
+\[
+ t=1+3h/4,\qquad
+ \mu=\min\{1,(s+t)/2,t\}=1.
+\]
+引理给出
+$\Pi(\kappa_j)\le F_j(\kappa_j)=\delta_j$。
+但 $\Pi(\kappa_j)\ge(p-1/2)\delta_j>\delta_j$
+（$\delta_j>0$、$p>2$）。
+矛盾。正间隙在选定 $j$
+之后、取其实现分辨率到无穷之前固定；
+不需要 $\delta_j$
+的一致下界。
+我们已证明 $\tau_*>0$。
+
+\paragraph{由内延迟与外延迟得到的刚性。}
+现在确定达到该下确界的剖面。
+对任意初始延迟为 $\tau$
+的 $F\in\mathcal E_v$，
+$g(1)=0$。给定
+$D'\in(0,\tau)$，
+设 $s$
+为 $\tau$
+之后首次低于 $D'$
+的时刻：
+\[
+ s=\inf\{r>\tau:g(r)<D'\}.
+\]
+连续性给出 $\tau<s<1$、
+$g(s)=D'$、
+$\min_{\tau\le r\le s}g(r)=D'$。
+在 $s$
+右侧任意近处有低于 $D'$
+的取值。
+引理~\ref{lem:angle-packing}
+的内取等亏损为 $v$，
+故其延迟至少 $\tau_*$：
+\begin{equation}
+ \tau-D'\ge\tau_*(s-D').
+ \label{eq:canonical-inner-passage}
+\end{equation}
+
+$s$
+处任意饱和的外切割有
+$\chi\le s<1$
+与亏损 $(v-F(s))/(1-\chi)$。
+由引理~\ref{lem:derivative-capture}
+它至多 $v$，
+故 $\chi\le F(s)/v$。
+该引理的反向选取因此达到
+$\chi=F(s)/v=s-D'$，
+其外亏损恰为 $v$。
+而且 $F$
+在 $s$
+右侧任意近处增大：
+$g(r)<g(s)$
+蕴含 $F(r)-F(s)>v(r-s)$。
+公式 \eqref{eq:outer-profile}
+因此给出精确的外延迟
+$D'/(1-s+D')$，
+而不只是其下界。
+其在 $\mathcal E_v$
+中的成员资格给出
+\begin{equation}
+ D'\ge\tau_*(1-s+D').
+ \label{eq:canonical-outer-passage}
+\end{equation}
+
+两个不等式比较同一剖面的互补重标，
+两者亏损都是 $v$。
+对逼近最小延迟的序列，
+它们将强制相同的首次通过位置。
+
+取 $\mathcal E_v$
+中 $\tau_j\to\tau_*$
+的 $F_j$。
+Lipschitz 界给出
+$v\le1-\tau_j$，故
+$\tau_*\le1-v<1$。
+对每个固定的 $D'\in(0,\tau_*)$，
+两条通过不等式给出
+\[
+ 1+D'-D'/\tau_*\le s_j
+ \le D'+(\tau_j-D')/\tau_*.
+\]
+于是
+\[
+ s_j\longrightarrow 1-\frac{1-\tau_*}{\tau_*}D',
+ \qquad F_j(s_j)=v(s_j-D').
+\]
+过渡到紧的取等极限 $F$。
+$(0,\tau_*)$
+中有理值的 $D'$
+够用；连续性随即在 $\tau_*$
+以上的每点确定剖面。
+$\tau_*$
+以下所有这些剖面为零。我们得到
+\[
+ F(\kappa)=\frac{v}{1-\tau_*}(\kappa-\tau_*)_+.
+\]
+其延迟恰为 $\tau_*$
+且其斜率由 Lipschitz
+界至多为一。这证明
+\eqref{eq:canonical-profile}。
+\end{proof}
+
+图~\ref{fig:canonical-profile}
+展示典型剖面及控制其角度尺度的长宽比指数。
+
+\input{figures/canonical-profile}
+
+\subsection{追踪平稳形状}
+
+固定命题~\ref{prop:canonical}
+的典型取等。在证明的余下部分，
+$\ell$ 总表示 $1-\tau$；
+外切割的对数损失仍记 $\chi$。
+
+\begin{lemma}[典型形状追踪]
+\label{lem:stationary-shape}
+对典型剖面存在相容的有限链及其慢网格极限，
+带累积形状参数
+\begin{equation}
+ \kappa=\tau+\ell b',\qquad
+ \chi=b',\qquad \mathfrak a=wb',\qquad
+ w=h_z+\ell\mathcal D_q(q,\beta)\in(0,1],
+ \quad 0\le b'<1.
+ \label{eq:stationary-shape}
+\end{equation}
+参数中的取等容许随网格趋于零的误差。
+引理~\ref{lem:nested-cuts}
+与~\ref{lem:angle-packing}
+的包质量、归属与取向结论保持有效。
+\end{lemma}
+
+\begin{proof}
+亏损 $v$
+的取等的外切割亏损仍至多 $v$。
+应用于典型剖面这强制 $\chi\le b'$。
+反向的导数选取达到 $\chi=b'$。
+公式 \eqref{eq:outer-profile}
+随即表明外剖面就是同一条典型剖面：
+其平坦延迟为
+\[
+ \frac{\tau+\ell b'-b'}{1-b'}=\tau,
+\]
+其非平坦斜率仍是 $\beta$。
+同一陈述在每个当前外模型中按原始对数单位逐步成立。
+
+对一个网格增量 $\Delta b'$，
+\eqref{eq:derivative-capture}
+中的两个系数（在这些单位下）为
+\[
+ v(\Delta b'-\Delta\chi),\qquad
+ h_z\Delta\chi+\ell\mathcal D_q(q,\beta)\Delta b'
+                  -\Delta\mathfrak a.
+\]
+由外亏损界，每个可用的饱和都有
+$\Delta\chi\le\Delta b'$。
+取 $\dot z$
+的两个符号之一，并取
+$\dot p<0$
+且比值 $|\dot p|/|\dot z|$
+任意大。先固定该比值并做导数捕捉。
+沿比值增大的子列，
+非负量 $\Delta b'-\Delta\chi$
+必须趋于零；
+否则其负的 $\dot p$
+贡献无法被有界的第二系数抵消。
+于是 $\dot z$
+的两个符号提供 $\Delta\chi=\Delta b'$
+的选取，且分别为
+\[
+ \Delta\mathfrak a\le w\Delta b',
+ \qquad\text{或}\qquad
+ \Delta\mathfrak a\ge w\Delta b'.
+\]
+由 $0\le\Delta\mathfrak a\le\Delta\chi$，
+蕴含 $0\le w\le1$。
+其定义式与 $h_z>0$
+给出 $w>0$。
+
+不必在单步上实现精确的中间形状。
+若 $\mathfrak a$
+的运行值高于 $wb'$，
+从下侧选下一个增量；若低于，则从上侧选。
+误差随后至多越过零一个网格尺寸，
+因为 $\Delta\mathfrak a$
+与 $w\Delta b'$
+都落在 $[0,\Delta b']$
+中。这在一个网格增量内追踪所要的总形状。
+每次选取后当前外剖面仍是典型的，
+故两侧在每步都可用。
+全部扰动极限在固定有限链上解决之后才取其网格对角线，
+而引理~\ref{lem:nested-cuts}
+保持所需的较早指派。
+\end{proof}
+
+现在用物理尺度表示被追踪的包。
+把切割参数反向为 $c=1-b'$，并置
+\[
+ \rho=1-w,\qquad B_*=h+\ell P_{p,q}(\beta),\qquad
+ R_c=N^{-\ell c},\qquad\Theta_c=N^{-\tau c}.
+\]
+相应的对数尺度与累积形状为
+\[
+ \kappa=1-\ell c,\qquad \chi=1-c,\qquad
+ \mathfrak a=w(1-c),\qquad \mathfrak u=\rho(1-c).
+\]
+对 $0\le c\le1$，
+用嵌套的二进时间分划，其块 $I_c$
+的物理长度差二进舍入为 $R_c$。
+对 $0<c\le1$，
+记 $B_c$
+为其被指派的包。其按原始格单位的薄与厚空间宽度为
+\begin{equation}
+ a=N^{w(1-c)},\qquad
+ b=N^{w+(\tau-w)c}.
+ \label{eq:stationary-spatial-widths}
+\end{equation}
+在 $c=1$
+处这些是初始平坦尺度的板。
+$c$ 递减时，时间块增大，
+包记录逐次的外切割。
+
+对概率陈述，把每个被占据的
+「下标--$I_1$」对的更细事件换成一个原子。
+更精确地，设 $\mathcal J_i$
+为下标 $i$
+上被占据的 $I_1$
+块，并置
+\[
+ \Omega_* =\{(i,J):J\in\mathcal J_i\},\qquad
+ Z_* =\sum_i\omega_i\#\mathcal J_i,\qquad
+ \Prob\{(i,J)\}=\frac{\omega_i}{Z_*}.
+\]
+原子 $(i,J)$
+放在 $J$
+的中心 $t_J$
+处，携带指派给该下标在 $J$
+上的初始板的空间法向。
+我们把这些法向限制到一个固定的方向图。
+经固定的正交空间坐标变换，
+把其余向量写成 $(1,\vartheta)$
+（$\vartheta$
+有界）。在所示律中，
+$\mathcal J_i$ 与 $Z_*$
+指保留的对。记原子的时间与法向坐标为
+$e=(t,\vartheta)$，
+而把 $i$
+保留为单独的随机变量。
+$t$ 与 $\vartheta$
+按宽度 $R_c$ 与
+$\Theta_c$
+的嵌套二进量化给出标号 $e_c$。
+原始未折叠的取等提供
+$m$、$\Delta_h$
+与全部活跃下标 plank
+界；该折叠律提供事件概率。
+
+在事件标架中定义四个矩阵形式
+\begin{equation}
+ X=(1,\vartheta)\cdot M(t),\qquad Y=M(t)_2,
+ \qquad U=(1,\vartheta)\cdot u,\qquad V=u_2.
+ \label{eq:stationary-matrix-forms}
+\end{equation}
+于是 $X,U$
+是法向位置与速度，
+$Y,V$
+是固定的补坐标。这个图一般是斜的。
+把 \eqref{eq:stationary-spatial-widths}
+除以 $N$
+得到空间宽度；再除以时间长度
+$R_c$
+得到速度宽度。我们把这四个尺度写作
+\begin{equation}
+\begin{aligned}
+ L_X(c)&=N^{-\rho-wc},&
+ L_Y(c)&=L_X(c)\Theta_c^{-1},\\
+ L_U(c)&=L_X(c)R_c^{-1},&
+ L_V(c)&=L_X(c)(R_c\Theta_c)^{-1}.
+\end{aligned}
+\label{eq:estimate-widths}
+\end{equation}
+命题验证这些宽度在每个使用的事件标架中保持有效，
+并记录同样的包的质量与分支。
+
+\begin{proposition}[平稳数据]
+\label{prop:stationary-data}
+存在典型取等的实现序列与相容的包指派，
+使前述折叠律、事件标号与矩阵形式有如下性质。
+全部局部上界与原始下标权被保留。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item
+沿一个下标，被占据的时间块有正则分支指数
+$s_0=1-\beta\ge0$。
+更精确地，对固定的 $c<b\le1$，
+一个被占据的 $I_c$
+含
+\begin{equation}
+ N^{\ell(1-\beta)(b-c)+o(1)}
+ \label{eq:stationary-time-branching}
+\end{equation}
+个被占据的 $I_b$
+块。该下标在 $I_c$
+中的事件法向落在尺寸
+$\Theta_cN^{o(1)}$
+的范围内。
+
+\item
+对 $0<c\le1$，
+在被占据的 $I_c$
+块上有被指派的包 $B_c$，
+其原始活跃下标质量按指数至少为
+\begin{equation}
+ n_c=\Delta_h
+ N^{(B_*+\tau)c+dw(1-c)}
+ \label{eq:stationary-packet-mass}
+\end{equation}
+在每个固定时间块上被指派的下标集不相交，
+且每个保留下标在那里有一个包所有者。
+包的使用法向与其空间法向相差至多
+$\Theta_cN^{o(1)}$。
+
+\item
+在每个使用的事件标架中，
+$B_c$
+在四个形式
+\eqref{eq:stationary-matrix-forms}
+中的宽度（差次幂放大）被
+$L_X(c),L_Y(c),L_U(c),L_V(c)$
+界定。等价地，其负对数指数是
+\begin{equation}
+ \rho+wc,\qquad \rho+(w-\tau)c,
+ \qquad\rho+(w-\ell)c,\qquad\rho+(w-1)c,
+ \label{eq:stationary-matrix-widths}
+\end{equation}
+
+\item
+数据与包下界在任意指定的有限尺度与检验清单上共存，
+从而经慢对角线在可数清单上也如此。
+在广延正则精炼之后的典型非亏部分上，
+它们按指数持续。
+全部包成员关系都是原始活跃下标在其物理区间上的
+成员关系。在登记于 $I_c$
+的图中，更细的 $I_b$
+处的包由下标、图与 $I_b$
+确定；该图中矩阵单元由下标与图确定。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+取引理~\ref{lem:stationary-shape}
+的有限链并使用上文定义的尺度。
+在典型剖面上，运行长宽比指数在
+$\tau$
+以上递减，在 $\kappa=1-\ell c$
+处其值为
+\[
+ \kappa-F(\kappa)/v=\tau c.
+\]
+引理~\ref{lem:angle-packing}
+的证明（对被追踪的有限链原样适用）表明：
+该包使用的每块初始板，
+其法向与包法向相差
+$\Theta_cN^{o(1)}$。
+由于一个包在其块上对每个下标只指派一次，
+这也给出该下标与块上全部事件法向的范围断言。
+典型剖面给出被占据子块的个数：
+在前缀 $1-\ell c$
+与 $1-\ell b$
+之间减去其亏损即得
+\eqref{eq:stationary-time-branching}。
+
+我们验证事件标架中的宽度界。
+\eqref{eq:estimate-widths}
+中的宽度先在包自己的法向标架中计算。
+换到其某个使用的事件法向
+至多把横向坐标加上
+$\Theta_cN^{o(1)}$ 倍；
+横向与法向宽度之比恰是
+$\Theta_c^{-1}$。
+在 $I_c$
+内改时间中心至多把速度坐标加上
+$R_c$ 倍。
+两种改变都差次幂因子地保持四个宽度。
+
+对该剖面，
+\[
+ \Pi(\kappa)=\ell(1-c)P_{p,q}(\beta),\qquad
+ m\eqexp\Delta_hN^{B_*}.
+\]
+把 \eqref{eq:stationary-spatial-widths}
+代入 \eqref{eq:stationary-local-threshold}，
+包质量相对 $\Delta_h$
+的指数为
+\begin{align*}
+ &B_*-\ell(1-c)P_{p,q}(\beta)-h(1-\ell c)
+      +xw(1-c)+y\bigl(w+(\tau-w)c\bigr)\\
+ &\hspace{12mm}=dw(1-c)
+        +c\bigl(\ell P_{p,q}(\beta)+h\ell+y\tau\bigr)\\
+ &\hspace{12mm}=dw(1-c)+(B_*+\tau)c,
+\end{align*}
+用 $\ell+\tau=1$
+与 $y=1+h$。这证明
+\eqref{eq:stationary-packet-mass}。
+
+接着验证向折叠律的过渡。
+折叠前，每个被占据的
+「下标--$I_1$」对中更细事件的个数有公共指数。
+于是权 $\omega_i$
+的原子的广延选取拉回为未折叠图的广延选取。
+把法向限制到有限多个方向图之一也保留广延片段，
+且规范化余向量与单位法向在该图上可比。
+上面证明的取向与时间范围表明：
+一个下标与 $I_c$
+只用次幂多个 $e_c$
+格。每当图限制或这些标号分裂包时，
+保留非亏的被占据片段。
+因此包下界对命题之前指定的律存活。
+
+为完整起见：尺度插值不需要新的无关指派。
+在有限网格上，使用已构造的包。
+邻近的中间区间被指派其最近的更粗网格区间的包，
+限制到在更小区间中活跃的下标。
+外推、宽度改变与细分有
+$N^{O(\text{mesh})}$
+因子。正则的时间计数与不足删除
+在典型被占据片段上保持包下质量。
+沿慢对角线这些因子是次幂的。
+或者，把任何指定的中间尺度纳入下一个有限网格。
+于是新的有限或可数的尺度检验清单可以经进一步精炼被
+容纳，极限数据相同。
+
+最后，把使用中的每个层级的指派分划
+纳入有限清理清单。
+引理~\ref{lem:nested-cuts}
+随即给出 (iv)
+中全部同时成员关系、原始活跃下标解释、
+以及广延正则精炼下的稳定性。
+在固定的物理 $I_b$
+上，归属是该下标在该块上的决策；
+在图中登记后，
+它因此在 (iv)
+指定的元组上为常值。
+该图固定矩阵分划的单元同样只是下标与图的函数。
+构造只对 $b'<1$（即
+$c>0$）使用外步；
+不在零剩余长度处切割。
+端点 $c=1$
+是初始指派，已经纳入。
+\end{proof}
+
+我们已证明 $0<\tau<1$、
+$0<\ell<1$、$v>0$、
+$\beta=v/\ell>v$。
+值 $w=1$
+是允许的，故 $\rho$
+可以为零。此时尚未排除
+$\beta=1$；
+下一节的角度估计将表明
+$s_0=1-\beta$
+为正。

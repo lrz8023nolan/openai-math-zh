@@ -1,0 +1,86 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本目录为 openai/math 仓库 preprints/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026
+% 中 LaTeX 源码的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\cref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{enumitem,booktabs,microtype,graphicx,float,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,patterns,positioning}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{29,70,111}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue,
+  pdftitle={The Kakeya maximal conjecture in three dimensions},
+  pdfauthor={OpenAI},pdfsubject={The three-dimensional Kakeya maximal inequality}]{hyperref}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+
+\DeclareMathAlphabet{\mathscr}{OMS}{cmsy}{m}{n}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{convention}[theorem]{约定}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+
+% cleveref 输出中文名
+\crefname{theorem}{定理}{定理}
+\crefname{lemma}{引理}{引理}
+\crefname{proposition}{命题}{命题}
+\crefname{corollary}{推论}{推论}
+\crefname{definition}{定义}{定义}
+\crefname{convention}{约定}{约定}
+\crefname{remark}{注}{注}
+\crefname{equation}{式}{式}
+\crefname{section}{第~}{第~}
+\crefname{subsection}{第~}{第~}
+\crefname{subsubsection}{第~}{第~}
+\crefname{figure}{图}{图}
+\crefname{appsection}{附录}{附录}
+\Crefname{theorem}{定理}{定理}
+\Crefname{lemma}{引理}{引理}
+\Crefname{proposition}{命题}{命题}
+\Crefname{corollary}{推论}{推论}
+\Crefname{definition}{定义}{定义}
+\Crefname{convention}{约定}{约定}
+\Crefname{remark}{注}{注}
+\Crefname{equation}{式}{式}
+\Crefname{section}{第~}{第~}
+\Crefname{subsection}{第~}{第~}
+\Crefname{subsubsection}{第~}{第~}
+\Crefname{figure}{图}{图}
+\Crefname{appsection}{附录}{附录}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Id}{\mathrm{Id}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\leexp}{\mathrel{\leq_{\mathrm{exp}}}}
+\newcommand{\geexp}{\mathrel{\geq_{\mathrm{exp}}}}
+\newcommand{\eqexp}{\mathrel{=_{\mathrm{exp}}}}
+\setlist[enumerate]{itemsep=3pt,topsep=5pt}
+\setlist[itemize]{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
