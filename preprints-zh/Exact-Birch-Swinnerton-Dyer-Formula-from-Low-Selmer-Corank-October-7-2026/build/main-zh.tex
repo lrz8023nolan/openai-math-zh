@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+% =====================================================================
+% 中文对照翻译版说明：
+% 本目录为 openai/math 仓库 preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026
+% 中 LaTeX 源码的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\usepackage[T1]{fontenc}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{mathrsfs}
+\numberwithin{equation}{section}
+\usepackage{microtype}
+\usepackage{enumitem,booktabs,array,longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{xcolor}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=blue!45!black,citecolor=green!35!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank (Chinese translation)},pdfauthor={OpenAI}}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{claim}[theorem]{断言}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{hypothesis}[theorem]{假设}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Sha}{Sha}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\corank}{corank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\rec}{rec}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\title{低 Selmer 余秩下的精确 Birch--Swinnerton-Dyer 公式\\[0.6em]
+ {\large\textmd{Exact Birch--Swinnerton-Dyer Formula from Low Selmer Corank}}\\[0.2em]
+ {\small\textmd{（非官方中文对照翻译，以英文原文为准）}}}
+\author{OpenAI}
+\date{2026 年 10 月 7 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+我们对 $\Q$ 上每条椭圆曲线证明完整的 Birch--Swinnerton-Dyer
+首项公式，只要其完整 $q$-幂 Selmer 群在某个素数
+$q$ 处余秩为零或一。解析秩与 Mordell--Weil
+秩都等于该余秩，且 Tate--Shafarevich 群有限。
+该公式包含所有素数因子，并且对约化、有理挠、同源、
+复乘或残余 Galois 表示不附加任何额外假设。
+\end{abstract}
+\tableofcontents
+\input{sections/01-introduction-zh}
+\input{sections/02-classical-zh}
+\input{sections/03-models-zh}
+\input{sections/04-vertical-zh}
+\input{sections/05-single-zh-a}
+\input{sections/05-single-zh-b}
+\input{sections/06-pair-zh-a}
+\input{sections/06-pair-zh-b}
+\input{sections/07-theta-zh-a}
+\input{sections/07-theta-zh-b}
+\input{sections/08-extraction-zh-a}
+\input{sections/08-extraction-zh-b}
+\input{sections/09-unit-zh}
+\input{sections/10-center-zh}
+\input{references}
+\end{document}

@@ -1,0 +1,657 @@
+\section{单曲线行列式及其中心值}\label{sec:single}
+
+取定奇素数 \(p\)。本节中 \(E/\Q\)
+非 CM 且解析秩为零或一。目的是证明
+\(X(E)\geq0\)，其中
+\[
+ X(E)=v_p(Q_E)-v_p\bigl(\#\Sha(E/\Q)\bigr).
+\]
+定理~\ref{classical:analytic-low-rank}
+的秩与有限性结论在此有效。
+我们先构造幂级数环的一个整元素。
+其在平凡特征处的值将单独计算：
+秩零时用对偶指数，秩一时用精确的对数比较。
+这是两个不同的断言，不等式两者都需要。
+
+我们使用第~\ref{sec:models}
+节的逆行列式与局部条件约定。
+特别地，若次数 \(1,2\)
+中的二项无环复形的微分行列式为
+\(a\)，则其典范有理平凡化的坐标赋值为
+\(-v_p(a)\)。这一符号将在下面解释局部
+Euler 因子。
+
+\subsection{整 Siegel 类及其周期坐标}
+\label{single:siegel}
+
+设 \(N\) 为 \(E\)
+的导子，\(f\) 为其归一化新形。
+我们构造单曲线比较所需的整类，
+并确定其精确的对偶指数坐标。
+归一化沿 \cite[Section~4]{B}
+的构造；该文献中的系数素数是二，
+故我们在奇素数处明确验证构造的改动。
+
+设 \(E_0\) 为 \(J_1(N)\)
+的最优椭圆商，\(C_{\rm cusp}\subset E_0(\overline{\Q})\)
+为由几何尖点差生成的子群。
+Manin--Drinfeld 使其成为有限
+Galois-稳定子群。在同源类内把曲线替换为
+\(E=E_0/C_{\rm cusp}\)；
+命题~\ref{classical:isogeny}
+保持 \(X(E)\)。Abel
+映射接上这一商给出
+\(\pi:(X_1(N),D_N)\longrightarrow(E,O)\)，
+其中 \(D_N\) 是尖点集；
+该映射与 Abel
+映射所用的基尖点无关。
+令 \(T=H^1(\overline E,\Z_p)(1)=T_pE\)，
+使用主配对，\(V=T\otimes\Q_p\)。
+对 \(A=p^k\)，\(k\geq0\)，令
+\(L_0=NA\)，
+\(\Pi:(X_1(L_0),D_{L_0})\to(E,O)\)
+为 \(A\)-退化接上 \(\pi\)。
+在标记 \(1/L_0\) 处退化是
+\(\tau\mapsto A\tau\)。
+于是，对极小微分 \(\omega\)，
+\[
+ \Pi^*\omega=c_FF\,\frac{dq}{q},\qquad
+ F(\tau)=Af(A\tau),\qquad q=e^{2\pi i\tau},\quad c_F\in\Q^\times.
+\]
+设 \(a\) 为
+\(H_1(E(\C),\Z)^{G_{\R}}\)
+的本原生成元，按
+\(\Omega_0=\int_a\omega>0\) 定向。
+对 \(\xi\in\mathrm{SL}_2(\Z)\)，定义
+\(H^1(E(\C),\Z)\)
+中的 \(\delta_\xi\)
+为 \(\Pi_*\xi\{0,\infty\}\)
+的 Poincare 对偶，
+约定
+\(\int_E\omega\wedge\delta_\xi=\int_{\Pi_*\xi\{0,\infty\}}\omega\)。
+
+\begin{lemma}[相对格]\label{single:relative-lattice}
+相对拉回与 Poincare
+对偶给出整 Galois 映射
+\[
+ H^1(\overline{Y_1(L_0)},\Z_p)(1)\longrightarrow T.
+\]
+对 \(A=1\)，有限多个符号的整组合
+\(\delta=\sum_\xi n_\xi\delta_\xi\)
+满足 \(\delta(a)=1\)。
+\end{lemma}
+\begin{proof}
+记 \(E_0(\C)=\C/\Lambda_0\)。
+连通最优核使整同调上的映射满射到
+\(\Lambda_0\)。对
+\(C_{\rm cusp}\)
+作商把 \(\Lambda_0\)
+替换为由它及尖点像的提升生成的格。
+尖点之间的相对路径恰好提供这些额外的生成元。
+因此
+\(H_1(X_1(N)(\C),D_N;\Z)\to H_1(E(\C),\Z)\)
+满射。Farey
+三角剖分由 Manin 边
+\(\xi\{0,\infty\}\)
+生成相对群。不变子格是饱和的，
+故 \(a\) 本原；相交型的
+unimodular 性于是给出所断言的整组合。
+对偶映射的拉回是整的，
+相对 Poincare
+对偶给出所示的 etale
+映射。这是 \cite[Section~4, ``The integral relative lattice'']{B}
+的 Betti 与相对上同调论证，
+在任何系数素数选取之前；不涉及 Hecke
+投影。
+\end{proof}
+
+我们使用两种层模式，总有 \(v_p(M)\geq6\)。
+方形阶中，\(n_1=n_2=M\)，
+\(L_0\mid M\)，行
+\(l=(l_1,l_2)\) 为 \((0,1)\xi\)。
+矩形阶中令 \(b=N/p^{v_p(N)}\)，
+要求 \((b,M)=1\) 与
+\(p^{v_p(L_0)}\mid M\)，取
+\[
+ n_1=b_1M,\qquad n_2=bM,\qquad l=(Ns,1)=(0,1)\xi,
+\]
+其中 \(b_1\mid b\)
+是整除 \(b\)
+的完整素数幂之积。未填充模式指
+\(b_1=1\)。
+曲线 \(Y(n_1,n_2)\)
+参数化带独立点 \(P,Q\)
+（阶为 \(n_1,n_2\)）的椭圆曲线；
+独立指它们嵌入
+\(\Z/n_1\oplus\Z/n_2\)。
+到带标记曲线与分圆域的映射由
+\begin{equation}\label{single:mark-root}
+ C=\frac{l_1n_1}{L_0}P+\frac{l_2n_2}{L_0}Q,\qquad
+ \eta_M=e_M((n_1/M)P,(n_2/M)Q)
+\end{equation}
+指定。两种模式中 \(C\)
+的系数都是整数；\(C\)
+阶为 \(L_0\)，
+而 \(\eta_M\)
+是阶 \(M\) 的本原元。
+在代数、复与 \(p\)-adic
+实现中取相容的根，
+复根在阶 \(m\) 处为
+\(e^{2\pi i/m}\)。
+
+取 \(c,d>1\) 与
+\(6pn_2\) 互素，
+\(c,d\equiv1\pmod{L_0}\)。
+在万有椭圆曲线 \(\mathcal E\)
+上，令 \({}_c\theta_{\mathcal E}\)
+为 Kato 除子为
+\(c^2(0)-\mathcal E[c]\)
+的归一化函数，并令
+\({}_cg_P=P^*{}_c\theta_{\mathcal E}\)、
+\({}_dg_Q=Q^*{}_d\theta_{\mathcal E}\)。
+当 \((s,c)=1\) 时其在
+\([s]\) 下的范数是自身
+\cite[Sections~1--2]{Kato}。
+在精度 \(p^j\) 处，
+把阶替换为 \(p^jn_1,p^jn_2\)，
+并让 \(P',Q'\)
+取遍 \(P,Q\)
+的独立除法提升。取 Kummer cup
+的无归一化迹
+\begin{equation}\label{single:K1}
+ ({}_cg_{P'})\cup({}_dg_{Q'})\otimes
+ e_{p^j}(n_1P',n_2Q')^\vee.
+\end{equation}
+这里对偶基把所示本原根送到 \(1\)，
+故系数是 \(\Z/p^j(1)\)。
+应用算术边映射，沿
+\eqref{single:mark-root}
+取迹，再由
+引理~\ref{single:relative-lattice}
+推到 \(T/p^j\)。
+取逆向极限定义
+\(H^1(G_{\Q,S},
+T\otimes\Z_p[\Gal(\Q(\mu_M)/\Q)])\)
+中的类，其中 \(S\)
+包含 \(pn_2\) 的素数与无穷位。
+对该 Galois
+群的有限特征 \(\nu\)，
+把 \(\sigma\)
+处的基向量送到 \(\nu(\sigma)\)；
+以 \(z_\nu\)
+记系数在 \(T\otimes\Z_p[\nu]\)
+中的结果。
+所有迹（包括这一特征推前）都是无归一化的。
+
+\begin{proposition}[整性与迹]\label{single:siegel-traces}
+刚构造的类在远离
+\(pn_2\infty\)
+处是整的，且当 \(M\)
+的 \(p\)-部分随
+\(A,c,d,\xi\)
+固定增长时，与除法迹及限制相容。
+若 \(\ell\nmid cdn_2L_0\)
+是一个新鲜素数，
+并同时添加到两个阶与根指标中，
+则有理范数乘子为
+\begin{equation}\label{single:good-norm}
+ 1-\frac{a_\ell(f)[\ell]}{\ell}+\frac{[\ell]^2}{\ell},
+\end{equation}
+其中 \([\ell]\)
+把行列式根送到其 \(\ell\) 次幂。
+对 \(q_0^a\parallel b\)、
+\(q_0\nmid b_1\)，
+把 \(q_0^a\)
+填入第一行，在有限偶特征
+\(\nu\) 处给出
+\begin{equation}\label{single:bad-row}
+ z_{\rm filled}=(1-a_{q_0}(f)\nu(q_0)/q_0)z_{\rm before}.
+\end{equation}
+两个断言中迹映射本身都是整的。
+\end{proposition}
+\begin{proof}
+进一步的 \(p\)-除法给出两个提升集的
+Cartesian 积：无关性自动成立，
+因为旧元组在 \(p\)
+处已是基。在旧精度处逆根扭转一致。
+基变换与投影公式把 cup
+的迹变成迹的 cup，
+而分布恢复旧类。
+当基 \(p\)-级增长时标记与低根也一致。
+函数及其逆在远离层处是整的。
+事实上水平赋值由其除子得到；
+在光滑完整层模型上，
+每个几何纤维分量都遇到一个尖点，
+那里 Tate
+首项是符号、单位根与非平凡层根的
+\(1-\zeta\) 的幂。
+它们在远离层处是单位。
+这也检验了拉回后的层之商。
+相对开曲线在该支撑之外有 lisse
+几何上同调，次数一以上为零。
+其算术边映射落在
+\(H^1(G_{\Q,S},H^1(\overline{Y(n_1,n_2)},\Z/p^j)(1))\)。
+边映射与迹及对的映射交换。
+次数零的有限性给出紧过渡所需的
+Mittag--Leffler 性质；
+后续的格与系数映射是整的。
+
+在 \(\ell\) 处，
+从 Cartesian
+除法集出发，减去
+\(\ell\)-部分落在公共线
+\(I\subset\mathcal E[\ell]\)
+中的元组，
+再加回 \(\ell\)
+倍的双 prime-to-\(\ell\)
+提升。零对被减了
+\(\ell+1\) 次，
+这解释了该重数。
+\(\mathcal E/I\)
+上的分布把线和
+等同于好 Hecke
+对应。商同源把 Weil
+根升到 \(\ell\)，
+给出 \([\ell]\)
+与扭转标量 \(\ell^{-1}\)；
+相对椭圆推前有 Hecke
+特征值 \(a_\ell(f)\)。
+最后这个断言对相对映射成立，
+因为拉回的端点函数坐标为零，
+而本征形的等式在路径积分上也成立。
+加回的乘法同源把根升到
+\(\ell^2\)；其标量
+\(\ell^{-2}\) 乘以
+\(\ell\)
+给出 \eqref{single:good-norm}
+的最后一项。
+
+对行填充，固定 \(Q\)。
+被丢弃的 \(P\)
+的 \(q_0^a\)-除法提升，
+其 \([q_0^{a-1}]\)-像
+落在阶 \(q_0\)
+的线 \(I_Q\) 中。
+对 \(\rho:\mathcal E\to\mathcal E/I_Q\)，
+这些提升恰是
+prime-to-\(q_0\)
+点 \(\widetilde P\)
+在 \(\rho[q_0^{a-1}]\)
+下的原像，其中
+\(\rho^\vee\widetilde P=P\)。
+经 \(\rho^\vee\widetilde Q=Q\)
+的分布表达另一单元。
+点 \(\widetilde Q\)
+阶为 \(n_2\)，
+其阶 \(q_0\)
+的线不同于
+\(\ker\rho^\vee\)。
+反过来，被丢弃的和由
+除源标记所在线之外的所有线作指标，
+因为 \(l=(Ns,1)\)。
+其在标记 \(1/L_0\)
+处的分支为
+\(\tau\mapsto(\tau+i)/q_0\)，
+\(i\bmod q_0\)。
+于是它是 \(U_{q_0}\)，
+因 \((A,q_0)=1\)
+而在 \(Af(A\tau)\)
+上以 \(a_{q_0}(f)\)
+作用。根平移与逆扭转贡献
+\(\nu(q_0)/q_0\)。
+这证明了 \eqref{single:bad-row}，
+包括 \(q_0=2\)。
+该论证复现了
+\cite[Section~4, ``Good-prime norms and rectangular filling'']{B}
+的几何对应；
+这里显示的每个分母在
+\(p\) 处都是单位。
+\end{proof}
+
+接下来固定有理微分坐标，
+保留可除性所需的绝对归一化。
+对非零挠标记
+\(P=[x\tau+y]\)，令
+\(E_P\) 为代数权一形式
+\[
+ E_P=-\frac1{2\pi i}\left.
+ \sum_{(m,n)\in(x,y)+\Z^2}
+ \frac{(\operatorname{Im}\tau)^w}
+ {(m\tau+n)|m\tau+n|^{2w}}\right|_{w=0},
+\]
+其值经正则延拓得到。
+
+\begin{lemma}[完整层校准]\label{single:kato-calibration}
+方形阶中，在投影到椭圆曲线之前，
+\eqref{single:K1}
+的对偶指数为
+\begin{equation}\label{single:full-differential}
+ \pm M^{-2}(c^2E_P-cE_{cP})(d^2E_Q-dE_{dQ})\,\frac{dq}{q}.
+\end{equation}
+符号由 cup、配对与定向约定确定，
+对行列式分量是公共的。
+\end{lemma}
+\begin{proof}
+起初施加 \(c,d\equiv1\pmod M\)。
+以 \(k=2\)、\(r=r'=1\)
+及相等层阶 \(M,M\)
+应用 \cite[Theorem~9.5]{Kato}。
+素支撑包含自动满足，
+范围条件满足，
+而 \(p\mid M\)
+在无额外 Euler
+算子的情况下选取分支。
+对称幂次数为零。
+其负 Tate
+矩在除法元组的基陪集上
+恰为逆行列式
+\(e_{p^j}(MP',MQ')^\vee\)。
+权一平移形与 Fourier
+对偶形在固定约定
+\cite[Proposition~3.11(1) and Section~4.2]{Kato}
+下一改。定理因此给出与
+\eqref{single:full-differential}
+中两个括号的成比例性。
+我们用残数确定标量。
+
+令 \(\Theta(t,q)=(1-t)\prod_{h\geq1}(1-q^ht)(1-q^h/t)\)。
+归一化 Tate 函数为
+\[
+ {}_c\theta(t)=(-1)^{(c-1)/2}q^{(c^2-1)/12}t^{-c(c-1)/2}
+                 \frac{\Theta(t,q)^{c^2}}{\Theta(t^c,q)}.
+\]
+关系 \(\Theta(qt,q)=-t^{-1}\Theta(t,q)\)
+验证周期性与除子；
+对 \([s]\)-原像作乘积
+验证 \((s,c)=1\)
+时的范数不变性。这些范数唯一确定常数：
+\([2]\) 与 \([3]\)
+下的范数迫使其三次幂与八次幂为一。
+对 \(0<x<1\)、
+\(cx\notin\Z\)，令
+\[
+ J_c(x)=c\lfloor cx\rfloor-\frac{c(c-1)}2
+       =c^2B_1(x)-cB_1(\{cx\}),\qquad B_1(x)=x-\tfrac12.
+\]
+在 \(t=q^x\zeta\)
+处首项系数为
+\(\pm\zeta^{J_c(x)}\)，
+阶为
+\(xJ_c(x)+(c^2-1)/12-\lfloor cx\rfloor(\lfloor cx\rfloor+1)/2\)。
+后两项是整数，因为
+\((c,6)=1\)。
+
+在行列式分量上取尖点
+\(P=q^{1/M}\)、
+\(Q=q^{1/M}\zeta_M^u\)，
+\((u,M)=1\)，
+在 \(K_0=\Q_p(\mu_M)\)
+之上。令 \(M_j=p^jM\) 与
+\(K_j=K_0(\mu_{M_j})\)。
+每对
+\(a_1,a_2\in[0,M_j)\cap(1+M\Z)\)
+给出一个由
+\(P'=q^{a_1/M_j}\)、
+\(Q'=q^{a_2/M_j}\zeta_{M_j}^u\)
+代表的尖点轨道。
+旧宽度的平移消去第一个根指标；
+行列式本原性使分圆 Galois
+自由作用于其余指标。
+有 \(p^{2j}\)
+条这样的轨道，剩余次数
+\(p^j\)，宽度比
+\(M_j/M=p^j\)，
+共解释 \(p^{4j}\)
+个除法元组。prime-to-\(p\)
+根只贡献固定数据。
+取 \(x=a_1/M_j\)、
+\(y=a_2/M_j\)，
+驯顺符号的根指数为
+\(h\equiv\pm uJ_d(y)a_1J_c(x)\pmod{p^j}\)。
+所有符号的 Kummer
+类为零，因为 \(p\) 是奇的。
+逆扭转使用
+\(\zeta_{p^j}^{\pm a_1u}\)，
+故 \(G_{K_j}\)
+上的扭转残数为
+\(\pm J_c(x)J_d(y)(\chi_{\rm cy}-1)/M_j\pmod{p^j}\)。
+阿贝尔转移与指数级数给出
+\[
+ \frac{\chi_{\rm cy}^{p^j}-1}{p^jM}
+       \equiv\frac{\log\chi_{\rm cy}}M\pmod{p^j}.
+\]
+事实上 \(\log\chi_{\rm cy}\in p^{v_p(M)}\Z_p\)，
+且次数至少二的每一项都有所需赋值。
+残数迹作域转移而不带分歧乘子。
+Bernoulli 分布给出
+\(\sum_{a_i}J_c(a_i/M_j)=J_c(1/M)\)，
+对 \(d\) 同理；故极限残数为
+\(\pm J_c(1/M)J_d(1/M)\log\chi_{\rm cy}/M\)。
+对偶指数把
+\(\log\chi_{\rm cy}\)
+送到 \(\pm1\)：
+与指数单位的 Kummer
+类配对并使用局部互反，
+de Rham 配对中带域迹。
+\(E_P\)
+的常数项为 \(-B_1(x)\)，
+故对初始选取，
+两个括号有非零常数项
+\(-J_c(1/M)\)、
+\(-J_d(1/M)\)。
+由于 \(dq/q\)
+的残数为 \(M\)，
+标量为 \(\pm M^{-2}\)。
+
+对任意允许的光滑化用
+\((c_0^2-[c_0]^*){}_c\theta=(c^2-[c]^*){}_{c_0}\theta\)。
+把某行换成 \(c\)
+把其逆根基换成 \(c^{-1}\)，
+故诱导的微分算子是
+\(c^2-c\,\mathrm{mult}_c^*\)。
+取 \(c_0\equiv1\pmod M\)，
+有理地消去 \(c_0^2-c_0\)，
+再在另一行重复。
+这一消去只断言一个有理恒等式；
+不引入整除性的任何断言。
+\end{proof}
+
+\begin{proposition}[周期坐标]\label{single:period-law}
+方形或未填充矩形阶中，
+对导子整除 \(M\)
+的每个有限偶特征 \(\nu\)，
+\(\exp^*(z_\nu)\)
+在相容域实现中于 \(\omega\)
+内的坐标为
+\begin{equation}\tag{2}\label{eq:source-2}
+ \pm\Delta_\nu\frac{L^{(M)}(f,\nu,1)}{\Omega_0}\delta_\xi(a),\qquad
+ \Delta_\nu=(c^2-c\nu(c)^{-1})(d^2-d\nu(d)^{-1}).
+\end{equation}
+上标略去所有整除 \(M\)
+的素数，符号对各符号是公共的。
+方形阶且 \(A=1\) 时，
+某个整组合有 \(\delta(a)=1\)。
+矩形阶中，
+某选取 \(A=p^k\)
+与下行 \((Ns,1)\)
+的 \(\xi\) 有
+\(\delta_\xi(a)\ne0\)。
+\end{proposition}
+\begin{proof}
+把 \cite[Section~4, equation~(K5) and proof of ``The period formula'']{B}
+的与系数素数无关的解析迹恒等式
+应用到 \eqref{single:full-differential}。
+其输入是方形阶、\(L_0\mid M\)、
+标记 \(1/L_0\)、偶 \(\nu\)
+与 \(c,d\equiv1\pmod{L_0}\)，
+这里全部施加。
+两个重新缩放的一性格的和
+消去 \(M^{-2}\)。
+行重新作指标保持标记并给出
+\(\Delta_\nu\)；
+Hecke 展开的指标与
+\(M\) 互素，
+给出 \(L^{(M)}(f,\nu,1)\)。
+相对 de Rham
+推前的尖点函数坐标为零，
+其与 \(\overline\omega\)
+的配对为
+\(\pm2i\operatorname{Im}(\int_{\Pi_*\xi\{0,\infty\}}\omega)
+\Delta_\nu L^{(M)}(f,\nu,1)\)。
+写 \(\delta_\xi=s_0\omega+\overline{s_0}\overline\omega\)
+给出
+\(s_0+\overline{s_0}=\delta_\xi(a)/\Omega_0\)，
+证明 (2)。
+这些是代数微分与代数迹及推前映射；
+同一恒等式因此给出指定的
+\(p\)-adic 坐标。
+局部对偶使用域迹，
+不带特征轨道平均。
+矩形阶中填入每个缺失的行素数。
+每个因子
+\(1-a_{q_0}(f)\nu(q_0)/q_0\)
+非零，因为
+\(|a_{q_0}(f)|\leq1\)，
+且恰为 \(q_0\)
+处额外的被略去 Euler 因子。
+有理地消去这些因子
+在填充前证明 (2)。
+
+方形断言由
+引理~\ref{single:relative-lattice}
+得到。矩形断言取上行
+\((1,0)\) 的 \(\xi\)。
+Fricke 关系把从 \(0\)
+到 \(p^k/(Ns)\)
+的退化路径送到从 \(\infty\)
+到 \(-s/p^k\)
+的路径（差一个符号）。
+\cite[Theorem~13.5(2)]{Kato}
+中素支撑
+\(\{p\}\)
+的 Rohrlich 定理给出
+\(p\)-幂导子足够高的本原奇特征，
+其中心扭转非零。
+奇特征即使在 \(p=3\)
+也存在：把固定的奇驯顺特征
+添加到深的野生特征上。
+本原 Gauss--Mellin
+随后使这些路径积分的加权和非零。
+若它们全为实，
+复共轭会把 \(s\)
+与 \(-s\)
+处的积分等同起来，
+其与奇特征之和将为零。
+某个虚部（因而相应的
+\(\delta_\xi(a)\)）非零。
+\end{proof}
+
+最后，有理范数恒等式
+在乘以一个公共非零乘子后
+可以变成整的，
+对这里使用的阿贝尔域一致成立。
+由 Serre 开像定理 \cite{Serre}，
+\(T\) 上的交换子像
+包含固定的深特殊线性同余子群。
+其在 \(T\otimes\Q_p/\Z_p\)
+中的不变量指数有界。
+\(T\subset T\otimes\Q_p\)
+的正合列因此对这里的阿贝尔域
+$F$ 一致地界住
+\(H^1(F,T)\) 的挠指数。
+把有理为零的范数误差乘以这一界即杀掉它。
+
+\subsection{待整化的行列式}
+
+令 \(S\) 包含 \(p,\infty\)
+与 \(E\) 的每个坏素数，
+并在选取动素数之前固定光滑化整数。
+其素因子在使用方形类的有限支撑之外。
+取第~\ref{sec:vertical}
+节的有理辅助元组，
+每个动素数一个驯顺变量，
+外加真分圆变量 \(t\)。令
+\[
+ R=\Z_p[[t,u_1,\ldots,u_k]],\qquad M_R=T\otimes_{\Z_p}R(\chi).
+\]
+这里 \(\chi\)
+把所选生成元送到 \(1+t\)
+与 \(1+u_j\)。
+复形 \(G\)
+是极限无限制整体复形，
+其支撑允许动素数。
+我们保留带其实际分圆塔的有限阶段复形，
+以及它们模每个固定 Artin
+精度的约化。设
+\(z\in H^1(G)\)
+为符号求值为一、退化
+\(A=1\)
+的光滑化方形类。
+每个阶段取素支撑恰为
+\(S_f\) 加上动素数、
+且被所需固定阶整除的方形阶
+\(M\)。
+于是其允许的分歧支撑与被略去的
+Euler 因子一致。
+
+对固定的 \(q\in S_f\setminus\{p\}\)，定义
+\[
+ D_q=\det\left(1-\frac{\chi(\Frob_q)\rho_T(\Frob_q)}q
+                         \,\middle|\,V_{I_q}\right).
+\]
+下标指惯性余不变量。
+以 \(P_q\)
+记在 \(1\)
+处的逆局部 \(L\)-多项式，
+其未分歧标量变量取周期公式的定向。
+两个标量变量可能互逆；在平凡特征处一致。
+多项式在好约化处是二次的，
+乘性约化处带符号线性，
+加性约化处为一。
+因此它们是整的，包括
+\(p\) 整除 Tamagawa
+数的情形。此外
+\[
+ D_q(0)=P_q(0)=L_q(E,1)^{-1}\ne0.
+\]
+我们还使用 \eqref{eq:source-2}
+的光滑化级数 \(\Delta\)。
+\(D_q,P_q,\Delta\)
+各自在模
+\((p,u_1,\ldots,u_k)\)
+下保持非零：正整数
+\(q,c,d\)
+的分圆指数非零。
+因此这些因子没有竖直因子，
+且关于 \(t\) 正则。
+
+\begin{proposition}[整的归一化坐标]\label{single:integral}
+\(G\) 的一般上同调是次数一中的线，
+且 \(z\)
+在该线上非零。若
+\(U_0\in\Frac R\)
+是它相对某个整生成元在逆行列式中的坐标，则
+\begin{equation}
+ U=\frac{U_0}{\Delta}
+       \prod_{q\in S_f\setminus\{p\}}\frac{D_q}{P_q}
+       \ \in R\setminus\{0\}.
+ \tag{3}\label{eq:source-3}
+\end{equation}
+\end{proposition}
+
+该论证改编 \cite[Section~5, ``Horizontal line switches'' and
+``Removal of the fixed divisors'']{B}
+的水平比较与除法方法。
+证明分三部分。
+集中断言
+\eqref{eq:source-1}(a)
+处理因子 \((p)\)。
+在特征零因子处，
+辅助 Euler
+系统导数把该坐标
+与自由线上的坐标作比较。
+最后，矩形类去除光滑化与固定
+Euler 因子的因子。
+最后一步是必要的：
+仅光滑化类的整性不允许除以
+\(\Delta\)。

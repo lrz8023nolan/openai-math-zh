@@ -4,7 +4,7 @@
 
 ## 这是什么
 
-2026 年 10 月 6 日，OpenAI 在 GitHub 上公开了由其内部模型产出的 **722 篇数学手稿**（归入 **372 个成果族**），覆盖数论、几何、理论计算机科学等 17 个学科方向，部分成果附有 Lean 形式化证明。
+2026 年 10 月 6 日，OpenAI 在 GitHub 上公开了由其内部模型产出的 **722 篇数学手稿**（归入 **372 个成果族**；2026 年 11 月上游更新后为 **721 篇 / 373 个成果族**），覆盖数论、几何、理论计算机科学等 17 个学科方向，部分成果附有 Lean 形式化证明。
 
 本仓库将其中文目录、总览与精选译文开源，供中文读者对照阅读。
 
@@ -18,7 +18,7 @@
 
 | 内容 | 说明 |
 |---|---|
-| [contents-zh/CONTENTS-zh.md](contents-zh/CONTENTS-zh.md) | 372 个成果族的中文目录（编号与上游一一对应，含 Lean 形式化标记） |
+| [contents-zh/CONTENTS-zh.md](contents-zh/CONTENTS-zh.md) | 373 个成果族的中文目录（编号与上游一一对应，含 Lean 形式化标记） |
 | [glossary.md](glossary.md) | 数学术语中英对照表（翻译基准） |
 | [overview-zh/](overview-zh/) | 上游 overview（研究总览）中文版 |
 | [preprints-zh/](preprints-zh/) | 精选手稿中文版——目录结构与上游 `preprints/` 一一对应：`<手稿 Slug>/build/` 内为 LaTeX 中文译稿，`<手稿 Slug>/paper-zh.pdf` 为编译 PDF；[summaries-zh/](preprints-zh/summaries-zh/) 为成果族摘要精译 |

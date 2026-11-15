@@ -1,0 +1,1406 @@
+\subsection{水平线比较}
+
+我们使用以下三种设定。
+第一种中，系数环是 \(R\)
+在避开
+\(p\Delta\prod_{q\ne p}D_qP_q\)
+的高度一素理想处的局部化。
+第二种中，所有驯顺参数已被去除，
+使用固定支撑分圆环的分式域。
+第三种中，在实际阶段，
+每个驯顺参数都特化为非平凡有限
+\(p\)-幂特征 \(\eta_j\)，
+同时保留 \(t\)。
+写 \(\eta=\prod_j\eta_j\) 与
+\(\Lambda_\eta=\Z_p[\boldsymbol\eta][[t]]\)。
+第三种设定使用其一般域，
+或不位于 \(p\)
+上方的高度一局部化，
+并在旧的非 \(p\)
+位处施加未分歧条件。
+我们要求 \(p\)
+处一个在分圆商中平凡的固定
+Frobenius 提升，
+在经 \(\eta\)
+扭转后已经杀死对偶不变量。
+\(p\) 处的非零指数向量
+提供这样的特化。
+
+\begin{lemma}[光滑化系统的线比较]\label{single:line}
+在这三种设定的任一种中，
+设所选方形或矩形系统类
+\(z_{\rm sys}\) 一般非零。
+则整体复形在次数一中有唯一的一般上同调线。
+在每个所述 DVR 处，
+\begin{equation}
+                  d(G_{\rm test},z_{\rm sys})\geq0.
+                  \tag{4}\label{eq:source-4}
+\end{equation}
+第三种设定中，\(G_{\rm test}\)
+指带未分歧旧局部条件的复形。
+\end{lemma}
+
+\begin{proof}
+在构造导数之前先验证局部假设。
+第一种设定中，
+由 \(D_q\)
+的排除，对偶局部不变量
+在固定非 \(p\) 位处为零。
+在动位处，
+惯性下的不变性先迫使
+\(u_j=0\)；剩下的
+Frobenius 方程在该因子上非零，
+因为极限 Frobenius
+行列式为一且迹异于二。
+在 \(p\) 处，
+取生成分圆商的惯性元素
+与在该商中平凡的 Frobenius
+提升。第一个不变性方程
+关于 \(t\) 正则；
+第二个与 \(t\)
+无关且非零，由固定位指数条件。
+它们没有公共的高度一成分。
+第二种设定中，
+非常数分圆作用给出同样的消失。
+第三种中，
+在 \(p\)
+处施加的条件直接给出它。
+
+第三种设定中，
+在旧的非 \(p\) 位处，
+惯性经常数表示作用。
+未分歧条件是惯性不变量上的剩余上链。
+其商是惯性余不变量上带扭转
+\((-1)\)
+的剩余上链，位于次数 \(1,2\)。
+其微分有行列式
+\[
+ D_{q,\eta}=\det\left(1-\frac{\chi_t(\Frob_q)
+                     \rho_{V\otimes\eta}(\Frob_q)}q
+                         \,\middle|\,(V\otimes\eta)_{I_q}\right).
+\]
+它非零，且在 \(\eta\)
+分歧的动导子处等于一。
+该商因此在 DVR
+本身上就有零 \(H^1\)。
+这一断言在过渡到其剩余域之前作出——
+在那里行列式可能为零。
+条件包含所有 \(H^0\)
+而不含 \(H^2\)。
+未分歧 cup
+积经剩余上同调分解，
+故为零；局部对偶与 Euler
+示性数给出精确互补性，
+包括在剩余域处。
+这些正是
+引理~\ref{models:line-switch}
+所需的复形条件。
+
+整体不变量由非 CM
+开像论证 \cite{Serre}
+消失。我们明确写出它在极限图上的使用。
+在各阶段绝对群之积中，
+取 Tate 作用与
+特征所用的阿贝尔及根式数据的联合核。
+商包含来自固定深
+\(\operatorname{SL}_2(\Z_p)\)
+主子群的任意序列，
+后者平凡作用于那些数据。
+事实上那些数据有有界导出长度，
+而反复 Lie
+括号保持 \(\mathfrak{sl}_2\)。
+引理~\ref{models:evaluations}
+的求值与对角共轭论证
+表明到该核的限制
+探测非零的一次类。
+其求值由不可约性张满 Tate 平面。
+本原与相反条件空间都由上述局部不变量检验
+单射入无限制整体上同调。
+Poitou--Tate 与整体 Euler
+示性数现在给出振幅 \(1,2\) 与
+\[
+ h=1+h^*,
+\]
+其中 \(h,h^*\)
+是其一次维数。在下文的任何线变换后仍如此。
+
+取 \(\Z_p^\times\)
+中趋于 \(1\)
+的新鲜好素数列 \(\ell\to1\)，
+在所有旧标量数据上分裂到增加的精度，
+其 Tate Frobenius
+趋于
+\[
+ \tau=\begin{pmatrix}1&e\\0&1\end{pmatrix},\qquad e\ne0.
+\]
+测试 DVR
+上的局部一次上同调分裂为
+有限线 \(T/(\tau-1)T\)（由
+Frobenius 度量）
+与奇异线 \(\ker(\tau-1)\)（由
+驯顺惯性度量）。
+这里的记号指标量到测试环的扩张；
+\(e\) 在那里是单位，
+因为 \(p\) 已被求逆。
+惯性关系中的共轭幂趋于一。
+有限线经膨胀是迷向的，
+而纯奇异上闭链取值在
+Weil-迷向不变线中。
+混合配对完美。
+取所有 \(H^0\)、
+\(H^1\) 中相应的线、
+无 \(H^2\)，
+因此给出精确互补条件。
+
+非零本原类与非零对偶类
+都可以在有限线上取到非零。
+在联合核上其求值是加性的且张满平面。
+每个被禁止的零是真仿射条件；
+有限多个这样的条件在特征零中可以避开。
+Chebotarev 在增长的精度处实现所得有限表。
+
+进一步选取的次序是相关的。
+每个阶段先固定分圆基
+\(K_0=\Q(\mu_M)\)。
+在可用的深特殊线性子群内
+扰动所需的 unipotent
+元素，使
+\(v_p\det(1-\rho_T(\Frob_\ell))\)
+大而有限。接着取 \(A_i\) 满足
+\[
+ A_i-v_p\det(1-\rho_T(\Frob_\ell))\longrightarrow\infty,
+ \qquad \ell\equiv1\pmod{p^{A_i}}.
+\]
+要求在 \(K_0\)、
+所有早先的导数域、
+以及所有早先导数素数的
+\(p^{A_i}\)-次根中精确分裂。
+这些条件使新的次数
+\(p^{A_i}\) 导子 \(\ell\)
+域与早先导数域在其导子处互相分裂。
+它们与有限 Tate
+及求值条件由同样的开像论证相容。
+在新导数域中平凡的 Frobenius
+提升由惯性调整得到。
+
+对导数素数集 \(I\)，
+把系统类范数化到其
+次数 \(p^{A_i}\)
+域与 \(K_0\)
+的合成域 \(K_I\)，
+取生成各自循环因子而在其他因子上平凡的
+惯性代表元 \(\sigma_\ell\)，
+并应用
+\[
+ D_I^{\rm der}=\prod_{\ell\in I}
+                 \sum_{j=1}^{m_\ell-1}j\sigma_\ell^j,
+ \qquad m_\ell=p^{A_i}.
+\]
+\(\ell\)
+处的好 Euler 范数是
+\[
+ p_\ell=\ell^{-1}\det(1-\rho_T(\Frob_\ell)).
+\]
+存在一个固定的非零 \(p\)-幂
+\(L_*\)，
+消去有限切换论证中用到的
+所有挠歧义与下降障碍。
+为看出一致性，
+非 CM 曲线的交换子像
+对所有相关的阿贝尔域 \(F\)
+界住 \((V/T)^{G_F}\)
+的指数。这界住
+\(H^1(T)\)-挠，
+也界住出现在膨胀-限制中的
+\(T/p^nT\)
+的不变量。障碍群与歧义群
+被同样的有界指数杀死。
+恒等式
+\[
+ (\sigma_\ell-1)D_\ell^{\rm der}=m_\ell-N_\ell,
+ \qquad N_\ell=\sum_{j=0}^{m_\ell-1}\sigma_\ell^j,
+\]
+随后使导数模 \(p^n\)
+不变（\(n\to\infty\)
+足够慢）。下降到 \(K_0\)，
+使用无归一化特征限制，
+再过渡到带标记的模型。
+我们得到整类 \(Z_I\)，
+其中 \(Z_\varnothing=L_*z_{\rm sys}\)。
+
+以下是精确的局部导数比较。
+令 \(m=m_\ell\)。
+设 \(b,b_\ell\)
+为所有其他导数之后的下、上整上闭链，
+并令 \(F=\rho_T(\Frob_\ell)\)。
+它们在局部惯性上为零：
+好约化与 Weil
+界排除相关惯性上同调中的特征值
+\(\ell\)。令
+\(x=b(\Frob_\ell)\)、
+\(x_\ell=b_\ell(\Frob_\ell)\)。
+范数恒等式给出上边缘 \(dy\) 使
+\[
+ \sum_{j=0}^{m-1}\sigma_\ell^jb_\ell=p_\ell b+dy,
+ \qquad (F-1)y=mx_\ell-p_\ell x.
+\]
+调整下降后的上闭链后，
+其限制恰为 \(b_\ell\)
+的导数。其有限值趋于零，
+因为导数系数和为
+\(m(m-1)/2\)。
+应用 \(\sigma_\ell-1\)
+表明其奇异值为 \(-y\)（差
+已消去的、一致有界的损失）。
+最后
+\[
+ y=m(F-1)^{-1}x_\ell-\ell^{-1}\operatorname{adj}(F-1)x.
+\]
+第一项由 \(A_i\)
+上选取的余量趋于零。
+下上边缘 \((F-1)w\)
+在极限中应用伴随后消失。
+该计算在特征限制之前的每个平移上成立。因此
+\begin{equation}\label{single:finite-singular}
+ f(Z_I)=0,\qquad
+ s(Z_I)=\operatorname{adj}(\tau-1)f(Z_{I\setminus\{\ell\}}).
+\end{equation}
+两条线之间的映射是乘以
+\(\pm e\)，
+因而在测试 DVR
+处是单位比较。
+这些类提升到带新条件的复形；
+\(H^0\) 的含入
+与旧奇异商的 \(H^1\)
+为零给出 DVR
+本身上所断言的提升。
+
+若一般 \(h>1\)，
+取上述两个非零求值。
+方程~\eqref{single:finite-singular}
+使导出本原类在奇异线上非零。
+其与旧对偶类的配对在该素数处非零、
+在所有其他位处为零，
+与互反矛盾。故一般
+\(h=1\)。
+在纤维 \(h>1\)
+的 DVR 处，
+使用一般线的本原约化
+与非零纤维对偶类。
+精确线切换
+引理~\ref{models:line-switch}
+把 \(h\)
+降低一并保持行列式赋值，
+因为 \eqref{single:finite-singular}
+中的比较是单位。
+有限多次切换后复形是
+次数一中的自由线且其类是整的。
+因子 \(L_*\)
+在该 DVR 处是单位。
+倒着读这些等式即证明
+\eqref{eq:source-4}。
+\end{proof}
+
+\subsection{去除光滑化与 Euler 因子}
+
+\begin{proof}[命题~\ref{single:integral} 的证明]
+在 \((p)\) 处，
+\eqref{eq:source-1}(a)
+把 \(G\)
+等同于次数一中的自由线。
+类是整的而归一化因子在那里是单位。
+一旦一般非消失性已知，
+这就证明了竖直因子处的非负阶。
+
+为得到该非消失性，
+使用引理~\ref{single:line}
+的第二种设定。
+Rohrlich 的有限支撑扭转非消失性
+（\cite[Theorem 13.5(2)]{Kato} 形式）
+适用于固定权二新形与导子支撑在
+\(p\) 处的特征。
+无穷多个足够分歧的偶特征
+有非零中心值。
+周期公式~\eqref{eq:source-2}
+因此使固定支撑方形类一般非零：
+一元幂级数环上的挠类
+将在除有限多个之外的所有此类特征处为零。
+引理~\ref{single:line}
+给出一条一般线。
+在完整图中令所有
+\(u_j=0\)
+添加无环奇异商，
+因为动 Frobenius
+极限满足 \(\det(1-g_j)\ne0\)，
+其中 \(g_j\)
+是第 \(j\)
+个动素数处的极限 Frobenius。
+好范数关系把类乘以非零常数
+\(2-\Tr(g_j)\)。
+因此完整图在单一一般线上也有非零类。
+引理的第一种设定
+现在处理固定因子之外的每个水平因子。
+
+剩下要去除固定因子。
+用整行列式主元公式表达
+\(U=g_0/f_0\)，
+\(f_0\ne0\)，
+并保留整阶段表达式
+\(g_{0,i},f_{0,i}\)。
+把驯顺变量特化为有限非平凡值
+\(u_j=\eta_j-1\)，
+避开恒为零的分母
+与 \(p\)
+处被禁止的 Frobenius 值。
+这些特化仍探测有界级数：
+反复一元 Weierstrass
+准备允许避开任何有限多个非零条件。
+这些条件在足够精确的原始阶段也成立。
+
+取定这样一个阶段与
+\(\Lambda_\eta\)
+的一个水平素数。
+使用首行未填充的矩形系统，
+取 \(b=N_{p'}\)，
+\(M\) 只支撑在
+\(p\) 与活跃驯顺导子处。
+取退化 \(A=p^k\)
+与求值非零的符号。
+可选取光滑化整数
+\(c',d'\) 使
+\(\Delta'\)
+在该素数处是单位。
+事实上准备把其
+\(t\)-值实现为
+开单位圆盘的代数点。
+用 CRT
+选取 \(p\)-adic
+地趋于一、在所需固定符号阶上同余于一、
+在一个活跃导子处有指定非平凡
+\(\eta\)-值而在其他导子处平凡的整数。
+所有互素性可以维持。
+在所选 \(t\)-值处，
+分圆因子趋于一而所选常数权重非平凡，
+故光滑化因子最终非零。
+在应用线比较时固定这样一个选取。
+
+把所得类记为 \(z'\)。
+它在远离 \(p\)
+处有本原 Euler 因子：
+唯一其他被略去的素数是
+\(\eta\) 的分歧导子，
+那里扭转局部因子为一。
+同一非消失定理使
+\(z'\) 一般非零。
+引理~\ref{single:line}
+在未分歧旧条件下给出其整行列式阶。
+把这些条件改为完整时，
+阶改变
+\(-\sum_{q\ne p}v(D_{q,\eta})\)。
+
+在公共的一般完整上同调线中，
+方形类与矩形类之比
+（除其非零常数符号比之外）为
+\begin{equation}\label{single:class-ratio}
+          \frac{\Delta\prod_{q\in S_f\setminus\{p\}}P_q}
+               {\Delta'}.
+\end{equation}
+为验证该恒等式本身而不仅是其特征值，
+在无穷多个中心值非零的足够分歧分圆特征处
+求值两个类。
+公式~\eqref{eq:source-2}
+恰给出所示之比；
+活跃导子处的省略贡献一。
+消去一般分母并应用一元准备
+证明该恒等式。
+若公共定向符号尚未固定，
+先平方给出同样的赋值结论。
+于是被测商
+\(g_{0,i}/f_{0,i}\)
+没有水平极点，即
+\[
+ g_{0,i}(t,\boldsymbol\eta-1)/f_{0,i}(t,\boldsymbol\eta-1)
+                       \in\Lambda_\eta[1/p].
+\]
+对这些阶段商不断言一致分母。
+
+\(U\) 的每个剩余可能极点
+整除一个关于 \(t\)
+正则的因子。对这样的因子
+\(H\)，
+取分明代表元，
+把整分子除以
+\(H^a\)，
+其中 \(a=v_H(f_0)\)。
+在每个允许的有限驯顺特化处，
+极限分子包含极限分母的所有零点及其重数。
+这由引理~\ref{models:poles}
+得到：在零点附近的较小闭圆盘上，
+起初的整分子与分母一致收敛，
+而 Weierstrass
+准备保持带重数的零点个数。
+于是特化除法余项为零。
+有限特征探测使余项在
+\(R\) 中为零。
+因此没有剩余的高度一极点。
+由于 \(R\)
+是唯一分解的，\(U\in R\)，
+命题得证。
+\end{proof}
+
+\subsection{解析秩一时的驯顺高度}
+
+前面的论证确立了整性而未确定中心坐标。
+秩一时该确定需要以下精确有理等式。
+回到固定支撑 \(S\)（无动素数）。
+取其方形阶素支撑恰为
+\(S_f\)。设
+\(z_b\) 为平凡特征处的光滑化类，
+令
+\[
+ d_0=\Delta(0)\prod_{q\in S_f}P_q(1),\qquad
+ P_q(1)=L_q(E,1)^{-1}.
+\]
+若解析秩为一，
+\eqref{eq:source-2}
+使中心对偶指数为零。
+在非 \(p\)
+位处有理椭圆上同调为零，
+由局部对偶与 Euler
+示性数。于是
+\(z_b\) 落在有理紧
+Selmer 线中。有限
+\(\Sha\)
+把该线等同于
+\(E(\Q)\otimes\Q_p\)，
+故 \(\log_\omega z_b\)
+指其局部椭圆对数。
+非挠有理点的局部对数非零，
+因为局部点上对数的核是挠。
+
+\begin{proposition}[精确对数比较]\label{single:logarithm}
+若 \(\ord_{s=1}L(E,s)=1\)
+且 \(P\in E(\Q)\)
+非挠，则
+\begin{equation}
+ \frac{\log_\omega z_b}{(\log_\omega P)^2}
+       =\pm d_0\frac{L'(E,1)}{\Omega_0H(P)}.
+       \tag{5}\label{eq:source-5}
+\end{equation}
+右边的商是有理数，
+在 \(\Q_p\)
+中解释。高度恰为引言中固定的高度
+\(H\)。
+\end{proposition}
+
+取 \(K_b=\Q(\sqrt{-D})\)，
+其中 \(-D<-4\)
+为奇基本判别式，
+使 \(2Np\)
+的所有素数与其他固定数据分裂，
+且
+\(L(f\otimes\varepsilon,1)\ne0\)，
+其中
+\(\varepsilon=\varepsilon_{K_b}\)。
+因 \(w(E)=-1\)，
+引理~\ref{classical:auxiliary-fields}
+适用。取一个远离
+\(NDp\)
+的 Hecke
+算子整多项式 \(\mathcal A\)，
+杀死每个其他层 \(N\)
+本征系统、以及导子整除
+\(N\)、
+在远离 \(N\)
+处未分歧的 Eisenstein
+型（包括权二平凡对），
+而 \(\mathcal A_f\ne0\)。
+再取与 \(6NDp\)
+互素的好惯性素数
+\(\ell\nmid6NDp\)，
+远离 \(\mathcal A\)
+中出现的 Hecke
+素数，且 \(a_f(\ell)\ne0\)。
+重数一给出第一个选取；
+开像与 Chebotarev
+给出第二个。有限多个
+Hecke 系数测试的指标
+\(n\) 与 \(ND\)
+互素，且 \(\ell\)-赋值为奇。
+
+水平序列由素数 \(r_i\)、
+整数 \(m_i\to\infty\)
+与满射
+\[
+ \lambda_i:(\Z/r_i\Z)^\times\longrightarrow\Z/p^{m_i}\Z
+\]
+组成。素数 \(r_i\)
+避开层、所有固定 Hecke
+素数、以及所有有限多个被测指标。
+要求 \(r_i\equiv1\pmod{ND}\)、
+\(r_i\to1\)（在
+\(\Z_p\) 中）、
+并在 \(K_b\)
+的希尔伯特类域中分裂。
+这些特征杀死 \(p\)、
+固定支撑、光滑化整数、
+\(2,3,D\)、
+所有被测指标，
+以及下文引入的有限模型与提升例外。
+其极限 Tate Frobenius
+行列式为一、迹
+\(a_*\ne\pm2\)，
+特征值非单位根。
+这些特征自动是偶的，
+因为 \(p\) 是奇的。
+以 idele 观点，
+\(\lambda_i\)
+在 \(q\ne r_i\)
+处的一致化元值为
+\(\lambda_i(q)\)，
+在 \(r_i\)
+处为负剩余特征、
+一致化元值为零。
+在扩张上它与范数复合。
+
+\begin{lemma}[一个非零高度方向]\label{single:height-direction}
+水平序列可选得定义双线性驯顺高度，
+其有理极限满足
+\[
+ h_\lambda^{K_b}(P_1,P_2)=2h_\lambda^\Q(P_1,P_2)
+ \quad(P_1,P_2\in E(\Q)),\qquad
+ h_\lambda^\Q(P,P)\ne0.
+\]
+这些高度对第二个变量的迹相容。
+\end{lemma}
+
+\begin{proof}
+设 \(G_y\)
+为 \(y=\operatorname{pol}(P)\)
+处由 Poincare
+双扩张定义的
+\(\mathbb G_m\)
+对 \(E\)
+的扩张。取 \(P\)
+的有理提升 \(B_P\)。
+纤维是一个线 torsor，
+故该提升存在。
+分裂其底层 Tate
+模给出右上 Galois 块
+\(\beta(g)g_T\)；
+\(\beta\) 是
+\(y\) 的 Kummer
+上闭链（差固定极化符号）。
+有限阶时，
+这通过把 \(y\)
+的除法点与扩张的分裂等同、
+并用 Weil
+配对比较两个分裂得到。
+把 \(B_P\)
+的 Kummer 上闭链写为 \((k,x)\)。则
+\[
+                         dk=-\beta\cup x.
+\]
+把这些数据的所有分歧与非整素数
+放进有限杀死表。
+
+把固定的正规分裂域
+添加所有分圆 \(p\)-幂根
+与被杀素数的所有
+\(p\)-幂根式。
+其相对 Galois
+群有有界导出长度，
+故该域上的 Tate
+像仍含深
+\(\operatorname{SL}_2\)。
+在附加 Tate
+核上 \(x\)
+的值张满平面。
+事实上非零 Kummer
+类在固定有限扩张上保持非零；
+开 Tate
+像中的中心伸缩在其核上探测它们。
+进一步的根式商有标量分圆共轭，
+故不能把不可约 Tate
+平面作为商支撑。
+取固定分裂与根式数据的元素
+\(g\)，
+其行列式为一的 Tate
+作用有所需迹，且
+\begin{equation}\label{single:height-cocycle}
+       k(g)-\beta(g)g_T(g_T-1)^{-1}x(g)\ne0.
+\end{equation}
+对存在性，在联合核上
+两个元素的交换子有
+\(x=\beta=0\) 与
+\(k\)-值
+\(\pm2e(x(h_1),x(h_2))\)，
+其中 \(e\)
+表示 Weil 型。
+满张成提供非零值。
+把所选 \(g\)
+乘以这样一个交换子
+改变 \eqref{single:height-cocycle}
+左边而不改变其 Tate
+作用。Chebotarev
+与相容的幂剩余基
+现在给出所断言的
+\(r_i,\lambda_i\)。
+
+我们使用 \cite[Section~6,
+``Tame heights and trace compatibility'']{B}
+的双扩张构造，
+在此验证其 \(p\)-幂版本。
+在含正 \(r_i\)-幂导子
+环类域的扩张上，
+范数化特征在
+\(r_i\) 上方也未分歧。
+事实上分裂序类序列
+在对角线与整体单位
+\(\{\pm1\}\)
+模下等同两个剩余单位因子。
+对一个指定分裂位处的单位，
+另一分量为一。
+局部范数子群因此剩余落在
+\(\{\pm1\}\) 中，
+偶特征把它杀死。
+把有理双扩张提升相对其刚化整纤维的
+局部特征赋值求和。
+互反给出对提升的无关性，
+两个双扩张律给出双线性。
+在 Jacobi
+群上这是不相交一般支撑的
+Deligne-配对相交公式，
+带公共定向符号。
+
+为在下方定义同一高度，
+注意 \(\#E(\F_{r_i})\to2-a_*\ne0\)（
+\(p\)-adic 地）。
+一个固定的 \(p^b\)
+因此去除每个有限
+\(p\)-primary
+约化部分。把第一个变量乘以
+\(p^b\) 后，
+在唯一 \(p\)-可除的
+局部因子中除以
+\(p^{m_i}\)。
+对除法前后的提升
+\(\mathcal B,\mathcal B'\)，
+把局部特征作用到
+\[
+                    \mathcal B/([p^{m_i}]_1\mathcal B').
+\]
+改变 \(\mathcal B'\)
+把这个标量改变一个
+\(p^{m_i}\)-次幂。
+两个律给出双线性；
+与整提升的比较给出扩张后的未分歧构造。
+在第二个变量中范数化提升
+证明迹相容性。
+取极限并除以 \(p^b\)
+定义所述有理高度。
+
+对固定提升 \(B_P\)，
+除 \(r_i\)
+外所有位贡献零。
+令 \(w_i=(g_{i,T}-1)^{-1}x(g_i)\)，
+在放大固定 \(b\)
+后 \(p^bw_i\)
+为整。用该上边缘修正除法点
+留下纤维上闭链
+\(p^b(k-\beta\cup w_i)\)。
+其 Frobenius
+值是上述标量比的幂剩余特征。
+因此极限高度（差一个符号）
+为 \eqref{single:height-cocycle}，且非零。
+对 \(K_b/\Q\)
+取迹贡献其二倍。
+\end{proof}
+
+使用带附加素数 \(r_i\)
+的方形类，并写
+\(\chi_b=(1+u)^{\lambda_i}\)。
+由于 \(\lambda_i(p)=0\)，
+\(p\) 处局部系数分裂。
+设 \(Z_i(u)\)
+为 \(\omega\)
+中对偶指数坐标的群多项式。
+局部分裂使每个群系数
+经过同一个固定映射
+\(\exp^*:H^1(\Q_p,T)\to\Q_p\omega\)。
+其像有固定的分母格，
+故 \(Z_i\)
+的分母关于 \(i\)
+一致有界。此外
+\(Z_i(0)=0\)。
+对非平凡特征，
+\[
+              Z_i=\pm d_0 L(f,\overline{\chi_b},1)/\Omega_0.
+\]
+所有这些特征在
+\(r_i\) 处都是本原的；
+该公式中没有省略的
+\(r_i\)-因子。
+以 \(Z'\)
+记有界级数极限的一次系数。
+
+\begin{lemma}[cup 比较]\label{single:cup}
+对引理~\ref{single:height-direction}
+的序列，
+\begin{equation}
+ Z'\log_\omega P
+  =\pm(2-a_*)\frac{\log_\omega z_b}{\log_\omega P}
+                        h_\lambda^\Q(P,P).
+ \tag{6}\label{eq:source-6}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+在阶段 \(i\)，
+把模 \((p^{m_i},u^2)\)
+的上闭链写为
+\(z_0+uz_1\)。
+则 \(dz_1=-\lambda_i\cup z_0\)。
+好范数关系与一个固定消去因子允许调整
+\[
+ z_0=\alpha_i\beta,\qquad
+ \alpha_i=\pm\left(1-\frac{a_f(r_i)}{r_i}+\frac1{r_i}\right)
+                              \frac{\log_\omega z_b}{\log_\omega P}.
+\]
+消去是一致的，
+因为一次挠有有界指数。
+标量二上闭链
+\(z_1\cup x+\alpha_i\lambda_i\cup k\)
+封闭。其在
+\(p\)
+处的局部不变量趋于
+\(Z'\log_\omega P\)，
+由对数-对偶指数配对。
+在其他固定位处特征被杀死，
+有理局部类是上边缘。
+在 \(r_i\)
+处，用 \(dw_i=x\)
+得到
+\(\alpha_i\lambda_i\cup(k-\beta\cup w_i)\)。
+其不变量为
+\(\pm\alpha_i h_i^\Q(P,P)\)，
+由
+引理~\ref{single:height-direction}
+的标量比计算。
+局部不变量之和为零。
+取极限，Euler
+因子趋于 \(2-a_*\)，
+给出 \eqref{eq:source-6}。
+\end{proof}
+
+\subsection{精确谱比较}
+
+取定有理模参数化
+\(\phi:X_0(N)\to E\)，
+次数 \(\delta_\phi\)。
+设 \(P_X\in J_0(N)(K_b)\)
+为基于 \(\infty\)
+的单个有向希尔伯特类迹，
+并令 \(Q_X=\phi_*P_X\)。
+以无归一化 Petersson
+积分令
+\[
+                        C_0=\frac{\sqrt D}{8\pi^2(f,f)_N}.
+\]
+取负扭转的实本原周期
+\(\Omega_{\rm tw}\)。
+周期关系为
+\[
+ C_0\Omega_0\Omega_{\rm tw}\in\Q^\times,
+ \qquad L(f\otimes\varepsilon,1)/\Omega_{\rm tw}\in\Q^\times.
+\]
+第二个是模符号有理性。
+对第一个，若
+\(\phi^*\omega=c_\phi f\,dq/q\)，
+\(E\)
+的复面积是
+\(8\pi^2c_\phi^2(f,f)_N/\delta_\phi\)；
+扭转周期是反不变周期除以
+\(\sqrt D\)
+的有理倍数。
+这也指定了下文恒等式嵌入
+\(\Q_p\)
+的有理归一化。
+
+\begin{lemma}[谱-高度恒等式]\label{single:spectral}
+对刚构造的水平序列，
+\begin{equation}
+ C_0\Omega_0L(f\otimes\varepsilon,1)\frac{Z'}{d_0}
+       =\pm(2-a_*)\frac{h_\lambda^{K_b}(Q_X,Q_X)}{\delta_\phi}.
+       \tag{7}\label{eq:source-7}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+证明用两种方式求值核系数的同一有限差分。
+到 \(f\)-块的投影
+通过 \(Z'\)
+表达它们；其相交解释通过
+\(h_\lambda^{K_b}(Q_X,Q_X)\)
+表达它们。把两种求值连同其常数相配
+给出恒等式。
+我们先明确有限特征公式，
+再在现在的 \(p\)-幂方向上证明其插值。
+它们是 \cite[Section 6, ``The traced coefficient,''
+``Fricke transformation and unfolding,'' and
+``Intersection realization'']{B}
+的复系数与几何相交恒等式。
+其假设是奇基本判别式
+\(-D<-4\)、
+分裂 Heegner 层 \(N\)、
+在希尔伯特类域中分裂且
+\(r\equiv1\pmod{ND}\)
+的素数 \(r\nmid ND\)、
+满足 \(\chi^2\ne1\)
+的偶素导子特征 \(\chi\)，
+以及指标 \(nr^h\)（
+\((n,ND)=1\)
+且在所选惯性素数
+\(\ell\) 处赋值为奇）。
+这些恒等式都没有系数素数假设。
+
+以下是其精确归一化。
+取 \(\Pic(\mathcal O_{K_b})\)
+中与 \(D\)
+互素的整理想代表元 \(C\)，
+并令 \(a_C=\mathrm NC\)。
+令 \(e(x)=\exp(2\pi i x)\) 与
+\[
+ \theta(z)=\frac12\sum_C\sum_{x\in C}e(\mathrm Nx\,z/a_C).
+\]
+其正系数为
+\(\rho(n)=\sum_{d\mid n}\varepsilon(d)\)。
+若 \(\theta_\chi\)
+是其 Fourier 扭转，定义
+\[
+ E_{\chi,s}(z)=\frac12
+  \sum_{\substack{(c_1,d_1)\ne(0,0)\\ND\mid c_1}}
+    \varepsilon(d_1)\bar\chi^2(c_1)
+       \frac{\operatorname{Im}(z)^s}
+            {(c_1z+d_1)|c_1z+d_1|^{2s}},
+ \qquad
+ I_\chi=\left.\frac{\sqrt D}{2\pi}
+    \Tr_{NDr^2/Nr^2}(\theta_\chi E_{\chi,s})\right|_{s=0}.
+\]
+特征在非单位处延拓为零；迹无归一化。
+延拓是全纯的。Poisson
+求和配对奇数行权重，
+消去非全纯模式，
+并允许与尖点测试配对。
+
+对每个被测指标 \(n\)
+与 \(h\ge1\)，
+把 \(nr_i^h\)
+处的系数视为
+\(\Z_p[u]/((1+u)^{p^{m_i}}-1)\)
+中的多项式
+\(D_{i,h}(n;u)\)：在下述和中
+\(r=r_i\) 且
+\(\chi(x)=(1+u)^{\lambda_i(x)}\)。
+\begin{equation}\label{single:kernel-coefficient}
+ D_{i,h}(n;u)=\frac12
+ \sum_{\substack{C,\ y\in C,\ b>0\\
+       a=\mathrm Ny/a_C>0\\ a+Nb=nr^hD}}
+ \sum_{\substack{kl=b\\\gcd(k,l,D)=1}}
+ W(k)\chi(a/D)\bar\chi^2(Nk),
+\end{equation}
+其中
+\[
+ W(k)=\prod_{\substack{q\mid D\\q\mid k}}(l/q)
+            \prod_{\substack{q\mid D\\q\nmid k}}(-a_CNk/q)
+\]
+记 \(\epsilon_q(x)=(x/q)\)。
+在 \(q\mid D\)
+处的局部偏 Fourier
+变换有标量
+\(\kappa_q=q^{-1}\tau_q\epsilon_q(-a_CD/q)\)，
+其中
+\(\tau_q=\sum_{x\bmod q}\epsilon_q(x)e(x/q)\)。
+把偏迹与 Poisson
+因子 \(-2\pi i/D\)
+相乘留下公共标量一，
+因为 \(\varepsilon\)
+的本原 Gauss 和是
+\(i\sqrt D\)。
+这特别解释了
+\eqref{single:kernel-coefficient}
+中的因子 \(1/2\)。
+对迹矩阵
+\(\gamma=\left(\begin{smallmatrix}a_\gamma&b_\gamma\\
+c_\gamma&d_\gamma\end{smallmatrix}\right)\in\Gamma_0(Nr^2)\)，
+theta 扭转的平移
+把其权重乘以
+\(\chi(a_\gamma^{-2})\)，
+被 Eisenstein
+行权重 \(\chi^2(a_\gamma)\)
+消去。因此这些
+有限特征计算只要
+\(\chi^2\ne1\)
+就适用于我们的特征，
+而这对每个非平凡
+\(p\)-幂特征成立。
+
+用与之前相同的带标记 Artin
+极限定义
+\(D_h(n;u)=\lim_i D_{i,h}(n;u)\)
+与 \(D'_h(n)=[u]D_h(n;u)\)。
+只有 \(a\)
+在 \(r\)
+处为单位的项出现在
+\eqref{single:kernel-coefficient} 中。
+由于 \(r\mid nr^h\)，
+这等价于 \(k,l\)
+在那里是单位。
+恒等式 \(W(l)=-W(k)\)
+消去特征权重导数中
+与除子无关的项。
+故 \(D'_h(n)\)
+是权重 \(-2\lambda_i(k)\)
+的掩蔽和的极限。
+
+对 \(h\ge0\)，
+把同一和去掉掩码、
+特征权重换成
+\(-2\lambda_i(k/r_i^{v_{r_i}(k)})\)，
+定义 \(B_{i,h}(n)\in\Z/p^{m_i}\Z\)。
+以 \(B_h(n)\)
+记其 Artin 极限，
+\(h<0\) 时令
+\(B_h(n)=0\)，
+并设 \(C_h(n)=B_h(n)-B_{h-2}(n)\)。
+从 \(a,b\)
+剥离公共幂 \(r^j\)
+表明，对 \(h\ge2\)，
+\begin{equation}\label{single:mask}
+ C_{h+1}-2C_h+C_{h-1}=D'_{h+1}+2D'_h+D'_{h-1}.
+\end{equation}
+为完整起见，当本原指数为正时
+\(C_h\)-重数为
+\(1,4,8,12,\ldots\)；
+其二阶差分为 \(1,2,1\)。
+本原指数为零时它们是仿射的，
+二阶差分为零。
+off-\(r\) 权重不变，
+因为 \(r\)
+上的素数是主理想且
+\(r\equiv1\pmod D\)。
+这证明了对
+\(\Z/p^{m_i}\)-值
+权重的恒等式，
+然后在其极限上成立，
+常数无任何改动。
+
+符号 \(D'_h,B_h,C_h\)
+也将表示 \(n\)
+的这些系数函数。
+Hecke 多项式
+\(\mathcal A\)
+以权二系数规则
+\((T_s a)(n)=a(sn)+s a(n/s)\)
+作用于它们，
+第二项在 \(s\nmid n\)
+时为零。其所有素数远离
+\(NDr_i\)。
+被测指标的有限集
+被选为包含在
+\(n=\ell\)
+处求值该多项式所需的指标。
+
+接下来投影其全纯侧。
+在层 \(Nr^2\)
+处使用
+\(f_j=r^jf(r^jz)\)，\(0\le j\le2\)，
+并写
+\(\tau(\chi)=\sum_{x\bmod r}\chi(x)e(x/r)\)。
+有限特征 Fricke
+与展开恒等式为
+\begin{equation}\label{single:old-pairings}
+ \frac{(I_\chi,f_2)_{Nr^2}}{(f,f)_{Nr^2}}
+     =\frac{C_0}{r+1}\frac{\tau(\chi)}{\tau(\bar\chi)}
+                L(f,\bar\chi,1)L(f\otimes\varepsilon,\bar\chi,1),
+ \qquad (I_\chi,f_1)_{Nr^2}=0.
+\end{equation}
+精确常数来自核因子
+\(\sqrt D/(2\pi)\)、
+Fricke 因子 \(r\)、
+Mellin 积分
+\(1/(4\pi)\)
+与层指标 \(r(r+1)\)。
+在 \(N\)
+的素数处使用次数至多一的本原多项式与
+\(\varepsilon(q)=1\)；
+在 \(D\)
+的素数处扭转局部因子为一；
+在 \(r\)
+处两个扭转因子都是一。
+总 nebentypus 平凡。
+导子 \(r\)
+的新尖点块因此是 Steinberg 的，
+\(U_r=\pm1\)，
+其互补提升的特征值为零。
+导子 \(r^2\)
+尖点块有 \(U_r=0\)。
+在分歧 Eisenstein
+对中两个特征都在
+\(r\)
+处分歧，故其
+\(U_r\)-特征值也为零。
+于是对足够大的 \(h\)，
+\(U_r^h(U_r^2-1)\)
+杀死这些块。剩余旧块来自层
+\(N\)；
+固定算子 \(\mathcal A\)
+杀死除 \(f\)-块外的全部。
+
+记 \(a_h=a_f(r^h)\) 与
+\(a=a_f(r)\)。
+\(f_0,f_1,f_2\)
+的归一化 Gram
+矩阵元素为 \(g_{|i-j|}\)，其中
+\[
+ g_0=1,\qquad g_1=\frac a{r+1},\qquad rg_2=ag_1-1.
+\]
+指标 \(nr^h\)
+处的系数向量（去掉其
+\(n\)-因子后）为
+\((a_h,ra_{h-1},r^2a_{h-2})\)。
+\(f_2\)
+的 Gram 行的系数为
+\[
+ s_h=\frac{r^2a_{h-2}-g_1ra_{h-1}}{1-g_1^2}.
+\]
+其分母有有界 \(p\)-赋值，
+因为 \(a_*\ne\pm2\)。
+令
+\(\gamma_h=\lim_i(a_f(r_i^h)-a_f(r_i^{h-2}))\)。
+Hecke 递推给出
+\[
+ \lim_i\frac{s_h}{r_i+1}
+       =\frac{\gamma_h}{(a_*-2)(a_*+2)}.
+\]
+
+\eqref{single:old-pairings}
+中的所有因子都有有界的群多项式实现。
+Gauss 比为
+\(\tau(\chi)^2/r\)；
+其系数是整的且被
+\(p\)-Frobenius
+固定（因为 \(\lambda_i(p)=0\)），
+其极限增广为一。
+第一个 \(L\)-值因子
+是 \(Z_i/d_0\)。
+对伴随，使用乘以
+\(\tau(\bar\chi)/r\)
+的偶加性模符号和。
+其分母被固定相对周期格界住。
+Gauss 乘法之前其增广为
+\[
+ r\sum_{r\mid j}\frac{a_{f\otimes\varepsilon}(j)}j
+    -L(f\otimes\varepsilon,1)
+      =(a_f(r)-2)L(f\otimes\varepsilon,1),
+\]
+由 Hecke
+递推与 Mellin 延拓。
+平凡 Gauss 和为
+\(-1\)，
+故其极限归一化增广为
+\((2-a_*)L(f\otimes\varepsilon,1)/\Omega_{\rm tw}\)。
+把有限特征恒等式乘以
+\((1+u)^2-1\)
+以去除被排除的特征值，
+过渡到有界级数极限，
+再消去非零乘子。
+由于 \(Z_i(0)=0\)，
+只有伴随增广对导数有贡献。
+我们得到
+\begin{equation}\label{single:projected-derivative}
+ \begin{split}
+ [\mathcal A(D'_{h+2}-D'_h)](\ell)
+   ={}&\pm\mathcal A_fa_f(\ell)
+       \frac{\gamma_{h+2}-\gamma_h}{(a_*-2)(a_*+2)}\\
+      &\hspace{4mm}\cdot C_0\Omega_0\frac{Z'}{d_0}
+                     (2-a_*)L(f\otimes\varepsilon,1).
+ \end{split}
+\end{equation}
+这一插值使用有界分母，
+不是系数素数限制；
+特别地它在 \(p=3\)
+时适用。
+
+对几何侧，
+上面引用的与系数素数无关的相交恒等式
+在 \(q\nmid6NDnr^h\)
+处适用。其局部除子和
+（权重 \(-2v_q(k)\)
+与原因子 \(1/2\)）
+除非 \(q\) 惯性、
+\(d_q=v_q(b)\) 为奇、
+且对一切 \(s\mid D\)
+有
+\(\varepsilon_{K_b,s}(-bNa_C)=1\)，否则为零，
+其中
+\(\varepsilon_{K_b,s}\)
+是 \(K_b/\Q\)
+在 \(s\)
+处的局部二次范数特征，
+区别于上文的剩余符号
+\(\epsilon_q\)。
+当这些条件成立时它等于
+\[
+ -\frac{1+d_q}{2}\rho(b/q)
+                   2^{\#\{s\mid D:s\mid b\}}.
+\]
+其相反数是分别基于
+\(\infty\) 与
+\(0\)
+的有向有序希尔伯特类和的相交，
+第二个被 \(T_{nr^h}\)
+作用、按在
+\(q\)
+上的剩余次数加权。
+一般支撑由奇的惯性
+\(\ell\)-赋值
+而不相交。其余固定素数的特征为零。
+这给出除
+\(r_i\)
+外所需的全部高度贡献。
+
+差 \(C_h=B_h-B_{h-2}\)
+在第二个 Hecke
+除子中保持循环路径；
+其二阶差分去掉两条延续的极大阶路径。
+每个其他轨道都来自含正
+\(r\)-导子环类域的
+扩张的迹。拉起第一个除子后，
+\(r\) 处的相交为零。
+事实上 ordinary CM
+约化给出未分歧二次
+\(\ell\)-adic
+代数上的线性或共轭半线性映射，
+其范数次数有偶
+\(\ell\)-赋值；
+它们不能产生规定的奇指标。
+尖点保持不相交。
+因此缺失的贡献可以作为零加入。
+引理~\ref{single:height-direction}
+现在把所得相交与完整迹高度等同：
+范数化特征恰在刚才得到的扩张上未分歧。
+
+在 \(\ell\)
+处应用 \(\mathcal A\)
+插入投影
+\(\phi^*\phi_*/\delta_\phi\)，
+标量为
+\(\mathcal A_fa_f(\ell)\)。
+Hecke 二阶差分以特征值
+\(\gamma_h\)
+作用于第二个点。
+于是 \eqref{single:mask}
+的几何侧，经额外的
+\(h\mapsto h+2\)
+差分后，为
+\[
+ \pm\mathcal A_fa_f(\ell)(a_*-2)(\gamma_{h+2}-\gamma_h)
+                    \frac{h_\lambda^{K_b}(Q_X,Q_X)}{\delta_\phi}.
+\]
+所有投影分母与固定的第一变量乘子
+\(p^b\)
+在这些有理恒等式中相消。
+尖点挠有零有理高度。
+在全纯侧，
+\eqref{single:mask}
+中的系数 \(1,2,1\)
+把 \(a_*+2\)
+插入 \eqref{single:projected-derivative}。
+消去 \(\mathcal A_fa_f(\ell)\)
+与 \(\gamma_{h+2}-\gamma_h\)。
+后者对某个足够大的 \(h\)
+非零，
+因为极限特征值互异且非单位根。
+剩余标量
+\((a_*+2)(2-a_*)/((a_*-2)(a_*+2))=-1\)
+给出 \eqref{eq:source-7}。
+\end{proof}
+
+\begin{proof}[命题~\ref{single:logarithm} 的证明]
+伴随曲线解析秩为零。故
+\(E(K_b)\otimes\Q=E(\Q)\otimes\Q\)，
+可模挠写
+\(Q_X=t_PP\)，
+\(t_P\in\Q\)。
+定理~\ref{classical:gross-zagier}
+对这个单个希尔伯特类迹的精确分裂
+Gross--Zagier 公式为
+\begin{equation}\label{single:gross-zagier}
+ C_0L'(f,1)L(f\otimes\varepsilon,1)
+                     =\frac{2t_P^2H(P)}{\delta_\phi}.
+\end{equation}
+特别地 \(t_P\ne0\)。
+迹相容性给出
+\(h_\lambda^{K_b}(Q_X,Q_X)=2t_P^2h_\lambda^\Q(P,P)\)。
+同样的因子二出现在
+\eqref{single:gross-zagier} 中。
+把两个恒等式代入
+\eqref{eq:source-7} 给出
+\[
+ Z'=\pm d_0(2-a_*)\frac{L'(f,1)}{\Omega_0H(P)}
+                                      h_\lambda^\Q(P,P).
+\]
+与 \eqref{eq:source-6}
+比较。因子
+\(2-a_*\)、
+\(h_\lambda^\Q(P,P)\)
+与 \(\log_\omega P\)
+非零。它们的消去证明
+\eqref{eq:source-5}，
+除公共定向符号外没有单位歧义。
+\end{proof}
+
+\subsection{中心整计算}
+
+\begin{proposition}[中心坐标]\label{single:center}
+命题~\ref{single:integral}
+的元素 \(U\)
+满足
+\begin{equation}
+                         X(E)=v_p(U(0))\ge0.
+                         \tag{8}\label{eq:source-8}
+\end{equation}
+这对每个奇系数素数成立，
+对非 CM 曲线的所有约化类型与所有残余表示成立。
+\end{proposition}
+
+\begin{proof}
+先在平凡特征、支撑
+\(S'=S\cup\{r_1,\ldots,r_k\}\)
+的实际阶段计算。令
+\[
+ O^j=H^j(G_{\Q,S'},T),\quad
+ s_0=v_p(\#\Sha(E/\Q)),\quad
+ \tau_g=v_p(\#E(\Q)_{\rm tors}),\quad
+ \tau_v=v_p(\#E(\Q_v)[p^\infty]).
+\]
+设 \(p^l\Z_p=\log_\omega E(\Q_p)\)。
+局部一次上同调对紧 Kummer
+的奇异商 \(J_p\)
+是自由线，与模挠的紧 Kummer
+完美对偶。在非
+\(p\) 位处 Kummer
+填满紧一次群。整
+Poitou--Tate 因此给出
+\begin{equation}\label{single:pt}
+ \begin{split}
+ O^1\longrightarrow J_p\longrightarrow\Sel_{p^\infty}(E/\Q)^\vee
+ \longrightarrow O^2\longrightarrow
+ \bigoplus_{v\in S'_f}H^2(\Q_v,T)
+ \longrightarrow E(\Q)[p^\infty]^\vee\longrightarrow0.
+ \end{split}
+\end{equation}
+实 Tate 项为零，
+因为 \(p\) 是奇的。
+局部二次群的长为
+\(\tau_v\)。又
+\(O^0=0\)、
+\(\rank O^1=1\)、
+\(\length O^1_{\rm tors}=\tau_g\)。
+
+秩零时，令
+\(j=\length(J_p/\im O^1)\)。
+方程~\eqref{single:pt} 给出
+\[
+              \length O^2=s_0-j+\sum_{v\in S'_f}\tau_v-\tau_g.
+\]
+若 \(z_i^\circ\)
+是中心阶段类且
+\(\exp^*z_i^\circ=\alpha_i\omega\)，
+对数-指数对偶给出其在
+\(J_p\)
+中的赋值 \(v_p(\alpha_i)+l\)。
+其在 \(O^1/O^1_{\rm tors}\)
+中的赋值因此为
+\(v_p(\alpha_i)+l-j\)。
+加一次挠、减二次挠
+给出原始行列式阶
+\begin{equation}\label{single:raw-zero}
+          v_p(\alpha_i)+l+2\tau_g-s_0-\sum_{v\in S'_f}\tau_v.
+\end{equation}
+
+秩一时，设 \(P\)
+模挠生成完整自由
+Mordell--Weil 群。
+从 \(J_p\)
+到可除整体点子群对偶的映射单射，
+余核长为
+\(v_p(\log_\omega P)-l\)。因此
+\[
+ \length O^2=s_0+v_p(\log_\omega P)-l
+                                  +\sum_{v\in S'_f}\tau_v-\tau_g.
+\]
+有限 \(\Sha\)
+把 \(O^1\)
+等同于紧整体点。
+类的自由坐标赋值为
+\(v_p(\log_\omega z_i^\circ)-v_p(\log_\omega P)\)。
+同样的带符号挠和给出
+\begin{equation}\label{single:raw-one}
+ v_p\left(\frac{\log_\omega z_i^\circ}
+                        {(\log_\omega P)^2}\right)
+                   +l+2\tau_g-s_0-\sum_{v\in S'_f}\tau_v.
+\end{equation}
+对数由 \eqref{eq:source-5}
+非零。恢复动素数省略时，
+好范数把固定类乘以
+\(\prod_r(1-a_f(r)/r+1/r)\)，
+恰为这些因子。
+
+引理~\ref{models:haar}
+给出极小微分的局部 Haar
+恒等式：
+\[
+ \tau_q=v_p(c_qP_q(1))\quad(q\ne p),\qquad
+ \tau_p-l=v_p(c_pP_p(1)).
+\]
+它们包括所有约化类型：
+非奇异约化测度是其点数除以剩余基数，
+形式对数解释
+\(p\)
+处的有限挠核。
+把 \eqref{eq:source-2}
+代入 \eqref{single:raw-zero}，
+或 \eqref{eq:source-5}
+代入 \eqref{single:raw-one}。
+每个省略的 Euler
+因子与其 Haar
+因子相消。两种情形的结果都是
+\[
+                         X(E)+v_p(\Delta(0)).
+\]
+秩一情形使用完整自由群的生成元
+使 \(H(P)=\Reg_E\)。
+比 \(\Omega_E/\Omega_0\)
+是二的幂，
+\(p\)-赋值为零。
+于是既不剩 Mordell--Weil
+指数也不剩实分量因子。
+
+最后从阶段计算过渡到极限的中心值。
+动局部挠长有界，
+因为其 Frobenius
+迹趋于异于二的值。
+所示上同调公式界住剩余挠长。
+于是同秩的行列式主元
+经注~\ref{models:central-pivots}
+在极限中存活。
+原始赋值不变。
+每个 \(D_q/P_q\)
+中心值为 一；除以
+\(\Delta(0)\)
+留下 \(v_p(U(0))=X(E)\)。
+命题~\ref{single:integral}
+现在给出不等式。
+\end{proof}

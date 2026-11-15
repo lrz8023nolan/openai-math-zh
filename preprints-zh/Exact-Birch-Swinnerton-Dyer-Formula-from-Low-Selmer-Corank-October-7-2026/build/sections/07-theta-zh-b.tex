@@ -1,0 +1,650 @@
+\subsection{环面周期与 \texorpdfstring{$p$}{p} 处的 Fourier 消去}
+
+接下来确定进入常数项的环面周期的极限。
+在分裂位处写
+$a(x)=\operatorname{diag}(x,1)$
+与
+$n(y)=\left(\begin{smallmatrix}1&y\\0&1\end{smallmatrix}\right)$。
+以 Mellin 记号令
+$\chi_p^{\mathrm{Mell}}=\eta_p^{-1}$，
+并取 Kirillov 函数
+\[
+ W_{\chi_p^{\mathrm{Mell}}}(a(x))
+   =(\chi_p^{\mathrm{Mell}})^{-1}(x)
+      \mathbf1_{\Z_p^\times}(x).
+\]
+该紧支撑函数出现在每个一般局部椭圆表示中。
+取单位群体积为一时，
+其相对
+$\chi_p^{\mathrm{Mell}}\)
+的中心 Mellin
+积分为 \(1\)，
+无论该特征分歧与否。
+其单位等变性消去环面权，
+故积分仍有固定体积。
+
+令
+$W_0(a(x))=\mathbf1_{\Z_p^\times}(x)$
+为典范 \(p\)-耗尽测试，
+并取 \(b_p\)
+大到足以用于单位上的特征。
+Kirillov
+模型中的有限 Fourier
+反演给出
+\begin{equation}
+ W_{\chi_p^{\mathrm{Mell}}}
+ =p^{-b_p}\sum_{j\bmod p^{b_p}}
+   \left(\sum_{\substack{x\bmod p^{b_p}\\p\nmid x}}
+    (\chi_p^{\mathrm{Mell}})^{-1}(x)
+       \psi_{\mathrm{add}}(-xj/p^{b_p})\right)
+       n(j/p^{b_p})W_0.
+ \tag{19}\label{eq:source-19}
+\end{equation}
+平移是右平移。在估计该表达式之前
+需要其在 CM
+坐标中的含义。
+
+\begin{lemma}[CM 平移与有界 Fourier 投影]
+\label{theta:fourier-measure}
+在分裂 ordinary CM
+点处取连通与 etale
+Tate 坐标 \(e_p,f_p\)。
+平移 \(n(j/p^b)\)
+给出格
+\[
+ \Z_pe_p+\Z_p\bigl(f_p+(j/p^b)e_p\bigr).
+\]
+它（差固定符号与单位根基选取）
+对应 Serre--Tate
+参数 \(\zeta_{p^b}^{cj}\)（
+\(c\in\Z_p^\times\)），
+并整地保持连通微分标架。
+设 \(F(z)=\int_{\Z_p}z^y\,d\mu(y)\)
+（\(\mu\) 有界测度），
+而 \(\chi\)
+在单位上导子整除 \(p^b\)。
+对每个 \(\delta\in\Z_p^\times\)，
+\begin{equation}\label{theta:fourier-cancellation}
+ p^{-b}\sum_{j\bmod p^b}\sum_{x\in(\Z/p^b)^\times}
+     \chi^{-1}(x)\zeta_{p^b}^{-xj}
+       F(\zeta_{p^b}^{c\delta j})
+   =\int_{\Z_p^\times}\chi^{-1}(c\delta y)\,d\mu(y).
+\end{equation}
+其范数至多 \(\|\mu\|\)，与
+\(b\) 无关。
+\end{lemma}
+
+\begin{proof}
+ordinary
+形变是由其 Serre--Tate
+单位 \(z\)
+分类的 etale
+群被乘性群的扩张。
+对 \(z=\zeta_{p^b}^j\)，
+在 etale
+生成元上经 \(p^b\)
+拉回使扩张分裂。
+相对该有理分裂，
+\(z\)
+的相容根 \(\zeta_{p^{a+b}}^j\)
+在连通坐标中把层 \(a\)
+处的 etale
+提升平移 \(j/p^b\)。
+这给出所示的格与参数；
+改变相容根基或互反符号
+给出固定单位 \(c\)。
+
+格与连通有理线相交于恰
+\(\Z_pe_p\)，
+其在 etale
+有理线中的像恰为
+\(\Z_pf_p\)。
+于是有理比较整地转移连通格，
+而不是乘以
+\(p\) 的幂。
+也可以经典范连通商
+再接带所选根的 etale
+商实现它；
+把所得同源除以公共标量
+给出同样的整连通比较。
+其乘性微分改变一个单位。
+\(W_0\)
+中的典范层保持典范，
+而 CM
+分裂由 CM
+幂等元与 ordinary
+单位根分裂一致。
+特别地权比较中不出现因子
+\(p^{bm}\)。
+
+把 \(F\)
+的测度表达式代入
+\eqref{theta:fourier-cancellation}
+左边。对 \(j\)
+的有限和当
+\(x\equiv c\delta y\pmod{p^b}\)
+时为 \(p^b\)，
+否则为零。若
+\(y\) 是单位，
+恰有一个这样的单位
+\(x\)，否则没有。
+除以 \(p^b\)
+给出右边。这证明了等式与界，
+而无需单独估计 Fourier
+系数。
+\end{proof}
+
+设 \(P_{0,i}(m)\)
+与 \(P_{1,i}(m)\)
+分别为 \(E\)
+与 \(E^{D'}\)
+之形的原始环面周期。
+其定义是 \cite[Section 5]{C}
+的 CM 环面和，
+\(p\)
+处用 \eqref{eq:source-19}，
+动素数处用原始因子
+\(q-1\)
+与平移 \(n(1/q)\)，
+以及下文规定的有向固定局部测试。
+原始指导子类和不按其增长的阶作平均。
+
+\begin{proposition}[环面权极限]\label{theta:toric-limit}
+在每个固定阶段 \(i\)，
+当正 \(m\)
+沿所选 \(p\)-adic
+分支趋于零且通常地趋于无穷时，
+周期 \(P_{j,i}(m)\)
+有逐系数极限。作为群多项式，
+其极限当 \(i\)
+变化时系数一致有界。
+差固定非零标量与群样单位，
+\(P_{0,i}(m)\)
+的极限是未耗尽级数
+\(b_w^0\)
+的阶段像。因此，
+当 \(b_w^0(z_0)=0\)
+时，可在每个阶段选取权，
+带任意指定的附加精度，使
+\[
+ P_{0,i}(m_i)(z_0)\longrightarrow0,
+ \qquad \sup_i|P_{1,i}(m_i)(z_0)|_p<\infty.
+\]
+\end{proposition}
+
+\begin{proof}
+先固定 \(i\) 与
+\(b_p\)。
+CM/Katz
+比较与命题~\ref{pair:primitive}
+在整 Igusa
+标架中把第一形的权极限
+等同于
+\(F_0=d_{\mathrm{mod}}^{-1}f^{[p]}\)。
+动驯顺导子处的 CM
+代表元可选取
+\(p\)-分量为一。
+经其环面计算转移参考代数
+CM 标架，
+并为导数极限使用相应的
+Igusa 标架。
+所有依赖次数的比较因子
+都是固定单位幂。
+\eqref{eq:source-19}
+中的平移由
+引理~\ref{theta:fourier-measure}
+保持那些标架。
+于是分支条件相容；
+不引入权下新的非单位。
+
+对以 \(\mathfrak a\)
+作指标的圆盘，
+prime-to-\(p\) 同源
+把根参数变为
+\(\zeta_{p^{b_p}}^{c\delta_{\mathfrak a}j}\)。
+单位作用
+\(a(u)n(j/p^{b_p})\)
+把指标变为
+\(uj\)。
+CM 互反因此经
+第~\ref{sec:pair} 节的指数映射
+\(\eta_\Gamma:\Z_p^\times\to\Gamma\)
+表达 \eqref{eq:source-19}
+中的单位特征。
+公式~\eqref{theta:fourier-cancellation}
+给出逆矩标记
+\([-\eta_\Gamma(y)-\eta_\Gamma(\delta_{\mathfrak a})]\)（差
+来自 \(c\)
+的公共群样单位）。
+所代表的环面类贡献
+\([t_{\mathfrak a}]\psi_s(\mathfrak a)\)。
+对圆盘表达式求和
+恰为
+命题~\ref{pair:interpolation}
+中未耗尽
+\(b_s^0\)
+的公式。基点、根基或非
+\(p\)
+定向的改变只引入其固定符号与平移单位。
+这建立了包括整体标量标记的等同。
+
+对第二形，同一局部 Fourier
+计算足以给出界。
+其远离 \(p\)
+的固定环面测试是本原形的平移
+（带固定微分常数）的有限表达式。
+其在 ordinary CM
+圆盘上的逆导数函数给出有界测度。
+单位限制、prime-to-\(p\)
+平移与原始导子和保持公共界。
+第一形由显式
+\(b_s^0\)
+公式有同样的界。
+因此两个极限是一致有界的群多项式。
+
+这里不断言所有阶段的逆
+Fourier
+变换有一致有界范数。
+在固定 \(i\) 处，
+其分母 \(p^{b_p}\)
+固定，
+而权收敛可在让
+\(i\)
+增长之前取到任意精度。
+等价地，固定特征零群代数中的逐特征收敛
+蕴含带有限阶段依赖损失的逐系数收敛，
+损失由把权取得充分接近零来支付。
+所得极限多项式有上面证明的一致界。
+在内部点处的代入尊重其极限。
+由于 \(b_w^0(z_0)=0\)，
+第一周期的阶段极限在该处趋于零；
+第二极限保持有界。
+把每个极限逼近到任意规定的阶段精度
+证明断言。
+\end{proof}
+
+\subsection{二元比较及其分母}
+
+在零 Fourier--Jacobi
+指标处，
+混合展开令双曲位置为零。
+每个含双曲列子式的多项式为零。
+剩余行列式单项式给出
+\(\mathrm U(B)\)
+上的二元 theta 值。
+在分裂有限位处，
+其局部 intertwining
+算子（在裸源空间上）为
+\begin{equation}\label{theta:binary-map}
+ J_v(\Phi,z)=\int_{\mathrm{GL}_2(F_v)}
+  \Phi({}^th)|\det h|_v\,
+  \pi_v^\vee(h)\eta_v^{-1}(\det h)z\,d^\times h,
+ \qquad \operatorname{vol}\mathrm{GL}_2(\mathcal O_{F_v})=1.
+\end{equation}
+输出使用逆转置。
+这是中心 Godement--Jacquet
+zeta 映射 \cite{GodementJacquet}，
+需要时有理延拓。
+\cite[Section 5, ``The binary scalar and its multiplicity'']{C}
+的紧模型重数陈述
+把整体二元映射表达为一个标量
+乘以局部映射。
+其此处假设是上面已检验的
+非球分量与基变换尖点性。
+
+为明确所用比较，
+在出众分裂坐标中写
+\(\chi=\eta_v^{-1}\)。
+矩阵 zeta
+函数与环面 Mellin 函数为
+\[
+ \begin{split}
+ Z_G(\Phi,c,\chi,s)
+   &=\int_{\mathrm{GL}_2(F_v)}
+       \Phi(g)c(g)\chi(\det g)|\det g|^{s+1/2}\,d^\times g,\\
+ M(W,\chi,s)
+   &=\int_{F_v^\times}W(a(x))\chi(x)|x|^{s-1/2}\,d^\times x.
+ \end{split}
+\]
+其对偶函数方程使用同一个
+\(\gamma(s,\pi_v\otimes\chi,\psi_{\mathrm{add}})\)：
+\[
+ \begin{split}
+ Z_G(\widehat\Phi,c^\vee,\chi^{-1},1-s)
+     &=\gamma(s,\pi_v\otimes\chi,\psi_{\mathrm{add}})
+                        Z_G(\Phi,c,\chi,s),\\
+ M(W^w,\chi^{-1},1-s)
+     &=\gamma(s,\pi_v\otimes\chi,\psi_{\mathrm{add}})
+                        M(W,\chi,s).
+ \end{split}
+\]
+Weyl 对合使用平凡中心特征。
+这些是 \cite[Equations (5.8) and (5.10)]{C}
+的归一化。
+它们对任意光滑扭转成立，
+包括特殊局部表示。
+在双线性配对中有一个函数方程因子，
+矩阵侧与环面侧取相同定向。
+
+整体恒等式是等秩、迷向二元
+Siegel--Weil/Rallis
+恒等式 \cite{Yamana,GanQiuTakeda}
+结合两个 Waldspurger
+恒等式 \cite{Waldspurger}，
+带 \cite[Equation (5.6)]{C}
+的具体归一化。
+源群紧，
+其基变换参数尖点且 tempered，
+其零空间 theta
+提升为零，
+而环面特征在两个双线性槽中有相容的相反中心特征。
+中心标准 \(L\)-值
+分解为 \(E\) 与
+\(E^{D'}\)
+在 \(K\)
+上的两个中心 Rankin 值。
+因此这些是值恒等式，
+不是留数或导数恒等式。
+保留部分 \(L\)-函数
+与原始例外局部积分
+给出比较而不除以整体
+\(L\)-值。
+我们记录测试点与增长
+\(p\)-深度
+所需的局部改动。
+
+在 \(p\)
+处，上面的 Mellin
+测试值恰为一。由于
+\(p\)
+在 \(L\)
+中完全分裂，
+两个局部矩阵 gamma
+因子与两个环面 gamma
+因子匹配（包括其导子）。
+它们相消而不需要对各自赋值的任何界。
+\cite[Section 5]{C}
+固定深度计算中的局部未分歧扭转假设
+曾用于选取其 Mellin-一
+测试；测试
+\eqref{eq:source-19}
+为我们的分歧特征提供该性质。
+对偶以单位尺度交换出众坐标，
+故其余因子是单位上的特征值与固定单位幂。
+
+在动素数处，
+设 \(L_q^{\mathrm{fake}}\)
+为由 \(\chi_q^{\mathrm{Mell}}\)
+的一致化元值构造的次数二未分歧中心
+Euler 因子（忽略其驯顺惯性）。
+令
+\(D_q^{\mathrm f}=(L_q^{\mathrm{fake}})^{-1}\)。
+平移后的球形 Whittaker
+展开给出
+\begin{equation}\label{theta:moving-clearing}
+ \begin{split}
+ H_q^{\mathrm f}
+ &=D_q^{\mathrm f}(q-1)M(W,\chi_q^{\mathrm{Mell}},1/2)\\
+ &=D_q^{\mathrm f}
+      \sum_{a\in\F_q^\times}\chi_q^{\mathrm{Mell}}(a)
+                    \psi_{\mathrm{add}}(a/q)
+   +(1-D_q^{\mathrm f})
+      \sum_{a\in\F_q^\times}\chi_q^{\mathrm{Mell}}(a).
+ \end{split}
+\end{equation}
+两个因子都有有界群系数。
+我们的一致化元选取使
+\(D_q^{\mathrm f}(z_0)\)
+趋于非零值。
+\eqref{theta:moving-clearing}
+中的加性和在测试处是单位：
+模极大理想所有群元素特化为一，
+其增广为 \(-1\)。
+普通单位和在测试处趋于零。
+它是其自身惯性群的范数元素的整倍；
+几何和公式在
+\(u_{j0}\ne0\)
+时给出收敛到零，
+而在 \(u_{j0}=0\)
+时其值是群阶的整倍，也趋于零。
+故 \(H_q^{\mathrm f}(z_0)\)
+非零且赋值一致有界。
+加性和可落在变化的系数域中；
+不需要那些单位和在固定有限域中的收敛。
+周期比较使用这些完整的原始因子。
+不剩 \(q-1\)
+或导子投影子的逆。
+
+在固定分裂 \(q\ne p\)
+处，取有向环面新向量。
+其 Mellin
+积分是
+\(L(1/2,\pi_{j,q}\otimes\chi_q^{\mathrm{Mell}})\)（
+\(j=0,1\)），
+差固定体积、单位与单项式因子
+（它们在 \(z_0\)
+处有有界逆）。
+由权分支杀死固定
+\(\mathcal C^m\)
+惯性。
+把 \(v\mid q\)
+处的二元映射
+\eqref{theta:binary-map}
+除以
+\(L(1/2,\pi_{F,v}^\vee\otimes\chi_v^{\mathrm{Mell}})\)。
+对固定 Schwartz
+与矩阵系数数据，
+Godement--Jacquet zeta
+恒等式表明该除后映射的系数
+是未分歧参数中的 Laurent
+多项式。其有限多个系数
+有固定分母。
+局部基变换把
+\(v\mid q\)
+上二元 Euler
+因子之积等同于两个椭圆因子之积。
+这包括 \(q\)
+处的分歧二次基变换，
+因为 \(K_q\)
+分裂。局部 epsilon
+因子的诱导匹配 gamma
+乘积（差所选加性特征的固定
+lambda 因子）。
+于是环面 Mellin
+的 Euler
+因子消去移入二元标量的那些。
+这是求值之前的有理恒等式，
+故即使某个逆 Euler
+多项式在 \(z_0\)
+处为零也成立；
+特化之后不对那个消失多项式求逆。
+
+在 \(K_q\)
+非分裂的固定位处，
+变量标量局部平凡：
+它未分歧且为
+\(p\)-幂阶反分圆，
+\(p\) 奇。
+\cite[Section 5]{C}
+的固定非零配对测试与无极点估计适用，
+包括伴随的分歧环面泛函。
+在所有剩余位处使用球形归一化。
+
+最后，次数
+\(m-1\)
+的行列式 Fock
+范数与真空范数之比为
+\((m-1)!m!\)。
+提升后的四元数权二向量有同样的比。
+这些阶乘在 archimedean
+比较中相消。CM
+周期归一化在两侧的每个实嵌入处
+有 \(2m\) 的权。
+剩余标架因子是固定代数单位幂，
+而整体测度、伴随范数与
+zeta
+因子贡献固定标量。
+其代数性由求值任一非零归一化比较得到；
+若不存在这样的比较，
+交叉相乘的分子恒等式已经是零。
+这是代数的双线性比较，
+故下文的平方是代数平方。
+
+\begin{proposition}[所有常数项的消失]
+\label{theta:boundary-small}
+设 \(b_w^0(z_0)=0\)，
+并按
+引理~\ref{theta:test-point}
+选取辅助测试与局部参数。
+经命题~\ref{theta:integral-family}
+的固定消去后，
+可选取权 \(m_i\)
+使 \(\Theta_{i,m_i}\)
+在 \(z_0\)
+处的所有常数 Fourier--Jacobi
+系数一致趋于零。
+权在固定 \(p\)-adic
+分支上趋于零且通常地趋于无穷。
+在每个固定阶段它们可满足
+任意强的附加权逼近要求。
+断言同时对
+第~\ref{sec:extraction}
+节用于非常数容度的有限多个固定变体
+及其整 prime-to-\(p\)
+平移成立。
+\end{proposition}
+
+\begin{proof}
+设 \(a_{i,m}\)
+为整 ordinary
+标架中的任一常数系数。
+它是二元标量乘以应用到
+相应投影测试的局部
+intertwining 算子。
+把该表达式平方并使用刚描述的双线性比较。
+交叉相乘后其形式为
+\begin{equation}\label{theta:cleared-boundary}
+ A_{i,m}\,a_{i,m}^{2}
+     =B_{i,m}\,P_{0,i}(m)^2P_{1,i}(m)^2.
+\end{equation}
+这里 \(A_{i,m}\)
+与 \(B_{i,m}\)
+有一致有界的群系数，
+而当 \(m\)
+在阶段 \(i\)
+处充分接近零时，
+\(A_{i,m}(z_0)\)
+非零且赋值有上界。
+我们验证该界关于尖点是一致的，
+而不只是对参考二元测试。
+
+在动素数处，
+投影测试有整支撑、
+依赖模 \(q\)
+的约化，
+并在完整源紧下行列式等变。
+在亏秩层上，
+稳定化子行列式满射到惯性群。
+其群系数因此是范数元素的整倍：
+所有系数相等，
+不除以群的阶。
+剩余未扭转单位积分是像格上的和。
+用从包含条件中作减法
+表达精确的约化线或零像。
+每个包含和是一个平移与
+\(q\)
+的幂乘以完整格伪 Euler
+级数。于是
+\(D_q^{\mathrm f}\)
+消去其分母，
+而 \(H_q^{\mathrm f}\)
+消去原始环面因子。
+其有界幂有刚才证明的有界求值赋值。
+该论证也适用于主元平移的有界整和；
+\(q\) 的幂是
+\(p\)-单位。
+
+在 \(p\)
+处，典范投影有整矩阵支撑，
+由命题~\ref{theta:integral-family}
+的 Fourier
+支撑计算。
+其行列式等变性
+在裸向量不变的固定紧上
+消去源扭转。
+按行列式赋值展开
+\eqref{theta:binary-map}
+给出因子
+\[
+                 p^{(m-1)v_p(\det h)}.
+\]
+右陪集体积分母固定，
+即使目标深度增长。
+固定紧自守函数的平移
+有有界上确界范数。
+对足够大的正
+\(m\)，
+该整矩阵级数以一致界收敛。
+其有限行列式截断是
+Godement--Jacquet
+级数，
+故计算同一个有理 zeta
+算子。不使用到深
+\(p\)-特征空间
+的投影子。
+
+在固定分裂位处，
+上述除后 intertwining
+算子在测试的有限空间上
+有 Laurent
+多项式界。整尖点代表元
+与其固定变体给出同样的界。
+固定非分裂分母在
+\(z_0\)
+处有有界逆；
+未标记位有球形归一化。
+边界逼近选取在指定有限位处整、
+在 \(p\)
+处保持深典范旗的代表元。
+紧模型求值与标架变换因此
+只引入已算入的固定因子
+与单位特征值。
+这些观察证明了
+\eqref{theta:cleared-boundary}
+所断言的一致性。
+
+周期恒等式先在实际有限特征处成立。
+那些特征分离特征零群代数，
+故交叉相乘的恒等式逐系数成立。
+一致界允许在
+\(z_0\)
+处代入到有限群关系成立的
+增长精度。
+由命题~\ref{theta:toric-limit}，
+其右边趋于零，
+而非零左乘子的赋值保持有界。
+于是
+\(v_p(a_{i,m_i}(z_0))\to\infty\)，
+关于系数一致。
+对该赋值不等式取平方根
+只是把所需精度除以二。
+
+为清晰起见，按以下次序选取参数。
+固定有限群阶段及其所需
+\(p\)-深度。
+在该阶段取足够接近零的正权，
+支付每个有限 Fourier
+反演损失并把两个环面极限
+逼近到所需精度。
+增大其通常大小以满足
+收敛级数与全纯性要求。
+然后让群的阶增长，
+保留一个比其关系精度
+与所得常数项精度更慢地趋于无穷的精度。
+固定损失被保留精度吸收。
+附加的有限多个权同余与下界
+可在第一步施加。
+特别地，第~\ref{sec:extraction}
+节用于保持非常数容度的次数选取
+与该构造相容。
+\end{proof}

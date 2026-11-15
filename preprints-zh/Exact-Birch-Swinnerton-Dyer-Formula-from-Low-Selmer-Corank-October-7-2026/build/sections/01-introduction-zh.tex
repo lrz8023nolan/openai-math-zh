@@ -1,0 +1,273 @@
+\section{引言}\label{sec:intro}
+
+Birch--Swinnerton-Dyer 公式把椭圆曲线 $L$-函数的第一个非零 Taylor
+系数与其周期、有理点、局部分量和 Tate--Shafarevich
+群联系起来。知道零化阶与 Tate--Shafarevich
+群的有限性并不能确定该系数。本文处理的问题是：当某个完整
+Selmer 群的余秩为零或一时，剩下的整性比较。
+
+\subsection{陈述与归一化}
+
+设 $E/\Q$ 为椭圆曲线。对素数 $p$，令
+$\Sel_{p^\infty}(E/\Q)$ 表示完整 $p$-幂 Selmer 群，
+其定义使用每个位处的局部 Kummer 像，并记
+\[
+ s_p(E)=\corank_{\Z_p}\Sel_{p^\infty}(E/\Q),\qquad
+ a(E)=\ord_{s=1}L(E,s),\qquad r(E)=\rank E(\Q).
+\]
+这里 $L(E,s)$ 是未完备化的 Hasse--Weil $L$-函数，
+含其全部有限 Euler 因子。其中心为 $s=1$。我们记
+\[
+ \Sha(E/\Q)=\ker\left(H^1(\Q,E)\longrightarrow
+                          \prod_v H^1(\Q_v,E)\right).
+\]
+
+取一个整体极小 Weierstrass 方程及其 Neron 微分
+$\omega_E$。我们的实周期与有限分量因子为
+\[
+ \Omega_E=\int_{E(\R)}|\omega_E|,
+ \qquad c_\ell(E)=[E(\Q_\ell):E_0(\Q_\ell)].
+\]
+因此当有两个连通分量时，实周期把两者都包含在内。
+不使用单独的实分量因子。
+
+我们也固定高度约定。若 $x(P)=a/b$ 为最简形式，$b>0$，
+令 $h_x(P)=\log\max\{|a|,b\}$ 且 $h_x(O)=0$。定义
+\begin{equation}\label{eq:height-convention}
+ H(P)=\lim_{n\to\infty}4^{-n}h_x([2^n]P),\qquad
+ B(P,Q)=\frac{H(P+Q)-H(P)-H(Q)}2.
+\end{equation}
+对完整自由群 $E(\Q)/E(\Q)_{\rm tors}$
+的一组基 $P_1,\ldots,P_r$，令
+$\Reg_E=\det(B(P_i,P_j))$；秩为零时取 $\Reg_E=1$。
+特别地 $B(P,P)=H(P)$。指数为 $d$ 的子格的配对行列式为
+$d^2\Reg_E$。
+
+\begin{theorem}\label{thm:main}
+设 $E/\Q$ 为椭圆曲线，$q$ 为任一素数。若
+$s_q(E)\in\{0,1\}$，则
+\[
+ r(E)=a(E)=s_q(E),\qquad \#\Sha(E/\Q)<\infty,
+\]
+且取 $r=r(E)$ 与上述归一化后，
+\begin{equation}\label{eq:bsd-main}
+ \frac{L^{(r)}(E,1)}{r!}
+ =\frac{\Omega_E\Reg_E\,\#\Sha(E/\Q)
+                  \prod_{\ell\text{ finite}}c_\ell(E)}
+              {\#E(\Q)_{\rm tors}^{2}}.
+\end{equation}
+对约化、有理挠、同源、复乘或残余 Galois
+表示没有任何附加假设。
+\end{theorem}
+
+秩与有限性断言是 \cite{C} 的无限制低余秩反演；
+二主（two-primary）首项等式由 \cite{B} 提供。
+我们在第~\ref{sec:classical} 节精确陈述这些输入。
+本文证明的新断言是首项公式在每个奇素数处的精确赋值，
+且独立于假设中的素数 $q$。低 Selmer
+余秩假设对所述范围是本质的：本文不用仅关于
+Mordell--Weil 秩的假设来替代它。
+
+\subsection{历史背景与整性问题}
+
+Birch 与 Swinnerton-Dyer 从有理点的算术与 Euler
+乘积行为之间的关系出发提出其猜想
+\cite{BirchSwinnertonDyer}。Tate 的论述
+\cite{TateBSD} 把秩预测与首项公式置于阿贝尔簇
+更广泛的算术框架中。首项系数包含秩单独无法看到的信息：
+有限局部分量、挠、点格的指数与
+\(\Sha\) 的阶必须同时比较。Cassels 的同源公式
+\cite{Cassels} 解释了为什么是这一组合表达式，
+而非任何单个因子，才是自然的算术不变量。
+
+Wiles、Taylor--Wiles 与
+Breuil--Conrad--Diamond--Taylor
+的模性定理 \cite{Wiles,TaylorWiles,BCDT}
+给出 $\Q$ 上每条椭圆曲线 \(L\)-函数的解析延拓与函数方程。
+Gross--Zagier 的高度公式 \cite{GrossZagier}
+把二次基变换 \(L\)-函数的一个导数与 Heegner
+点的高度等同起来。Kolyvagin 的 Euler
+系统论证 \cite{Kolyvagin}
+随后在解析秩零与一的情形给出秩相等与整个
+Tate--Shafarevich 群的有限性。这些结果在本文中不可或缺，
+但其秩与有限性结论本身并不能确定首项的每个素数赋值。
+
+Iwasawa 理论为这些整性细化提供了一条路径。
+Rubin 关于虚二次域的主猜想定理 \cite{Rubin}
+给出 CM 椭圆曲线的首项推论。
+Kato 的 zeta 元素与显互反律 \cite{Kato}
+把模 \(L\)-值与 Galois 上同调联系起来。
+在非 CM 情形，Skinner--Urban 的工作
+\cite{SkinnerUrban} 在残余与分歧假设下给出
+ordinary 秩零首项结果。Jetchev--Skinner--Wan
+\cite{JetchevSkinnerWan}
+在不可约假设下证明半稳定曲线在好素数处的秩一公式，
+包括其所述范围内的 ordinary 与 supersingular
+情形。这些定理给出精确的整性比较，
+但各自带有局部与残余假设；本文不把它们用作
+无限制的奇素数公式。
+
+对 CM 曲线，Burungale--Flach
+\cite{BurungaleFlach}
+对其阿贝尔挠扩域类证明完整的秩零 BSD 公式。
+其有理下降法适用于 $\Q$ 上的 CM 椭圆曲线。
+该定理为我们的最后一步提供秩零 CM 输入。
+无限制低余秩反演 \cite{C} 与二主公式
+\cite{B} 是两个不同的伴随输入。
+辅助的扭转密度定理 \cite{Goldfeld}（其证明使用
+Smith 的 Selmer 分布结果 \cite{Smith}）
+允许同时选取两个虚二次域。
+我们在每个使用处陈述该输入的适用范围。
+
+证明的上同调语言属于算术对偶与
+Selmer 复形框架
+\cite{BlochKato,Milne,Nekovar}。特别地，
+精确局部正交性与行列式线组织起各局部因子；
+它们并不能免除计算整格的需要。
+动素数构造使用 Serre 与 Bogomolov
+的 Galois 像原理 \cite{Serre,Bogomolov}，
+而解析素性使用下文用 Chai--Hida
+刚性及单值化方法 \cite{ChaiOrd,HidaMu}
+证明的椭圆驯顺茎独立性。
+\cite{B,C} 的有限模型、切换与 theta
+方法提供了起始构造。
+下文的工作把相关比较扩展到残余测试以及
+\(p\)-级增长的增强 theta 测试，
+并解释为什么这些扩展给出精确的中心。
+
+\subsection{算术偏差}
+
+对解析秩至多一的椭圆曲线，令
+$r=r(E)=a(E)$ 并定义
+\begin{equation}\label{eq:normalized-quotient}
+ Q_E=\frac{L^{(r)}(E,1)\,\#E(\Q)_{\rm tors}^{2}}
+            {r!\,\Omega_E\Reg_E\prod_\ell c_\ell(E)},
+ \qquad
+ X_p(E)=v_p(Q_E)-v_p(\#\Sha(E/\Q)),
+\end{equation}
+其中 $v_p(p)=1$。这些量都有定义：解析低秩定理给出秩与
+有限性陈述，而二主输入给出 $Q_E\in\Q_{>0}$。
+后者可用，因为一旦整个 Tate--Shafarevich
+群有限，Kummer 正合列便给出 $s_2(E)=r$。
+
+取定奇素数 $p$。证明有两个不同的输出：
+\begin{align}
+ X_p(E)&\geq0 &&\text{若 $E$ 非 CM 且 $a(E)\leq1$},
+                                      \label{eq:intro-inequality}\\
+ X_p(E)+X_p(E^D)&=0 &&\text{对某个虚二次扭转},
+                                      \label{eq:intro-pair}
+\end{align}
+其中 $a(E)+a(E^D)=1$。把第一个不等式应用到第二个恒等式中的
+两条曲线，在非 CM 情形给出 $X_p(E)=0$。在使用 CM
+秩零公式之后，同样的配对恒等式处理解析秩一的 CM
+曲线。这一分离是有用的：第一个比较是单侧整性陈述，
+而第二个需要的不是一个整的商，而是一个单位。
+
+\subsection{整性比较与 theta 级数的作用}
+
+整性对象是环
+\[
+ R=\Z_p[[t,u_1,\ldots,u_m]]
+\]
+上 Galois 上闭链图的有限自由模型。
+变量 $t$ 是真正的分圆或反分圆特征变量。
+$u_i$ 是在不同辅助素数处驯顺特征的极限。
+每个有限阶段都保留 $T_pE$、局部条件，
+以及导出特化所需的映射、配对与同伦。
+驯顺变量使得可以在保留精确整中心的同时
+测试并改变残余上同调。
+
+第一个比较把 Kato 的模符号构造转移到这些图中。
+互补的局部条件比较证明其归一化行列式坐标是整的。
+秩零时对模符号的精确校准与秩一时的驯顺高度公式
+确定其中心赋值等于 $X_p(E)$。这证明了
+\eqref{eq:intro-inequality}；它并不要求归一化坐标是单位。
+
+对配对比较，人们在
+$K=\Q(\sqrt D)$ 上工作，其中 $p$ 分裂为 $w\bar w$。
+有两个行列式级数 $L_w,L_{\bar w}$，
+其做法是在这两个位之一施加强（零）局部条件，
+在另一位施加完整（无限制）局部条件。
+解析级数 $B_w,B_{\bar w}$
+由有界 CM 测度构造。经整系数下降后，
+相关的商为
+\[
+ U_w=B_w/L_w,\qquad U_{\bar w}=B_{\bar w}/L_{\bar w}.
+\]
+这些公式起初定义在分式域中的元素。
+第一个任务是证明它们属于 $R$；
+第二个任务是证明它们属于 $R^\times$。
+
+两个不同的测试确立整性与纵向素性。
+在 $\Frac\F_p[[\mathbf u]]$
+上的残余上同调使行列式在模 $(p,t)$
+的意义下关于驯顺变量正则。
+在 $t$ 的足够分歧的有限特征处，
+局部条件比较在可逆 $p$ 之后给出整除性。
+整 Weierstrass 除法于是给出 $R$
+上的 $L_w\mid B_w$。独立地，
+ordinary 模曲线上的线性无关性证明
+$p\nmid B_w$。于是 $U_w$
+是整的且不含因子 $p$。这还不能排除它的其他不可约因子。
+
+theta 级数用于剩余的目的。证明的这一部分允许固定的
+$p$-adic 精度损失。在某个未耗尽 CM
+周期的特征零零点处，theta-to-cusp
+比较产生一个满足单侧严格条件的非零类，
+是对 $E$ 或某个固定伴随扭转而言。
+该比较需要在非平凡测试特征处的取值，
+而不仅在增广处。其证明因而允许
+$p$-级增长，并证明位置截断矩的一致界。
+乘积特征论证在每个内部测试处给出所需的容度界。
+
+theta 推论使每个可能的商因子在驯顺变量中正则。
+高特征关联与整特征除法测试随后确定两个商理想，
+包括其重数。再添加有限多个驯顺变量后，
+其可能的同时严格跳跃的余维数至少为二。
+商因子的余维数为一，故不再有这样的因子。
+把添加的变量特化到零是整的，
+而单位仍是单位。最后这一事实正是允许精确中心比较的原因；
+有理化的 theta 构造本身不被解读为有限
+$p$-群阶的公式。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+ box/.style={draw,align=center,text width=5.5cm,inner sep=6pt},
+ >=Stealth,node distance=9mm]
+ \node[box] (integral) {整特征除法\\
+                         $U_w,U_{\bar w}\in R$，$p\nmid U_wU_{\bar w}$};
+ \node[box,below=of integral] (theta) {theta 正则性与特征除法\\
+                         $(U_w)=(U_{\bar w})$};
+ \node[box,below=of theta] (remove) {新的驯顺方向排除\\
+                         余维数一的同时跳跃};
+ \node[box,below=of remove] (unit) {$U_w,U_{\bar w}\in R^\times$\\
+                         中心处的精确整特化};
+ \draw[->] (integral)--(theta);
+ \draw[->] (theta)--(remove);
+ \draw[->] (remove)--(unit);
+\end{tikzpicture}
+\caption{配对比较把整除性与因子去除分开。
+theta 推论用于特征零因子；最终特化在整环中进行。}
+\label{fig:pair-comparison}
+\end{figure}
+
+这一论证的可复用部分是带标记的残余障碍计算、
+整特征除法测试，以及一致位置截断与乘积特征估计。
+它们的角色各不相同：第一个控制 $p$
+上方的行列式因子，第二个把整除性从高度分歧特征转移过来，
+第三个提供去除水平因子所需的消失推论。
+我们证明这些应用所需的改动，
+而不是从伴随论文的结论中把它们推断出来。
+
+\subsection{组织}
+
+第~\ref{sec:classical} 节固定算术输入以及精确的高度与周期比较。
+第~\ref{sec:models} 节与第~\ref{sec:vertical}
+节构造整图并建立残余行列式测试。
+第~\ref{sec:single} 节证明单曲线不等式，
+第~\ref{sec:pair} 节构造整配对商。
+第~\ref{sec:theta} 节与第~\ref{sec:extraction}
+节证明 theta 推论，包括增长级与非增广估计。
+第~\ref{sec:unit} 节去除商因子。
+第~\ref{sec:center} 节计算中心算术体积并完成定理~\ref{thm:main} 的证明。

@@ -1,0 +1,355 @@
+\section{算术输入与精确归一化}\label{sec:classical}
+
+两个比较将在固定的奇素数处进行。本节解释到该问题的化归，
+构造配对比较中使用的二次域，并记录把 Heegner
+点指数转换为 BSD 偏差之和的实算术恒等式。
+这些化归都不断言奇素数首项等式。
+
+\subsection{两个低余秩输入}
+
+对数域 $M$，Tate 格 $T_pE$
+的紧局部 Kummer 条件是完备点模的像
+\[
+ E(M_v)^{\wedge}_p=\varprojlim_n E(M_v)/p^nE(M_v)
+       \longrightarrow H^1(M_v,T_pE).
+\]
+对离散系数，局部条件是
+$E(M_v)\otimes\Q_p/\Z_p$
+在 $H^1(M_v,E[p^\infty])$ 中的像。
+完整 Selmer 群在每个位处使用这些条件。
+Kummer 正合列为
+\begin{equation}\label{eq:kummer-exact}
+ 0\longrightarrow E(\Q)\otimes\Q_p/\Z_p
+ \longrightarrow\Sel_{p^\infty}(E/\Q)
+ \longrightarrow\Sha(E/\Q)[p^\infty]\longrightarrow0.
+\end{equation}
+
+\begin{theorem}[无限制低余秩反演]\label{classical:low-corank}
+对每条椭圆曲线 $A/\Q$、每个素数 $q$ 与
+$u\in\{0,1\}$，等式 $s_q(A)=u$ 蕴含
+\[
+ a(A)=r(A)=u,\qquad \#\Sha(A/\Q)<\infty.
+\]
+\end{theorem}
+
+这是 \cite[Theorem~1.1]{C}。我们使用其所述结论；
+我们不把其有理化的上同调构造解读为
+整首项公式。
+
+\begin{theorem}[二主首项]\label{classical:two-primary}
+对每条满足 $s_2(A)\leq1$
+的椭圆曲线 $A/\Q$，\eqref{eq:normalized-quotient}
+的商 $Q_A$（取完整实周期与
+\eqref{eq:height-convention} 的整格正则子）
+是正有理数，且
+\[
+ v_2(Q_A)=v_2(\#\Sha(A/\Q)).
+\]
+\end{theorem}
+
+这是 \cite[Theorem~1.1]{B}。它在本文中的作用恰是
+二处的断言，连同正性与有理性。
+在定理~\ref{classical:low-corank} 之后，
+\eqref{eq:kummer-exact} 在每个素数处给出
+$s_p(E)=r(E)$。于是
+定理~\ref{classical:two-primary} 适用于
+定理~\ref{thm:main} 中的曲线。
+
+我们还要使用正向解析定理，
+以便把这些约定应用到由解析非消失选出的辅助扭转上。
+
+\begin{theorem}[解析秩零与一]\label{classical:analytic-low-rank}
+若椭圆曲线 $A/\Q$ 满足 $a(A)\leq1$，则
+$r(A)=a(A)$ 且整个群 $\Sha(A/\Q)$ 有限。
+\end{theorem}
+
+这是 Gross--Zagier--Kolyvagin 定理，
+使用模性 \cite{GrossZagier,Kolyvagin,BCDT}。
+由 \eqref{eq:kummer-exact} 与
+定理~\ref{classical:two-primary}，对每条这样的
+$A$ 有 $Q_A\in\Q_{>0}$。因此
+$X_p(A)$ 对下文用到的所有扭转都有定义。
+从现在起固定 $p>2$，$v=v_p$
+作用在常数上，并把 $X_p(A)$ 简写为 $X(A)$。
+
+\begin{proposition}[同源不变性]\label{classical:isogeny}
+设 $A$ 与 $A'$ 是 $\Q$ 上解析秩至多一的同源椭圆曲线。则
+\[
+ \frac{Q_A}{\#\Sha(A/\Q)}
+       =\frac{Q_{A'}}{\#\Sha(A'/\Q)}.
+\]
+特别地 $X(A)=X(A')$。在数域上，
+当 Tate--Shafarevich 群有限时，
+相应的解析-算术 BSD
+比在同源下同样不变。它与乘积及标量限制相容。
+\end{proposition}
+
+\begin{proof}
+这些是 Cassels 的算术体积恒等式与 Milne
+的标量限制比较 \cite{Cassels,MilneBSD}。
+该比由周期格、完整点格、挠、分量因子与有限
+Tate--Shafarevich 群构成；
+同源的核与余核因子在这一组合比中相消。
+解析 $L$-函数在同源下不变。
+在有理低秩应用中的有限性由
+定理~\ref{classical:analytic-low-rank}
+提供；它传递到本文使用的乘积与限制上。
+因此不需要这两个比与一连通的任何猜想等式。
+\end{proof}
+
+\subsection{辅助二次域}
+
+配对比较使用三个扭转的同时非消失。
+我们精确记录用于该选取的密度输入。
+
+\begin{theorem}[解析扭转密度]\label{classical:twist-density}
+对每条椭圆曲线 $A/\Q$，在按 $|d|$
+排序的非零无平方因子整数中，
+解析秩为零与一的扭转 $A^d$
+各有密度 $1/2$。于是满足
+$a(A^d)\geq2$ 的 $d$ 组成的集合密度为零。
+\end{theorem}
+
+我们按 \cite[Theorem~1.2]{Goldfeld}
+所述范围使用该定理。下文的使用不要求
+$A$ 变化时的一致估计：先选取一个判别式，
+再把定理应用到两条固定曲线。
+这是 \cite[Section~2]{C} 的辅助域论证。
+
+\begin{lemma}[相容的辅助域]\label{classical:auxiliary-fields}
+设 $E/\Q$ 的导子为 $N$、解析秩 $r\in\{0,1\}$。
+存在互素的负奇基本判别式 $D,D'<-4$，
+使得对
+\[
+ K=\Q(\sqrt D),\qquad F=\Q(\sqrt{DD'}),\qquad
+ L=\Q(\sqrt D,\sqrt{D'}),
+\]
+以下陈述成立。
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item 整除 $2Np$ 的每个素数在两个虚二次域中都分裂，
+且 $\left(\frac{D}{|D'|}\right)=1$。
+\item $E^D,E^{D'},E^{DD'}$
+的解析秩分别为 $1-r,1-r,r$。
+\item 扩张 $L/F$ 是 CM 且在每个有限位都未分歧，
+而 $L$ 只有单位根 $\{\pm1\}$。
+\item 可以要求 $L\cap\Q(E[p])=\Q$，
+并且在 $E$ 有 CM 时要求 $L$
+不含其 CM 域。
+\end{enumerate}
+可以再施加有限多个额外的分裂条件与对二次域的排除。
+$L(E/K,s)$ 与
+$L(E^{D'}/K,s)$ 在 $s=1$
+处都有单零点。
+\end{lemma}
+
+\begin{proof}
+在容许的固定同余类中的负奇基本判别式有正密度。
+规定在 $2Np$ 处的分裂，施加任意额外的分裂条件，
+并排除有限多个二次域。
+定理~\ref{classical:twist-density}
+的零密度例外集不可能穷尽这些类。
+因此可选取 $D$ 使 $a(E^D)\leq1$。
+
+保持 $D$ 固定。选取与 $D$ 互素的 $D'$，
+服从同样的分裂条件，并额外要求
+$D'\equiv-1\pmod{|D|}$。连同由
+$2Np$ 及其他指定素数支持的足够 divisible
+的模，这些条件包含正密度的容许类。
+由于 $|D'|\equiv1\pmod{|D|}$，
+二次互反律给出所需的 Jacobi 符号。
+把定理~\ref{classical:twist-density}
+应用到两条固定曲线 $E$ 与 $E^D$。
+其例外集之并密度仍为零。
+于是可同时安排 $a(E^{D'})\leq1$
+与 $a(E^{DD'})\leq1$。
+
+对与 $N$ 互素的基本判别式 $b$，
+根数乘子为 $\chi_b(-N)$。我们的分裂与符号规定
+使该乘子对 $D$ 与 $D'$ 为 $-1$，
+对 $DD'$ 为 $+1$。
+函数方程与至多一的秩于是给出 (ii)
+中的秩。$K$ 上 $L$-函数的两种二次分解
+证明最后一个断言。
+
+$L$ 的三个二次子域的判别式为
+$D,D',DD'$。双二次判别式公式给出
+\[
+ |\operatorname{disc}L|=D^2(D')^2
+                       =\operatorname{disc}(F)^2.
+\]
+$L/F$ 的相对判别式范数为一，故平凡。
+$F$ 是实域而 $L/F$ 是 CM。
+排除有限多个导致额外单位根的二次子域
+即得 (iii) 的最后一个断言。
+
+有限 Galois 扩张 $\Q(E[p])/\Q$
+只有有限多个二次子域。它与双二次域
+$L$ 的非平凡交将包含 $L$
+的三个二次子域之一。
+在选取 $D$ 与 $D'$ 时排除这些可能：
+固定 $D$ 之后，规定
+$\Q(\sqrt{D'})$ 或
+$\Q(\sqrt{DD'})$
+只排除有限多个 $D'$ 的选取。
+同样的论证排除 CM 域。
+有限排除不改变前述正密度论证。
+\end{proof}
+
+在配对构造的其余部分，固定这样的
+$D,D',K,F,L$，并记 $E'=E^{D'}$
+为伴随曲线。特别地 $p$ 在 $L$
+中完全分裂。$E,E'$ 各自在 $K$
+上的有理紧 Selmer 群维数为一。
+事实上标量限制同源于相应两条有理扭转之积，
+其解析秩之和为一且 Tate--Shafarevich
+群有限。任一秩一直线中的非零点在
+$p$ 上方的两个位处都有非零局部对数：
+局部椭圆对数在局部点上的核是挠群。
+
+\subsection{Heegner 点与高度公式}
+
+令 $d_K=|D|$。设 $f\in S_2(\Gamma_0(N))$
+为 $E$ 对应的归一化有理本征形。
+取 $\mathcal O_K$ 的一个范数为 $N$
+且商循环的有向理想，并令 $P_X$
+为沿 $K$ 的理想类群取一次的和：
+$X_0(N)$ 上相应的极大阶 Heegner
+因子除去尖点 $\infty$。
+于是 $P_X\in J_0(N)(K)$。不除以类数。
+
+设 $\phi:X_0(N)\to E$
+为取 $\infty$ 到零的有理模参数化。
+我们以 $\phi_*$ 记其在零次因子上的映射，并定义
+\begin{equation}\label{eq:manin-constant}
+ P_K=\phi_*P_X,\qquad
+ \phi^*\omega_E=c_E f(q)\,\frac{dq}{q},\qquad
+ q=e^{2\pi i\tau}.
+\end{equation}
+非零有理常数 $c_E$ 被精确保留；
+不使用它是 $p$-adic 单位的断言。
+以 $(f,f)_N$ 记 ordinary
+$\Gamma_0(N)$ 商上的未归一化 Petersson
+积分，并令
+\[
+ A_E=\int_{E(\C)}|\omega_E\wedge\overline{\omega_E}|.
+\]
+
+在数域上，$H_{\rm abs}$
+表示由绝对对数 $x$-高度构造的
+\eqref{eq:height-convention} 的高度。
+它在 $\Q$ 上限制为 $H$。
+在 Jacobi 群上使用 Poincare
+配对及到有理新形因子（带其限制极化）的正交投影；
+把所得绝对对角线记为 $H_{\rm abs,f}$。
+
+\begin{theorem}[分裂 Gross--Zagier 归一化]
+\label{classical:gross-zagier}
+在上述约定下，$D$ 为奇基本判别式，
+$(D,N)=1$，所有层素数分裂，
+且 $\mathcal O_K^\times=\{\pm1\}$，则有
+\begin{align}
+ \frac{\sqrt{d_K}}{8\pi^2(f,f)_N}L'(f/K,1)
+       &=2H_{\rm abs,f}(P_X),\label{eq:classical-gz}\\
+ L'(E/K,1)&=\frac{A_E}{\sqrt{d_K}\,c_E^2}\cdot
+                        2H_{\rm abs}(P_K).
+                                      \label{eq:classical-gz-elliptic}
+\end{align}
+在单零点情形 $P_K$ 非挠。
+\end{theorem}
+
+第一个公式是 \cite[Chapters~I and~V]{GrossZagier}
+所用归一化下导子为一的分裂
+Gross--Zagier 公式；
+该转换也记录在 \cite[Section~2]{B} 中。
+为清晰起见，到第二个公式的转换使用
+$\phi_*$ 的投影公式与
+\[
+ (\deg\phi)A_E=8\pi^2c_E^2(f,f)_N.
+\]
+$K$ 上的相对高度为
+$[K:\Q]H_{\rm abs}=2H_{\rm abs}$。
+这解释了两个式子中的因子二。
+原点因子的典范高度为 $H_{\rm abs}/2$；
+其 Poincare 配对对角线为
+$H_{\rm abs}$。因此该约定与
+\eqref{eq:height-convention} 一致，
+无需再除以二。
+
+\subsection{实算术比较}
+
+在奇素数处需要以下等式。
+它是取任何赋值之前的实算术比等式。
+
+\begin{proposition}[完整指数偏差恒等式]
+\label{classical:discrepancy-identity}
+设在定理~\ref{classical:gross-zagier}
+的假设下 $L(E/K,s)$ 有单零点。则
+\begin{equation}\label{eq:real-discrepancy}
+ \frac{Q_E}{\#\Sha(E/\Q)}
+ \frac{Q_{E^D}}{\#\Sha(E^D/\Q)}
+ =\frac{[E(K):\Z P_K]^2}
+ {c_E^2\prod_\ell c_\ell(E)^2\,\#\Sha(E/K)}.
+\end{equation}
+右边的指数是完整群指数，包括挠。
+于是，在任一素数 $p$ 处，若
+\[
+ n_P=v_p\bigl([E(K)/E(K)_{\rm tors}:\Z\overline P_K]\bigr),
+ \qquad \tau_g=v_p(\#E(K)_{\rm tors}),
+\]
+则
+\begin{equation}\label{eq:classical-discrepancy}
+ X_p(E)+X_p(E^D)
+ =2(n_P+\tau_g)-2v_p(c_E)
+             -2\sum_\ell v_p(c_\ell(E))-v_p(\#\Sha(E/K)).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+考虑 $A=\operatorname{Res}_{K/\Q}E_K$。
+它在 $\Q$ 上同源于 $E\times E^D$。
+其点群与 Tate--Shafarevich 群为
+$E(K)$ 与 $\Sha(E/K)$，
+其 $L$-函数为 $L(E/K,s)$。
+其 Neron 周期为 $A_E/\sqrt{d_K}$。
+为看出判别式因子，在不变微分的限制中使用
+$\mathcal O_K$ 的一个整二次基；
+对偶 Lie 格的行列式有实 Jacobi
+行列式 $1/\sqrt{d_K}$。
+该微分在 $K$ 上仍保持极小：坏约化素数分裂，
+好约化保持好。
+
+$A$ 的有限分量积为
+$\prod_\ell c_\ell(E)^2$。在坏素数处，
+两个分裂的位各贡献 $c_\ell(E)$。
+在好约化的分歧素数处，
+特殊限制纤维是好特殊纤维被向量群的扩张，
+是连通的，故没有额外分量因子。
+在其余好素数处分量因子为一。
+这些周期与分量计算是标量限制的算术比较
+\cite{MilneBSD,B}。
+
+设 $P_0$ 生成完整自由群
+$E(K)/E(K)_{\rm tors}$，
+并模挠写 $P_K=mP_0$。
+$A$ 的秩一正则子为
+$2H_{\rm abs}(P_0)$；故
+\[
+ \frac{2H_{\rm abs}(P_K)}{\Reg_A}=m^2,
+ \qquad [E(K):\Z P_K]=|m|\,\#E(K)_{\rm tors}.
+\]
+把 \eqref{eq:classical-gz-elliptic}
+除以刚算出的 BSD 算术体积
+即得 \eqref{eq:real-discrepancy} 的右边。
+命题~\ref{classical:isogeny}
+把同一个比等同于其左边的乘积。
+取 $v_p$ 即得
+\eqref{eq:classical-discrepancy}。
+\end{proof}
+
+在 \cite[Section~2]{B} 中，这一实恒等式随后在二处求值。
+上面的解释说明了为什么该恒等式本身适用于任意素数：
+标量限制计算与所用的 Gross--Zagier
+高度恒等式都没有用到二主 BSD 等式。
+本文剩下的工作是通过精确的整性比较
+计算 \eqref{eq:classical-discrepancy}
+右边的奇素数指数与 Tate--Shafarevich 项。

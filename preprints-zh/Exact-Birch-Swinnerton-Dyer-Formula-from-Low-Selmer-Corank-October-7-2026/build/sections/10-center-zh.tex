@@ -1,0 +1,476 @@
+\section{中心值与精确公式}\label{sec:center}
+
+单位比较现在把严格行列式的中心赋值
+与 \eqref{eq:source-12}
+的对数表达式等同起来。
+我们在完整 Tate
+格中计算该行列式。
+这正是点指数、挠与每个局部
+分量数进入等式之处。
+
+\subsection{中心行列式体积}
+
+保持 $p>2$ 固定。
+如引理~\ref{classical:auxiliary-fields}
+令 $K=\Q(\sqrt D)$，
+并设 $P_K\in E(K)$
+为 \eqref{eq:source-12}
+中使用的单个希尔伯特类迹。
+$L(E/K,s)\)
+的单零点与
+定理~\ref{classical:gross-zagier}
+使 $P_K$ 非挠。
+群 $E(K)\)
+秩一且 $\Sha(E/K)\)
+有限：两个有理因子的解析秩之和为一，
+而二次标量限制同源
+转移秩与有限性。定义
+\[
+ n_P=v_p\bigl([E(K)/E(K)_{\rm tors}:\Z\overline P_K]\bigr),
+ \quad \tau_g=v_p(\#E(K)_{\rm tors}),
+ \quad s_K=v_p(\#\Sha(E/K)).
+\]
+对有理有限素数
+\(q\) 写
+\(\tau_q=v_p(\#E(\Q_q)[p^\infty])\)，
+并写
+\(\log_{\omega_E}E(\Q_p)=p^l\Z_p\)。
+\(E/K\)
+比较的固定支撑
+\(S^\circ\)
+中所有素数在
+\(K\)
+中分裂；故其两个局部量
+等于相应的有理量。
+模微分因子是
+\(\phi^*\omega_E=c_E f\,dq/q\)
+中的实际有理数
+\(c_E\)。
+
+\begin{proposition}\label{center:exact-factor}
+设 \(C_w^{s=1}(0)\)
+为所有人工变量去除后的实际中心严格/完整复形。
+其微分行列式满足
+\begin{equation}
+ \begin{split}
+ -v_p(L_w^{s=1}(0))
+ &=d(C_w^{s=1}(0),1)\\
+ &=2n_P+2\tau_g-s_K
+   -2\bigl(v_p(\log_{\omega_E}P_K)-l+\tau_p\bigr)
+   -2\sum_{q\in S^\circ}\tau_q .
+ \end{split}
+ \tag{22}\label{eq:source-22}
+\end{equation}
+于是
+\begin{equation}
+ 2(n_P+\tau_g)=s_K+2v_p(c_E)+2\sum_q v_p(c_q(E)),
+ \tag{23}\label{eq:source-23}
+\end{equation}
+其中最后的和取遍所有有理有限素数。
+\end{proposition}
+
+\begin{proof}
+人工变量去除后，
+带标记算术模型由
+引理~\ref{models:finite-models}
+在 \(K\)
+本身上计算固定支撑复形。
+中心特化是其有限自由模型的
+导出特化。特别地它保留
+有限局部 Kummer
+模及其不变挠。
+严格/完整复形有理无环：
+整体紧 Selmer
+空间是 \(P_K\)
+生成的线，
+而其在每个
+\(p\)-位处的局部化非零，
+因为局部点上椭圆对数的核是挠。
+精确互补对偶或
+引理~\ref{models:strict-finite}
+随后给出无环性。
+逆行列式约定因此给出
+\eqref{eq:source-22}
+的第一行。
+
+从全 Kummer
+复形开始。由
+引理~\ref{models:kummer-volume}，
+其类泛函张量赋值为
+\[
+ d(C_{\rm Kum},(P_K,P_K^\vee))=2n_P+2\tau_g-s_K.
+\]
+这里次数一、二、三中的挠长为
+\(\tau_g,s_K,\tau_g\)，
+点的两次出现各贡献其指数
+\(n_P\)。
+因此这是完整格上的计算。
+
+先把配对的
+\(p\)-adic
+Kummer 线与
+\(w\)
+处严格、\(\bar w\)
+处完整比较，
+在每个非
+\(p\)
+位处保持 Kummer
+条件。把这个中间复形记为
+\(C_w^{\rm Kum-away}\)；
+它与
+\(C_w^{s=1}(0)\)
+只在非
+\(p\)
+支撑位处不同。
+未变的条件因此仍是精确补，
+如
+引理~\ref{models:strict-finite}
+所需。取自由局部
+Kummer 生成元
+\(e\)，
+其对数生成
+\(p^l\Z_p\)。
+\(P_K\)
+的局部化有赋值为
+\(v_p(\log_{\omega_E}P_K)-l\)
+的自由坐标。
+局部 Kummer
+复形还含长为
+\(\tau_p\)
+的一次挠；其在该有理基中的体积因此为
+\(\tau_p\)。
+\eqref{models:strict-finite-volume}
+中两个配对局部化三角形
+减去这两个量之和的两倍，给出
+\[
+ d(C_w^{\rm Kum-away},1)=2n_P+2\tau_g-s_K
+       -2\bigl(v_p(\log_{\omega_E}P_K)-l+\tau_p\bigr).
+\]
+
+现在放松非
+\(p\)
+支撑位处的条件。
+在这样的位处紧
+\(H^1\)
+已是完备点模，
+而完整上链对
+Kummer
+条件的商有长为
+\(\tau_q\)
+的二次挠，
+由局部对偶。其逆行列式赋值为
+\(-\tau_q\)。
+每个有理
+\(q\in S^\circ\)
+给出
+\(K\)
+的两个位，故总变化为
+\(-2\sum_{q\in S^\circ}\tau_q\)。
+最后这些比较使用
+局部化三角形中的行列式相乘，
+不要求完整局部条件自补。
+合并两个变化证明
+\eqref{eq:source-22}。
+特别地挠项
+\(\tau_p\)
+不能通过把点模换成其自由商
+而丢弃。
+
+由定理~\ref{unit:unit-comparison}，
+真线上解析级数与严格行列式
+相差一个整单位。
+其在
+\(t=0\)
+处的值因此赋值相同。
+方程~\eqref{eq:source-12}
+给出
+\[
+ v_p(L_w^{s=1}(0))
+ =-2v_p(c_E)+2v_p(\log_{\omega_E}P_K)
+   +2v_p(P_p(1))+2\sum_{q\in S^\circ}v_p(P_q(1)).
+\]
+此式中
+\(v_p\)
+的每个变量都非零。
+特别地
+\(P_q(1)\)
+是非零逆局部
+Euler 因子，
+而点对数如上所述非零。
+
+令
+\(h=v_p(\log_{\omega_E}P_K)\)、
+\(e_q=v_p(P_q(1))\)、
+\(c=v_p(c_E)\)。
+把最后的表达式与
+\eqref{eq:source-22}
+的相反数相等，
+再消去
+\(2h\)，给出
+\[
+ 2n_P+2\tau_g
+ =s_K+2c+2(\tau_p-l-e_p)
+       +2\sum_{q\in S^\circ}(\tau_q-e_q).
+\]
+引理~\ref{models:haar}
+的 Haar
+恒等式把括号分别等同于
+\(v_p(c_p(E))\)
+与
+\(v_p(c_q(E))\)。
+所有坏素数都在固定支撑中，
+而每个被省略的好素数
+分量数为一。
+这证明了
+\eqref{eq:source-23}，
+和取遍所有有限素数。
+\end{proof}
+
+\begin{corollary}\label{center:pair-discrepancy}
+对每条解析秩为零或一的椭圆曲线
+（包括 CM 曲线）及
+引理~\ref{classical:auxiliary-fields}
+中的虚扭转，
+\begin{equation}
+                         X(E)+X(E^D)=0.
+                         \tag{24}\label{eq:source-24}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+命题~\ref{classical:discrepancy-identity}
+中完整群指数的赋值为
+\[
+ v_p([E(K):\Z P_K])=n_P+\tau_g.
+\]
+把 \eqref{eq:source-23}
+代入所得赋值恒等式
+\eqref{eq:classical-discrepancy}。
+其右边为零，
+证明 \eqref{eq:source-24}。
+那个算术体积恒等式
+已使用完整实周期、整格正则子
+与高度对角线
+\(H\)。其在
+\(K\)
+上的域次数因子已包含在内；
+此处不附加任何因子。
+\end{proof}
+
+\subsection{CM 曲线与组装}
+
+单曲线不等式适用于非
+CM 曲线。秩零 CM
+情形则有如下独立输入，
+我们按其精确范围陈述。
+
+\begin{lemma}\label{center:cm-zero}
+若
+\(E/\Q\)
+有复乘且
+\(L(E,1)\ne0\)，
+则带
+第~\ref{sec:intro}
+节归一化的
+\(E\)
+的精确 BSD
+公式成立。
+\end{lemma}
+
+\begin{proof}
+设
+\(M\)
+为 CM 域。
+Burungale--Flach~\cite{BurungaleFlach}
+的定理 1.1 与推论 1
+对由
+\(M\)
+的极大阶给出 CM
+的椭圆曲线
+\(A/F\)
+给出精确 BSD，
+只要
+\(F(A_{\rm tors})/M\)
+是阿贝尔的且相关 Hecke
+\(L\)-值在一处非零。
+我们在
+\(M\)
+上的同源之后验证这些假设。
+
+\(E_M\)
+的所有 CM
+自同态定义在
+\(M\)
+上。若自同态阶非极大，
+在每个素数
+\(\ell\)
+处把
+\(T_\ell E\)
+替换为其在
+\(V_\ell E\)
+中由
+\(\mathcal O_M\otimes\Z_\ell\)
+张成的格。
+这些是 Galois-稳定格，
+除整除该阶导子的有限多个素数外
+与原格相等。
+其有限商定义
+\(E\)
+的有限 Galois-稳定子群，
+作商给出与
+\(E_M\)
+同源、带极大阶 CM
+的椭圆曲线
+\(A/M\)。
+其 Tate
+模在相应局部 CM
+阶上秩一。
+Galois
+作用与那些阶交换，
+故其像（因而
+\(M\)
+上完整挠扩张）是阿贝尔的。
+
+取非零迹零 CM
+自同态，
+乘以整数使其为整。
+\(M\)
+外的 Galois
+共轭把它送到其相反数。
+扭转下降判据因此给出从二次扭转
+\(E^M\)
+到
+\(E\)
+的
+\(\Q\)-同源。
+特别地
+\[
+ L(E/M,s)=L(E/\Q,s)L(E^M/\Q,s)=L(E/\Q,s)^2.
+\]
+它在一处有非零值。
+同源不改变那个
+\(L\)-函数，
+而其分解为 Hecke
+特征与共轭 Hecke
+特征的
+\(L\)-函数
+表明
+Burungale--Flach
+的非消失假设对
+\(A\)
+成立。其定理给出
+\(M\)
+上的精确 BSD，
+而同源不变性把它转移到
+\(E_M\)。
+
+最后标量限制与
+BSD
+算术体积相容，且
+\[
+ \operatorname{Res}_{M/\Q}E_M\ \sim_{\Q}\ E\times E^M
+ \ \sim_{\Q}\ E^2.
+\]
+于是
+\(E\)
+的归一化 BSD
+偏差平方为一。
+它是正的：解析秩零给出秩零与有限
+\(\Sha\)，
+故二主结果提供正性与有理性。
+因此它等于 一。
+这是 Burungale--Flach
+推论 2 的下降论证，
+使用
+\cite{Cassels,MilneBSD}
+的标量限制与同源相容性；
+前面的格论证
+提供额外的非极大阶情形。
+\end{proof}
+
+\begin{proposition}\label{center:odd-valuations}
+对每条解析秩为零或一的椭圆曲线
+\(E/\Q\)
+与每个奇素数
+\(p\)，
+\[
+                  v_p(Q_E)=v_p(\#\Sha(E/\Q)).
+\]
+\end{proposition}
+
+\begin{proof}
+对非 CM 曲线，
+单曲线不等式
+\eqref{eq:source-8}
+给出
+\(X(E)\geq0\)。
+其扭转
+\(E^D\)
+也非 CM 且有互补的解析秩，
+故同一不等式给出
+\(X(E^D)\geq0\)。
+其和由
+\eqref{eq:source-24}
+为零；故
+\(X(E)=0\)。
+
+对解析秩零的 CM
+曲线使用
+引理~\ref{center:cm-zero}。
+对解析秩一的 CM
+曲线，
+伴随曲线
+\(E^D\)
+是解析秩零的 CM
+曲线。该引理与
+\eqref{eq:source-24}
+再次给出
+\(X(E)=0\)。
+构造是对任意奇
+\(p\)（包括
+\(p=3\)）
+作出的，故所示等式
+在每个奇素数处成立。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+在假设中的素数
+\(q\)
+处应用低余秩反演
+（定理~\ref{classical:low-corank}）。
+它给出
+\(a(E)=r(E)=s_q(E)\in\{0,1\}\)
+与整个
+\(\Sha(E/\Q)\)
+的有限性。
+Kummer
+正合列随后对每个素数
+\(p\)
+给出
+\(s_p(E)=r(E)\)，
+特别地
+\(s_2(E)\leq1\)。
+二主公式
+（定理~\ref{classical:two-primary}）
+给出
+\(Q_E\)
+的正性与有理性
+及其正确的
+\(2\)-adic
+赋值。
+命题~\ref{center:odd-valuations}
+在每个奇素数处
+（与
+\(q\)
+无关）提供其正确的赋值。
+于是正有理数
+\(Q_E/\#\Sha(E/\Q)\)
+在每个有理素数处赋值为零。
+其素数分解为空，
+故它等于一。
+代入
+\(Q_E\)
+的定义恰为所断言的实公式，
+带完整实周期与完整
+Mordell--Weil 正则子。
+\end{proof}

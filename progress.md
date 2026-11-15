@@ -32,7 +32,7 @@
 |---|---|---|---|---|
 | 102-1 | [The-Unique-Games-Theorem-September-23-2026](https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf)（唯一游戏定理） | 102 唯一游戏猜想 | ✅ 完成（59 页） | [build/](preprints-zh/The-Unique-Games-Theorem-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Unique-Games-Theorem-September-23-2026/paper-zh.pdf) |
 | 102-2 | [A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026](https://github.com/openai/math/blob/main/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf)（最优 Max-Cut 难度的直接证明） | 102 唯一游戏猜想 | ✅ 完成（37 页） | [build/](preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper-zh.pdf) |
-| — | 其余 7 篇精选 | — | ⏳ 待译 | 逐篇推进，流程同上 |
+| — | 其余 6 篇精选 | — | ⏳ 待译 | 逐篇推进，流程同上 |
 
 **上游新增（2026-10-27 同步，上游 commit `7ef5c0c`）**：
 
@@ -41,10 +41,11 @@
 | 新 | [The-Exponential-Time-Hypothesis-is-False-October-25-2026](https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf)（时间指数猜想是错误的） | 证伪 ETH 的全文翻译；约 5900 行源码（主文件 + 3 个 quantitative 附录），55 页 | ✅ 完成（55 页） | [build/](preprints-zh/The-Exponential-Time-Hypothesis-is-False-October-25-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper-zh.pdf) |
 | 新 | [The-Quasi-Riemann-Hypothesis-October-5-2026](https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper.pdf)（准黎曼猜想） | 成果族 003 的 10-5 修订版全文翻译；3988 行源码，正文 7 节 + 2 个附录，45 页 | ✅ 完成（45 页） | [build/](preprints-zh/The-Quasi-Riemann-Hypothesis-October-5-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Quasi-Riemann-Hypothesis-October-5-2026/paper-zh.pdf) |
 | 新 | [The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026](https://github.com/openai/math/blob/main/preprints/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper.pdf)（三维挂谷极大猜想） | 成果族 074 的三维极大猜想全文翻译；约 7800 行源码，正文 8 节 + 3 幅示意图（标签已中文化），79 页 | ✅ 完成（79 页） | [build/](preprints-zh/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper-zh.pdf) |
+| 新 | [Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026](https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/paper.pdf)（低 Selmer 余秩下的精确 BSD 公式） | 成果族 002 主论文全文翻译（10-7 修订版）；约 7500 行源码，正文 10 节 + 1 幅流程图，71 页 | ✅ 完成（71 页） | [build/](preprints-zh/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/build/) ｜ [paper-zh.pdf](preprints-zh/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/paper-zh.pdf) |
 
 ## 成果族目录翻译（contents-zh/）
 
-- 状态：**✅ 完成**——[CONTENTS-zh.md](contents-zh/CONTENTS-zh.md) 覆盖全部 **372 个成果族 / 722 篇手稿**（235 个族带 Lean 形式化标记），编号与上游一一对应，按 17 个学科分组。
+- 状态：**✅ 完成**——[CONTENTS-zh.md](contents-zh/CONTENTS-zh.md) 覆盖全部 **373 个成果族 / 721 篇手稿**（245 个族带 Lean 形式化标记，已随上游 2026-11 更新同步），编号与上游一一对应，按 17 个学科分组。
 - 后续深化：各手稿摘要的中文翻译与逐节精读，通过 issue 认领（见 CONTRIBUTING.md，待建）。
 
 ## 上游同步
