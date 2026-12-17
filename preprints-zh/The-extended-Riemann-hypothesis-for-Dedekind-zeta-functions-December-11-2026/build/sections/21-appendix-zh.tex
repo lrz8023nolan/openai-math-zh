@@ -1,0 +1,144 @@
+\appendix
+\makeatletter
+\renewcommand*{\toclevel@section}{0}
+\makeatother
+\section{短区间中的素数}\label{sec:short}
+
+在第~\ref{a:nt} 节，临界线之外的带内零点会迫使某一个 Frobenius
+类中的素数出现超出。我们现在把显式公式用于相反方向。既然由
+定理~\ref{r:main} 全部带内零点都在临界线上，我们就能保证在
+\emph{每个}类中，每个充分长的区间内都有素数。
+
+我们再次使用 Deuring 的循环约化，采用 Lagarias 与
+Odlyzko~\cite[第~4 节, 引理~4.1]{LO} 给出的形式。他们使用关于
+范数对数为三角形的权，然后固定端点之比，以在 GRH 下界定最小
+素数~\cite[第~9 节, (9.8)--(9.9) 及下一段]{LO}。这里我们在相对
+长度缩小时一致地估计一个光滑加权计数。我们只计数范数与判别式
+互素的次数一素数。记 $\eta$ 为区间长度除以其左端点。这个区间
+上的光滑权检测到高度 $1/\eta$ 阶的零点。该高度范围内的零点数
+计入误差估计中涉及 $[L:\Q]$ 的项。
+
+\begin{corollary}\label{cor:short}
+设 $L/F$ 是带群 $G$ 的有限伽罗瓦扩张，$C$ 是密度为
+$\delta_C=|C|/|G|$ 的一个共轭类。记 $n_L=[L:\Q]$，
+$D_L=|\operatorname{disc} L|$，$H_L=\log(2D_L)$。设
+$\mathcal P_C$ 由 $F$ 中范数为与 $D_L$ 互素的有理素数且
+Frobenius 落在 $C$ 中的素数组成。对 $x\ge2$、$0<\eta\le1$ 与
+$w\in C_c^\infty((0,1))$，
+\begin{multline*}
+ \frac1{\delta_C}\sum_{\mathfrak p\in\mathcal P_C}
+    w\left(\frac{N\mathfrak p-x}{\eta x}\right)\log N\mathfrak p
+ =\eta x\int_0^1w(v)\,dv\\
+ +O_w\!\left(\sqrt x\big(H_L+n_L\log(1/\eta)\big)\right).
+\end{multline*}
+特别地，对绝对常数 $c>0$，只要 $0<h\le x$ 且
+$h\ge c\sqrt x\big(H_L+n_L\log(x/h)\big)$，我们有
+\[
+ \#\{\mathfrak p\in\mathcal P_C:x<N\mathfrak p<x+h\}
+ \gg \delta_C\frac{h}{\log(2x)}
+\]
+其中隐含常数是绝对的。对 $h=x$，只需 $x\ge c^2H_L^2$。
+\end{corollary}
+
+\begin{proof}
+固定 $g\in C$，令 $U=\langle g\rangle$ 与 $B=L^U$。通过计数
+$B$ 中 Frobenius 为 $g$ 的素数，我们可以用阿贝尔 $L$-函数工作。
+我们将通过计数 $F$ 的一个素数的提升来恢复因子 $\delta_C^{-1}$。
+考虑
+\[
+ D(s)=-\sum_{\chi\in\widehat U}\overline{\chi(g)}
+                  \frac{L'_B}{L_B}(s,\chi),
+\]
+其中原始 Hecke 函数是 $L/B$ 的那些。它们的乘积是 $\zeta_L$。
+因此它们的带内零点（按重数收集）恰好是 $\zeta_L$ 的带内零点。
+
+令 $W(u)=w((u-1)/\eta)$，把 $w$ 在外部零延拓。它的 Mellin 变换
+$M(s)=\int_0^\infty W(u)u^{s-1}\,du$ 满足
+\[
+ |M(\sigma+it)|\ll_w\eta(1+\eta|t|)^{-3}
+ \qquad(-1/2\le\sigma\le2)
+\]
+由支撑界与关于 $\log u$ 的三次分部积分。在 $\Re s=2$ 上把
+$D(s)x^sM(s)$ 对 $ds/(2\pi i)$ 积分。这用 $W(n/x)$ 加权 $D$
+在 $n$ 处的 Dirichlet 系数。像 \eqref{a:explicit} 的证明中那样
+移到 $\Re s=-1/2$。对固定域与 $\eta$，水平积分为零，因为进一步
+的分部积分给出任意快速的衰减。平凡特征在 $1$ 处贡献
+$xM(1)=\eta x\int_0^1w$。一个因子的每个带内零点 $\rho$ 贡献
+$-x^\rho M(\rho)$ 乘以其特征权，每次出现计一次。
+
+我们需要一个关于域与 $\eta$ 都一致的零点计数。令 $\Xi_L$ 为
+完备 zeta 函数乘以 $s(s-1)$。把其 Hadamard 乘积中的因子关于
+$1/2$ 配对给出
+\[
+ \sum_\rho\Re\frac{1}{2+it-\rho}
+ =\Re\frac{\Xi'_L}{\Xi_L}(2+it)
+ \ll H_L+n_L\log(2+|t|),
+\]
+由 Euler 乘积与 Stirling 公式
+\cite[引理~5.4, (5.12)--(5.13)]{LO}。这里以及下文中 $\rho$ 遍历
+带内零点按重数计。每个满足 $|\Im\rho-t|\le1$ 的零点贡献至少
+$1/5$。到高度 $1/\eta$ 为止有 $O(1/\eta)$ 个单位区间，由
+Mellin 界中的因子 $\eta$ 补偿。超过这个高度，因子
+$(1+\eta|t|)^{-3}$ 使和收敛。对所有单位区间求和，利用
+$\log(2+|t|)\le\log(1/\eta)+\log(2+\eta|t|)$ 以及由 Minkowski
+界 $n_L\ll H_L$，我们从定理~\ref{r:main} 得到
+\[
+ \sum_\rho|x^\rho M(\rho)|
+ \ll_w\sqrt x\big(H_L+n_L\log(1/\eta)\big).
+\]
+
+由函数方程，零点的阶总共贡献 $O_w(n_L)$。在新直线上，这些方程
+与实部 $3/2$ 处的 Euler 乘积给出
+\[
+ \left|\frac{L'_B}{L_B}(-1/2+it,\chi)\right|
+ \ll \log(D_B N\mathfrak f_\chi)+[B:\Q]\log(2+|t|),
+\]
+其中 $\mathfrak f_\chi$ 是导子，$D_B$ 是绝对判别式。实的 gamma
+平移为 $0$ 或 $1$。由导子--判别式公式
+$\prod_\chi(D_B N\mathfrak f_\chi)=D_L$
+\cite[定理~7.1 的证明]{LO}。因此对 $M$ 的界积分给出这条直线
+上的总误差
+$O_w(x^{-1/2}(H_L+n_L\log(1/\eta)))$。
+
+对 $B$ 的求和仍包含素数幂、更高剩余次数的素数以及 $D_L$ 的因子
+之上的素数。我们先删去所有范数为 $p^j$、$j\ge2$ 的项。$p^j$ 处
+的系数绝对值至多为 $n_L\log p$。事实上，$B$ 中 $p$ 上方剩余
+次数为 $f$ 的素数对每个特征贡献至多 $f\log p$，且仅当
+$f\mid j$。对 $p$ 上方的素数求和并利用 $|U|[B:\Q]=n_L$。
+Chebyshev 界给出
+$\sum_{j\ge2}\sum_{p^j\le2x}\log p\ll\sqrt x+x^{1/3}\log(2x)$。
+因此删去这些幂与其余整除 $D_L$ 的素数引入误差
+$O_w(n_L\sqrt x+n_L\log D_L)$。当 $x\ge H_L^2$ 时这是
+$O_w(\sqrt x H_L)$。
+
+对 $x<H_L^2$，前面关于删除整除 $D_L$ 的素数的误差估计可能太大。
+我们改用非负权把被删项用全计数来界定。这要求即便在分歧素数处
+也有正性。在 $B$ 的一个惯性群为 $I\subseteq U$ 的素数处，只有
+平凡于 $I$ 的特征对局部对数导数有贡献
+\cite[第~VII 章]{Neukirch}, \cite[第~3 节, (3.1)--(3.6)]{LO}。
+若 $U/I$ 中的 Frobenius 为 $a$，由正交性，在该素数 $j$ 次幂处
+的特征和为 $|U/I|\mathbf 1_{\{a^j=gI\}}$。因此平滑之前对 $D$
+的所有素数幂贡献都是非负的。选取 $|w|$ 的一个支在 $(0,1)$ 中的
+固定光滑优函数。被删项的绝对和被这个优函数的全和界定。由围道
+估计这是
+$O_w(\eta x+\sqrt x(H_L+n_L\log(1/\eta)))$，由于
+$x<\sqrt x H_L$ 这已足够。
+
+在 $B$ 的幸存素数处，正交性对 Frobenius 为 $g$ 给出权 $|U|$，
+其他为零。每个都位于 $F$ 的一个次数一素数上方。对这种 Frobenius
+为 $a\in G$ 的素数，$B$ 中其上方次数一的素数对应被 $a$ 固定的
+陪集 $bU$，在 $L/B$ 中的 Frobenius 为 $b^{-1}ab$。若 $a\in C$，
+恰有 $|Z_G(g)|/|U|$ 个陪集给出 $g$，否则没有。乘以 $|U|$ 给出
+\[
+             |Z_G(g)|\,\mathbf 1_C(a)
+              =|G|F_C(a)=\delta_C^{-1}\mathbf 1_C(a).
+\]
+这是在除以 $|G|$ 之前 \eqref{r:liftfraction} 中的提升计数。权
+$\delta_C^{-1}\mathbf 1_C$ 在 $G$ 上的平均为一，如所述主项所
+要求。
+
+最后固定积分为一的 $w\ge0$ 并取 $\eta=h/x$。由大小条件，对充分
+大的绝对 $c$，合并误差至多为 $h/2$。每个素数在除以 $\delta_C$
+之前贡献至多 $\|w\|_\infty\log(2x)$。与归一化和的下界 $h/2$
+比较即证明所述的计数。
+\end{proof}

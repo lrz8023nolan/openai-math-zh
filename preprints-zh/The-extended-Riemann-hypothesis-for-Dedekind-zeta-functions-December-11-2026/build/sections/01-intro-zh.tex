@@ -1,0 +1,405 @@
+\section{引言}\label{r:intro}
+
+本文对每个数域 $K$ 证明\emph{扩展黎曼假设}（ERH）。
+
+记 $\mathcal O_K$ 为 $K$ 的整数环，
+$N\mathfrak a=|\mathcal O_K/\mathfrak a|$ 为非零整理想 $\mathfrak a$ 的范数。
+$K$ 的 Dedekind zeta 函数~\cite[Supplement~XI]{Dedekind} 为
+\[
+ \zeta_K(s)=\sum_{\mathfrak a\ne 0}(N\mathfrak a)^{-s}
+   =\prod_{\mathfrak p}\bigl(1-(N\mathfrak p)^{-s}\bigr)^{-1}
+ \qquad (\Re s>1),
+\]
+其中求和取遍非零整理想，乘积取遍非零素理想。Hecke~\cite{HeckeZeta}
+证明了 $\zeta_K$ 可亚纯延拓到整个平面，且只有一个极点，
+即 $s=1$ 处的单极点。
+
+\begin{theorem}[扩展黎曼假设]\label{r:main}
+对每个数域 $K$，$\zeta_K(s)$ 在带形区域
+$0<\Re s<1$ 内的每个零点都落在直线 $\Re s=1/2$ 上。
+\end{theorem}
+
+当 $K=\Q$ 时，Dedekind zeta 函数就是黎曼
+zeta 函数 $\zeta(s)$。特别地，我们的论证给出
+\emph{黎曼假设}（RH）的一个新证明~\cite{Riemann}。
+
+\begin{corollary}\label{r:divisors}
+在带形区域 $0<\Re s<1$ 内，任意数域上有限阶 Hecke $L$ 函数的
+全部零点，以及 Artin $L$ 函数的全部零点与极点，
+都落在 $\Re s=1/2$ 上。
+\end{corollary}
+
+对固定的 Galois 扩张 $K/k$，仅 $\zeta_K$ 的假设
+就足以定位 $K/k$ 的全部 Artin $L$ 函数的零点与极点
+（命题~\ref{a:orders}）。我们的论证不排除临界线上的极点。
+
+\subsection{先前的工作}
+
+对 Dirichlet $L$ 函数与 $\Q(\sqrt{-3})$ 上的有限阶 Hecke $L$ 函数，
+推论~\ref{r:divisors} 加强了我们先前的无零点区域 $\Re s>7/8$
+\cite[定理~1.1]{QuasiRH}。
+
+Alp\"oge 宣布了使用 Claude 得到的广义黎曼假设的一个证明 \cite{Alpoge}。该宣告提出，证明中的一串 theta 提升应视为与 Stepanov 方法中的重数相类比。
+
+此后不久，其他方面宣布了全实域与 CM 域上 ERH 的 AI 辅助证明（参见例如~\cite{Axiom,Liu}）。
+
+Alp\"oge 后来宣布了 Claude 给出的
+ERH 证明 \cite[第~I 与第~IV 节]{Ann}，但这些证明尚未发表。所声称的确切断言见一个 Lean 文件 \cite{AlpogeStatements}。
+
+在「优先权」这一概念适用的范围内，本工作不作任何
+优先权主张；不过它是在不了解上述
+宣告所提及的证明的情况下独立完成的。本论证的性质
+与 \cite{Alpoge} 很不相同，即便特化到 $\Q$ 也是如此。
+
+\subsection{思路概述}
+我们以 $\Q$ 上 RH 的情形为例说明该论证。
+第~\ref{r:outline} 节给出更完整的纲要。任意数域的
+证明从第~\ref{a:nt} 节开始。
+
+我们的范本是 Stepanov 方法~\cite{Stepanov}，用于界定有限域上曲线
+有理点的个数。我们沿用 Bombieri 在其曲线黎曼假设
+证明中所作的简化~\cite[\S\S I--II]{Bombieri}。我们要
+为素数的加权计数寻找一个类似的上界。
+
+我们将集中讨论如何在这个计数中给每个素数以高重数，
+同时使上界保持很小。先尝试用单个行列式完成。
+证明中则以\emph{张量}，即带多个指标的数阵，取代它。
+
+\subsubsection{Stepanov 方法}
+
+设 $X$ 是 $Q$ 元域 $\F_Q$ 上的光滑射影曲线，
+固定一个有理点 $P_\infty$。令 $N$ 为其余有理点的个数。
+Stepanov 的想法是找一个非零有理函数 $f$，
+使它在每个这样的点处以至少 $r$ 阶消失，$r\ge1$ 为某整数。
+若 $f$ 的极点总次数至多为 $D$，则
+\begin{equation}\label{r:point-count}
+ rN \le \text{零点的总次数}(f)
+     = \text{极点的总次数}(f) \le D.
+\end{equation}
+于是 $N\le D/r$。我们要仅用 $Q$ 与亏格来界定 $D/r$。
+
+\begin{example}
+例如取射影直线，$P_\infty=\infty$。
+如何让一个多项式在 $a\in\F_Q$ 的每一点处消失而不使其恒为零？
+把 $B(X,Y)=Y-X$ 限制到对角线与 Frobenius 图上。得到
+\[
+             B(t,t)=0,\qquad B(t,t^Q)=t^Q-t\ne 0.
+\]
+由于 $a^Q=a$，这两个限制在每个 $a\in\F_Q$ 处取值相同。
+于是我们找到了 $t^Q-t$ 的全部 $Q$ 个根。取 $r$ 次幂得
+\begin{equation}\label{r:line-factorization}
+             \prod_{a\in\F_Q}(t-a)^r=(t^Q-t)^r.
+\end{equation}
+左边的分解在 $N$ 个点中的每一点处给出 $r$ 阶零点，故零点总次数为 $rN$。
+右边的首项 $t^{rQ}$ 表明唯一的极点在无穷远且阶为 $rQ$。
+因此可取 $D=rQ$，从而得到 $N\le Q$。
+
+\end{example}
+
+在亏格为 $g$ 的曲线 $X$ 上，Bombieri 考虑 $X\times X$ 上一个
+非零的有理函数空间，其中函数沿对角线消失并满足给定的极点界。
+通过比较极点阶数，他证明到 Frobenius 图的限制
+在该空间上是单射。
+
+Frobenius 图与对角线在每个有理点 $P$ 处相交于 $(P,P)$。
+因此该空间中的任一非零函数限制后给出一个非零的 $f$，
+它在全部 $N$ 个点处消失。当 $Q=r^2$ 且 $r>(g+1)^2$ 时，Bombieri 用
+Frobenius 使 $f$ 成为 $r$ 次幂，极点界为
+$D=rQ+(2g+1)Q-r$（第~\ref{r:curve} 节）。每个零点阶数
+至少为 $r$。在~\eqref{r:point-count} 两边加上 $r$ 以计入 $P_\infty$，得
+\begin{equation}\label{r:curve-multiplicity}
+ r(N+1)\le D+r=rQ+(2g+1)Q.
+\end{equation}
+
+\subsubsection{RH 的证明}
+
+现在考虑 $\Z$ 上的类似故事。为说明张量所需的上界，
+先看单个整数 $n\ne 0$。固定整数 $M\ge 2$。
+这里 $\sum_{p\le M}\log p$ 扮演~\eqref{r:point-count} 中 $N$ 的角色，
+$\log|n|$ 扮演次数的角色。
+若对每个素数 $p\le M$ 都有 $p^r\mid n$，且 $\log|n|\le D$，则
+\begin{equation}\label{r:prime-count}
+ r\sum_{p\le M}\log p \le \log|n| \le D.
+\end{equation}
+如 表~\ref{tab:point-prime} 所示，式~\eqref{r:prime-count} 是~\eqref{r:point-count}
+的算术类比。取代~\eqref{r:point-count} 中次数相等的是
+$\Q$ 上的乘积公式，它把 $\log|n|$ 表示成 $\log p$ 在 $n$ 的
+素因子上的求和，按重数计。
+
+\enlargethispage{\baselineskip}
+\begin{table}[!ht]
+\small\centering
+\renewcommand{\arraystretch}{1.08}
+\caption{用单个整数给出的张量不等式模型。}
+\label{tab:point-prime}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+ & $\F_Q$ 上的曲线 & 整数\\
+\midrule
+被计数的对象 & 有理点 $P\ne P_\infty$ & 素数 $p\le M$\\
+计数中的权重 & $1$ & $\log p$\\
+辅助对象 & $f\ne 0$ & $n\ne 0$\\
+局部贡献（在 $P$ 或 $p$ 处） & $\ge r$ & $\ge r\log p$\\
+被 $D$ 界定的量 & 极点的次数 & $\log|n|$\\
+\midrule
+结论 & $N\le D/r$ & $\sum_{p\le M}\log p\le D/r$\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\Needspace{9\baselineskip}
+\enlargethispage{\baselineskip}
+\paragraph{第一次尝试。}
+能否仿照 Bombieri 论证中的 $f$，用 Frobenius 构造一个
+在每一个素数 $p\le M$ 处「消失」的非零整数 $n$？在 $p$ 处消失即
+被 $p$ 整除。固定整数 $a\ge 2$。由于 $p$ 次幂 Frobenius 固定 $\F_p$ 的
+每个元素，我们得到 Fermat 同余式
+\[
+  a^p-a\equiv 0\pmod p.
+\]
+于是 $a^p-a$ 在 $p$ 处消失。困难在于：在
+\eqref{r:line-factorization} 中同一个多项式 $t^Q-t$ 在仿射直线的
+每个有理点处消失，而整数
+$a^p-a$ 依赖于我们希望它在其处消失的那个素数本身。
+
+为在 $r=1$ 时构造~\eqref{r:prime-count} 中的 $n$，把
+$1,t,\ldots,t^M$ 在 $M+1$ 个互不相同的整数处取值，取 $n$ 为
+所得 Vandermonde 矩阵的行列式。因为它是两两之差
+之积，所以非零。对每个
+素数 $p\le M$，$t$ 与 $t^p$ 对应的列模 $p$ 相同。
+于是\emph{同一个}整数 $n$ 在每一个这样的素数处消失。
+
+对 $0,1,\ldots,M$，每个差的绝对值至多为 $M$。
+到目前~\eqref{r:prime-count} 只给出
+\[
+\sum_{p\le M}\log p\le
+\binom{M+1}{2}\log M,
+\]
+这比平凡界 $M\log M$ 还差。
+
+\paragraph{概念验证：更精细的局部下界。}
+在 $r=1$ 的~\eqref{r:prime-count} 中，每个素数只计了一次。通过在
+每个素数处分别换基，我们可以显现整除 $n$ 的素数的高次幂。
+这改进了左边 $\log|n|$ 的下界，而 $n$ 与右边的上界不变。
+例如若 $2p\le M$，把 $t^{2p}$ 换成 $(t^p-t)^2$ 相当于
+加上前面各列的线性组合，并使该列
+可被 $p^2$ 整除。一般地，从 $t^j$ 对应的列可得到 $p$ 的至少
+$\lfloor j/p\rfloor$ 个因子。
+
+设用于构成 Vandermonde 矩阵的 $M+1$ 个整数都落在 $[0,H]$ 内。
+作为两两之差（共 $d=\binom{M+1}{2}$ 个）之积，行列式
+的总次数为 $d$。每个差的绝对值至多为
+$H$，故 $|n|\le H^d$。把 $\log|n|$ 的两个界都除以 $d$，得
+\begin{equation}\label{r:normalized-vandermonde}
+ \sum_{p\le M}\left(\frac1d\sum_{j=1}^M
+ \left\lfloor\frac jp\right\rfloor\right)\log p
+ \ \le\ \frac{\log|n|}{d}\ \le\ \log H.
+\end{equation}
+因 $1+\cdots+M=d$，左边 $\log p$ 的系数
+介于 $1/p-M/d$ 与 $1/p$ 之间。对整数 $0,\ldots,M$
+可取 $H=M$。Chebyshev 估计把总舍入误差
+界定为 $O(1)$，给出 Mertens 上界~\cite{Mertens}
+\[
+\sum_{p\le M}(\log p)/p\le\log M+O(1).
+\]
+这已经给出一个非平凡的估计。能否在保持~\eqref{r:normalized-vandermonde}
+中上界 $\log H$ 的同时，以更高重数计数
+某些素数？
+
+\paragraph{证明的形态。}
+固定充分大的素数 $q$，令 $x$ 趋于无穷。
+在~\eqref{r:normalized-vandermonde} 中取 $M\ge qx$，只保留
+$(x,qx]$ 内的素数。即使权重放大到 $(\log p)/p$，
+它们的和仍有界。事实上由素数定理，
+\begin{equation}\label{r:interval-pnt}
+  \sum_{x<p\le qx}\frac{\log p}{p}=\log q+o(1)
+  \qquad (x\to\infty).
+\end{equation}
+
+主项 $\log q$ 就是该区间的对数长度
+$\int_x^{qx}dt/t$。为反证，设 RH 不成立。我们将用 $\zeta$ 的一个
+偏离临界线的非平凡零点，找到一族
+区间，其对数总长度至多为 $\log q$，而
+$(\log p)/p$ 的和在其上超过 $\log q$。当把全部端点
+乘以一个在适当范围内变化的公共因子时，这个超出量会
+持续存在（第~\ref{r:outline-primes} 节）。
+
+至此尚与~\eqref{r:interval-pnt} 无矛盾，
+因为超出量可能趋于零。怎样才能得到一个足够精确、
+能检测出这一超出量的上界？
+
+为说明起见，设~\eqref{r:interval-pnt} 中单个区间上的和
+为 $\log q+\varepsilon$，$\varepsilon>0$。
+取正整数 $m$ 使 $q^m>M$，并令 $M+1$ 个
+互不相同的整数落在 $[0,q^m)$ 内。于是可取
+$H=q^m$。随 $x$ 增长，$\log q+\varepsilon$ 远低于
+上界 $\log H=m\log q$，后者出现在~\eqref{r:normalized-vandermonde} 中。
+
+若能给 $(x,qx]$ 中每个素数权重 $m(\log p)/p$，
+同时保持~\eqref{r:normalized-vandermonde} 中的上界，
+就得到
+\begin{equation}\label{r:prime-multiplicity}
+m\sum_{x<p\le qx}\frac{\log p}{p}=m(\log q+\varepsilon)\le\log H.
+\end{equation}
+左边比 $m\log q$ 多出 $m\varepsilon$，故 $\log H$ 的任何
+更小的增量仍会给出矛盾。
+
+我们将取 $H>q^m$，以便能选两个模 $q^m$ 同余的
+互不相同整数。更确切地，取 $H=q^{m+A}$，
+$A\ge1$ 为整数。
+\eqref{r:normalized-vandermonde} 中的上界变为
+\begin{equation}\label{r:enlarged-height}
+ \frac{\log|n|}{d}\le \log H=m\log q+A\log q.
+\end{equation}
+
+现在把 Bombieri 简化的、用于有限域上曲线的
+Stepanov 方法，与我们的 RH 论证作比较。对有理点，
+在~\eqref{r:curve-multiplicity} 中取 $N+1=Q+\Delta$、$r=\sqrt Q$。
+对素数，在拟议的界~\eqref{r:prime-multiplicity} 中用~\eqref{r:enlarged-height} 代替 $\log H$。
+\begin{alignat}{3}
+ r(Q+\Delta) &\le rQ+(2g+1)Q
+   &\qquad&\Longleftrightarrow\qquad& \Delta &\le (2g+1)\sqrt Q,
+   \label{r:curve-excess}\\
+ m(\log q+\varepsilon) &\le m\log q+A\log q
+   &\qquad&\Longleftrightarrow\qquad& \varepsilon &\le \frac{A\log q}{m}.
+   \label{r:prime-excess}
+\end{alignat}
+主项在~\eqref{r:curve-excess} 与~\eqref{r:prime-excess}
+中都相消。
+若 RH 不成立，可随 $m$ 变化选取区间使
+$m\varepsilon\to\infty$，即使 $\varepsilon\to0$。于是可取
+$A\to\infty$ 且 $A\log q<m\varepsilon$，则这些区间上
+\eqref{r:prime-excess} 的类比将给出矛盾。
+
+\paragraph{除重数之外还需要什么？}
+\eqref{r:prime-excess} 中的因子 $m$ 扮演~\eqref{r:curve-excess} 中
+消失阶数 $r$ 的角色。但零函数在每一点以任意阶消失。为推出
+\eqref{r:curve-excess}，Bombieri 还须证明：限制到
+Frobenius 图上的 $f$ 不恒为零。
+在~\eqref{r:normalized-vandermonde} 中我们同样需要
+Vandermonde 行列式 $n$ 非零。等价地，矩阵的行
+$(1,y,\ldots,y^M)$ 必须线性无关。\eqref{r:enlarged-height} 中
+更大的取值范围使我们能把 $0$
+与 $q^m$ 选作其中两个整数 $y$。下面是它们各行的前两个
+元素，左边按它们在模 $q^m$ 下的最小
+非负剩余取值，右边按整数本身取值。
+\begin{equation}\label{r:rank-jump}
+ \begin{pmatrix}1&0\\1&0\end{pmatrix}
+ \quad\longrightarrow\quad
+ \begin{pmatrix}1&0\\1&q^m\end{pmatrix}
+\end{equation}
+从右往左读~\eqref{r:rank-jump}，可把第二列
+化为零。对行与列的任何线性操作都不能
+逆转这一步，因为秩须从一增至二。
+
+这一\emph{秩的增量}说明了 Stepanov 论证中
+$f\not\equiv0$ 的替代物。但~\eqref{r:rank-jump} 右边的行列式为 $q^m$，
+故它在每个素数 $p\ne q$ 处都是单位。我们的问题是
+在我们希望计数的素数处得到~\eqref{r:prime-multiplicity} 的重数 $m$，
+同时保持秩的增量。
+
+\paragraph{制造重数。}
+增大重数的一个平凡办法是把
+Vandermonde 行列式 $n$ 提升到 $m$ 次幂。但这会使 $\log|n|$
+与~\eqref{r:normalized-vandermonde} 中的次数 $d$ 同时乘以 $m$，
+其商不变。
+
+Bombieri 如何在~\eqref{r:curve-multiplicity} 的极点界内得到重数 $r$？
+回忆 $Q=r^2$。Bombieri 在曲线上选取有理函数 $u_i,v_i$，
+在 $P_\infty$ 之外正则，使得
+$\sum_i u_i(x)^r v_i(y)$ 在 $X\times X$ 的对角线上消失。
+分别限制到对角线与 Frobenius 图，得到
+\begin{equation}\label{r:frobenius-twice}
+ \sum_i u_i^r v_i=0,\qquad
+ f=\sum_i u_i^r v_i^Q=\left(\sum_i u_i v_i^r\right)^r.
+\end{equation}
+Frobenius 在此出现两次。第一，在每个有理点
+$P\ne P_\infty$ 处 $v_i(P)^Q=v_i(P)$，故左边的等式给出
+$f(P)=0$。第二，取 $r$ 次幂是可加的，因为
+$r$ 是特征的幂。这给出~\eqref{r:frobenius-twice} 中最后一个等式。
+于是 Bombieri 已界定其极点的那个非零函数 $f$
+\emph{本身}就是一个 $r$ 次幂。
+
+在 $\Z$ 上，Frobenius 的这两次使用涉及不同的素数。
+在我们计数的每个素数 $p$ 处，同余式 $a^p\equiv a\pmod p$
+扮演 $v_i(P)^Q=v_i(P)$ 的角色。我们已经用它
+使 Vandermonde 行列式模 $p$ 消失。为引入
+高次幂，我们使用固定辅助素数 $q$ 处的 Frobenius。
+若 $m$ 是 $q$ 的幂，则可把 $q$ 进制数字提升到
+$m$ 次幂而不改变它模 $q$ 的值。
+
+为看清思路，取~\eqref{r:enlarged-height} 中 $A=1$，
+考虑 $[0,q^{m+1})$ 中 $q^m$ 的全部倍数，
+\[
+y=q^m v,\qquad 0\le v<q.
+\]
+在~\eqref{r:rank-jump} 中我们用过 $v=0,1$。用 $q$ 列
+$1,y,\ldots,y^{q-1}$，在把 $y$ 换成它模 $q^m$ 的剩余后有
+$q$ 个相同的行，但在整数本身处有 $q$ 个独立的
+行。于是秩的全部变化
+来自一个 $q$ 进制数字 $v$。
+
+回忆~\eqref{r:rank-jump} 中的秩增量扮演
+Bombieri 论证中非零性的角色。为在素数 $p$ 处得到
+重数，我们须指定某些
+模 $q$ 的辅助剩余。关键在于：固定这些剩余之后，
+从 $y\bmod q^m$ 过渡到 $y$ 时秩还能
+增加多少。
+
+若辅助剩余确定了 $v$，则也确定了
+$y=q^m v$，秩保持为一。更一般地，若 $v$ 还有 $s$ 个可能取值，
+对应的 $s$ 个整数给出
+$s$ 个独立的 Vandermonde 行，它们在模 $q^m$ 下全部相同。
+于是 $v$ 留下的选择越多，秩的增量越大。我们希望在 $p$ 处
+得到重数 $m$，同时让 $v$ 的全部 $q$ 种可能保持开放。
+
+为看这如何可能，令第二个数字 $b$
+与 $v$ 独立变化，写
+\begin{equation}\label{r:digit-split}
+              y=q^m(v-b)+q^m b.
+\end{equation}
+已知第一项模 $q^{m+1}$ 等价于已知
+$c=(v-b)\bmod q$。固定 $c$ 后仍可任意选取 $v$，
+因为可取 $b=(v-c)\bmod q$。
+于是秩从一到 $q$ 的完整增量得以保留。
+若连 $b$ 也指定，则可恢复 $v=(b+c)\bmod q$，从而完全失去
+该增量。
+
+能否在让 $v$ 的全部 $q$ 种选择保持开放的同时，把~\eqref{r:digit-split}
+的第二项变成 $m$ 次幂？
+以下是思路的提示。取 $m$ 为 $q$ 的幂。由于 $b^m\equiv b\pmod q$（可视为 $q$ 处 Frobenius 的影子），
+可把~\eqref{r:digit-split} 替换为
+\begin{equation}\label{r:digit-power}
+       y=\underbrace{q^m(v-b^m)}_{w}+\underbrace{q^m b^m}_{z=(qb)^m},
+       \qquad w\equiv q^m c\pmod{q^{m+1}}.
+\end{equation}
+于是 $w\bmod q^{m+1}$ 仍只确定 $c$。我们
+引入了 $m$ 次幂，同时保留了秩从一到 $q$ 的完整增量。
+
+\paragraph{重数与秩的增量。}
+回到函数域情形：在 Bombieri 的论证中，
+由~\eqref{r:frobenius-twice} 知 $f$ 是 $r$ 次幂，故其零点
+重数至少为 $r$。在 $\Z$ 上，\eqref{r:digit-power} 中 $z=(qb)^m$，
+但 $p$ 未必整除 $qb$。
+如 Vandermonde 例子那样，我们利用模 $p$ 下各幂之间的同余式，
+对 $b^m$ 的 $m$ 个因子各用一个。
+
+为使全部 $m$ 个因子在 $p$ 处都有贡献，把每个因子写成
+和，展开乘积后只保留某些项。
+Frobenius 告诉我们 $b^m\equiv b\pmod q$，但丢弃若干项之后
+还剩什么？若把~\eqref{r:digit-power} 中的 $b^m$ 换成
+$q$ 的倍数，则 $w\equiv q^m v\pmod{q^{m+1}}$。
+该剩余将暴露 $v$，我们就会失去秩的增量。
+
+我们使用\emph{算术张量几何}~\cite{Tensor}，它建立在
+Strassen 的\emph{张量渐近谱}~\cite{Strassen} 之上。
+对数秩的类比取决于张量各指标
+在平面中的位置~\cite{Euclidean}。我们利用这些位置来选取
+若干项，其和给出 $p$ 处的重数 $m$，且在 $q$ 处的贡献
+几乎与自由变化的数字相当。
+
+用 $A$ 个额外数字，在计入辅助剩余之后，
+我们在这一对数秩的类比中每个整数仍得到至少 $c_0 A$ 的增量，
+$c_0>0$ 为某固定常数。若 RH 不成立，
+素数和的超出量（如~\eqref{r:prime-excess} 那样乘以 $m$）将迫使
+同一增量随 $A\to\infty$ 趋于零，矛盾。第~\ref{r:outline} 节解释这两个界。

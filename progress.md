@@ -43,6 +43,12 @@
 | 新 | [The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026](https://github.com/openai/math/blob/main/preprints/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper.pdf)（三维挂谷极大猜想） | 成果族 074 的三维极大猜想全文翻译；约 7800 行源码，正文 8 节 + 3 幅示意图（标签已中文化），79 页 | ✅ 完成（79 页） | [build/](preprints-zh/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper-zh.pdf) |
 | 新 | [Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026](https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/paper.pdf)（低 Selmer 余秩下的精确 BSD 公式） | 成果族 002 主论文全文翻译（10-7 修订版）；约 7500 行源码，正文 10 节 + 1 幅流程图，71 页 | ✅ 完成（71 页） | [build/](preprints-zh/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/build/) ｜ [paper-zh.pdf](preprints-zh/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/paper-zh.pdf) |
 
+**上游新增（2026-12-17 同步，上游 commit `0a7d702`，PR #8）**：
+
+| # | 手稿（Slug） | 说明 | 状态 | 译稿 / PDF |
+|---|---|---|---|---|
+| 384 | [The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)（Dedekind zeta 函数的扩展黎曼假设） | 成果族 384 全文翻译；11,824 行单文件源码，20 节 + 附录 A + 40 条参考文献，10 幅 tikz 图；118 页。Lean 形式化导读见 [lean-zh/384-ExtendedRiemannHypothesis.md](lean-zh/384-ExtendedRiemannHypothesis.md)（631 文件 / 78,709 行） | ✅ 完成（118 页） | [build/](preprints-zh/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper-zh.pdf) |
+
 ## 成果族目录翻译（contents-zh/）
 
 - 状态：**✅ 完成**——[CONTENTS-zh.md](contents-zh/CONTENTS-zh.md) 覆盖全部 **373 个成果族 / 721 篇手稿**（245 个族带 Lean 形式化标记，已随上游 2026-11 更新同步），编号与上游一一对应，按 17 个学科分组。
@@ -52,4 +58,5 @@
 
 - 目录翻译基于上游 commit `adc7f12`（2026-10-06）。
 - 2026-10-27 同步至上游 commit `7ef5c0c`，新增 ETH 证伪论文全文翻译（见上表）。
+- 2026-12-17 同步至上游 commit `0a7d702`（2026-12-12，PR #8），新增成果族 384 全文翻译与 Lean 导读（见上表）。
 - 上游承诺持续补充 Lean 形式化与修订。上游更新后，本表将标记过时译文。

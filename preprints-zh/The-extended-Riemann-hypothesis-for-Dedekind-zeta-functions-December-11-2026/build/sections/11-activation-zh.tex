@@ -1,0 +1,384 @@
+\section{幂的激活不等式}
+\label{r:activationtheory}
+
+在曲线上，极点的次数界定非零函数的零点个数。乘积公式
+\eqref{r:PF} 同样要求非零张量。这里我们还必须计入
+例~\ref{r:tentexample} 中的二项式系数。在 $D$ 个位置中为信号选 $k$ 个，
+$1\le k\le D$，每次出现至多给
+对数界贡献 $\frac1k\log\binom Dk\le\log(eD/k)$。
+当出现次数稀少时，这一配额可以很大，即使在
+对压力近乎最优的张量中也是如此。
+
+我们将界定这些出现的频率。为此使用一个
+两子句掩码，称为\emph{传感器}。其\emph{激活}是
+信号总次数除以尺度与
+副本数之积。变动该掩码的截距通过压力的变化来度量
+激活。定理~\ref{r:activation} 把激活与有限位处
+被认证的节省作比较。推论~\ref{r:surplus} 把
+这一比较转成掩码引起压力增量的界。
+
+\paragraph{数据与极限的次序。}
+固定数域 $K$、中心标号张量 $T$、其标号的有限多个
+$\mathcal O_K$ 值函数，以及界定标签的正整数
+$m$。使用定理~\ref{r:input} 的几何张量泛函 $H$ 与
+第~\ref{r:tagch} 节的局部比较。这里既不需要素数计数
+估计，也不需要选取数字素数。
+
+先固定传感器的有限列表与尺度 $t$。按
+第~\ref{r:bosech} 节取压力，在张量幂的各扇区上优化。
+按第~\ref{r:density} 节重标度剖面，故截距 $b$ 在物理单位下
+贡献 $b/t$。我们通过减去所有在场传感器的
+哑压力来归一化压力。然后沿正整数上一个固定的非主超滤子
+令 $t\to\infty$。我们用上划线表示这些极限。这给出对所有剖面选择
+同时成立的极限压力增量。只有到这时我们才对增量
+关于截距求导。
+
+\subsection{信号在一个掩码中的次数}
+
+记 $s=s(P)$ 为水平坐标。作用于
+$\mathcal O_K$ 值标号函数 $z$ 的传感器有两个只依赖 $s$ 的凸分段
+线性子句 $f,g$。$f$ 的所有斜率都为正，$g$ 的所有斜率为负，
+且 $f(0)<0<g(0)$。任一最大值中的每个仿射片称为一个\emph{面}。
+我们要求 $g$ 在零处有唯一的极大面 $g_0$。在 $g_0$ 处引入一条
+私有行 $Y$，在 $f$ 的各面处引入 $z+Y$ 的抽头，在 $g$ 的其余
+面处引入 $Y$ 的抽头。这就是例~\ref{r:tentexample} 的两子句掩码，
+只是每个子句中允许多个抽头。把 $Y$ 换成 $-Y$ 只改变次数指标
+上的符号。读取与哑压力分别为
+\begin{equation}
+ W=\min(f,g),\qquad
+ \int\big(\max(f,g)-g_0\big)\,d\nu_t .
+ \label{r:sensor_dummy}
+\end{equation}
+这里 $W$ 在局部表示一个剖面，与集合的宽度不同。
+该积分由定理~\ref{r:bose} 在一行的情形得出。我们选取
+峰为正的传感器。$W_+$ 在 $s$ 中的支集是 $(0,\infty)$ 的一个紧
+子区间。由于 $z$ 也可在原点读取，
+定理~\ref{r:masks} 把归一化增量界定在零与
+$\int W_+\,d\nu_t$ 之间。特别地，归一化几何压力有
+有限的带上划线极限。
+
+考虑带作用于其标号函数的传感器的 $T$，并允许这类函数
+的进一步普通副本。对每个这样的系统与每个 $t$，
+选取一个非零扇区 $A$，其带得分 $H$-速率与压力 $R_H$ 相差
+$o_t(1)$ 之内。这样的扇区由第~\ref{r:pressure} 节无标记的重复
+论证而存在。其副本数 $N$ 可以依赖 $t$。定义 $A$ 中每个传感器的
+\emph{激活} $k$ 与归一化抽头次数 $D_f$ 为
+\[
+ k=\frac{\text{抽头总次数}-\text{行次数}}{tN},
+ \qquad D_f=\frac{\text{$f$ 各抽头上的总次数}}{tN}.
+\]
+对一份副本中 $f$-抽头与 $g$-抽头上的总幂 $a,b$ 与行指标 $e$，系数为
+\[
+ [Y^e](z+Y)^aY^b=\binom{a}{a+b-e}z^{a+b-e}
+ \qquad(0\le a+b-e\le a),
+\]
+在该范围之外为零。于是 $0\le k\le D_f$，且 $z$ 各值的指数
+在各副本中合计为 $ktN$。
+把该传感器的全部截距提高 $u$ 会同等奖励那些
+幂。它使扇区速率改变 $uk$，而哑压力不变。这一线性依赖
+将把极限增量的导数等同于极限激活。
+
+\begin{lemma}[扇区界]
+\label{r:sectorbounds}
+对固定数据，所有次数除以 $tN$ 都保持有界。若存在 $s_0>0$
+使在 $s\le s_0$ 上 $f<0$ 且 $f<g$，则
+$\overline{D_f}\le 1/s_0$，与其他传感器及
+面数无关。扇区 $A$ 是整的。给定每个输入的非负
+对数宽度 $h_z$，$A$ 在每个无穷位处的范数满足
+\begin{equation}
+ \overline{\frac{\log F_v(A)}{tN}}
+ \le \sum_{\text{全部传感器}}\left(
+ \bar k h_z+\bar k\log\frac{e\overline{D_f}}{\bar k}\right).
+ \label{r:arch}
+\end{equation}
+对数项在 $\bar k=0$ 时为零。
+\end{lemma}
+
+\begin{proof}
+为界定第一个子句上的总次数，把每个
+$f$-截距都提高同一个充分小的 $\epsilon>0$。
+注~\ref{r:envelope} 把归一化增量界定为 $W_+$ 增量的
+积分。为恢复压力的变化，还必须计入
+\eqref{r:sensor_dummy} 中哑元的变化。两个被积函数合起来至多增加
+$\epsilon$，因为 $\min(f,g)+\max(f,g)=f+g$，而把
+最小值在零处截断只会减小其增量。两个被积函数在 $s\le s_0$ 上都不
+变化。所选扇区仍可行，故由引理~\ref{r:rescale}，
+\[
+ \epsilon D_f\le \epsilon\nu_t\{s>s_0\}+o_t(1)
+ =\frac{\epsilon}{t(e^{s_0/t}-1)}+o_t(1)
+ \le\frac{\epsilon}{s_0}+o_t(1).
+\]
+这样的 $s_0$ 总存在，因为 $f$ 递增、$g$ 递减，且 $f(0)<0<g(0)$。
+同样地提高 $g$ 的非行截距给出其总次数的一个界，
+这里用到零两侧的两个尾部，因为 $g_0$ 在零附近仍唯一
+最高。行次数被抽头总次数界定。
+
+接下来估计无穷远处的范数。对总次数 $d'=O(tN)$ 的次数腿，
+非负弱组合的个数为
+$\binom{N-1+d'}{N-1}\le[e(1+d'/N)]^N$。故对固定数据，
+元素个数的对数为 $O(N\log(2+t))$。因此从最大绝对元素
+转到 Euclid 范数，在取对数并除以 $tN$ 之后只增加
+$o_t(1)$。
+
+剩下要界定单个元素。中央标号固定每个
+赋值。对给定的传感器，其二项式系数在各副本中的乘积
+由 Vandermonde 恒等式至多为
+$\binom{tND_f}{tNk}$。系数
+公式给出整性与上界 \eqref{r:arch}，
+因为该二项式的对数至多 $tN k\log(eD_f/k)$。
+除以 $tN$ 之后，这一界在所考虑的有限次数范围内连续延拓到
+零激活。为得归一化对数范数的下界，对任一非零元素应用标量
+乘积公式，并用其他嵌入处的上界。
+\end{proof}
+
+\subsection{激活不等式}
+
+一个素数可能只在传感器覆盖的水平区间的一部分上
+提供标签。因此我们必须把其激活在各面之间分配。
+为每个子区间分别设行会使高度
+估计依赖细分。我们保留单行而分别变动
+各面的截距。归一化压力增量对每个截距的导数
+将给出该面对激活的份额。
+
+\subsubsection{对归一化压力增量求导}
+
+固定一个由先前传感器构成的系统，再添加有限多个新传感器。
+设 $B$ 为此次添加的归一化 $H$ 压力的带上划线增量，作为
+新面截距的函数。它关于每个截距非减，
+并由注~\ref{r:envelope} 局部 Lipschitz。事实上，各剖面的正部
+变化不超过最大的绝对截距变化，且支集保持在 $s$ 的一个固定紧区间内，
+其 $\Lambda$-质量有限。在 $B$ 的一个可微点处运算。
+由 Rademacher 定理，这些点构成全测度集。
+对新面 $i$ 记 $b_i=\partial_i B\ge0$。则对上面任一近乎最优扇区的
+选择，
+\[
+ \sum_{i\text{ 属于同一传感器}} b_i=\bar k .
+\]
+事实上，把该传感器的全部截距平移 $u$。其哑压力不变，
+而平移前所选的扇区在平移后仍可行。
+用这些扇区给出 $B$ 的增量的一个下界，
+即 $u\bar k$。除以 $u$ 对 $u>0$ 与 $u<0$ 给出相反的不等式。
+在 $B$ 的可微点处两个极限一致。该论证无需把求导与
+超极限交换。
+
+若
+\begin{equation}
+ \text{面值}=\text{子句值}=W(s)\ge0,
+ \label{r:facet}
+\end{equation}
+则称 $s$ 对该面\emph{活跃}。活跃集是紧的。若它为空，则在
+小扰动下仍为空，因为这些条件在一个公共
+紧区间上闭。此时只改变该面不会改变 $W_+$，
+因为任何改变都需要在中间参数处活跃（由
+分段线性）。特别地 $b_i=0$。
+
+与固定扇区的同一比较给出增量本身的界。
+若 $G_z\ge0$ 是前一系统中每个传感器输入上的可用读取，则
+\begin{equation}
+ 0\le B\le\sum_{\text{新}} \bar k\,P_W,\qquad
+ P_W=\sup_P (W(s(P))-G_z(P))_+ .
+ \label{r:budgetB}
+\end{equation}
+事实上，把每个新传感器的全部截距按其自身的
+$P_W$ 降低。该量至多为 $W$ 的峰，而由 $g$ 的严格递减，
+该峰严格低于 $g(0)$。降低后的剖面此时处处
+被可用读取从上方界定，故定理~\ref{r:masks} 给出
+零归一化增量。所选扇区的速率恰好损失
+$\sum_{\text{新}} k P_W$，而哑元不变。
+其速率被降低后的压力界定，在极限中给出
+$0\ge B-\sum_{\text{新}}\bar kP_W$。我们通常取
+$G_z=0$，但更精细的形式将使我们能在推论~\ref{r:deeper} 中达到
+完整深度。
+
+\subsubsection{有限位处的增益}
+
+选取 $K$ 的有限多个位 $v\mid p$，$p>m$。
+对每个新面 $i$ 取 $n_i(v)\in\{0,\ldots,m\}$。正的
+$n_i(v)$ 要求活跃集非空，且传感器输入上有一个标签 $n_i(v)$ 的证书。
+其剖面必须在该集于 $s$ 中的一个固定闭邻域在
+$\mathcal M$ 中的原像上超过 $W$。
+只用前一系统，必要时用积分界任意小的虚拟程序。
+即便在分歧的 $v$ 处，这也指有限多次
+带前提读取、零处严格间隙与整界的整掩码添加，如第~\ref{r:virtualch} 节。
+令
+\[
+ \gamma_i=\sum_v n_v n_i(v)d_p\log p,\qquad d_p=(p-1)/p^2.
+\]
+这里 $n_v$ 是归一化局部次数。对非分歧 $v$，
+定理~\ref{r:interface} 在其强制假设下提供这样的程序。
+已存在的证书无需转移。
+
+\begin{theorem}[激活不等式]
+\label{r:activation}
+在这些假设下，对可微点与相应的
+近乎最优扇区，
+\begin{equation}
+ \sum_i b_i\gamma_i
+ \le \sum_{\text{全部传感器}}
+ \left(\bar k h_z+\bar k\log\frac{e\overline{D_f}}{\bar k}\right).
+ \label{r:activationeq}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+我们先在所选位处分别比较压力，再对特征零中选定的
+单个扇区应用乘积公式。把 $K$ 扩大，使其包含定理~\ref{r:tagpressure} 对
+全部所选素数所用的根 $\pi$。在每个
+所选位之上使用较大域的全部位。它们的归一化
+局部次数之和等于原位处的归一化局部次数。证书仍然有效，
+因为被 $p$ 整除性保持。取 $\lambda=c/t$，$c>0$ 小，
+在每个有限位处使用同一参数。
+
+\paragraph{局部比较。}
+在这样一个位（仍记作 $v$）处，把每个新
+面的截距降低 $\sigma_i=c n_i(v)d_p\log p$。记 $B'_v$ 为所得的
+归一化 $H$ 压力带上划线增量。设 $R_{\mathcal P},R_H$ 为原系统
+（含新旧传感器）的未归一化压力。我们断言，对充分小的 $c$，
+\begin{equation}
+ \overline{\sup_{\mathcal P}(R_{\mathcal P}-R_H)}
+ \le B'_v-B,
+ \label{r:facetshift}
+\end{equation}
+其中上确界取遍 $v$ 处的容许泛函。
+该差由整性非正。它被负的归一化几何压力从下方界定，
+因为哑元相同，且 $\mathcal P$ 在经典张量上的值由到单位元素的投影
+非负。
+
+把原族与降低后的族作为推论~\ref{r:tagenvelope} 中的两个族。
+对每个输入 $z$，令 $E^+$ 与 $E^-$ 为 $z$ 上新剖面与零的
+相应最大值。为说明不一致积分消失，必须在
+包络下降处都找到证书。达到最小值的子句
+在降低截距时可能改变。
+
+在 $E^+>E^-$ 处，选取降低前达到 $E^+$ 的传感器。
+在该传感器内选取降低\emph{之后}达到最小值的子句，
+以及降低\emph{之前}在该子句中达到最大值的面 $i$。
+其原值 $A_i$ 满足
+\[
+ 0<E^+=W\le A_i\le E^-+\sigma_i .
+\]
+事实上其降低后的值至多等于降低后的子句值，从而
+至多 $E^-$。由于包络严格下降，$\sigma_i>0$。故
+$n_i(v)>0$ 且 $A_i-W\le\max_j\sigma_j$。
+对充分小的 $c$，水平坐标因此落在 $i$ 的活跃集的
+规定邻域内。否则令参数趋于零，并取一子列使全部
+选择来自有限列表且水平坐标在正部的紧支集内
+收敛。在极限中，所选面将在其规定邻域的内部
+之外活跃。于是被认证的剖面 $L$ 满足
+\[
+ E^+\le\min\{L,E^-+c n_i(v)d_p\log p\}.
+\]
+这就是在每个严格下降点处所需的比较。
+
+$c$ 的界只依赖固定的面与邻域。对这样的 $c$，
+把位 $v$ 处的有限多个虚拟程序拼接起来，并把所得系统作为
+两个族的公共起始系统。使用新行，并把
+积分界 $\epsilon$ 的总容差在各程序间分配。该程序只能增大
+归一化局部压力。即便在降低后的传感器在场时，其归一化 $H$ 压力的
+增量也至多 $\epsilon+o_t(1)$。
+记 $\widehat R_Q^+$ 与 $\widehat R_Q^-$ 为原压力与
+降低后的压力，各自减去自身的全部哑元，
+且不含虚拟程序。推论与程序界给出
+\[
+ R_{\mathcal P}-R_H
+ =\widehat R_{\mathcal P}^+-\widehat R_H^+
+ \le \widehat R_H^--\widehat R_H^++\epsilon+o_t(1).
+\]
+等号成立是因为两侧减去的哑压力对原系统相同。
+右端的差中前一系统的几何压力
+相消。该误差关于 $\mathcal P$ 一致，故可以对每个 $t$ 取
+上确界，再取带上划线的极限，得到上界
+$B'_v-B+\epsilon$。令 $\epsilon\downarrow0$ 即证明
+\eqref{r:facetshift}。
+
+\paragraph{公共扇区。}
+对每个 $t$ 取其近乎最优的特征零速率所对应的
+扇区 $A$。其系数与位置在过渡到含根 $\pi$ 的域时
+不变。$v$ 处的辅助程序用于界定原系统的局部压力。
+它的行都不进入 $A$。
+
+把这个张量在所有位处应用于~\eqref{r:PF}。由整性
+与 \eqref{r:pupper}，未被选取的有限位贡献
+非正的项。丢掉它们即得 \eqref{r:PF} 右端的上界。
+在所选位处，两个泛函的得分一致，故
+\[
+ \frac{\mathcal P(A)-H(A)}{N}
+ \le R_{\mathcal P}-R_H+o_t(1)
+\]
+一致成立，因为所选扇区对 $H$ 近乎最优。
+在每个所选位处对容许泛函取上确界。
+把乘积不等式除以 $N$，取带上划线的极限，并用 \eqref{r:facetshift} 与 \eqref{r:arch}。
+记 $U_{\rm all}$ 为 \eqref{r:activationeq} 的右端，得
+\[
+ 0\le\sum_{v\ \text{所选}} n_v(B'_v-B)+c U_{\rm all}.
+\]
+各近乎最优扇区独立于 $c$ 地固定。除以
+$c$ 并令 $c\downarrow0$。$B'_v$ 在零处的导数等于
+$-d_p\log p\sum_i n_i(v)b_i$。重新组合各归一化局部次数即证明
+\eqref{r:activationeq}。
+\end{proof}
+
+\subsection{增益超过高度时的压力增量}
+
+为分离新传感器的贡献，我们需要二项式项的线性
+上界，且其斜率可选。对 $D_f>0$ 与任意实数 $R$，函数
+$k\log(eD_f/k)-Rk$ 在 $k\ge0$ 上的最大值在 $k=D_fe^{-R}$ 处取得。
+于是（$D_f=k=0$ 的情形由连续性包含在内）
+\begin{equation}
+ k\log(eD_f/k)\le R k+D_f e^{-R}.
+ \label{r:pay}
+\end{equation}
+\begin{corollary}[新传感器的压力增量]\label{r:surplus}
+在定理~\ref{r:activation} 的假设下，于可微点处运算。
+对每个输入为 $z$、剖面为 $W$ 的新传感器，设 $\Gamma_W$ 是
+$\gamma_i$ 在其全部活跃面上的下界。设 $U$ 界定先前
+传感器对 \eqref{r:activationeq} 右端的贡献。则对任意 $a>0$，
+\begin{equation}\label{r:gaincost}
+ a\sum_{\text{新}}\bar k
+ \le U+\sum_{\text{新}}\overline{D_f}\,
+                       \exp(h_z+a-\Gamma_W).
+\end{equation}
+归一化压力增量 $B$ 至多为 $\sum_{\text{新}} P_W\bar k$，
+$P_W$ 如 \eqref{r:budgetB}。特别地，若每个
+$\Gamma_W\ge h_z+r$，$r>0$，则
+\begin{equation}
+ \frac r2\sum_{\text{新}}\bar k
+ \le U+e^{-r/2}\sum_{\text{新}}\overline{D_f}.
+ \label{r:consequence}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+在每个新传感器上，非负导数 $b_i$ 之和为 $\bar k$，
+而不活跃面的导数为零。因此 \eqref{r:activationeq} 的左端
+至少为 $\sum_{\text{新}}\bar k\Gamma_W$。
+在右端以 $R=\Gamma_W-h_z-a$ 应用 \eqref{r:pay}。
+各项 $\bar k\Gamma_W$ 相消，得 \eqref{r:gaincost}。
+对 \eqref{r:consequence} 取 $a=r/2$。
+\end{proof}
+
+对单个新传感器且无先前传感器，当 $\bar k>0$ 时把激活
+不等式~\eqref{r:activationeq} 除以 $\bar k$。这给出
+\[
+ \Gamma_W\le h_z+\log\frac{e\overline{D_f}}{\bar k},
+ \qquad
+ \bar k\le e\overline{D_f}\exp(h_z-\Gamma_W).
+\]
+在 Stepanov 方法中，零点多于极点会迫使
+辅助函数恒等地消失。这里，所用可用次数的比例
+随 $\Gamma_W-h_z$ 增长而指数衰减。
+为推出小的压力增量，我们还必须控制 $P_W\overline{D_f}$。
+
+在先前传感器在场时，取 $R=0$ 的 \eqref{r:pay} 与
+引理~\ref{r:sectorbounds} 允许我们在选择下一个
+尺度之前固定 $U=\sum_{\text{先前}}(1+h_z)/s_{0,z}$，
+每个传感器配以适当的截断 $s_{0,z}$。峰为
+$O(S)$、截断为 $S/2$ 的传感器满足 $P_W=O(S)$ 且
+$\overline{D_f}\le2/S$。于是对 $n$ 个这样的新传感器（盈余
+$r$），\eqref{r:consequence} 给出
+\[
+ B\ll (SU+n e^{-r/2})/r .
+\]
+因此减小下一个尺度会降低先前传感器对这一界的
+贡献。该估计对每个满足传感器假设的固定
+有限细分都成立。

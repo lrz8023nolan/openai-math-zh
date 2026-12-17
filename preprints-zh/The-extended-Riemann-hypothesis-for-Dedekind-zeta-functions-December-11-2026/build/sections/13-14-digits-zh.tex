@@ -1,0 +1,621 @@
+\section{重数与单个数字的贡献}
+\label{a:contracts}
+
+我们转向定理~\ref{r:construction} 的下界。
+从现在起只假设对充分大的固定 $q$ 有正则性，不再要求素数的
+超出。我们保留同一对
+几何张量泛函 $H,J$。
+
+对第~\ref{r:curve} 节的曲线，只需把 $\Phi$ 作用于
+$\ker\Psi$ 中任一非零向量。这里一条对角线可以提供全部
+$m$ 个标签，而仍有 $e(T)=0$。我们希望最后一份副本
+揭示一块独立数字，且 $J$ 的增量与其长度成比例。
+困难在于用来认证标签的那些副本可能已经
+揭示该块。因此我们共享一个差，以该块为其中一个加项。
+我们选取其余加项，使即使在揭示该块之后，
+仍能计入各份额的贡献。
+
+\subsection{一个数字的两种作用}
+
+沿用定义~\ref{a:regular} 的记号，令
+\[
+ c=\frac{\log q}{d},\qquad
+ A=\lfloor\sqrt{\log m}\rfloor,\qquad
+ N=\lfloor m^{1+2\xi}\rfloor.
+\]
+对 $j\ge1$，自然映射
+\[
+ \Z/q^j\Z\longrightarrow\mathcal O_K/(\alpha^j)
+\]
+是同构。事实上由非分歧性 $(\alpha^j)\cap\Z=q^j\Z$，
+且两环都有 $q^j$ 个元素。故一个剩余有 $j$ 位数字，
+每位有 $q$ 种可能，而定理~\ref{t:knowledge} 的知识规则
+适用于其加法群。我们使用 \eqref{a:balanced} 的生成元 $\beta_j$
+与第~\ref{a:widths} 节中对数宽度为 $cj+O_K(1)$ 的代表元。高度配额
+\eqref{r:yheight} 允许每个输出有 $m+A$ 位数字。在每个
+通道中取长度分别为 $m,A$ 的独立标号 $Y_0,Y_1$，
+并令
+\[
+ y=Y_0+\beta_mY_1,\qquad w=y-\sum_{j=m}^{N-1}z_j.
+\]
+我们将在 $\mathcal O_K$ 中精确共享 $w$。信号 $z_j$
+须具有两个性质，它们在不同的特征中检验。
+\begin{itemize}
+\item 在第~\ref{r:challenge} 节的每次检验中，在 $y$ 的初始副本
+已不足够的那些方向上，$h(z_j)$ 必须通过
+标签 $m$。关于 $w$ 的恒等式此时会给出 $h(y)$ 的
+同样标签。
+\item 对 $(\alpha)$ 处的几何张量泛函 $J$，即使 $Y_1$ 已被揭示，
+每个 $z_j$ 也应为读取 $w$ 模 $\alpha^N$ 所得的增量
+贡献一个完整数字。更确切地说，我们将能在该读取中
+把 $z_j$ 换成 $\beta_j o_j$ 而不改变其增量。
+信号 $o_j$ 来自每个 $j$ 各自的独立张量。
+\end{itemize}
+为读取 $w$ 模 $\alpha^N$，我们用三个份额，其和在模 $\alpha^N$ 下
+等于 $w$。在 $J$ 的比较中我们把每个 $z_j$ 换成 $\beta_j o_j$。
+每个份额从模 $\alpha^m$ 的一个代表元开始。份额 $i$ 的
+后续数字 $u_{i,k}$ 的位值为 $\beta_k$，$m\le k<N$。为求位置 $j\ge m$
+处的进位 $C_j$，从 $y$ 中减去三个份额在 $j$ 之前
+截断的部分，以及 $m\le k<j$ 的项 $\beta_k o_k$。把余数除以 $\beta_j$
+再模 $\alpha$ 约化。于是三个数字 $u_{i,j}$ 须在模 $\alpha$ 下
+和为 $C_j-o_j$。
+
+图~\ref{a:digitfig} 中两行都从 $Y_0$ 模
+$\alpha^m$ 开始。在位置 $m$，上行显示 $Y_1$ 的起点。
+下行中即使 $Y_1$ 已给定，$o_m$ 的贡献仍几乎与一个
+新鲜数字相当。我们将把共享全部 $N$ 个数字所得的增量
+恢复到每通道 $o(A)$ 的误差，同时仍计入 $Y_1$ 的
+额外副本。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.88cm,y=.76cm,font=\small]
+ \draw[ink,thin,-{Stealth[length=1.7mm]}] (0,0)--(11.5,0);
+ \foreach \x/\v in {0/0,3.3/m,5.65/{m+A},11/N}{
+   \draw[ink] (\x,-.09)--(\x,.09);
+   \node[above] at (\x,.05) {$\v$};
+ }
+ \foreach \x in {3.3,5.65,11}
+   \draw[ink!40,densely dashed] (\x,-.1)--(\x,-2.65);
+ \node[anchor=east] at (-.12,-.78) {输出};
+ \draw[tealblue,fill=tealblue!10] (0,-.36) rectangle (3.3,-1.2)
+   node[midway,text=ink] {$Y_0$};
+ \draw[rust,fill=rust!12] (3.3,-.36) rectangle (5.65,-1.2)
+   node[midway,text=ink] {$\beta_mY_1$};
+ \node[anchor=east] at (-.12,-2.09) {读取};
+ \draw[tealblue,fill=tealblue!10] (0,-1.67) rectangle (3.3,-2.51)
+   node[midway,text=ink] {$Y_0$};
+ \draw[ink,fill=ink!5] (3.3,-1.67) rectangle (11,-2.51)
+   node[midway,text=ink] {$\sum_i u_{i,j}\equiv C_j-o_j\pmod\alpha$};
+ \draw[rust,-{Stealth[length=1.8mm]}] (5.65,-.78)--(6.45,-.78)
+   node[right,text=ink] {由 $y$ 在 $D/100$ 处解码};
+\end{tikzpicture}
+\caption{数字位置示意。下行描述把 $z_j$ 换成 $\beta_j o_j$ 之后
+逐次的份额约束。对 $m\le j<N$，$u_{i,j}$ 是各份额的数字。
+进位 $C_j$ 只用到 $Y_0,Y_1$、较早的信号与较早的
+份额，它们都与提供 $o_j$ 的张量无关。}
+\label{a:digitfig}
+\end{figure}
+
+求和的延伸远超 $m+A$，因为从模 $\alpha^N$ 的份额过渡到
+精确恒等式需要一个代数整数进位。
+若 $N=m+A$，即使信号的对数宽度只有很小的超出，
+进位的贡献也可能超过 $Y_1$ 带来的增益。取大得多的
+$N$ 则允许在较早指标处有 $m$ 阶乘 $\log m$ 某个幂的超出宽度。
+在 $N$ 附近我们需要更精细的界。那里可以用整除 $\beta_j$ 的
+$\alpha$ 的大幂，在 $z_j$ 的构造中消去分母。
+
+\subsection{精度与读取剖面}
+
+称 $j\in[m,N)\cap\Z$ 在 $j<N/2$ 时为\emph{低数字}，
+否则为\emph{高数字}。单个数字构造所用的精度 $R$ 与检验深度 $\tau$ 为
+\begin{equation}
+ R=\begin{cases}
+ m^{100} & j<N/2,\\
+ (N-j+\log m)^{20} & j\ge N/2,
+ \end{cases}
+ \qquad \tau=R^{-1/2}.
+ \label{a:digitprecision}
+\end{equation}
+这种低数字与高数字的划分针对的是位置 $j$。两种
+构造都使用第~\ref{r:challenge} 节意义的低信号。
+
+来自前面位置的进位可能改变我们读取的数字。
+我们先在较小的尺度 $\tau$ 上提供该进位的剩余，
+再用凸性在尺度一上界定被改变数字的贡献。提供进位
+每通道增加 $O(\tau)$。外推再引入 $O(1/(R\tau))$ 的误差，
+因为较小尺度上的下界误差为 $O(1/R)$，而我们除以 $\tau$
+（引理~\ref{a:triangular}）。取 $\tau=R^{-1/2}$ 平衡这两项
+损失。在 $N$ 附近可以允许较低精度，因为
+$\sum_{N/2\le j<N}(N-j+\log m)^{-10}=o(1)$。
+
+对 $P=(s,r)$，令 $\Omega$ 为扇区 $s>0$、$2\le r/s\le3$，
+并令 $\Omega^+$ 为把 $[2,3]$ 换成 $[1.9,3.1]$ 所得的扇区。
+我们称 $\Omega$ 为\emph{孔径}，因为下界只用到
+该扇区内的方向。其质量为
+\[
+ \Delta=\int_\Omega s\,d\mu
+    =\frac12\int_2^3\frac{dt}{(1+t^2)^{3/2}}
+    =\frac12\left(\frac3{\sqrt{10}}-\frac2{\sqrt5}\right)>0.
+\]
+我们将在整个圆周上界定增量，并在 $\Omega$ 上单独
+得到下界。为使二者之差很小，我们需要
+把剖面在 $\Omega$ 之外不远处压到零的自由。对每个 $X$，
+我们允许定义~\ref{t:finiteread} 中任一读取剖面 $F$ 满足
+\begin{equation}
+ 0\le F\le s_+,\qquad F=s\text{ 在 }\Omega\text{ 上},\qquad
+ F=0\text{ 在 }\Omega^+\text{ 之外}.
+ \label{a:F}
+\end{equation}
+由三段实现的单个剖面在第~\ref{a:assembly} 节已足够。
+
+以下每个估计都对数字、允许剖面与通道一致，常数
+只依赖固定数据。记号 $\operatorname{poly}(R)$ 与 $\operatorname{polylog}(R)$
+分别表示被 $CR^C$ 与 $C(1+\log R)^C$ 界定，其中的
+常数可在不同出现处变化。
+
+\subsection{构造过程中 \texorpdfstring{$H$ 与 $J$}{H and J} 的增量}\label{t:birth}
+
+我们将分阶段构造张量。每一阶段比较
+$H$ 与 $J$ 的增量。为把这些比较相加，我们需要一个
+即使在较早的读取与当前阶段的输入相关时仍然有效的界。
+
+每一步给中心标号张量添加新标号与副本。
+各标号自由取值，而副本只依赖这些标号
+与指定输入。若存在共同的名义增量 $b$，使两个未归一化
+增量（$H$ 与 $J$ 的）在每个保留这些输入的中心标号
+语境中都落在 $[b,b+\epsilon]$ 内，则称\emph{增量误差}至多
+$\epsilon$。
+
+$S$ 上带 $d$ 个标号的独立对角线增量误差为零，
+名义增量为 $W(S)\log d$。增量误差可加。例如，
+把同样的步骤在有、无某个旧值的先前读取时作比较。
+每一步两个增量都落在同一区间内，故总量
+至多相差各误差之和。
+
+对单步，我们可以用读取的归一化增量表达同一比较。
+若该增量在步前为 $R$，则步后在 $R-\epsilon$ 与 $R+\epsilon$
+之间，前提是两种次序给出同一张量与同一读取
+基线。我们用这一观察估计揭示一个置换向量的增量。
+
+\subsection{数字定理}
+
+我们对每个通道用一个掩码读取一个向量，并使用联合增量
+减去定理~\ref{t:read} 的基线。第~\ref{r:challenge} 节的
+准多项式（QP）界是关于 $m$ 的，即使 $R$ 小得多。
+
+每个输出坐标中有两个信号。我们在 $p$ 之上的素数处对 $z$
+应用重数检验。在 $(\alpha)$ 处我们度量读取 $o$ 的剩余的
+增量。为在定义 $w$ 的求和中比较它们的贡献，我们必须能在不增大 $J$
+的情况下读取差 $z-\beta_j o$ 模 $\alpha^N$。我们称这一
+性质为\emph{自由修正}。它必须在其他数字在场时仍然保持。
+
+\begin{definition}[完整数字回路]\label{a:full}
+对如上取定的 $j,F,R,\tau$，一个完整数字回路由一个中心
+标号张量 $T$、通道数 $n\ge1$、如第~\ref{r:challenge} 节的低信号
+及其数据，以及两个 $\mathcal O_K$ 值信号向量 $o,z$（每通道一个元素）
+组成。对低数据施加该处的 QP
+界，并把 \eqref{r:budget} 的左端界定为 $n m^{1+10\xi}$。$z$ 的对数宽度至多
+\[
+ cj+\begin{cases}
+ m\,\operatorname{polylog}(m)&\text{低数字},\\
+ \operatorname{polylog}(R)&\text{高数字}.
+ \end{cases}
+\]
+记 $T_*$ 为在 $T$ 上于指定点添加低剩余副本所得，
+并令 $B=\mathcal B_{\mathrm{low}}$ 为它们在 \eqref{r:normalized} 中的配额。
+该回路须满足四个条件。
+\begin{description}
+\item[标签。] 在给定初始约束的第~\ref{r:virtual} 节每次检验中，
+在 $\Omega^+$ 内 $s=1$ 处 $h(z)$ 都通过标签 $m$。
+\item[$H$ 与 $J$ 的初值。] 有 $J(T_*)\ge H(T)+B-O(n/R)$。
+\item[自由修正。] 在 $T_*$ 中，差
+\[
+                    z-\beta_j o\pmod{\alpha^N}
+\]
+可由定理~\ref{t:knowledge} 经有限推导在 $F$ 上已知。
+特别地，它在保持给定副本与恒等式的扩张中也可以
+免费读取。
+\item[剩余读取。] 在 $T_*$ 中，于 $\tau F$ 处读取 $o\bmod\alpha$
+所得的 $J$ 归一化增量至少为
+$n(\tau\Delta\log q-O(1/R))$。
+\end{description}
+\end{definition}
+
+如第~\ref{t:birth} 节那样相加增量误差，即得
+初值的界。当 $F$ 在 $\Omega$ 之外的积分很小时，剩余的增量
+必须几乎达到其上界 $n\tau(\log q)\int F\,d\mu$。我们只在
+该回路自身的语境中需要这点，而修正必须在有进位时仍保持自由。
+
+\begin{theorem}[数字定理]\label{a:digit}
+对固定 $q$ 充分大的正则数据，对所有充分大的
+$X$、每个 $m\le j<N$ 与每个满足 \eqref{a:F} 的剖面，
+存在一个满足定义~\ref{a:full} 一致估计的完整数字回路。
+\end{theorem}
+
+定理~\ref{t:pulse} 提供低数字，并对每个高
+数字提供信号 $o$、其贡献的估计与
+定义~\ref{a:seed} 的几何。定理~\ref{a:upgrade} 补全高数字。
+我们先由定理~\ref{a:digit} 推出定理~\ref{r:construction}。
+
+\section{组合各数字}
+\label{a:assembly}
+
+我们把定理~\ref{a:digit} 的各数字组合起来证明
+定理~\ref{r:construction}。会出现两种不同的进位。把
+各份额提升为代数整数给出单个进位，我们把它
+计入张量。逐位读取各份额给出
+一串进位，各由较早的数据确定。我们分别估计
+它们的贡献。所得界使我们能用仅仅三个回路的
+独立副本，把每份副本的带标签输出乘以一个依赖
+数字位置的标量。
+
+\subsection{共享该差}
+
+保持第~\ref{a:contracts} 节的正则数据与记号。取
+$L_0=m^{10}$ 并令
+\[
+ a=L_0(2,-1),\qquad b=L_0(-3,1),\qquad
+ K_y=\operatorname{conv}\{O,a,b\}.
+\]
+我们这样选 $a,b$，使其支撑不等式定义孔径。对 $s>0$，
+它们的配对恰在 $\Omega$ 上同时非正。我们把输出持于 $K_y$，
+把各份额分别持于从 $O$ 到 $D$、$2D-a$、$2D-b$ 的线段上。
+把 $a,b$ 关于 $D$ 反射，会把其中较大的配对变成
+反射后配对中较小的一个。到 $D$ 的线段
+把剖面在 $s_+$ 处截断。于是
+\begin{equation}\label{a:chosenprofile}
+ F(P)=\min\{s_+,(2s-a\cdot P)_+,(2s-b\cdot P)_+\},
+ \qquad I_F=\int F\,d\mu .
+\end{equation}
+对 $s>0$，令 $t=r/s$，则
+\[
+ \frac{h_{K_y}}s=L_0\max\{0,2-t,t-3\},\qquad
+ \frac Fs=\min\{1,(2-h_{K_y}/s)_+\}.
+\]
+特别地，在 $\Omega$ 上 $h_{K_y}=0$，且凡 $s>0$ 且 $h_{K_y}\le s$
+处 $F=s$。$[2,3]$ 之外使 $F$ 可能为正的两段
+斜率区间长度都是 $2/L_0$。因此 $F$ 满足 \eqref{a:F}，
+且 $0\le I_F-\Delta=O(L_0^{-1})$。
+
+对每个 $m\le j<N$，取具有该剖面的独立数字数据，
+按定义~\ref{a:full} 记 $T_j,T_{j*},z_j,o_j,B_j$。
+记 $\mathcal R_j(t)$ 为在 $T_{j*}$ 上于 $tF$ 处读取 $o_j\bmod\alpha$
+所得的 $J$ 归一化增量。我们保留标签条件、自由
+修正条件与对低信号的全部要求。
+为使同一回路能用于若干个位置，我们把
+初始比较与剩余的下界用不同的误差表述。设
+$0<\tau_j\le1$、$b_j,\varepsilon_j\ge0$ 满足
+\begin{align}
+ J(T_{j*})&\ge H(T_j)+B_j-n b_j,\label{a:birthdefect}\\
+ \mathcal R_j(\tau_j)&\ge n(\tau_j\Delta\log q-\varepsilon_j).
+ \label{a:standalonedefect}
+\end{align}
+这里 $n$ 是公共通道数。$z_j$ 的宽度我们通过进位的
+大小来计入。因此只要界定所得的进位，
+我们也可以把回路用在宽度配额不同的位置。
+
+为使通道数一致，取每个组成张量的足够多独立副本
+达到公共倍数。两个泛函与联合读取的增量在独立乘积下
+相加。知识规则在扩张之后仍然有效。对标签条件，
+把一个组成因子上的函数沿投影拉回，再
+应用全标号函数上的含幺映射。原副本与初始
+低约束保持。于是组合张量的每次检验都诱导出
+组成因子的一次检验，在添加如下标号之后亦然。
+
+每通道添加独立对角线标号 $Y_0,Y_1$，持于
+$K_y$，取值于按 \eqref{a:balanced} 选取的模 $\alpha^m,\alpha^A$
+代表元。令
+\begin{equation}\label{a:outputandmask}
+ y=Y_0+\beta_mY_1,\qquad w=y-\sum_{j=m}^{N-1} z_j.
+\end{equation}
+先由 $y$ 模 $\alpha^m$ 的约化恢复 $Y_0$，再由 $y-Y_0$ 除以 $\beta_m$
+的精确除恢复 $Y_1$。$y$ 的对数宽度至多
+$c(m+A)+O_K(1)$，这正是 \eqref{r:yheight} 所需。
+
+用 \eqref{a:chosenprofile} 的三条线段读取 $w\bmod\alpha^N$。
+把各份额提升为所选代表元
+$U_1,U_2,U_3$ 模 $\alpha^N$。最后在 $D$ 处添加进位的一份副本
+\begin{equation}
+ C=\frac{w-U_1-U_2-U_3}{\beta_N}\in\mathcal O_K.
+ \label{a:integercarry}
+\end{equation}
+这定义了 $T$。令 $\mathcal C$ 为 $C$ 的单个元素的公共
+字母表。其基数在比较 $H$ 与 $J$ 之后估计。
+
+\begin{lemma}\label{a:admitassembly}
+连同全部组成低信号与输出 $y$，这是定义~\ref{r:admissible} 意义下的
+容许族。
+\end{lemma}
+
+\begin{proof}
+\eqref{r:budget} 中的和被 $nN m^{1+10\xi}\le n m^{2+12\xi}$ 界定，
+而把每通道的计数乘以 $N$ 保持准多项式界。唯一剩下
+的条件是 \eqref{r:hightag}。
+
+固定一次检验与一个满足 $s=1$ 的动量 $P$。若 $h_{K_y}>3/4$，
+$K_y$ 上的副本已足够。这包括纵坐标无穷的情形，
+因为 $a,b$ 的竖坐标为异号。否则我们在 $\Omega^+$ 内且 $F=1$。
+三个份额端点中每一个与 $P$ 的配对都至少为
+$1$，$D$ 也是如此。故由副本约束，$h(U_i)$ 与 $h(\beta_N C)$
+通过标签 $m$。恒等式
+$w=\sum_i U_i+\beta_N C$ 在 $\mathcal O_K$ 中成立，故我们可以在
+检验位处约化之前先施加 $h$，无论它
+对理想 $(\alpha)$ 如何作用。于是 $h(w)$ 通过标签 $m$。
+由于每个 $h(z_j)$ 在 $\Omega^+$ 内 $s=1$ 处也通过该标签，
+\eqref{a:outputandmask} 与谱的次可加性对 $h(y)$ 给出同一结论。
+\end{proof}
+
+\subsection{带进位读取一个数字}
+
+关于 $w$ 的精确恒等式已给出各标签。我们转向
+增量的下界。在位置 $j$ 我们必须读取一个被前面位置的
+进位扰动的数字。进位与新数字属于独立张量。我们可以用
+小增量在尺度 $\tau$ 处揭示进位，然后把被扰动数字的增量
+外推到全尺度。本引理中我们始终使用 $J$ 的归一化增量。
+
+\begin{lemma}\label{a:triangular}
+设 $o$ 与 $u$ 为两个独立中心语境中模 $\alpha$ 的 $n$ 个值构成的向量。
+设在其自身语境中于 $\tau F$ 处读取 $o$ 的增量至少为
+$n(\tau\Delta\log q-\varepsilon)$，其中 $0<\tau\le1$。则在乘积语境中，
+于 $F$ 处读取 $u-o$ 的增量至少为
+\[
+ n\left(\Delta\log q-\frac{\varepsilon}{\tau}
+                       -\tau I_F\log q\right).
+\]
+\end{lemma}
+
+\begin{proof}
+提供一个 $u$ 在 $\tau F$ 处的辅助读取，并令 $D(t)$
+为在 $tF$ 处读取 $u-o$ 的增量。在 $t=\tau$ 处，
+读取 $o$ 或 $u-o$ 会使另一个读取由定理~\ref{t:knowledge}
+变为免费。按相反次序添加两个读取表明
+它们的增量一致。由于 $o$ 的读取与整个第二语境
+（包括辅助读取）无关，其增量恰为第一语境中的原增量。
+由定理~\ref{t:read}，增量凸且 $D(0)=0$。于是
+\[
+ D(1)\ge D(\tau)/\tau\ge n(\Delta\log q-\varepsilon/\tau).
+\]
+剩下的问题是去掉辅助读取而保留全尺度上对
+$u-o$ 的读取。设 $a_0,a_1$ 分别为辅助读取在
+$F$ 处读取前后的增量。按两种次序计算联合增量表明，
+仅全尺度读取的增量为 $D(1)+a_0-a_1$。
+定理~\ref{t:read} 给出 $a_0\ge0$ 与 $a_1\le n\tau I_F\log q$。
+\end{proof}
+
+\subsection{共享项的相消}
+
+对 $v>0$，记 $e_v(T)$ 为把最终副本置于 $vD$ 时的 \eqref{r:normalized}。
+故 $e(T)=e_{1/100}(T)$。
+
+恢复额外 $A$ 个数字的贡献时可能出现三种损失。剖面 $F$
+可能延伸到 $\Omega$ 之外，整数进位取值于 $\mathcal C$，
+而各数字的估计带误差 $b_j,\varepsilon_j$。
+下一个估计把这三项损失分开。特别地，只有第一项
+按各份额的完整精度 $N$ 计费。
+
+\begin{proposition}[装配估计]\label{a:estimate}
+对上述构造，
+\begin{equation}\label{a:assemblyestimate}
+\begin{aligned}
+ e_v(T)\ \ge\ & vA\Delta\log q
+        -N(I_F-\Delta)\log q-\log|\mathcal C|\\
+ &-\sum_{j=m}^{N-1}\left(b_j+\frac{\varepsilon_j}{\tau_j}
+                              +\tau_j I_F\log q\right).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+令 $P_0=n(m+A)(\log q)W(K_y)$ 为新标号的贡献。
+记 $\mathcal B$ 为全部通道上三份额掩码的总基线。
+由对角线公式与 \eqref{t:baseline}，这两个量对 $H$ 与 $J$
+相同。我们先从上方界定 $H(T)$。
+对 $w\bmod\alpha^N$ 的读取，与定理~\ref{t:read} 中零剖面的
+比较把归一化增量界定为 $nN I_F\log q$。$C$ 的副本由引理~\ref{t:reveal}
+使 $H$ 至多增加 $n\log|\mathcal C|$，因为
+$W(\{O,D\})=1$。这给出
+\begin{equation}\label{a:lastH}
+ H(T)\le \sum_j H(T_j)+P_0+\mathcal B
+          +nN I_F\log q+n\log|\mathcal C|.
+\end{equation}
+
+对 $J$ 的下界，丢掉 $D$ 处的进位副本，并从每份
+$y$ 的最终副本解码 $Y_1$，在那里只保留 $Y_1$。
+这些局部映射保持在 $O$ 处的完整标号，且只能减小
+$J$。低剩余副本与 $Y_1$ 的额外副本可以
+在掩码之前添加，因为它们不使用份额标号。
+只有低副本时 $J$ 的值为 $P_0+\sum_j J(T_{j*})$。
+在 $vD$ 处 $Y_1$ 的额外副本由独立性与宽度公式
+使其增加
+\[
+ nA(\log q)\int(vs-h_{K_y})_+\,d\mu\ \ge\ nA v\Delta\log q,
+\]
+这里用到 $\Omega$ 上 $h_{K_y}=0$。
+
+\paragraph{去掉已知的差。}
+剩下要界定在低剩余与额外输出块已被揭示之后
+各掩码的 $J$ 归一化增量。为逐个分离数字，我们把
+共享值 $w$ 换成
+\[
+ w'=Y_0+\beta_mY_1-\sum_{j=m}^{N-1}\beta_j o_j
+                                      \pmod{\alpha^N}.
+\]
+事实上由第~\ref{a:contracts} 节，$\mathcal O_K/(\alpha^N)$ 的加法群
+是阶为 $q^N$ 的循环群。因此定理~\ref{t:knowledge}
+适用。自由修正条件与求和规则使该差
+在 $F$ 上已知。任一读取都使另一个免费，故比较次序
+可知两个归一化增量一致。
+
+\paragraph{逐次同余式。}
+为应用引理~\ref{a:triangular}，必须把 $o_j$ 的贡献
+与位置低于 $j$ 处已读取的一切分开。
+把每个份额模 $\alpha^N$ 唯一地写成
+\[
+ U_i^{(0)}+\sum_{j=m}^{N-1}\beta_j u_{i,j},
+\]
+其中 $U_i^{(0)}$ 为模 $\alpha^m$ 的选定代表元，$u_{i,j}$ 为
+模 $\alpha$ 的选定代表元。事实上乘以 $\beta_j$ 把剩余域
+加法地等同于 $(\alpha^j)/(\alpha^{j+1})$。这一标号变换在每个份额处
+与中心处都是局部双射。初始各份额在模 $\alpha^m$ 下
+和为 $Y_0$。记 $U_i^{(<j)}$ 为在 $j$ 之前截断的展开，
+后续约束为
+\begin{align*}
+ \sum_{i=1}^3 u_{i,j}&\equiv C_j-o_j\pmod\alpha,\\
+ C_j&=\frac{Y_0+\beta_mY_1-\sum_{m\le k<j}\beta_k o_k
+                         -\sum_i U_i^{(<j)}}{\beta_j}\pmod\alpha .
+\end{align*}
+在第一个这样的位置，这简单地说
+\[
+ C_m=Y_1+\frac{Y_0-\sum_i U_i^{(0)}}{\beta_m}\pmod\alpha .
+\]
+第二项计入我们对初始份额代表元的选取。即便 $Y_1$ 已被揭示，
+$o_m$ 仍来自一个新张量。
+
+一般地，截至位置 $j-1$ 的约束恰好说明
+分子在模 $\alpha^j$ 下为零，故除以 $\beta_j$ 是合法的。
+这里我们只用 $(\beta_j)=(\alpha^j)$。各生成元不必满足
+$\beta_{j+1}=\alpha\beta_j$。因此 $C_j$ 只依赖 $Y_0,Y_1$、较早的信号
+与较早的份额标号。\eqref{a:integercarry} 中的整数进位 $C$ 可能
+依赖每一位数字，这就是我们先丢掉其副本的原因。
+
+每一步我们都取遍和为规定值的全部份额。
+因此该掩码相当于以剖面 $F$ 的逐次读取。
+它们的基线之和为 $\mathcal B$，因为 \eqref{t:baseline}
+关于群阶的对数线性。
+
+对初始读取，$Y_0$ 是 $K_y$ 上一条独立对角线，
+每通道字母表为 $\mathcal O_K/(\alpha^m)$。在
+推论~\ref{t:diagonalread} 中其负值提供第四个
+份额。所得归一化增量为
+\[
+ nm(\log q)\int \big(F-\min(F,h_{K_y})\big)\,d\mu
+      \ \ge\ nm\Delta\log q .
+\]
+这里在 $\Omega$ 上 $F=s$、$h_{K_y}=0$，而在别处被积函数非负。
+
+恰在位置 $j$ 处读取之前，张量 $T_{j*}$ 仍是
+一个独立因子。确定 $C_j$ 的全部数据都落在
+另一个因子中。这就是此处所需的独立性。向量 $C_j$ 或 $o_j$
+内部各元素可以相关。在每一位置以 \eqref{a:standalonedefect}
+应用引理~\ref{a:triangular}，并计入初始读取，给出总
+归一化增量至少为
+\begin{equation}\label{a:lastcost}
+ nN\Delta\log q
+ - n\sum_j\left(\frac{\varepsilon_j}{\tau_j}+\tau_j I_F\log q\right).
+\end{equation}
+
+若把误差项放到一边，相消便可见。两个共享项
+只差剖面在 $\Omega$ 之外的贡献，而只有下界
+计入最终副本。
+\[
+\begin{array}{c|c|c|c}
+ &\text{初值与基线}&\text{共享}&
+       \text{最终副本}\\ \hline
+ H\text{ 上界}&\sum_j H(T_j)+P_0+\mathcal B
+                  &nN I_F\log q&0\\
+ J\text{ 下界}&\sum_j J(T_{j*})+P_0+\mathcal B
+                  &nN\Delta\log q&n A v\Delta\log q
+\end{array}
+\]
+从 $J$ 的下界中减去 \eqref{a:lastH} 与剩余副本的配额
+$\mathcal B_{\mathrm{low}}=\sum_j B_j$。使用 \eqref{a:birthdefect}
+并除以 $n$ 即证明 \eqref{a:assemblyestimate}。
+\end{proof}
+
+\subsection{三种精度选择}
+
+提高精度会减小~\eqref{a:assemblyestimate} 中各数字误差之和，
+但可能增大整数进位 $C$。位置 $j$ 的数字在除以 $\beta_N$ 之后
+进入该进位。由 \eqref{a:balanced}，除法在每个嵌入处把它
+的主导大小 $e^{cj}$ 降到 $e^{-c(N-j)}$ 阶。因此我们可以在 $j=m$ 附近
+容忍较大的高度误差，但在 $j=N$ 附近需要小得多。
+我们把位置 $j$ 分成三个区间，每个区间内
+始终使用同一回路的副本。
+
+\begin{proof}[由定理~\ref{a:digit} 证明定理~\ref{r:construction}]
+令
+\[
+ L_*=\left\lceil \exp((\log\log m)^2)\right\rceil,\qquad
+ j_1=m,\quad j_2=\lceil N/2\rceil,\quad j_3=N-L_*,\quad j_4=N.
+\]
+对大的 $m$ 这些指标严格递增。只在 $j_1,j_2,j_3$ 处应用
+定理~\ref{a:digit}，用同一剖面 \eqref{a:chosenprofile}。
+在每个 $j_i\le j<j_{i+1}$ 处取 $j_i$ 处回路的一份
+新鲜独立副本。保留其低数据
+与剩余信号，并把其带标签输出 $z$ 换成
+\[
+ z_j=\frac{\beta_j}{\beta_{j_i}}z .
+\]
+由理想的整除性，该乘子是整的。它保持
+标签条件，因为经共轭与约化之后它按一个标量作用，
+该标量可能为零。乘以它在模 $\alpha^N$ 下是一个加法同态，
+把原修正恒等式带到 $j$ 处的相应恒等式。由 \eqref{a:balanced}，
+该乘子的对数宽度至多 $c(j-j_i)+O_K(1)$。
+
+使用\emph{区块内第一个指标}处的精度 $R$ 与深度 $\tau_j=R^{-1/2}$。
+式~\eqref{a:birthdefect} 与 \eqref{a:standalonedefect} 以
+$b_j,\varepsilon_j=O(1/R)$ 成立，因为这些比较
+在替换 $z$ 之后不变。各区块的界为
+\[
+\begin{array}{c|c|c}
+\text{指标区间}&\tau_j&z_j\text{ 超过 }cj\text{ 的对数宽度}\\ \hline
+ {}[j_1,j_2)&m^{-50}&m\operatorname{polylog}(m)\\
+ {}[j_2,j_3)&O(N^{-10})&\operatorname{polylog}(m)\\
+ {}[j_3,N)&O(L_*^{-10})&\operatorname{polylog}(L_*+\log m).
+\end{array}
+\]
+误差和中每个加项都是 $O(\tau_j)$，因为 $1/(R\tau_j)=\tau_j$
+且 $I_F$ 有界。因此 \eqref{a:assemblyestimate} 中各数字的损失
+之和为 $O(Nm^{-50}+N^{-9}+L_*^{-9})=o(1)$。
+孔径之外的损失满足 $N(I_F-\Delta)=o(1)$。
+
+为界定进位 \eqref{a:integercarry}，以 $e^{cN}$ 为单位在任何嵌入处
+度量绝对值。$y$ 的贡献趋于零，而第一区块之和至多为
+\[
+ N\exp\big(-cN/2+m\operatorname{polylog}(m)\big)=o(1),
+\]
+因为 $N/m$ 按 $m$ 的正幂增长。第二区块至多贡献
+\[
+ \exp(\operatorname{polylog}(m))\sum_{r\ge L_*}e^{-cr}=o(1),
+\]
+因为 $L_*$ 支配 $\log m$ 的每个固定幂。
+在最后区块，对数宽度的开销为
+$O((1+\log\log m)^{C_0})$，$C_0$ 为某固定常数，而
+$\sum_{r\ge1}e^{-cr}$ 仍有界。提升后的各份额贡献
+$O_K(1)$。除以 $\beta_N$ 并用 \eqref{a:balanced}，此时
+给出进位的对数宽度 $O((1+\log\log m)^{C_0})$。在相应的
+整基盒中计格点，给出 $\log|\mathcal C|$ 的同一界，
+即 $o(A)$。
+
+在 $v=1/100$ 处，引理~\ref{a:admitassembly} 与
+命题~\ref{a:estimate} 此时给出满足
+$e(T)\ge A\Delta(\log q)/100-o(A)$ 的容许族，如所断言。
+\end{proof}
+
+现在可以计入~\eqref{r:outline-excess-price} 讨论中的两项损失。
+在命题~\ref{a:estimate} 的证明中略去 $Y_1$ 的最终副本。
+初始标号仍含 $Y_1$，且进位 $C_j$ 仍与
+$T_{j*}$ 无关。故~\eqref{a:lastcost} 不变。只有项
+$vA\Delta\log q$ 从~\eqref{a:assemblyestimate} 中消失，给出
+\[
+ 0\le H(T)+\mathcal B_{\mathrm{low}}-J(T_{\rm low})\le o(nA).
+\]
+由第~\ref{r:challenge} 节，中间表达式是
+约化下的损失与未用配额之和。二者都
+非负，故各为 $o(nA)$。
+
+恢复最终副本之后，同样的张量给出：在每个固定的 $v>0$ 处
+\[
+ e_v(T)\ge vA\Delta\log q-O\big((1+\log\log m)^{C_0}\big).
+\]
+该证明还允许输出中任取正整 $A=o(\log m)$，
+而所示误差不变。取 $A=\lfloor\sqrt{\log m}\rfloor$ 使该误差可忽略，
+同时不超过高度配额。
+
+剩下的任务是以足够精度证明定理~\ref{a:digit}。
+即便 \eqref{a:assemblyestimate} 中每个数字有很小的固定损失，
+其和也可能达到 $N$ 阶，而全部增益只有 $A$ 阶。
+下面我们构造使这些损失之和可忽略的数字。
+\nextpart
+\part{反射与一个数字的构造}\label{part:pulse}

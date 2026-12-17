@@ -1,0 +1,599 @@
+\section{素数的持续超出}
+\label{a:nt}
+
+现在回到 ERH。若假设对某个数域不成立，则由命题~\ref{a:orders}，
+它对 $\Q$ 上的正规闭包也不成立。
+因此我们可以只处理有限 Galois 扩张 $K/\Q$。
+新的问题是要计数哪些素数。例如在二次
+扩张中，我们可以分别计数分裂素数与惯性素数。惯性素数中的
+超出可以被分裂素数中的亏缺所抵消。
+
+我们给出一个判据，用开带形区域中的临界线外来刻画 $\zeta_K$
+有零点。在任意大的尺度 $X$ 上，某个 Frobenius 类中的
+加权素数计数必须超过其主项一个指定的量。
+同一个集合 $E$ 必须在每个这样的尺度上对一整段伸缩
+都适用。对单个伸缩 $s$，一个对数测度为零的集合
+就可以包含每个采样点 $sp/X$。对张量
+构造，我们还要控制构成 $E$ 的各区间的长度与间隙。
+
+\subsection{临界线外带内零点的判据}
+
+令 $G=\operatorname{Gal}(K/\Q)$，$d=|G|$。对非分歧
+素数 $p$ 及其在 $K$ 上的一个位 $v$，算术 Frobenius
+$\operatorname{Frob}_v$ 满足
+\[
+ \operatorname{Frob}_v(a)\equiv a^p\pmod v
+ \qquad(a\in\mathcal O_K).
+\]
+当 $v$ 取遍 $p$ 上各位时，这些元素构成 $G$ 中的一个
+共轭类。记 $\operatorname{Frob}_p$ 为其中任一代表。
+对共轭类 $C$ 令 $F_C=\mathbf 1_C/|C|$。
+由 Chebotarev 密度定理~\cite{Chebotarev}，
+满足 $\operatorname{Frob}_p\in C$ 的素数密度为 $|C|/d$，
+故该权重的均值为 $1/d$。
+
+对与零有正距离的有界可测集 $E\subset\R_{>0}$，
+以及 $X,s>0$，定义
+\[
+ |E|_{\log}=\int_E\frac{dv}{v},\qquad
+ S_C(X,s;E)=
+ \sum_{\substack{p\ \mathrm{unramified}\\ sp/X\in E}}
+ d_p\log p\, F_C(\operatorname{Frob}_p),\qquad d_p=\frac{p-1}{p^2}.
+\]
+当 $K=\Q$ 时只有一个类，此时这恰好就是~\eqref{r:rh-sum} 中的和。
+一般地我们比较 $S_C(X,s;E)$
+与 $|E|_{\log}/d$。当 $|E|_{\log}=\log q$ 时后者为
+$(\log q)/d$，这又与每个数字的对数规模相匹配
+（第~\ref{a:widths} 节）。
+
+\begin{theorem}[一段伸缩区间]\label{a:oneinterval}
+固定实数 $b>0$。以下两条等价。
+\begin{enumerate}
+\item $\zeta_K$ 在开临界带内有偏离临界线的零点。
+\item 存在 $0<\delta<10^{-3}$、一个类 $C$ 与固定的 $\ell>0$，
+具有以下性质。令 $\xi=\delta/1000$。沿一个
+$X\to\infty$ 的序列，取正实数 $m\asymp X^{1/2-\delta}$，
+存在可测集 $E$ 与区间 $I$，二者都在
+$[m^{-\xi},m^\xi]$ 内，满足 $|E|_{\log}\le b$、$|I|_{\log}=\ell$，使得
+\[
+ \inf_{s\in I} S_C(X,s;E)\ \ge\ b/d+m^{-1+\xi}.
+\]
+\end{enumerate}
+若第一条成立，可以选取 $\delta,C,\ell$，使得对任意给定的正实函数
+$m=m(X)\asymp X^{1/2-\delta}$，对所有充分大的 $X$ 都存在
+合适的 $E,I$，且阈值可以依赖于 $m(\cdot)$。
+在 $\zeta_K$ 的黎曼假设下，对每个
+$0<\delta<10^{-3}$、类 $C$ 与 $\ell>0$，所示范围内的
+所有集合与尺度都满足
+\begin{equation}\label{a:averaged}
+ \inf_{s\in I} S_C(X,s;E)
+ \le |E|_{\log}\left(\frac1d+O_{K,\ell}(X^{-1/2}m^\xi)\right).
+\end{equation}
+\end{theorem}
+
+$I$ 与 $E$ 都可以随 $X$ 变化，但我们为整个区间 $I$
+只选一次 $E$。为构造张量我们需要 $E$ 的又一个
+性质。在对数坐标中，我们要对模 $\log q$ 的每个类
+选一个代表，然后修剪端点附近的一个小
+邻域。确定这个周期的素数 $q$ 也正是我们读取数字
+所用的素数。
+区间长度或间隙若在对数尺度上度量，则称为对数的。
+
+\begin{definition}[正则数据]\label{a:regular}
+按上述取 $K,G,d$，固定一个在 $K$ 中完全分裂的有理素数 $q$，
+并在其上取一个主素理想 $(\alpha)$。固定 $h\in G$ 与
+$0<\delta<10^{-3}$。令
+\[
+ a=\tfrac12-\delta,\qquad \xi=\delta/1000,\qquad
+ X\longrightarrow\infty,\qquad m=q^u\asymp X^a,\quad u\in\N.
+\]
+一个正则族由这些数据与每个尺度上的紧集（称为频带）
+\[
+ L^\circ\subset L\subset [m^{-\xi},m^\xi],\qquad
+ \mathcal H\subset[m^{-\xi},m^\xi]
+\]
+组成。$L^\circ$ 的上标表示
+修剪内核。我们对所有大的 $X$ 施加以下条件，
+其中的常数不依赖 $X$。
+\begin{itemize}
+\item 每个频带是至多 $m^B$ 个闭区间之并，各区间长度
+与相邻间隙至少为 $m^{-B}$，$B$ 固定。相接的区间
+算作一个。频带 $\mathcal H$ 有 $\asymp\log m$ 个
+连通分支，其对数长度与相邻对数间隙
+上下界均为正常数。
+\item $L$ 是关于乘以 $q^{\Z}$ 的基本区域，
+允许在端点处重叠。特别地 $|L|_{\log}=\log q$。
+此外
+\[
+ \operatorname{dist}(L^\circ,\R\setminus L)\ge m^{-B},
+ \qquad |L\setminus L^\circ|_{\log}\le m^{-3}.
+\]
+\end{itemize}
+\end{definition}
+
+\paragraph{一个 Frobenius 类的权重。}
+为什么要除以 $|C|$？在局部论证中我们需要把 $G$ 的一个指定
+元素作为 Frobenius。固定 $\eta\in C$。对 $\sigma\in G$，
+使 $\sigma$ 共轭到 $\eta$ 的元素 $g\in G$ 占多大比例？
+由轨道-稳定化子定理，
+\begin{equation}\label{r:liftfraction}
+ \frac{\#\{g\in G:g^{-1}\sigma g=\eta\}}{|G|}
+  =\frac{|Z_G(\eta)|}{|G|}\,\mathbf 1_C(\sigma)
+  =F_C(\sigma).
+\end{equation}
+这里 $Z_G(\eta)$ 是 $\eta$ 的中心化子。同样的计数
+出现在 Bombieri 关于 Galois 覆盖的论证中~\cite[\S III,
+p.~240, (8)--(10)]{Bombieri}。在与 Frobenius 交换的右
+$G$-作用下的非分歧纤维上，若 Frobenius 把 $y$ 送到
+$y\cdot\sigma$，则它把 $y\cdot g$ 送到
+$(y\cdot g)\cdot(g^{-1}\sigma g)$。
+
+对非分歧 $p$ 上的位 $v$，方程
+$\operatorname{Frob}_v=h^{-1}$ 蕴含对
+$z\in\mathcal O_K$ 有 $h(z)^p\equiv z\pmod v$。若 $C$ 是 $h^{-1}$ 的共轭类，则
+\begin{equation}\label{a:placeweight}
+ \sum_{\substack{v\mid p\\ \operatorname{Frob}_v=h^{-1}}}
+ \frac{[K_v:\Q_p]}d=F_C(\operatorname{Frob}_p).
+\end{equation}
+为看清 \eqref{a:placeweight}，取 $d$ 个同态
+$y:\mathcal O_K\to\overline{\F}_p$，其中 $y\cdot g=y\circ g$。
+由于 $p$ 非分歧，它们构成单个自由 $G$-轨道。诱导 $v$ 的
+$[K_v:\Q_p]$ 个映射都满足
+$y(z)^p=y(\operatorname{Frob}_v z)$。把 $y$ 换成 $y\cdot g$
+把 Frobenius 元素 $\sigma$ 换成 $g^{-1}\sigma g$。
+于是该和就是~\eqref{r:liftfraction} 中的比例，取 $\eta=h^{-1}$。
+我们要计数的是施加于 $z$ 的自同构的逆，
+即使该类的逆与之不同。
+
+\begin{lemma}[素数超出]\label{a:target}
+若扩展黎曼假设不成立，则存在有限 Galois 扩张
+$K/\Q$ 与定义~\ref{a:regular} 中的 $\delta$，使以下成立。
+对任意大的固定 $q$，存在正则
+数据，使得对所有充分大的 $X$ 与每个 $s\in\mathcal H$，
+\begin{equation}\label{a:excess}
+ \sum_{\substack{p\ \mathrm{unramified}\\ sp/X\in L^\circ}}
+ d_p\log p
+ \sum_{\substack{v\mid p\\ \operatorname{Frob}_v=h^{-1}}}
+ \frac{[K_v:\Q_p]}{d}
+ \ \ge\ \frac{\log q}{d}+m^{-1+\xi}.
+\end{equation}
+事实上可以取任意使 $\zeta_K$ 违反该假设的 Galois $K/\Q$，
+然后取定义~\ref{a:regular} 中任意 $q$。
+可以取 $m=q^{\lfloor a\log X/\log q\rfloor}$，或限制到
+$X=q^{u/a}$ 使 $m=X^a$。
+\end{lemma}
+
+张量的构造将只用到各频带的长度、间隙与
+覆盖性质。估计~\eqref{a:excess} 只在算术上界中
+进入。
+
+我们把引理~\ref{a:target} 与定理~\ref{a:oneinterval} 的正向
+蕴含一起证明。实零点依 Frobenius 类可贡献正号或负号。
+对非实零点对，我们可以变化 $s$ 以得到所需符号。为分离出
+一个贡献，我们用一个长度 $b$ 的区间与一个方差增长的
+Gauss 函数作卷积。Gauss 函数压制虚部大的零点。
+该区间使每个模 $b$ 轨道上的权重之和为一。
+我们用这些权重为每个轨道选一个代表，且对
+$\mathcal H$ 中的全部 $s$ 一次选定。
+
+\subsection{循环限制与显式公式}
+
+我们用 Artin $L$ 函数~\cite{Artin1924} 分离各
+Frobenius 类的贡献。同一个特征恒等式控制到正规闭包的过渡、
+显式公式中的留数，以及关于 Artin $L$ 函数的推论。
+我们回顾 Heilbronn 特征论证~\cite{Heilbronn,Stark}
+与 Foote–Murty 不等式~\cite{FooteMurty}。
+
+\begin{proposition}[固定顶域上的阶]\label{a:orders}
+设 $K/k$ 是数域的有限 Galois 扩张，群为 $G$。
+在开临界带内的一点 $\rho$ 处令
+\[
+ n_\psi=\operatorname{ord}_{\rho}L(s,\psi,K/k),\qquad
+ \Theta=\sum_{\psi\in\operatorname{Irr}(G)} n_\psi\psi,\qquad
+ m_K(\rho)=\operatorname{ord}_{\rho}\zeta_K.
+\]
+极点处的阶取负值。对 $G$ 的每个循环子群 $U$，
+\begin{equation}\label{a:restriction}
+ \Theta|_U=\sum_{\chi\in\widehat U}
+ \big(\operatorname{ord}_\rho L(s,\chi,K/K^U)\big)\chi
+\end{equation}
+是度为 $m_K(\rho)$ 的特征，可以为零。特别地
+\[
+ \sum_{\psi\in\operatorname{Irr}(G)} n_\psi^2\le m_K(\rho)^2.
+\]
+因此 $K/k$ 的任一 Artin $L$ 函数在带内的每个零点或极点
+都是 $\zeta_K$ 的零点。在 $\zeta_K$ 的单零点处恰有一个
+不可约特征阶非零，它是一维的，且消失阶为一。
+\end{proposition}
+
+\begin{proof}
+亚纯性由 Brauer 归纳~\cite{Brauer} 与有限阶特征的 Hecke
+理论得出~\cite[第 VI--VII 章]{Neukirch}。
+由 Frobenius 互反律，限制后 $\chi$ 的系数
+就是 $\operatorname{Ind}_U^G\chi$ 的阶。Artin 形式化把
+它与 \eqref{a:restriction} 中的阶等同。后者非负，
+因为相应的原始 Hecke 函数在带内全纯。
+$\zeta_K$ 的交换分解表明这些阶之和为 $m_K(\rho)$。
+取 $U=\langle g\rangle$ 得每个 $g$ 满足 $|\Theta(g)|\le m_K(\rho)$。
+在 $G$ 上对 $|\Theta(g)|^2$ 取平均并用正交性即得所述不等式。
+当 $m_K(\rho)=1$ 时，整性允许至多一个非零系数
+$\pm1$，而 $\Theta(1)=1$ 迫使符号与度数确定。
+\end{proof}
+
+现在设 $k$ 为任一违反假设的数域，$K$ 为它在 $\Q$ 上的
+正规闭包。对 $K/k$，平凡特征的 $L$ 函数为 $\zeta_k$。
+在 $\zeta_k$ 的带内零点 $\rho$ 处它的阶为正，
+故命题~\ref{a:orders} 中的不等式迫使
+$m_K(\rho)>0$。这给出引理~\ref{a:target} 所需的
+Galois 反例。
+
+为得到定义~\ref{a:regular} 中任意大的 $q$，
+取在 $K$ 的 Hilbert 类域于 $\Q$ 上的正规闭包中
+完全分裂的素数。对单位类应用 Chebotarev 密度定理
+给出无穷多个这样的素数~\cite[(1.1)]{LO}。
+它们在 $K$ 中的素理想在 Hilbert 类域中完全分裂，
+故由互反律是主的~\cite[第~VI 章]{Neukirch}。
+
+回到 $K/\Q$，写 $G=\operatorname{Gal}(K/\Q)$。对
+$g\in C$ 令 $U=\langle g\rangle$。我们用 Deuring 到
+循环扩张的归约（MacCluer 重新发现）。按 Lagarias 与
+Odlyzko 给出的 Serre 表述~\cite[第~4 节, 引理~4.1]{LO}，
+在我们的正规化下该恒等式为
+\[
+ F_C=\frac1d\sum_{\chi\in\widehat U}
+       \overline{\chi(g)}\operatorname{Ind}_U^G\chi.
+\]
+确实，在归纳与除以 $d$ 之前，特征和为
+$|U|\mathbf 1_{\{g\}}$，而 $g$ 的中心化子阶为 $d/|C|$。
+记 $L_\chi(w)=L(w,\chi,K/K^U)$，定义
+\[
+ D_C(w)=-\frac1d\sum_{\chi\in\widehat U}\overline{\chi(g)}
+              \frac{L'_\chi}{L_\chi}(w)
+ =\sum_p\sum_{\nu\ge1}\lambda_C(p^\nu)(\log p)p^{-\nu w}
+ \qquad(\Re w>1).
+\]
+其系数以 $K$ 为界，并在非分歧素数处等于
+$F_C(\operatorname{Frob}_p^\nu)$。在分歧素数处我们保留
+由在惯性不变量上的作用给出的系数~\cite[第~3 节, (3.1)--(3.6)]{LO}，
+故在整个围道平移中我们都使用原始 $L$ 函数。
+
+在 $1$ 处的留数为来自平凡特征的 $1/d$。由 $\Re w=1$
+其余部分上的非零性与命题~\ref{a:orders}，$\Re w>0$ 中
+其他可能的极点只能是 $\zeta_K$ 在带内的零点
+$\rho$，其留数为
+\begin{equation}\label{a:residue}
+ r_C(\rho)=-\frac1d\sum_{\chi\in\widehat U}\overline{\chi(g)}
+       \operatorname{ord}_\rho L_\chi,\qquad
+ |r_C(\rho)|\le \frac{m_K(\rho)}d,\qquad
+ r_{\{1\}}(\rho)=-\frac{m_K(\rho)}d .
+\end{equation}
+共轭点处的留数互为共轭。事实上非分歧系数是实的，
+而分歧素数处的修正项在 $\Re w>0$ 中全纯。同样，
+$\sum_C |C|D_C$ 与 $-\zeta_{\Q}'/\zeta_{\Q}$ 相差
+这类修正，因为 $\sum_C|C|F_C=1$。
+于是对 $\zeta_K$ 的实带内零点 $\rho$ 有
+\begin{equation}\label{a:realclass}
+ \sum_C |C|r_C(\rho)=0,\qquad \max_C r_C(\rho)>0.
+\end{equation}
+事实上 $(1-2^{1-s})\zeta_{\Q}(s)$ 的交错级数在
+$0<s<1$ 时为正，故留数之和为零。单位类贡献
+$-m_K(\rho)/d$，迫使别处有正贡献。例如在二次扩张中，
+非单位类的留数为 $m_K(\rho)/2$。只计数完全分裂的
+素数会给出错误的符号。此处对各类的求和
+起到与 Bombieri 论证中对扭作求和~\cite[\S III]{Bombieri}
+相同的作用。
+
+对对数尺度上的权重 $W$，记
+$\widehat W(z)=\int_{\R} W(v)e^{zv}\,dv$。
+我们使用光滑紧支权重，以及有界区间示性函数与 Gauss 函数的卷积。
+对这些权重，显式公式为
+\begin{align}
+ \sum_p\sum_{\nu\ge1}\lambda_C(p^\nu)\frac{\log p}{p^\nu}
+                  W(\nu\log p-t)
+  &=\frac{\widehat W(0)}d+
+    \sum_\rho r_C(\rho)\widehat W(\rho-1)e^{(\rho-1)t}
+    +\mathcal R_W(t),\label{a:explicit}\\
+ |\mathcal R_W(t)|
+  &\ll_K e^{-t}|\widehat W(-1)|
+  +e^{-3t/2}\int_{\R}
+   (1+|v|)^B|\widehat W(-3/2+iv)|\,dv \nonumber
+\end{align}
+其中 $B$ 固定。每个不同的带内零点只计一次，
+因为其重数已计入 $r_C(\rho)$。
+
+事实上，把 $D_C(1+z)\widehat W(z)e^{zt}$ 以测度
+$dz/(2\pi i)$ 在 $\Re z=1$ 上积分，再平移到 $\Re z=-3/2$。
+$z=-1$ 处的项对应 $w=0$ 处可能的极点。
+原始有限阶 Hecke 函数的通常解析理论
+\cite[第~VII 章]{Neukirch}, \cite[第~5 节, (5.5)--(5.9) 及
+其前后文字, 引理~5.4、5.6 与~6.2]{LO}, \cite[第~5 章]{IK}
+给出：在 $\Re w=1$ 上除极点外非零；函数方程；以及去除极点后
+阶至多为一的完备函数。由函数方程，
+$-1/2\le\Re w\le0$ 中的零点只能出现在阿基米德 gamma
+因子的极点，故只能在 $w=0$。在 $\Re w=-1/2$ 上，由 Stirling
+公式与 $\Re w=3/2$ 上的绝对收敛，它给出对数导数的
+多项式界。
+为看清水平积分趋于零，取高度趋于 $\pm\infty$，
+并与所有零点纵坐标保持逆多项式距离。这样的高度
+由圆盘中的多项式零点计数而存在。那里的 Hadamard 对数
+导数在中间带上多项式增长。事实上模不超过高度两倍的零点
+由分离性多项式贡献，其余正则化后的项之和被常数乘以
+高度再乘以 $\sum_\rho m_K(\rho)|\rho|^{-2}$ 界定。
+$\widehat W$ 的快速垂直衰减此时证明零点和的平移与绝对
+收敛。
+
+\subsection{用 Gauss 光滑化选取零点}
+
+设 $\zeta_K$ 在带内有一个偏离临界线的零点。由
+函数方程，我们有 $\zeta_K$ 的一个零点
+$\rho_*=\beta_*+i\gamma_*$，满足 $1/2<\beta_*<1$。
+取 $0<\delta<10^{-3}$ 使 $10\delta<\beta_*-1/2$。
+令 $a=1/2-\delta$、$\xi=\delta/1000$。我们允许任意固定周期
+$b>0$ 与任意实数 $m=m(X)\asymp X^a$。对引理~\ref{a:target}
+我们将特化到 $b=\log q$、$m=q^u$。
+
+\begin{lemma}[加权超出]\label{a:weighted}
+存在共轭类 $C$；对所有充分大的 $X$，存在满足
+定义~\ref{a:regular} 中规模与间距条件的频带 $\mathcal H$，
+以及非负的一致 Lipschitz 权重 $W_0$，使得
+\[
+ \operatorname{supp}W_0\subset
+ [-\tfrac{\xi}{2}\log m,\tfrac{\xi}{2}\log m],
+ \qquad \sum_{k\in\Z}W_0(v+kb)=1 \quad(v\in\R).
+\]
+且对所有 $s\in\mathcal H$ 有
+\begin{equation}\label{a:smoothed}
+ \sum_{p\ \mathrm{unramified}}d_p\log p\,
+ F_C(\operatorname{Frob}_p) W_0(\log(sp/X))
+ \ \ge\ \frac bd+E_X,\qquad E_X=X^{-1/2+7\delta}.
+\end{equation}
+类 $C$ 以及 $\mathcal H$ 各分支对数长度的一个正下界
+可以不依赖于 $m(\cdot)$ 地选取。
+\end{lemma}
+
+有两条要求决定光滑化。变换必须
+分离出一个零点的贡献，即使没有零点位于最右端。
+我们还要求权重的各平移之和为一。
+把一个 Gauss 函数与长度 $b$ 的区间作卷积即得这一
+恒等式，并使变换在显式公式中每个 $\rho-1$ 处非零。
+
+\begin{proof}
+令
+\[
+ T=\log X,\qquad t=T-\log s.
+\]
+对数坐标中长度 $b$ 的区间在 \eqref{a:explicit} 中给出所需的
+主项 $b/d$。用方差为 $cT$ 的中心 Gauss 函数光滑化，记
+\[
+ W=\mathbf 1_{[0,b]}*\mathcal N(0,cT),\qquad
+ \widehat W(z)=\left(\int_0^b e^{zv}\,dv\right)e^{cTz^2/2}.
+\]
+对 $0<c<1/100$ 与 $|t/T-1|<1/100$，
+\eqref{a:explicit} 中的余项为 $O_{K,b,c}(e^{-0.9T})$。
+事实上界中的两个指数因子分别至多为 $e^{(-0.99+c/2)T}$
+与 $e^{(-1.485+9c/8)T}$，后者在积分变量方向上还有
+Gauss 衰减。
+
+为看清方差随 $T$ 增长的效果，令
+$w=t/T$，并对 $\rho=\beta+i\gamma$ 定义
+\[
+ f_\rho(w)=(\beta-1)w+\frac c2\big((1-\beta)^2-\gamma^2\big).
+\]
+除一个常数外，当 $r_C(\rho)\ne0$ 时 $\rho$ 的贡献的绝对值
+为 $\exp(T f_\rho(w))$。由于 $\beta<1$，区间因子从不
+消失。取 $c$ 足够小，使得
+\[
+ f_{\rho_*}(1)>-1/2+9\delta,\qquad \frac{\xi^2 a^2}{18c}>3.
+\]
+第二个不等式将控制 Gauss 截断。我们还可以
+在 $w=1$ 处排除除共轭对以外的一切并列。各表达式
+$f_\rho(1)$ 关于 $c$ 是仿射的，其中两个恒等重合
+只可能对应相等或共轭的零点。这只排除至多可数
+多个 $c$。
+
+对此选择，高纵坐标零点在 $|w-1|<1/100$ 上一致满足
+$f_\rho(w)\le-c\gamma^2/4$。因此只有有限多个零点能在
+$w=1$ 附近与 $\rho_*$ 竞争。$1$ 处的最大值被达到，
+且除共轭外是孤立的。存在 $\epsilon>0$，使同一个零点
+$\rho_0$ 及其可能的共轭在 $|w-1|\le\epsilon$ 上处处最大，
+满足 $f_{\rho_0}(w)\ge-1/2+8\delta$，且与其余零点有固定的正间隙。
+由该间隙、二次尾部界与 \eqref{a:residue}，其余全部零点的总贡献为
+$O(\exp(T(f_{\rho_0}(w)-\epsilon')))$，其中 $\epsilon'>0$。
+
+我们已经分离出最大的指数速率。为得到素数的
+超出，我们还需要一个正贡献。若 $\rho_0$ 为实，
+由 \eqref{a:realclass} 选一个留数为正的类。它在这一整段
+范围内的项为正。否则取单位类。
+由 \eqref{a:residue}，两个主项之和为
+\[
+ A_0 e^{T f_{\rho_0}(w)}
+          \cos(\theta_T-\operatorname{Im}(\rho_0)\log s)
+\]
+其中 $A_0>0$ 为常数，相位 $\theta_T$ 不依赖 $s$。
+在窗口 $|\log s|\le\min(\xi\log m,\epsilon T)$ 内，
+只保留余弦上水平集 $1/2$ 的那些完全落在窗口内的
+连通分支。对实零点，例如用该对数窗口内全部完整的区间
+$[2j,2j+1]$。取指数给出具有所需长度与间隙的频带
+$\mathcal H$。类 $C$ 与对数坐标中分支长度的正下界
+都不依赖于 $m(X)$ 的选取。
+
+接下来我们给 $W$ 以有界支集，同时保留恒等式
+$\sum_{k\in\Z}W(v+kb)=1$。把 Gauss 函数在
+$\pm R$ 处截断，$R=(\xi/3)\log m$，重正规化为概率
+密度，并令 $W_0$ 为它与同一区间的卷积。
+由于 $[0,b]$ 的各平移除端点外铺满直线且该密度无原子，
+该恒等式对 $W_0$ 在每个 $v$ 处成立。
+又由密度的有界性，$W_0$ 一致 Lipschitz，且对大的 $X$
+支集在 $[-(\xi/2)\log m,(\xi/2)\log m]$ 内。
+
+在 \eqref{a:explicit} 的素数一侧，这一截断与
+重正规化在 $\mathcal H$ 上一致引入 $O(e^{-T})$ 的误差。
+事实上，在对数范数的一个单位区间 $[y,y+1]$ 上，
+含 $p^{-\nu}\log p$ 的绝对系数之和对 $y\ge0$ 为 $O_K((1+y)^2)$，
+这由整数计数得出。用这个多项式界对 Gauss 尾部积分即可，
+因为 $R^2/(2cT)=(\xi^2a^2/(18c)+o(1))T$。
+
+在所得和中 $Xm^{-2\xi}\le p^\nu\le Xm^{2\xi}$。
+$[Y,eY]$ 中指数至少为二的素数幂有
+$O(\sqrt Y\log Y)$ 个（按指数计）。
+把由此得到的几何界从 $Y=Xm^{-2\xi}$ 求和，得
+$O(X^{-1/2}m^\xi\log^2 X)$。
+在一次幂处，对大的 $X$ 分歧素数都不出现，而把 $1/p$
+换成 $d_p$ 引入 $O(X^{-1}m^{2\xi}\log X)$ 的误差。
+由于 $a\xi<7\delta$，这两个误差都是 $o(E_X)$。在整个
+$\mathcal H$ 上，正的主贡献为
+$\gg X^{-1/2+8\delta}$，其余零点的贡献在其中占
+消失的比例。这证明 \eqref{a:smoothed}。
+\end{proof}
+
+\subsection{为所选伸缩共用的基本区域}
+
+\begin{proof}[引理~\ref{a:target} 与定理~\ref{a:oneinterval} 中 $(1)\Rightarrow(2)$ 的证明]
+取引理~\ref{a:weighted} 中的 $W_0,C,\mathcal H$。对
+$\R/b\Z$ 的一点，$W_0$ 在其各提升上的取值
+构成概率。我们为圆周的每个短区间选一个提升。
+两项预防措施使该选择对伸缩一致。
+我们对端点作随机化，使给定素数在修剪中被丢弃的可能性很小。
+然后在一个有限伸缩集上按所需的两倍作修剪。这一额外余量
+使我们能过渡到所有邻近的伸缩，而不丢失任何已计数的素数。
+
+在圆周上取规则网格，间距
+$\lambda=b/\lceil bm^8\rceil\asymp m^{-8}$。
+在每个切口上独立且均匀地作 $[-\lambda/10,\lambda/10]$ 内的
+位移。给定各切口后，对每个所得单元，
+以概率 $W_0$（在提升后的中点处取值）选一个提升。
+对每个单元使用一个独立的均匀随机变量，
+以其左切口为指标，并与所有切口独立。
+令 $\log L$ 为提升后闭单元之并，$\log L^\circ$ 为把每端
+修剪 $m^{-12}$ 后的并。
+
+对每个正概率的提升选择，各频带都满足几何要求。
+提升后的单元模 $b$ 铺满，仅在端点处重叠，且由 $W_0$
+的支集界可知它们落在 $[-\xi\log m,\xi\log m]$ 内。
+修剪前的正间隙包含扰动网格的一个完整单元。
+修剪产生至少 $2m^{-12}$ 的间隙，并在对数测度上
+去掉 $O_b(m^{-4})$。取指数在长度、间隙与到补集的距离的
+下界中至多损失一个因子 $m^\xi$。
+
+对固定的 $s\in\mathcal H$，先用\emph{加倍}的修剪
+计数素数。$v_p=\log(sp/X)$ 落在加倍修剪提升单元中的概率为
+\[
+ W_0(v_p)+O(m^{-4}).
+\]
+事实上，只有有限多个切口能进入其投影的 $2m^{-12}$ 邻域，
+每个的概率为 $O(m^{-12}/\lambda)$。否则条件概率等于
+$v_p$ 的 $2\lambda$ 邻域内某中点处的 $W_0$，故 Lipschitz 界适用。
+
+为控制涨落，我们给素数分组，使每组内的
+成员资格事件依赖于互不相交的随机变量集。
+把 $Xm^{-2\xi}\le p\le Xm^{2\xi}$ 的 $\log p$ 范围
+分成 $M=O_b(\log m)$ 个互不相交、长度至多 $b/2$ 的区间。
+在每个区间内，$v_p$ 模 $b$ 的投影保持距离。
+对同一组中不同的素数 $p,p'$，
+\[
+ |v_p-v_{p'}|=|\log p-\log p'|\ge (Xm^{2\xi})^{-1}.
+\]
+由于 $1/a+2\xi<8$，这一分离远大于网格。
+每个成员资格事件都由其固定投影点邻域内有限多个网格步长
+内的切口与提升变量决定。因此每组内的事件相互独立，
+即使不对切口作条件化也是如此。
+
+对这些素数令 $w_p=d_p\log p\,F_C(\operatorname{Frob}_p)$。
+对大的 $X$ 它们都非分歧。这些非负权重之和为
+$O(\log^2 m)$（与全体整数上的和比较），最大值为
+$O(m^{2\xi}\log m/X)$。于是加倍修剪后之和的期望与
+\eqref{a:smoothed} 左端相差 $O(m^{-4}\log^2 m)$。向下的偏差超过
+$D=m^{-1+\xi}$ 需要在至少一组中偏差超过 $D/M$。
+由组内的 Hoeffding 不等式~\cite[定理~2]{Hoeffding}
+与并集界，概率至多为
+\[
+ M\exp\left(-\frac{2D^2}{M^2\sum_p w_p^2}\right)
+ \le M\exp\left(-c_1\frac{X}{m^2\log^5 m}\right)
+\]
+其中 $c_1>0$ 为常数。这里我们用全体组上的
+$\sum_p w_p^2\le(\max_p w_p)\sum_p w_p$ 界定了每组内平方和。
+由于 $X/m^2\asymp X^{2\delta}$，再一次并集界给出：
+在 $\log\mathcal H$ 上一个多项式规模的 $m^{-13}$-网上的总失败
+概率趋于零。无需不同伸缩之间的独立性。
+
+现在 $D/E_X\ll X^{-6\delta+a\xi}\to0$。因此对大的 $X$，
+损失 $D$ 与期望误差之和小于 $E_X-D$。固定
+一个实现，使加倍修剪后之和在每个网点处至少为 $b/d+D$。
+回到单次修剪，$\log s$ 至多变化 $m^{-13}$ 时
+每个已计数的素数都被保留。由非负性，
+\[
+ S_C(X,s;L^\circ)\ge b/d+m^{-1+\xi}
+ \qquad(s\in\mathcal H).
+\]
+取 $E=L^\circ$，并在 $\mathcal H$ 的一个分支内取固定正对数
+长度的区间，即证明定理~\ref{a:oneinterval} 的正向
+蕴含。对定义~\ref{a:regular} 中的 $b=\log q$、$m=q^u$，
+在取 $h^{-1}\in C$ 后这些频带构成正则数据，
+而 \eqref{a:placeweight} 给出 \eqref{a:excess}。这证明了
+引理~\ref{a:target}。
+\end{proof}
+
+\subsection{用平均法证明逆命题}
+
+\begin{proof}[完成定理~\ref{a:oneinterval} 的证明]
+设 $\zeta_K$ 的每个带内零点实部都是 $1/2$。
+$E$ 的边界不必有任何正则性。我们改为在伸缩上取平均，
+为显式公式得到光滑权重。
+设 $u_0$ 为 $\log I$ 的中点，取非负的
+$\eta\in C_c^\infty((-\ell/2,\ell/2))$，积分为一，
+只依赖 $\ell$。把 $S_C(X,e^u;E)$ 对
+$\eta(u-u_0)\,du$ 积分。令 $v=u+\log p-\log X$，
+该平均可写成
+\[
+ \int_{\log E}
+ \sum_{p\ \mathrm{unramified}} d_p\log p\,
+ F_C(\operatorname{Frob}_p)\,\eta(Y-\log p)\,dv,
+ \qquad Y=\log X+v-u_0.
+\]
+在固定 $v$ 处，把 $d_p$ 换成 $1/p$，并把全部非分歧素数幂
+纳入内层和。这些改变只会增大它，因为
+$d_p\le1/p$ 且 $F_C$ 与 $\eta$ 非负。
+由有界对数支集，分歧素数的幂贡献的绝对值为
+$O_{K,\ell}(e^{-Y})$。对 $t=Y$、$W(x)=\eta(-x)$ 应用
+\eqref{a:explicit}。它给出全和为 $1/d+O_{K,\ell}(e^{-Y/2})$，
+因为在提出 $e^{-Y/2}$ 之后零点和的绝对值被快速衰减界定。
+用 $Y\ge\log X-2\xi\log m$ 并以平均值界定下确界，
+即证明 \eqref{a:averaged}。
+对 $|E|_{\log}\le b$ 的误差为 $o(m^{-1+\xi})$，因为
+$m/\sqrt X\asymp X^{-\delta}$。这证明了等价性。
+\end{proof}
+
+\subsection{有界高度的代表元}\label{a:widths}
+
+现在特化到 $b=\log q$。在重数 $j$ 下，素数和的
+主项变为 $j(\log q)/d$。这也是 $(\alpha^j)$ 的一个生成元
+在各绝对值的对数在 $d$ 个嵌入上的平均值，
+因为其绝对范数为 $q^j$。
+为在\emph{每个}嵌入处都得到界，我们把该生成元
+乘以一个合适的单位。
+
+在余下的证明中，$K$ 中一族代数整数的\emph{对数宽度} $H_0\ge0$
+指它们在所有嵌入处的绝对值都至多为 $e^{H_0}$。
+固定 $\mathcal O_K$ 的一个整基。在该基下整数坐标的界
+与对数宽度的界相互转换时只差 $O_K(1)$，这由范数等价得出。
+
+对定义~\ref{a:regular} 中的素理想 $(\alpha)$，取
+\begin{equation}\label{a:balanced}
+ (\beta_j)=(\alpha^j),\qquad
+ |\sigma(\beta_j)|\asymp_K q^{j/d}
+ \qquad(j\ge0,\ \sigma:K\hookrightarrow\C).
+\end{equation}
+事实上任一生成元的绝对值的对数，在每个坐标上减去
+$(j/d)\log q$ 后，落在复位权重为二的
+零和超平面内。由单位定理~\cite[第~I 章]{Neukirch}，
+乘以一个单位可把该向量带入一个固定的有界基本区域。
+我们取 $\beta_0=1$。由于比较的条件只用到理想 $(\alpha^j)$，
+在构造信号之前我们可以把 $\alpha$ 换成它的平衡伴随
+$\beta_1$。不要求各生成元之间有乘法相容性。
+
+对 $x\in\mathcal O_K$，把 $x/\beta_j$ 在整基下的坐标
+舍入到最近的整数，并列时向下取整。
+舍入误差落在一个固定的有界盒内。因此从 $x$ 减去
+$\beta_j$ 的相应倍数，就给出一个模 $\alpha^j$ 的代表元，
+其在每个嵌入处的大小为 $O_K(q^{j/d})$。按整向量平移
+与该舍入运算交换，故该代表元只依赖剩余类。

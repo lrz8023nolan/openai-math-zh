@@ -1,0 +1,466 @@
+\section{张量泛函与乘积公式}
+\label{r:rprices}
+
+为把素数和与高度作比较，我们使用张量的一个乘积公式。
+这正是借助 AI 发展起来的\emph{算术张量
+几何}理论进入证明的地方。对单个张量，
+定理~\ref{r:input} 用无穷远处的系数大小来界定
+有限位处整除性带来的总节省。在这一比较中我们使用两类
+张量泛函。
+
+\emph{几何张量泛函}在特征零中记作 $H$、在剩余域上记作 $J$，
+在非零标量乘法下不变。\emph{有限位 $v$ 处的张量泛函}
+同样检测整除性。乘以一个素元会把非零张量上的值降低
+一个固定量。我们将在一个固定位处使用这样的
+泛函来构造 $J$。
+
+对两个指标相距 $\ell$ 的 $r\times r$ 单位矩阵，
+两类泛函都给出 $\ell\log r$。
+该矩阵表示一个由两点共享、有 $r$ 种可能取值的标号。
+
+\subsection{位置张量与共享标号}
+
+域 $k$ 上的\emph{位置张量}是一个张量
+$T\in\bigotimes_{i=1}^b k^{r_i}$，并为每个指标（或称\emph{腿}）
+$i$ 指定 Euclid 平面中的一个点 $x_i$。我们采用标准基。
+在同一个点处，我们按张量积把各空间归为一组。
+我们可以重排各腿及其指定点、置换基坐标、
+插入或删除平凡的一维腿。\emph{张量限制}在每个点处
+对归组后的空间施加一个线性映射。仅在单点处作用的
+映射称为\emph{局部映射}。这里的局部性是就平面而言的。
+元素在某位 $v$ 处的整性是另一项条件。
+该映射可以改变维数。
+乘积与幂是在每个点处把各腿归组的张量积。
+
+直和需要选取一个包含各加项所在点的有限非空集 $S$。
+在补上缺失的平凡腿之后，我们在 $S$ 的\emph{每个}点处
+给各加项以互不相交的坐标块。单位元是无腿的标量 $1$。
+$S$ 上 $r$ 个单位元的直和即共享标号
+\[
+ D_S(r)=\sum_{j=1}^r\bigotimes_{x\in S}e_j.
+\]
+这就是对角张量，或称 Greenberger--Horne--Zeilinger（GHZ）张量。
+当 $S$ 有两个点时它是一个\emph{线}。把线的一端与同维的
+一条腿缩并，就把该腿移到另一端。
+
+\begin{definition}[中心标号张量]
+对有限非空集 $I$ 与 $I$ 上具有有限字母表的函数 $f_a$，
+把
+\[
+ T=\sum_{i\in I}e_i\otimes\bigotimes_a e_{f_a(i)}
+\]
+的第一条腿置于原点 $O=(0,0)$。其余各腿可以在任意位置，
+包括 $O$。我们称 $T$ 为\emph{中心标号张量}，$i$ 为一个标号或
+赋值，$i$ 的任一函数为一个\emph{信号}。若一个信号在某点
+可作为可得基指标的函数被解码，则称该点\emph{持有}该信号。
+若一个多面体的所有顶点都持有某信号，则称该多面体持有它。
+\end{definition}
+
+例如 $\sum_{i,j}e_{ij}\otimes e_i\otimes e_j\otimes e_{f(i,j)}$
+的标号为 $(i,j)$。各字母表与 $k$ 无关。考虑取值于
+标号 $0,1$ 上、取值分别为 $0,\alpha$ 的那个函数在 $V\ne O$ 处的一份副本。
+在 $\F_q$ 上两种可能的运算给出
+\[
+ \underbrace{e_0\otimes e_0+e_1\otimes e_\alpha}_{\text{约化系数}}
+ \quad\longmapsto\quad
+ \underbrace{(e_0+e_1)\otimes e_0}_{\text{同时约化标号}} .
+\]
+两个矩阵的秩分别为二与一。特别地，约化标号
+是又一种局部映射，它可以线在 $J$ 上的值
+从 $\|V\|\log 2$ 降到零。在应用乘积公式之前，
+我们必须决定使用哪种运算。
+
+\subsection{位置张量上的两个泛函}
+\label{r:prices}
+
+记 $D=(1,0)$，并称对偶变量 $P=(s,r)$ 为动量。
+设 $d\mu$ 为单位圆上的半弧长。对平面中非空
+紧集 $S$ 令
+\[
+ h_S(P)=\max_{x\in S}x\cdot P,\qquad W(S)=\int h_S\,d\mu.
+\]
+这里 $h_S$ 是 $S$ 的支撑函数。宽度 $W(S)$ 只依赖
+于凸包，平移不变，且满足 $W(\{x,y\})=|x-y|$。
+事实上，平移之后最后一个积分就是 $(x-y)\cdot P$ 的正部之积分。
+对有限 $S$，这就是 Bryant 与 Tupper 的
+平均宽度多样性~\cite[例~10 与 (3)]{BryantTupper}。
+关于他们把这一多样性与平面上二元对角线的值相联系的观察，
+见~\cite[第~3.2 节, (16) 之后]{Zhou}。
+
+我们使用自然对数。记 $p$ 为任一类张量泛函。它在非零位置张量上取实值，
+在零处取 $-\infty$，并遵守上面关于腿的约定。
+两个泛函都在张量积上可加，对固定的非零张量关于各腿的位置
+联合凸，并满足移动界
+\begin{equation}
+ |p(T;x)-p(T;y)|\le \sum_i |x_i-y_i|\log r_i
+ \label{r:legmove}
+\end{equation}
+其中 $x,y$ 是同一个非零张量、腿维为 $r_i$ 的两种位置。
+$S$ 上的直和把各加项的值 $c_j$ 按
+\[
+ \operatorname{soft}_w(c_j)=
+ \begin{cases}
+  w\log\sum_j\exp(c_j/w),& w>0,\\
+  \max_j c_j,& w=0,
+ \end{cases}
+ \qquad w=W(S),
+\]
+组合，其中 $\log 0=-\infty$。
+
+\begin{itemize}
+\item \emph{几何张量泛函}在位置的正伸缩下是一阶齐次的，
+如~\cite[第~A1 节]{Arithmetic} 那样。局部线性映射不能使它增大。
+\item 对数域 $F$、有限位 $v$ 与 $\lambda>0$，\emph{$v$ 处的张量泛函}（参数 $\lambda$）
+在 $v$ 与 $\lambda$ 已明确时记作 $\mathcal P$，满足
+对 $c\in F^\times$ 有 $\mathcal P(cT)=\mathcal P(T)+\lambda\log|c|_v$，
+其中 $|\cdot|_v$ 对 $v\mid p$ 延拓通常的 $p$-进绝对值。
+元素在 $v$ 处为整的局部映射不能使它增大。
+此情形我们不施加任何伸缩律。
+\end{itemize}
+
+本节末的引理~\ref{r:jointplacement} 由其余规则推出联合
+凸性。移动界也可以直接推出。
+非零标量与其逆都由局部映射作用，故几何
+张量泛函在非零标量乘法下不变。可加性
+给出单位元处值为零。于是由直和规则，两个泛函在 $D_S(r)$ 上都给出
+$W(S)\log r$。特别地，移动一条腿的线恰贡献
+\eqref{r:legmove} 中相应的项。逐次移动各腿再反向移动，
+即证明该界。
+
+为在同一空间中相加 $M$ 个张量，取它们的直和，
+并在每个点处把各块合并。合并矩阵是
+整的。于是对任一个泛函有
+\begin{equation}
+ p\Big(\sum_{j=1}^M T_j\Big)
+ \le \operatorname{soft}_{W(S)}\big(p(T_j)\big)
+ \le \max_j p(T_j)+W(S)\log M .
+ \label{r:fold}
+\end{equation}
+
+几何张量泛函在非零张量上非负，
+因为可以通过张量限制取出一个非零元素。当所有
+腿重合时其值为零，因为一个局部映射也能由该元素
+恢复张量。在这些相同的位置上 $\mathcal P(T)$ 等于 $\lambda\log F_v(T)$，
+其中 $F_v(T)$ 是元素的最大绝对值。选一个取到最大值的元素 $c$，
+用整列 $T/c$ 作逆映射。
+
+对至少有一条腿的张量，把所有腿移到第一个点。\eqref{r:legmove} 中的界
+只依赖相对位置，而移动后的值与点无关。
+因此原值在共同平移下受界。它沿每条平移
+直线凸，故在该直线上为常数。
+
+\paragraph{与渐近谱的联系。}
+把每个点视为一个参与方，将其全部腿归为一组。在至少两个
+参与方的固定有限集上，若局部线性映射把 $B$ 送到 $A$，
+则称 $A$ 是 $B$ 的\emph{限制}，记作 $A\le B$。Strassen
+意义下的\emph{谱点}~\cite{Strassen} 是一个保序函数，取值于 $\R_{\ge0}$，
+在所有参与方上保持零、单位、乘积与直和。我们使用
+逐点收敛拓扑。对任意有限个正直径的点集 $S$ 与任一几何张量泛函 $p$，函数
+$T\mapsto\exp(p(T)/W(S))$ 是 $S$ 上的谱点。这些赋值
+使平面成为 \cite[第~2 节]{Euclidean} 意义下的谱空间，其中
+$p/\log 2$ 采用该文以二为底的约定。此时二元线
+度量 Euclid 距离。
+
+\subsection{所有数域上的阿代尔比较}
+
+在第~\ref{r:activationtheory} 节，我们将通过极大化一个
+涉及特征零中 $H$ 的量来选取张量。然后在若干个
+有限位处我们添加根以估计 $\mathcal P$。
+若添加根时 $H$ 发生改变，我们选出的张量可能不再
+近乎最优。下一个定理使我们能用特征零中同一个几何张量泛函
+完成所有这些比较。
+
+设 $F$ 为数域。在 $F$ 的位 $v$（位于 $\Q$ 的位 $v_0$ 之上）处，
+延拓 $\Q_{v_0}$ 的通常绝对值，并令
+\[
+ n_v=\frac{[F_v:\Q_{v_0}]}{[F:\Q]}.
+\]
+这里 $F_v$ 表示完备化。记 $F_v(T)$ 为系数数组的范数，
+在有限位处用最大范数，在无穷远用
+Euclid 范数，每个无穷位对应一个嵌入。
+
+\begin{theorem}[所有数域上的阿代尔比较]
+\label{r:input}
+存在 $\overline{\Q}$ 上位置张量的一个几何张量泛函 $H$，
+具有以下性质。对每个数域 $F\subset\overline{\Q}$、$\lambda>0$ 与 $F$ 的
+有限位 $v$，存在 $F$ 上 $(v,\lambda)$ 处的张量泛函 $\mathcal P$，
+使得对 $F$ 上每个非零 $T$，
+\begin{equation}
+ \mathcal P(T)\le H(T)+\lambda\log F_v(T).
+ \label{r:pupper}
+\end{equation}
+对固定的 $F$ 与 $\lambda$，记 $B_v(T)$ 为 $\mathcal P(T)$
+在所有满足“在每个非零张量上均满足 \eqref{r:pupper}”的 $v$ 处泛函上的上确界。
+则对 $F$ 上每个非零 $T$，
+\begin{equation}
+ 0\le\sum_{v\ \mathrm{finite}} n_v (B_v(T)-H(T))
+       + \lambda \sum_{v\mid\infty} n_v \log F_v(T).
+ \label{r:PF}
+\end{equation}
+有限位处的求和收敛。
+\end{theorem}
+
+对单个 $\mathcal P$，\eqref{r:pupper} 中的间隙为
+$H(T)+\lambda\log F_v(T)-\mathcal P(T)$。取上确界后的间隙为
+$\delta_v(T)=H(T)+\lambda\log F_v(T)-B_v(T)$。
+对非零整张量 $T$，\eqref{r:PF} 给出
+\[
+ 0\le \sum_{v\nmid\infty} n_v\big(H(T)-B_v(T)\big)
+ \le \lambda\sum_{v\mid\infty} n_v\log F_v(T).
+\]
+左端每一项都非负。要声称在 $v$ 处有节省，我们
+必须界定该处的\emph{每一个}容许泛函。不同的
+泛函可以对每个 $T$ 逼近上确界，而 $H$ 是在
+域、参数 $\lambda$ 与张量之前一次选定的。
+
+对标量 $p^a$（$a$ 为正整数），有限节省
+为 $\lambda a\log p$，因为 $\sum_{v\mid p}n_v=1$，而无穷远处的项
+完全相同。对张量，若在每个位处都有单位元素，
+仅靠整性得不到严格正的节省。我们要找的改进将来自
+比较 $\mathcal P$ 在同一信号的各次幂上的值。
+
+\begin{proof}
+\emph{有限扩张上的比较。}
+设 $E$ 为全虚数域。对 $E$ 应用
+\cite[第~A1 节, 定理~A.1(1)--(3)]{Arithmetic}。
+它给出 $E$ 上几何张量泛函 $H_E$，并对每个 $\lambda>0$
+给出每个完备化 $E_w$ 上张量泛函的一个分布 $P_w$。同一个
+$H_E$ 对每个 $\lambda$ 都适用。对 $E$ 上每个非零张量 $T$，
+比较为
+\[
+ P_w(T)-H_E(T)\le\lambda\log F_w(T),\qquad
+ \sum_w n_w\big(\E P_w(T)-H_E(T)\big)\ge0 .
+\]
+各单点界在每个分布的支集上成立。
+
+几何张量泛函 $H_E$ 与有限位处泛函 $P_w$ 的限制
+都满足我们的规则。事实上，二者的直和参数都是
+$\sqrt{2\pi}\,\E h_S(g)$，$g$ 为标准平面 Gauss 函数。
+其方向均匀且与长度无关，长度的均值为 $\sqrt{\pi/2}$。于是该参数为
+$\tfrac12\int_0^{2\pi} h_S(\cos\theta,\sin\theta)\,d\theta=W(S)$。
+在有限位处，最大范数对应的算子范数就是
+矩阵元素的最大绝对值。于是整映射是压缩映射。联合凸性
+由其余规则经引理~\ref{r:jointplacement} 得出。在无穷远处
+我们只用涉及 $F_w(T)$ 的上界。
+
+\emph{限制到子域。}
+设 $F\subset E$，可含实位，并取 $F$ 上的 $T$。
+对 $w\mid v$ 有 $F_w(T)=F_v(T)$，即使把实数组
+视为复数组也是如此。在有限位处，在 $v$ 处为整的映射
+在 $w$ 处仍为整。因此支集中的每个 $P_w$ 都限制为
+$F$ 上 $v$ 处的一个张量泛函，对 $F$ 上所有非零张量
+满足 \eqref{r:pupper}，其中以 $H_E|_F$ 代替 $H$。
+
+设 $S$ 为 $F$ 的任一有限位有限集，包含 $T$ 出现
+分母的那些位。对每个 $v\in S$ 选一个这样的
+限制泛函 $\mathcal P_v$，使其在 $T$ 处的值至少为
+$\sum_{w\mid v}(n_w/n_v)\E P_w(T)$。这样的取值存在，
+因为这是一个平均，且 $\sum_{w\mid v}n_w=n_v$。
+在 $S$ 之外，有限贡献
+非正。丢掉它们并利用无穷远处的上界，得
+\begin{equation*}
+ 0\le \sum_{v\in S} n_v\big(\mathcal P_v(T)-H_E(T)\big)
+       +\lambda\sum_{v\mid\infty} n_v\log F_v(T).
+ \tag{$\ast$}\label{r:finitepf}
+\end{equation*}
+
+\emph{共同的几何张量泛函。}
+我们对上述每一种 $F,\lambda,T,S$ 的选择都施加 \eqref{r:finitepf}。
+我们要在所有这些不等式中用一个 $\overline{\Q}$ 上的 $H$
+替换 $H_E$。每个不等式可以有自己的见证
+$\mathcal P_v$，只需对其所在域 $F$ 上每个非零张量满足 \eqref{r:pupper}。
+
+这些是紧区间之积中的闭条件。
+事实上，取各泛函在其自身定义域中所有非零位置张量上的
+值作为坐标。在重合点处这些值被规定为：$H$ 为零，
+$\mathcal P_v$ 为 $\lambda\log F_v$。由 \eqref{r:legmove} 把所有腿移到原点，
+即把每个坐标界定在一个固定的闭区间内。
+关于两类泛函的规则、\eqref{r:pupper} 与 \eqref{r:finitepf} 在这些
+坐标下都是闭的，零处的值另行固定。
+
+任何有限条条件只涉及有限多个域 $F$
+与张量及映射的有限多个其他代数系数。
+把它们全部添加到 $\Q(i)$ 上，得全虚域 $E$。
+前面的论证为整个列表提供 $H_E$ 与各见证。
+紧性此时给出同时的选择。取 $S$ 包含任意指定的
+有限位，即表明该处存在容许的张量泛函。把 \eqref{r:finitepf} 中每个见证换成上确界
+$B_v(T)$ 只会增大右端。当 $S$ 增大时，
+所得之和递减，因为所有新增项都非正。
+它们被零从下界定，这证明了收敛性与 \eqref{r:PF}。
+\end{proof}
+
+\subsection{有限位处的归约}
+
+为在剩余域上定义几何张量泛函，把张量
+整地提升并把它的各点聚到一起。对非零剩余张量，
+$v$ 处的泛函在每份提升上取零值，而在任意两份不同提升之差上
+严格为负。当我们重新分开各点时，这一间隙使初始变化率
+与提升无关。该速率给出剩余域上的几何张量泛函。
+
+\begin{lemma}[剩余域上的几何张量泛函]
+\label{r:residue}
+对定理~\ref{r:input} 中每个 $v$ 处泛函 $\mathcal P$，存在
+$v$ 的剩余域上的几何张量泛函 $J$，使得
+\begin{equation}
+ J(\bar T)\le \mathcal P(T)\le H(T)
+ \qquad(T\text{ 在 }v\text{ 处为整}).
+ \label{r:residuebound}
+\end{equation}
+更一般地，若 $c$ 是非零张量 $T$ 中绝对值最大的元素，则
+\[
+ J(\overline{T/c})\le \mathcal P(T)-\lambda\log|c|_v\le H(T).
+\]
+\end{lemma}
+
+\begin{proof}
+令 $J(0)=-\infty$。对剩余域上的非零张量 $U$，
+选一份整提升 $T$，并令 $\mathcal P_a(T)$ 为把所有点按 $a$ 伸缩后
+$\mathcal P$ 的值。由于 $F_v(T)=1$，
+有 $\mathcal P_0(T)=0$。凸性与 \eqref{r:legmove} 给出有限极限
+\[
+ J(U)=\lim_{a\downarrow0}\frac{\mathcal P_a(T)}{a}
+      \le \mathcal P_1(T).
+\]
+对不同的提升 $T,T'$，写 $\mathcal P_0(T-T')=-b<0$。
+对小正数 $a$ 有 $\mathcal P_a(T-T')\le-3b/4$，
+且 $\mathcal P_a(T),\mathcal P_a(T')\ge-b/4$。在伸缩后的点上（宽度为 $aW$）
+双向应用 \eqref{r:fold}。若 $W>0$，得
+\[
+ |\mathcal P_a(T)-\mathcal P_a(T')|
+ \le aW\log\big(1+e^{-b/(2aW)}\big)=o(a).
+\]
+对 $W=0$ 有 $\mathcal P_a(T)=\mathcal P_a(T')$。故 $J$ 定义良好。
+
+对乘积与直和，我们可以对所选的各提升作同样的运算。
+对零加项用零提升，并把宽度 $aW$ 的直和规则除以 $a$。
+逐元素提升一个局部映射并对 $T$ 作用。
+所得是剩余输出的一个提升，故提升无关性给出
+非零输出处的单调性。对零输出，这由
+$J(0)=-\infty$ 得出。凸性与移动过极限，
+而重标度 $a$ 给出齐性。这证明了关于几何张量泛函的各条规则。
+\eqref{r:residuebound} 中的上界由~\eqref{r:pupper} 得出，
+下界在 $\bar T=0$ 时自动成立。
+对 $T/c$ 应用 \eqref{r:residuebound} 即得最后一条断言。
+\end{proof}
+
+一次选定第~\ref{a:nt} 节分裂素数 $(\alpha)$ 处的一个张量泛函，
+并令 $J$ 为 $\F_q$ 上诱导的几何张量泛函。
+在~\eqref{r:PF} 的后续应用中，我们可以改变
+有限位处的泛函乃至数域。我们保留同一对
+$H,J$ 对 $K$ 上整张量的不等式 $J(\bar T)\le H(T)$。
+
+\subsection{同时移动下的凸性}
+
+剩下要证上面用到的凸性。困难在于，
+分别凸性会对各端点独立取平均，
+而所有腿必须在同样的两种位置之间作插值。
+对谱泛函，\cite[引理~3.2 与命题~3.3]{Euclidean} 的外代数构造
+把这些选择耦合起来。我们对两类泛函给出中点论证，
+并追踪局部映射的元素。这些元素的整性
+将使我们能在有限位处使用同一论证。
+
+\begin{lemma}[位置的联合凸性]
+\label{r:jointplacement}
+对任一泛函，第~\ref{r:prices} 节中除凸性以外的各条规则
+蕴含关于所有腿位置的联合凸性。
+\end{lemma}
+
+\begin{proof}
+移动性给出连续性，故只需证明中点凸性。
+
+\emph{一条移动的腿。}
+取一条维数 $r>1$、在距离 $d>0$ 的两点 $x_0,x_1$ 之间移动的腿。
+记端点值为 $p_0,p_1$。在 $T^{\otimes n}$ 中，
+归组后的腿维为 $Q=r^n$。在 $k^Q$ 的外代数上，
+以第 $i$ 个基向量的生成算子 $L_i$ 与以第 $j$ 个对偶向量的缩并算子 $D_j$ 满足
+\[
+ D_j L_i+L_i D_j=\delta_{ij}I .
+\]
+固定一个阶 $0<\ell<Q$，令 $R=\binom Q\ell$、
+$R_\pm=\binom Q{\ell\pm1}$。添加维数 $R$ 的单位元线，
+其列在 $x_0$、行在 $x_1$。为看清所得分解，
+记 $U_j$ 为幂张量沿其归组腿的各片。
+分片为
+\[
+ A_i=\sum_j U_j\otimes (D_j L_i)|_{\wedge^\ell},\qquad
+ B_i=\sum_j U_j\otimes (L_i D_j)|_{\wedge^\ell}
+\]
+的两个张量之和等于幂张量乘以该线。输出指标 $i$ 取
+移动腿的位置。在中点处，我们可以由 $x_1$ 处的输入
+构造 $A$：把 $L_i$ 置于中点、$D_j$ 置于
+$x_1$，与那里的旧指标 $j$ 缩并。从 $x_0$ 到 $x_1$ 的逐次
+线维为 $R,R_+$。对 $B$，用 $x_0$ 处的输入与 $D_j$，
+然后在中点处用 $L_i$，维数为
+$R_-,R$。外乘与缩并只用 $0,1,-1$。
+于是输出指标位于中点时的值满足
+\[
+ p(A)\le np_1+\tfrac{d}{2}\log(RR_+),\qquad
+ p(B)\le np_0+\tfrac{d}{2}\log(R_-R).
+\]
+
+外代数阶控制两个界之差。
+对任意 $|c|\le d\log r$，我们可以选取它使
+\begin{equation}
+ \frac d n\log(R_\pm/R)=\pm c+o(1).
+ \label{r:exteriorlevel}
+\end{equation}
+事实上，对 $s=c/(d\log r)>0$ 取 $\ell=\lfloor Q^{1-s}\rfloor$，
+对负 $s$ 取其补阶对应 $-s$，对零取
+中间阶。相邻比值为 $(Q-\ell)/(\ell+1)$ 与
+$\ell/(Q-\ell+1)$。对 $A+B$ 应用 \eqref{r:fold}，
+减去共同的线贡献 $d\log R$，再除以 $n$。线贡献可能
+远大于 $n$，但会精确抵消。点集固定，
+故两项求和的代价在除以之后为 $O(1/n)$。
+令 $n\to\infty$ 把中点值界定为
+\[
+ \max\{p_1+c/2,\ p_0-c/2\}.
+\]
+由移动性可取 $c=p_0-p_1$，这证明了一条腿的断言。
+
+\emph{耦合各运动。}
+对移动腿的条数作归纳。记 $p_{ij}$ 为第一条移动腿在端点 $i$、
+其余移动腿在各自端点 $j$ 时的值，$i,j\in\{0,1\}$。略去平凡
+移动。先对一条腿、再对全部其余
+腿取平均，四个元素得到相同权重。等价地，
+\begin{equation}
+ p_{\rm mid}\le \tfrac12(p_{00}+p_{11})+t\Gamma,\qquad
+ \Gamma=p_{01}+p_{10}-p_{00}-p_{11},\qquad t=\tfrac14 .
+ \label{r:coupling}
+\end{equation}
+我们证明：若该界对 $0<t\le1/4$ 普遍成立，
+则它对 $t/2$ 也成立。当 $\Gamma\le0$ 时，
+上式已给出中点凸性。故设 $\Gamma>0$。
+
+对第一条移动腿应用前面的外代数分解，取
+\[
+ c=\tfrac12\big((p_{00}-p_{10})+(p_{01}-p_{11})\big),
+\]
+这同样由移动性允许。对每个非零项先应用普遍界，
+再令 $n\to\infty$。没有额外的移动腿，
+因为辅助线的端点保持固定。对每个非零项 $A$ 或 $B$，
+记 $a_{ij}$ 或 $b_{ij}$ 为其在减去 $d\log R$、除以 $n$ 后的四个端点值。
+每个归一化元素都不超过 $p_{ij}$，因为两个外
+算子都能用原线在所选端点处作用。
+
+经由相邻外代数阶的另一种分解
+对每一项改进一个交叉元素。对 $A$、新指标在
+$x_0$ 的情形，用 $x_1$ 处的输入与跨越全距离的维数 $R_+$ 的线。
+这把 $a_{01}$ 界定为 $p_{11}+c+o(1)$。
+对 $B$、新指标在 $x_1$ 的情形，用 $x_0$ 处的输入与
+维数 $R_-$ 的线，把 $b_{10}$ 界定为 $p_{00}-c+o(1)$。
+代入所选的 $c$，得逐元素界
+\[
+ (a_{ij})\le
+ \begin{pmatrix}p_{00}&p_{01}-\Gamma/2\\p_{10}&p_{11}\end{pmatrix}
+ +o(1),\qquad
+ (b_{ij})\le
+ \begin{pmatrix}p_{00}&p_{01}\\p_{10}-\Gamma/2&p_{11}\end{pmatrix}
+ +o(1).
+\]
+
+\eqref{r:coupling} 右端的四个系数非负
+且和为一。每个被改进的元素系数为 $t$，故每项在归一化单位下
+至少节省 $t\Gamma/2-o(1)$。按 \eqref{r:fold} 重新合并两项
+并如前取极限。这证明系数为 $t/2$ 的界。
+迭代即得 $t=0$ 的情形，即联合中点凸性。
+\end{proof}

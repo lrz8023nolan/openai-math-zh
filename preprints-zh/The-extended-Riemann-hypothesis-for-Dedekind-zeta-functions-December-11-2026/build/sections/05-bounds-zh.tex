@@ -1,0 +1,360 @@
+\section{每输出超出量的两个界}
+\label{r:challenge}
+
+现在我们可以表述将彼此矛盾的两个估计。从同一个张量出发，
+我们对某些值添加模 $\alpha$ 的副本，对另一些添加精确副本。
+如第~\ref{r:rprices} 节的秩二例子那样，不同的精确值
+在剩余域上仍是不同的标号。
+
+我们允许每次剩余复制带来 $J$ 的最大增量。若第~\ref{a:nt} 节的素数
+超出成立，则对每个满足下述条件的族，每输出超出量的
+上极限非正。然而对充分大的固定 $q$，我们可以仅用各频带的
+几何使这一差值趋于无穷。
+
+\subsection{每输出的超出量}
+
+按定义~\ref{a:regular} 固定正则数据。特别地，$K/\Q$
+是度为 $d$ 的 Galois 扩张，$h\in\operatorname{Gal}(K/\Q)$，
+固定有理素数 $q$ 完全分裂，并在其上有一个主素理想 $(\alpha)$。
+我们有
+\[
+  X\longrightarrow\infty,\qquad
+  m=q^u\asymp X^{1/2-\delta},\qquad \xi=\delta/1000.
+\]
+各频带 $L,L^\circ,\mathcal H$ 可以随 $X$ 变化。目前我们只用
+它们的正则性，把素数和界~\eqref{a:excess} 留到算术估计时再用。
+按定理~\ref{r:input} 固定几何张量泛函 $H$，并按引理~\ref{r:residue}
+固定 $\F_q$ 上的剩余域泛函 $J$，后者由此 $H$ 在 $(\alpha)$ 处
+任一泛函得到。在整个比较中我们保持同一对 $H$ 与 $J$。
+
+对每个 $X$，取一个有限的中心标号张量 $T$，其标号集为 $E$。
+我们区分两类信号，它们都是函数 $E\to\mathcal O_K$。
+\begin{itemize}
+\item 一个有限列表中的每个\emph{低信号} $x_i$ 都持于一个
+包含 $O$ 的多面体 $K_i$ 上。为它指定点 $V_i=v_iD$，$v_i>0$。
+\item \emph{输出}为 $y_1,\ldots,y_n$，$n\ge1$。我们把每个
+输出指标称为一个\emph{通道}，故即使两个指标取值相同也分别计数。
+我们常以 $y$ 表示任一输出。
+\end{itemize}
+令 $T^+$ 为在 $T$ 上为每个 $i$ 在 $V_i$ 处添加一条代表 $x_i\bmod\alpha$ 的腿、
+并为每个 $y$ 在 $D/100$ 处添加一条腿所得。后者分别称为\emph{低剩余副本}
+与\emph{最终副本}。当两个值模 $\alpha$ 同余时，
+最终副本在 $\mathcal O_K$ 中仍对应不同的基本向量。
+计算 $J$ 时只有 $T^+$ 的系数在 $\F_q$ 中解释。
+
+定义剩余复制的配额与每通道超出量为
+\begin{equation}\label{r:normalized}
+\begin{aligned}
+ \mathcal B_{\mathrm{low}}
+    &=(\log q)\sum_i\int
+          \big(V_i\cdot P-h_{K_i}(P)\big)_+\,d\mu(P),\\
+ e(T)&=\frac{J(T^+)-H(T)-\mathcal B_{\mathrm{low}}}{n}.
+\end{aligned}
+\end{equation}
+这里 $e(T)$ 中的 $T$ 包含信号与点的选择。
+该积分为 $W(K_i\cup\{V_i\})-W(K_i)$。对 $K_i$ 各顶点上独立的
+$q$ 值 GHZ 标号，把它复制到 $V_i$ 使泛函的值恰增加这一差值乘以 $\log q$。
+由引理~\ref{t:reveal}，对任一低信号，即使还有其他腿存在，
+同一表达式也是该增量的上界。
+记 $T_{\rm low}$ 为仅添加剩余副本所得的张量。由约化 $J(T)\le H(T)$，
+故 $J(T_{\rm low})\le H(T)+\mathcal B_{\rm low}$。特别地
+\[
+ n e(T)\le J(T^+)-J(T_{\rm low}).
+\]
+右端增量的下界并不够：为从中恢复 $ne(T)$，要减去未用掉的配额
+$\mathcal B_{\mathrm{low}}-(J(T_{\rm low})-J(T))$ 与约化中的损失
+$H(T)-J(T)$。
+
+\subsection{高度预算与角度预算}
+
+我们分别对输出与提供剩余副本的信号施加界。前者控制
+一个输出的幂在无穷远处的贡献。对低信号，我们对
+新点能扩展其保持多面体支撑函数的那些方向积分，
+并留出扰动该点的余地。
+
+$n=n(X)$ 可以无限制增长。当 $X\to\infty$ 沿给定族时，
+各估计对标号、信号与通道一致成立。
+\emph{拟多项式界}（简称 QP）指形如
+$\exp((\log m)^C)$ 的界，$C$ 固定。整信号的对数宽度界
+指对每个取值 $x$ 与每个嵌入 $\sigma:K\hookrightarrow\C$
+的 $\log|\sigma(x)|$ 的上界，其中 $\log 0=-\infty$。
+
+对每个输出我们要求对数宽度界
+\begin{equation}\label{r:yheight}
+  \log|\sigma(y)|\le m(\log q)/d+o(\log m).
+\end{equation}
+低信号个数除以 $n$ 必须有 QP 界。为每个
+$x_i$ 指定对数宽度界 $h_i\ge0$ 与紧频率带
+$S_i\subset\R_{>0}$，后者是正长度闭区间的有限并。要求
+\[
+ \bigcup_{a\in\Z}q^a S_i=\R_{>0},
+ \qquad \int_{S_i}\frac{dt}{t}=\log q,
+ \qquad \inf S_i\ge s_i>0.
+\]
+于是 $S_i$ 与定义~\ref{a:regular} 中的频带 $L$ 一样，除端点外
+是关于乘以 $q^{\Z}$ 的基本区域。每个信号可以有自己的 $S_i$。
+对动量 $P=(s,r)$ 记 $s(P)=s$。检验把 $l s(P)$ 与这些
+频带作比较，对所有信号使用同一个 $l\in L^\circ$。
+数 $h_i$、$K_i$ 的半径与顶点数、$S_i$ 的区间个数与
+最大值，以及 $s_i,v_i,s_i^{-1},v_i^{-1}$ 都必须
+有 QP 界。我们还要求
+\begin{equation}\label{r:budget}
+ \sum_i \frac{1+h_i}{s_i}
+ \int_{\{P:\ s(P)>0,\ 2V_i\cdot P\ge h_{K_i}(P)\}}
+                   s(P)\,d\mu(P)\le n m^{2+50\xi}.
+\end{equation}
+大的高度或小的频率只在这些方向上起作用：
+$2V_i$ 至少伸展到与保持多面体 $K_i$ 一样远。
+因子 $2$ 为算术论证中扰动各点留出余地。
+
+\subsection{重数的局部检验}
+\label{r:virtual}
+
+在每个动量 $P$ 处我们计数至多 $m$ 个重数单位，称为
+\emph{标签}。持于某多面体上的值，在多面体的支撑函数超过固定阈值处
+提供全部 $m$ 个标签。
+对低信号 $x_i$，当 $l s(P)$ 落在 $S_i$ 内部且 $V_i\cdot P$
+超过阈值时，我们同样给它的共轭 $h(x_i)$ 一个标签。
+
+对一个乘积，我们只知道两个动量之和。因此为相加
+各因子的贡献，我们必须考察 $P$ 一切可能出现的
+分解。我们把一个信号未能通过标签 $j$ 的动量记在一个闭集中，
+称为它在 $j$ 处的\emph{谱}。
+
+在分解中，即使和固定，两个纵坐标也可能无界。
+我们需要保留每个线性坐标的极限。例如沿 $(t,t+c)$ 当 $t\to+\infty$ 时，
+两个坐标都趋于 $+\infty$，但它们的差仍记录 $c$。
+令 $\mathcal M$ 为平面在映射
+\[
+ P\longmapsto (\lambda(P))_{\lambda\in(\R^2)^*}
+     \quad\text{in}\quad
+     [-\infty,\infty]^{(\R^2)^*}
+\]
+下的像的闭包。
+多面体的支撑函数作为有限最大值连续延拓到这个紧
+空间。在 $\mathcal M$ 上，记号 $P=P_1+P_2$ 意指
+$(P_1,P_2,P)$ 属于平面中加法图在 $\mathcal M^3$ 中的闭包。
+当个别坐标需要作无穷相减时，这一约定同样适用。
+一个\emph{仿射割}由一个非平凡实仿射函数 $f$ 的两个闭侧
+$f\le0$ 与 $f\ge0$ 构成，并延拓到 $\mathcal M$。
+
+\begin{definition}[虚拟谱代数]\label{r:axioms}
+设 $k$ 为特征 $p$ 的剩余域。关于 $E$ 与 $m$ 的\emph{虚拟谱
+代数}是一个交换含幺 $k$-代数
+$\mathcal A$（可以为零），带一个从 $E$ 上函数代数出发的含幺 $k$-代数同态
+$k^E\to\mathcal A$，以及以下结构。
+\begin{enumerate}
+\item 每个 $x\in\mathcal A$ 都有闭谱
+\[
+ \operatorname{spec}_1(x)\subseteq\cdots\subseteq
+ \operatorname{spec}_m(x)\subseteq\mathcal M.
+\]
+最后一个谱为空恰在 $x=0$ 时，且
+$\operatorname{spec}_m(1)\subseteq\{0\}$。对每个 $j$，
+$\operatorname{spec}_j(x+y)$ 包含于 $j$ 处两个谱之并，
+且对 $c\in k^\times$ 有 $\operatorname{spec}_j(cx)=\operatorname{spec}_j(x)$。
+若 $P\notin\operatorname{spec}_j(x)$，则称 $x$ \emph{在 $P$ 处通过标签 $j$}。
+记 $\tau(x,P)$ 为在此通过的最高标签，若不存在则为零。
+\item 对每个 $P$，乘积规则为
+\[
+ \tau(xy,P)\ge
+ \min\left\{m,\,\min_{\substack{P=P_1+P_2\\
+        P_1\in\operatorname{spec}_m(x),\ P_2\in\operatorname{spec}_m(y)}}
+     \big(\tau(x,P_1)\oplus\tau(y,P_2)\big)\right\}.
+\]
+运算 $\oplus$ 表示相加，但 $P_1=P_2=0$ 时表示
+取最大值。空的最小值为 $+\infty$。
+\item 对每个两侧为 $C_-,C_+$ 的仿射割，存在 $\mathcal A$ 上的 $k$-线性
+映射 $\pi_-,\pi_+$，其和为恒等，使得
+\[
+ \operatorname{spec}_j(\pi_\pm x)
+     \subseteq\operatorname{spec}_j(x)\cap C_\pm
+ \qquad (x\in\mathcal A,\ 1\le j\le m).
+\]
+\end{enumerate}
+\end{definition}
+
+这个最小值与卷积的赋值相仿。
+对赋值域上的多项式 $u,v$，系数为
+$u_i,v_j$、赋值为 $\nu$，有
+\[
+ \nu([T^d]uv)\ \ge\
+ \min_{\substack{i+j=d\\ u_i v_j\ne0}}\big(\nu(u_i)+\nu(v_j)\big).
+\]
+这里 $\min\varnothing=+\infty$。为从各项分别推出界，
+我们必须检验每一对。相消可以改进它，如 $d=1$ 时的 $(1+T)(1-T)$。
+对标签，最后几个谱扮演支集的角色。若没有容许的对，
+则全部 $m$ 个标签都通过。加法有一个例外，在分解 $0=0+0$ 处，
+我们只能取最大值。其来源是局部计算中~\eqref{r:twotag} 的
+最后一项。
+
+\begin{example}[在频率 $1/m$ 处相加标签]
+设 $m\ge2$ 且 $1/m\le\beta<1/(m-1)$。设 $m$ 个因子中每个的
+最后谱都包含在 $\{s\le\beta\}$ 内，并在
+\[
+                  1-(m-1)\beta\le s\le\beta
+\]
+处通过标签 $1$。
+则其乘积在 $s=1$ 处通过标签 $m$。
+
+事实上，前 $j$ 个因子的乘积，其最后谱在
+$\{s\le j\beta\}$ 内，并在 $s\ge1-(m-j)\beta$ 处通过标签 $j$。
+$j=1$ 时这由 $s>\beta$ 时全部标签通过得出。
+在第 $j$ 步分离出最后一个因子。两个最后谱中的任一分解，
+水平坐标满足 $s_1\le(j-1)\beta$、$s_2\le\beta$。由于两个
+坐标都不是 $+\infty$，其和有定义且至多为 $j\beta$。
+这证明了谱的界。若 $s\ge1-(m-j)\beta$，则
+\[
+ s_1\ge1-(m-j+1)\beta>0,\qquad s_2\ge1-(m-1)\beta>0 .
+\]
+于是两个因子分别通过标签 $j-1$ 与 $1$，
+而乘积规则的加法情形给出标签 $j$。
+\end{example}
+
+上一例在单个代数中给出一个充分条件。
+张量的检验是普遍的。我们先固定张量、它的信号
+及其各点。然后对每个检验素数与其位，必须考虑
+每个允许的伸缩参数与每个满足初始条件的代数。
+特别地，我们不能为每个输出分别选取乘积的
+有利分解。
+
+\begin{definition}[标签检验与容许性]\label{r:admissible}
+任取非分歧有理素数 $p\ge X/m^{5\xi}$、$K$ 在 $p$ 上的一个位
+（其算术 Frobenius 为 $h^{-1}$），以及 $l\in L^\circ$。
+取 $k$ 为该位处的剩余域。在这些数据的任一虚拟谱
+代数中，我们通过约化与映射 $k^E\to\mathcal A$ 来解释整信号。
+于是 $h(x)$ 意指先对 $x$ 的各值施加域自同构 $h$，再作约化。
+
+记本检验中的间隙为 $G=3/4$。对代数施加以下两个
+初始条件。
+\begin{enumerate}
+\item 若一个 $k$ 值函数在 $T$ 中持于多面体 $U$ 上，
+则它在每个满足 $h_U(P)>G$ 的 $P$ 处通过标签 $m$。
+\item 每个低信号满足
+\begin{equation}\label{r:lowtag}
+ h(x_i)\text{ 在 }P\text{ 处通过标签 }1
+ \quad\text{若}\quad
+ l\,s(P)\in\operatorname{int}S_i
+ \quad\text{且}\quad V_i\cdot P>G.
+\end{equation}
+\end{enumerate}
+\emph{标签检验}要求：对每个这样的选择与代数，
+\begin{equation}\label{r:hightag}
+ h(y)\text{ 在每个满足 }s(P)=1\text{ 的 }P\in\mathcal M
+ \text{ 处通过标签 }m,\qquad\text{对每个输出 }y.
+\end{equation}
+若一个族满足前面的规模、持有
+与预算要求，且对此族中每个充分大的 $X$ 都通过本检验，
+则称该族为\emph{容许的}。
+\end{definition}
+
+只有持于原张量 $T$ 中的信号进入第一个条件。
+例如第~\ref{r:outline-lower} 节单输出例子中的线段 $[O,D]$
+在每个目标处都给出 $h_{[O,D]}(P)=1>3/4$，即使纵坐标无穷
+也是如此。$D/100$ 处相应的副本在那里只给出 $1/100$，
+而它无论如何属于扩大后的张量。两个支撑
+阈值都是严格的。$h$ 的使用由所选位处的同余式
+$h(x)^p\equiv x$ 决定。
+第~\ref{r:virtualch} 节将把检验中的普遍蕴含
+转成同时成立的局部估计。
+
+\begin{example}[有限值函数的非零动量]
+即便 $z^p=z$ 也允许非平凡的谱。在 $\F_p$ 上考虑
+形式级数 $\sum_r a_r t^r$，其支集在非负的
+$r\in\Z[1/p]$ 上且 $p$ 进制数字和有限，界依赖于
+该级数。这些构成一个代数。事实上，固定指数作为
+有限多个 $p$ 的幂之和的表示只有有限多种，
+因为每种表示都由 $p$ 进制展开经有限次反向进位得到。
+于是乘积逐系数有限，且数字和界次可加。
+
+在每个标签处取水平射线 $r\mapsto(r,0)$ 上支集在 $\mathcal M$ 中的
+闭包。乘积的支集落在支集之和内，
+故由紧性与闭加法关系，当全部标签有同一谱时乘积规则成立。
+一个割把级数分到两侧，并把边界归给其中一侧。
+Frobenius 逐项作用，因为在每个指数处，$p$ 次幂中的
+非对角项按 $p$ 元循环置换的轨道相消。于是
+$z=\sum_{i\in\Z}t^{p^i}$ 满足 $z^p=z$。故对
+$E=\F_p$，同构
+$\F_p^E=\F_p[Z]/(Z^p-Z)$ 通过
+$Z\mapsto z$ 给出所需映射。此例只说明代数公理。
+检验的初始条件施加进一步的限制。
+\end{example}
+
+\subsection{由两个界推出主定理}
+
+先固定一个正则族，再固定 $H$ 及其剩余域泛函 $J$。
+若素数和足够大，第一个界适用于这些泛函下每一容许的
+张量选择。第二个界不用素数和就产生一个这样的
+选择。两个命题中出现同一对泛函。
+
+\begin{theorem}[算术界]\label{r:bound}
+设定义~\ref{a:regular} 中的正则数据满足
+素数超出不等式~\eqref{a:excess}。按定理~\ref{r:input}
+固定任一 $H$，并按引理~\ref{r:residue} 固定 $(\alpha)$ 处任一相联的 $J$。
+则每个容许族都满足
+\begin{equation}\label{r:entropy}
+ J(T^+)\le H(T)+\mathcal B_{\mathrm{low}}+o(n),
+ \qquad\text{等价地}\qquad e(T)\le o(1).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[几何构造]\label{r:construction}
+对定义~\ref{a:regular} 中、固定 $q$ 充分大的正则数据，
+按定理~\ref{r:input} 固定任一 $H$，并按引理~\ref{r:residue} 固定
+$(\alpha)$ 处任一相联的 $J$。则存在容许族满足
+\[
+ e(T)\ge\frac{\Delta\log q}{100}\,A-o(A),
+ \qquad A=\lfloor\sqrt{\log m}\rfloor,
+ \qquad \Delta=\frac12\int_2^3\frac{dt}{(1+t^2)^{3/2}}>0.
+\]
+$q$ 的阈值可以在各频带之前选定。本构造
+不需要素数超出不等式。
+\end{theorem}
+
+$X$ 的阈值可以依赖该族的正则性常数。
+我们在第~\ref{a:assembly} 节用第~\ref{part:pulse}
+与~\ref{part:clock} 部的数字构造证明定理~\ref{r:construction}。
+第~\ref{part:arithmetic} 部证明定理~\ref{r:bound}。那里的
+推论~\ref{r:deeper} 还允许把~\eqref{r:budget} 中的因子 $2$
+换成任意固定 $\tau>0$，最终副本置于 $vD$，
+$0<v\le(3/4)\min\{1,\tau\}$ 固定。其更一般的
+界~\eqref{r:weightedbudget} 按把尺度化后的点添加到各 $K_i$ 时
+支撑函数的增量对各方向加权。
+
+\begin{proof}[由两个界证明定理~\ref{r:main}]
+若开带内有一个偏离临界线的零点，
+引理~\ref{a:target} 给出满足~\eqref{a:excess} 的正则数据，
+其中 $q$ 可任意大。按定理~\ref{r:input} 固定 $H$，
+按引理~\ref{r:residue} 固定 $J$。对这些数据与泛函，
+把定理~\ref{r:bound} 应用于定理~\ref{r:construction} 的族。
+由于 $A\to\infty$，其每通道超出量趋于 $+\infty$，
+而~\eqref{r:entropy} 给出 $\limsup e(T)\le0$。这一矛盾证明了定理。
+\end{proof}
+
+\paragraph{素数与高度界。}
+在 $(\alpha)$ 处，利用第~\ref{a:nt} 节代表元的选取，
+可以用对数宽度 $m(\log q)/d+O_K(1)$ 表示 $m$ 个数字。
+算术一侧同样的主项为 $m$ 乘以~\eqref{a:excess} 中的平均素数贡献
+$(\log q)/d$。在重数 $m$ 下那里的盈余至少贡献 $m^\xi$，
+它支配~\eqref{r:yheight} 中的 $o(\log m)$ 余量。
+但该余量仍能容纳 $A$ 个进一步的数字。构造面临的
+问题是：在通过标签检验的同时，让这些数字对最终
+副本可见。
+
+指数 $1/2$ 经由第二次比较进入。
+阶为 $1/m$ 的频率已经为~\eqref{r:budget} 贡献一个 $m$ 阶的因子。
+对 $m$ 个数字、每个数字一个这样的信号、有界
+高度与阶为一的角度积分，开销已达到
+$m^2$ 阶。两侧都有余地，因为
+\[
+ m^2=o(m^{2+50\xi}),\qquad
+ m^{2+50\xi}=o(X)
+ \quad\text{由}\quad
+ (2+50\xi)(1/2-\delta)<1.
+\]
+在构造中引理~\ref{a:admitassembly} 把角度和
+界定为 $nm^{2+12\xi}$。在算术一侧引理~\ref{r:lowarch}
+把相应的阿基米德开销界定为 $nm^{2+60\xi}$，
+仍为 $o(nX)$。
+\nextpart
+\part{副本、幂与几何张量泛函}\label{part:reads}

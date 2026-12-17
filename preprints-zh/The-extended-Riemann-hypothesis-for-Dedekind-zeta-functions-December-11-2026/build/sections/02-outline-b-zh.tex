@@ -1,0 +1,411 @@
+\subsection{由素数和给出的上界}\label{r:outline-upper}
+
+$T$ 与 $T^+$ 的元素是 0 和 1。输出值之间的同余式
+从哪里进入？我们先用这些值的幂作运算，如第~\ref{r:outline-prices} 节
+的插值矩阵那样。我们将对 $\Q$ 上、整\emph{系数}中
+出现这些幂的张量应用乘积公式，
+然后恢复精确值对应的基本向量。
+
+\paragraph{幂与其次数。}
+对 $i$ 的整数值函数 $z$，考虑多项式上平移 $z$ 的
+矩阵。其元素为
+\begin{equation}\label{r:translation-intro}
+       [Y^{\ell-k}](Y+z)^\ell=\binom{\ell}{k}z^k
+                   \qquad (0\le k\le\ell).
+\end{equation}
+列次数与行次数之差为 $k$。在这些矩阵的张量积中，
+我们按总行次数与总列次数把项分组。每一组是一个有限张量，
+其中 $z$ 的总指数固定。例如，两个元素若有
+列次数 $\ell_1,\ell_2$ 与行次数 $j_1,j_2$，则在同一
+$z$ 取值处求值时贡献幂 $z^{(\ell_1+\ell_2)-(j_1+j_2)}$。
+对不同的 $z$ 取值，固定的是指数之和。例~\ref{r:tentexample} 给出
+任意份数复制下的张量。
+
+哪些项组决定该界？我们在每组上把 $H$ 的值加上一个
+与次数线性相关的得分，除以复制的份数，再取上确界。我们把这个
+上确界称为\emph{压力}。在~\eqref{r:translation-intro} 的得分上加 $uk$
+在 $u>0$ 时偏袒大指数。每组给出 $u$ 的一个仿射函数，
+其斜率为每份的指数。于是上确界的斜率（在存在处）
+度量近乎最优的各组中每份的指数（第~\ref{r:activationtheory} 节）。
+
+指标的位置进入 $H$ 的值。为比较同一取值的各份复制，
+设 $x$ 处的每一份中每个次数对得分贡献 $b$。把
+对偶平面上仿射函数 $x\cdot P+b$ 与之对应。我们称 $P$ 为一个
+\emph{动量}。对相等的得分，我们可以采用使 $x\cdot P$ 最大的那一份，
+于是可以沿每个方向分别询问新的一份复制带来什么。
+第~\ref{part:reads} 部先对有限值（第~\ref{t:finite} 节）、
+再对它们的幂（第~\ref{r:bosech} 节）展开这一计算。
+第~\ref{t:probes} 节说明如何在一段方向与尺度范围内
+由幂恢复一个有限值。
+
+\paragraph{一个素数处的重数。}
+在每个素数 $p$ 处，我们用 $z^p\equiv z\pmod p$ 把 $P$ 处与
+$pP$ 处的幂联系起来。如 Dwork 的分裂函数~\cite{Dwork} 那样，
+我们用这一同余式修正一个指数生成级数。
+由 $v_p(p)=1$，修正中 $j$ 次项系数的赋值至少为 $j d_p$，
+其中 $d_p=(p-1)/p^2$。这就是~\eqref{r:rh-sum} 中权重的来源。
+定理~\ref{r:tagpressure} 把这一估计转为压力的比较。
+一个\emph{标签}证明我们可以把特征零一侧的得分按每个幂
+降低 $d_p\log p$（以乘积公式的单位计），同时仍从上界
+控制局部压力。如第~\ref{r:outline-adelic} 节的矩阵例那样，
+这些值本身可以是单位。
+
+一个因子提供的标签数取决于动量。对一个乘积，
+我们只知道两个动量的和 $P$。为在 $P$ 处得到下界，
+考虑每一个分解 $P=P_1+P_2$，其中两个因子都未在其各自的
+动量处提供全部 $m$ 个标签。把 $P_1$ 与 $P_2$ 处的标签数
+相加，对所有这些分解取最小值，并在 $m$ 处截断。
+若不存在这样的分解，我们就得到全部 $m$ 个标签。在
+$0=0+0$ 处改用较大者取代和（第~\ref{r:tagch} 与~\ref{r:virtualch} 节）。
+
+在\emph{标签检验}中，已经在点 $x$ 处持有的一个值，
+凡在 $x\cdot P>3/4$ 处都提供全部 $m$ 个标签。每个辅助剩余
+来自一个整数信号。在 $K=\Q$ 的情形，信号在
+$P$ 的水平坐标（乘以一个公共因子后）落在其给定频带内、
+且剩余副本所在点 $V$ 满足 $V\cdot P>3/4$ 时提供一个标签。
+对每个允许的尺度因子，我们必须为每个输在水平坐标为 $1$
+的每个动量处推出 $m$ 个标签。
+
+这一检验的意义在于：我们可以在构造中
+检验它，而不必在 $p$ 处计算张量泛函。
+定理~\ref{r:interface} 与引理~\ref{r:eligible} 把该检验
+转成局部估计的同时成立证书。
+
+\paragraph{对素数求和。}
+选取对 $H$ 所定义压力近乎最优的一组项。
+在~\eqref{r:outline-pf} 的每个素数处使用这同一个张量。
+为模拟与单个指数 $k$ 的比较，对单个输出 $z$ 考虑
+~\eqref{r:translation-intro} 中的 $z^k$。每个标签把得分降低
+$k d_p\log p$。在 $(X/s)E$ 的每个素数处有 $m$ 个标签，
+总节省为 $k mS(X,s;E)$。
+另一方面，对 $z\ne0$，输出上的规模界给出
+$\log|z^k|\le k(m\log q+o(\log m))$。
+
+由~\eqref{r:sketch-excess}，其差至少为 $kR$，
+其中 $R=m^\xi/2$（$m$ 大时）。在 Stepanov 方法中，零点多于
+极点会迫使辅助函数恒等地消失。这里
+\eqref{r:translation-intro} 中的二项式系数
+也对规模有贡献。为在 $k>0$ 时补上这一差值，我们需要
+\[
+ kR\le\log\binom{\ell}{k}\le k\log(e\ell/k),
+ \qquad\text{hence}\qquad k/\ell\le e^{1-R}.
+\]
+在这一计算中，只有指数级小的一部分次数能分给
+$z$。当若干个点提供 $z$ 的副本时，如何比较幂？
+仿射函数 $x\cdot P+b$ 给出一个分段线性剖面，
+描述我们可以在何处读取这些幂。不同的分段可能要求
+素数和中 $E$ 的不同伸缩。
+
+在可微点处，归一化压力增量对截距 $b$ 的导数
+给出非负权重，落在使其剖面取非负值的
+那些分段上。为看这些权重之和，把一次新读取的全部
+截距平移同一量。每个幂在得分上得到同样的变化，
+如~\eqref{r:translation-intro} 那样。因此权重之和
+就是第~\ref{r:activationtheory} 节重标度单位下每份复制的极限指数。
+于是~\eqref{r:sketch-excess} 中的共同下界在对素数和加权之后
+给出每个幂相同的节省。
+定理~\ref{r:activation} 给出平移矩阵乘积的不等式，
+包括已用掉的幂的贡献。推论~\ref{r:surplus} 界定由此得到的压力增量。
+
+\paragraph{恢复输出。}
+第~\ref{r:activationch} 节先在我们有素数超出量的
+那些尺度上应用这一估计。在更小的尺度上我们再次使用
+Frobenius，这一次是利用在更大尺度上已得到的界。
+最后我们在特征零中作插值以恢复精确的输出标号，
+如第~\ref{r:outline-prices} 节那样。只有到这时我们才把
+系数模 $q$ 约化。颠倒这一顺序会把像 $0$ 与 $q$ 这样的
+输出等同起来。第~\ref{r:extraction} 节
+执行该插值，并证明 $J(T^+)$ 至多为
+$H(T)+\mathcal B_{\rm low}+o(n)$，正如定理~\ref{r:bound} 所要求。
+
+\subsection{由额外数字给出的下界}\label{r:outline-lower}
+
+为什么构造所需的不止是张量非零？取一个输出，取值在
+$0,\ldots,q-1$ 之间，在原点与 $D=(1,0)$ 处持有，
+不作剩余复制。$D$ 处的副本提供全部 $m$ 个标签，
+因为只要 $P$ 的水平坐标为一就有 $D\cdot P=1>3/4$。
+但 $D/100$ 处最后一份副本位于同一线段上，
+故 $H(T)=J(T^+)=\log q$，$e(T)=0$。
+
+\Needspace{10\baselineskip}
+\paragraph{两个加项的重数。}
+回到~\eqref{r:label-ranks} 的第二行。我们记录了
+$u$ 与 $c=(v-b)\bmod q$，而 $v$ 未定。为看
+这一选择如何影响素数 $p$ 处的检验，把 $u$ 加到
+~\eqref{r:digit-split} 的第一个加项上，写
+\begin{equation}\label{r:one-digit-sum}
+  y=\underbrace{u+q^m(v-b)}_{w}+\underbrace{q^m b}_{z}.
+\end{equation}
+已知 $w$ 模 $q^{m+1}$ 等价于已知 $u,c$。
+但在素数 $p\ne q$ 处系数 $q^m$ 是单位。
+在 $p$ 处估计 $y$ 时不能丢掉 $z$。我们需要
+$z$ 与 $w$ 都有重数 $m$。若在得到它的过程中把 $b$
+连同 $u,c$ 一起给出，则可恢复 $v=(c+b)\bmod q$。
+此时添加 $y$ 不改变秩。
+
+如~\eqref{r:digit-power} 那样，把 $q^m b$ 换成 $q^m b^m$
+使 $w=y-z$ 模 $q^{m+1}$ 不变。剩下的问题是让
+$b$ 的 $m$ 个因子各在 $p$ 处贡献一个标签。
+
+\paragraph{保持额外数字独立。}
+写 $y=Y_0+q^mY_1$，其中 $Y_0$ 与 $Y_1$ 分别在
+$0\le Y_0<q^m$ 与 $0\le Y_1<q^A$ 中独立变化。对远大于
+$m$ 的截断 $N$，把~\eqref{r:one-digit-sum} 换成
+\begin{equation}\label{r:outline-difference}
+                    y=w+\sum_{j=m}^{N-1}z_j .
+\end{equation}
+每个 $z_j$ 依赖一组独立的标号。我们把 $w$
+写成和式，并把它的各加项置于不同的点。固定水平坐标
+为一的动量 $P$。若 $y$ 的初始副本尚未提供全部 $m$ 个
+标签，我们就用~\eqref{r:outline-difference} 中的和。$w$ 的每个
+加项都持于某点 $x$，满足 $x\cdot P>3/4$，故它提供全部 $m$
+个标签。$x$ 可以随加项不同。剩下的问题是
+为每个 $z_j$ 得到全部 $m$ 个标签
+（引理~\ref{a:admitassembly}）。
+
+为估计 $J$，我们颠倒~\eqref{r:label-ranks} 中最后两步的
+顺序。若先指定 $v$，则 $c=(v-b)\bmod q$ 仍有
+$q$ 种选择，因为 $b$ 自由变化。
+同样，我们先用 $y$ 的最后一份副本恢复 $Y_1$。
+我们必须证明：在给定 $Y_1$ 之后，$w$ 的各加项对 $J$
+的贡献几乎与未给定它时一样大。
+
+这给那些为 $y$ 提供标签的同一批 $z_j$ 施加了第二个
+要求。作出剩余复制之后，我们必须能在模 $q^N$ 下把
+$z_j$ 换成 $q^j o_j$，而不改变读取各加项所得的 $J$
+增量。这里 $o_j$ 来自一个独立张量，其剩余对 $J$
+的贡献几乎与第 $j$ 位上一个新鲜数字相当。
+例如在位置 $m$，各加项的数字之和模 $q$ 为 $Y_1-o_m$，
+差一个由较低位置决定的进位。即使 $Y_1$ 已给定，
+$o_m$ 仍来自一个新张量。图~\ref{a:digitfig} 显示这一位置的两种
+作用。第~\ref{a:assembly} 节把这一比较重复到位置 $N-1$，
+并把累积损失界定为每输出 $o(A)$
+（命题~\ref{a:estimate} 与定理~\ref{r:construction} 的证明）。
+
+\paragraph{由一个数字得到重数。}
+为什么在~\eqref{r:one-digit-sum} 中把 $q^m b$ 换成 $q^m b^m$
+本身并不能给出重数 $m$？恒等式 $b^m=b$ 在 $\F_q$ 中保持该数字。
+然而在 $p$ 处，我们必须检验第~\ref{r:outline-upper} 节乘积规则中
+动量的\emph{每一个}分解。若每个分解都把总量为一的
+水平动量平均分给 $m$ 个因子，那么每个因子在 $1/m$ 处
+有一个标签就够了。是什么阻止单个因子占据
+全部水平动量？
+
+\Needspace{8\baselineskip}
+\paragraph{分离一个系数。}
+考虑乘积系数的类似问题。
+取 $\Z$ 上的多项式 $F(X)=\sum_{j\ge0}a_jX^j$。记 $[X^d]$
+为 $X^d$ 的系数，则
+\begin{equation}\label{r:sketch-product}
+ [X^d]F(X)^2=\sum_{j+k=d} a_j a_k.
+\end{equation}
+为逐项证明可被 $p^2$ 整除，我们必须检验\emph{每一个}
+分解 $d=j+k$。例如 $F(X)=1+pX+X^2$ 在 $F(X)^2$ 的展开中
+给出三个二次项。
+\begin{equation}\label{r:mixed-degree}
+ [X^2]F(X)^2=\underbrace{1}_{0+2}+\underbrace{p^2}_{1+1}
+             +\underbrace{1}_{2+0}.
+\end{equation}
+\eqref{r:mixed-degree} 中只有中间一项可被
+$p^2$ 整除。为分离它，在第一份 $F$ 中把 $X$ 换成 $XY$。
+它所占的 $X$ 次数现在就是 $Y$ 的指数。
+\begin{equation}\label{r:separated-degree}
+       [X^2]F(XY)F(X)=1+p^2Y+Y^2,
+       \qquad [X^2Y]F(XY)F(X)=p^2.
+\end{equation}
+
+\paragraph{按斜率分离因子。}
+在图~\ref{fig:degree-split} 中，我们按每个单项式的 $X$ 与 $Y$
+指数作图标出它。把 $F(XY)$ 中的 $X^jY^j$ 与 $F(X)$ 中的 $X^k$
+相乘，得指数对
+\begin{equation}\label{r:degree-rays}
+ (j,j)+(k,0)=(j+k,j),\qquad
+ \text{slope}=\frac{j}{j+k}\quad(j+k>0).
+\end{equation}
+由~\eqref{r:degree-rays}，斜率 $1/2$ 迫使 $j=k$。
+于是~\eqref{r:separated-degree} 中的 $X^2Y$ 只能来自
+$(pXY)(pX)$，即每份 $F$ 各出一个因子 $p$。
+
+\begin{figure}[!h]
+\centering
+\begin{tikzpicture}[x=1.13cm,y=1.13cm,>=Stealth,font=\small,
+    every node/.style={text=ink,inner sep=2pt},
+    guide/.style={ink!55,thin,densely dashed},
+    addend/.style={line width=.95pt,->},
+    total/.style={ink,line width=1.15pt,->}]
+  \draw[->,ink!65] (0,0)--(0,2.36) node[left=5pt] {$\deg_Y$};
+  \draw[->,ink!65] (0,0)--(2.26,0) node[below right=6pt] {$\deg_X$};
+  \draw[guide] (0,1)--(1,1) (0,2)--(2,2) (1,0)--(1,1) (2,0)--(2,2) (1,0)--(2,1);
+  \foreach \t in {1,2}{
+     \node[left] at (0,\t) {$\t$};
+     \node[below] at (\t,0) {$\t$};
+  }
+  \draw[tealblue,line width=.8pt] (0,0)--(2,2);
+  \draw[rust,line width=.8pt] (0,0)--(2,0);
+  \draw[addend,tealblue] (0,0)--(1,1);
+  \draw[guide] (1,1)--(2,1);
+  \draw[addend,rust] (0,0)--(1,0);
+  \draw[total] (0,0)--(2,1);
+  \fill[tealblue] (2,2) circle(1.65pt) node[right=11pt] {$X^2Y^2$};
+  \fill[ink] (2,1) circle(1.65pt) node[right=11pt] {$p^2X^2Y$};
+  \fill[rust] (2,0) circle(1.65pt) node[right=11pt] {$X^2$};
+  \begin{scope}[xshift=7cm]
+    \fill[tealblue!19] (0,0)--(2.27,2.02)--(2.02,2.27)--cycle;
+    \fill[rust!19] (0,0)--(2.27,.15)--(2.27,-.15)--cycle;
+    \draw[tealblue!65,thin] (2.27,2.02)--(0,0)--(2.02,2.27);
+    \draw[rust!65,thin] (2.27,.15)--(0,0)--(2.27,-.15);
+    \coordinate (u) at (.96,1.035);
+    \coordinate (v) at (1.04,-.035);
+    \draw[guide] (u)--(2,1)--(v);
+    \draw[addend,tealblue] (0,0)--(u) node[left=6pt] {$P_1$};
+    \draw[addend,rust] (0,0)--(v) node[below=4pt] {$P_2$};
+    \draw[total] (0,0)--(2,1) node[right=1pt] {$P$};
+    \node[right,tealblue] at (2.62,2.12) {斜率接近 $1$};
+    \node[right,rust] at (2.62,0) {斜率接近 $0$};
+    \node[right] at (2.62,1) {斜率 $1/2$};
+  \end{scope}
+\end{tikzpicture}
+\caption{左图：斜率 $1/2$ 迫使水平分量相等。
+右图：若和 $P=P_1+P_2$ 的斜率为 $1/2$，则阴影扇区中
+的向量 $P_1,P_2$ 具有几乎相等的水平分量。}
+\label{fig:degree-split}
+\end{figure}
+
+在标签的乘积规则中，动量 $P_1,P_2$ 扮演
+\eqref{r:sketch-product} 中次数 $j,k$ 的角色。取 $P=(1,1/2)$，
+并设每个因子在其水平动量接近 $1/2$ 时提供一个标签。
+分解 $1=0+1$ 引出与~\eqref{r:mixed-degree} 中 $2=0+2$ 相同的
+问题。若把 $P_1$ 与 $P_2$ 限制在图~\ref{fig:degree-split} 的两个扇区中，
+则在 $P$ 的每个分解中，两个水平动量都接近 $1/2$。
+扇区足够窄时，这给出两个标签。
+
+为得到这些扇区，我们把每个因子拆成加项
+（第~\ref{a:packets} 节）。若某个加项持于 $x$，则凡在
+$x\cdot P>3/4$ 处它已提供全部 $m$ 个标签。我们选取
+持有它的各点，使在所关心的尺度上只剩下一个
+窄扇区需要检验。
+
+把前 $i-1$ 个因子与第 $i$ 个相乘时，我们只保留那些
+斜率迫使新因子提供新总量近 $1/i$ 的项
+（图~\ref{fig:pulse-fraction}）。
+于是水平动量为一处，$m$ 个因子各提供近 $1/m$，
+而这正是它贡献一个标签的位置。这给出乘积的 $m$
+个标签。
+
+在高度估计~\eqref{r:budget} 中，
+在尺度 $1/m$ 处检验会为 $m$ 个因子各引入一个 $m$ 阶的因子。
+我们把 $m$ 取得略小于 $\sqrt X$，使 $m^2=o(X)$，
+从而为该估计中其余各项留出余地。
+
+在~\eqref{r:separated-degree} 中，我们通过把第一份 $F$ 中的
+$X$ 换成 $XY$，给两份 $F$ 以不同的方向。
+在张量构造中，我们通过置换一个标号向量来分离
+同一因子的两份副本的方向。当这个置换本身就是一个
+在直线一侧可得的独立标号时，另一侧每个元素上 $J$ 的
+极限增量可以等于反射点处的增量（推论~\ref{t:reflected}）。
+这用到了平面的一种扩张，它保持原平面上张量的 $J$
+值不变~\cite[命题~3.3, 推论~3.4 与定理~4.3]{Euclidean}。
+第~\ref{t:mirror} 节证明该反射结果。第~\ref{t:unary} 节
+构造保留指定项的乘积，第~\ref{t:resonance} 节
+证明这些项对 $J$ 的贡献仍几乎与一个完整数字相当。
+
+\paragraph{更高的数字。}
+当 $j$ 接近 $N$ 时，$m$ 个因子乘积的宽度估计不再给出
+~\eqref{a:integercarry} 中进位所需的界。在 $j\ge N/2$ 全程
+我们只用 $q$ 个因子。为收回缺失的重数，我们固定 $o_j$，
+并改变在其他素数处检验的整数 $z_j$。
+
+把一个因子按二进制展开。一个比特 $b$ 对每个正整数 $k$
+都满足 $b^k=b$。我们同样必须防止单个因子
+携带全部动量。第~\ref{a:clockalg} 节给出一个分解，
+其中方向的改变迫使许多因子作出贡献。第~\ref{a:clock} 节
+用它构造具有所需重数的调整整数 $z_j$。一旦辅助剩余
+可得，我们就能在不再增加 $J$ 的情况下读取差
+$z_j-q^j o_j$ 模 $q^N$。
+
+\paragraph{证明的完成。}
+定理~\ref{t:pulse} 与~\ref{a:upgrade} 合起来提供
+定理~\ref{a:digit} 所需的数字。第~\ref{a:assembly} 节
+把它们组合成满足 $e(T)\ge c_0A-o(A)$ 的族。若 RH 不成立，
+算术上界会对同一个族给出 $e(T)\le o(1)$。由于 $A\to\infty$，
+这是不可能的。第~\ref{r:final-proof} 节在最一般的情形下
+证明定理~\ref{r:main} 与推论~\ref{r:divisors}。
+
+表~\ref{tab:stepanov} 概括了与 Bombieri 论证的比较。
+在最后一行，~\eqref{r:outline-excess-price} 的下界
+扮演曲线情形中非零性的角色。
+
+\begin{table}[htbp]
+\small\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.22}
+\caption{Bombieri 论证与 RH 证明中的重数与非零性。}
+\label{tab:stepanov}
+\begin{tabular}{@{}lp{.32\linewidth}p{.445\linewidth}@{}}
+\toprule
+ & $\F_Q$ 上的曲线 & $\Q$ 上的 RH\\
+\midrule
+被计数的对象 & 远离 $P_\infty$ 的有理点
+ & 权重为 $(p-1)\log p/p^2$ 的素数\\
+局部消失 & $v(P)^Q=v(P)$ &
+ 对 $z\in\Z$ 有 $z^p\equiv z\pmod p$\\
+高次幂 & $f=(\sum_i u_i v_i^r)^r$ &
+ 对数字 $b$ 有 $b^m\equiv b\pmod q$\\
+重数 & 每个零点处 $\ge r=\sqrt Q$ &
+ 每个允许分解有 $m\asymp X^{1/2-\delta}$ 个标签\\
+整体界 & 极点次数至多 $ar+bQ$ &
+ 每个幂的对数规模 $\le m\log q+o(\log m)$\\
+必须保留的量 & $\Phi(\ker\Psi)$ 中的非零函数 &
+ 每输出超出量至少 $c_0A-o(A)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{记号与约定}
+所有对数都是自然对数。记 $x_+=\max(x,0)$。齐性
+指正齐性。分段线性（PL）函数指连续且只有有限多个
+仿射分段的函数，除非另作说明。每输出的所有界
+对输出个数一致成立。
+表~\ref{tab:notation} 汇总了各部分通用的记号。
+
+\begin{table}[htb]
+\small
+\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{反复用到的记号。最后一列指向定义，或指向这些量
+进入证明的公式。}
+\label{tab:notation}
+\begin{tabular}{@{}p{.196\linewidth}p{.54\linewidth}r@{}}
+\toprule
+\textbf{记号} & \textbf{在比较中的作用} & \textbf{出处} \\
+\midrule
+$q,p,\ell$ & 数字所用的固定素数、求和中的素数、插值所用的辅助素数 & 第~\ref{r:activationch} 节\\
+$X,m,\xi$ & 素数尺度、重数 $m\asymp X^{1/2-\delta}$ 与指数 $\xi=\delta/1000$ & 引理~\ref{a:target}\\
+$L,L^\circ,\mathcal H$ & 基本区域、其修剪内核与伸缩带 & 定义~\ref{a:regular}\\
+$S(X,s;E)$ & $(X/s)E$ 中素数的加权计数 & \eqref{r:rh-sum}\\
+\midrule
+$h_U,W(U),\mu$ & 支撑函数、宽度与圆上的半弧长 & 第~\ref{r:rprices} 节\\
+$H,J$ & 特征零中与 $\F_q$ 上的几何张量泛函 & 引理~\ref{r:residue}\\
+$T,T^+,e(T)$ & 初始张量、带副本的张量与每输出超出量 & \eqref{r:normalized}\\
+$y,n,D$ & 一个典型输出、输出个数与水平单位向量 $(1,0)$ & 第~\ref{r:challenge} 节\\
+$x_i,K_i,V_i$ & 低信号、保持多面体及其剩余的归宿 & 第~\ref{r:challenge} 节\\
+$\mathcal M,G$ & 紧化动量平面与标签检验中的间隙 $G=3/4$ & 第~\ref{r:virtual} 节\\
+\midrule
+$\nu_t,\Lambda$ & 重标度的压力测度与其径向极限 & 第~\ref{r:density} 节\\
+$\mathcal L,C(\mathcal L)$ & 探针列表与其联合增量 & 定理~\ref{t:prules}\\
+$\mathcal D,\rho$ & 从探针恢复副本所用的壳层 $1\le\rho\le q$ & \eqref{t:completion}\\
+$d_p,\beta_p$ & 以赋值为单位的每标签节省量与截距平移 & 第~\ref{r:tagch} 节\\
+$\bar k,\overline{D_f}$ & 传感器中的极限激活与可用次数 & 引理~\ref{r:sectorbounds}\\
+$b_i,\gamma_i$ & 压力增量的导数与一个面上的增益 & \eqref{r:activationeq}\\
+\midrule
+$A,N$ & 额外数字的个数与共享计算的截断 & 第~\ref{a:contracts} 节\\
+$F,\Omega,\Delta$ & 读取剖面、角扇区与其加权质量 & \eqref{a:F}\\
+$R,\tau$ & 单个数字的精度与检验深度 & \eqref{a:digitprecision}\\
+$o,z,T_*$ & 为其剩余读取的信号、带标签的信号与带低副本的张量 & 定义~\ref{a:full}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\nextpart
+\part{从零点到有限比较}\label{part:reduction}

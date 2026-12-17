@@ -1,0 +1,417 @@
+我们从这个最后的积分中减去两项节省。对
+$1+2c\le r/s\le T_0$，壳层恰好是 $1\le t=s/k\le q$，且
+$r-s\ge 2cs$ 覆盖 \eqref{t:bbase} 中的全部深度，即便带上因子
+$1+\sigma$。径向测度现在是 $s(\theta)\,dt/(kt^2)$。因此基础
+深度至少节省 $cD_0-O_q(c^2+c/T_0)$，因为被排除的斜率的角测度
+为 $O(c+1/T_0)$。在 \eqref{t:target} 上，附加深度逐点再节省
+$c\sigma k\psi(s/k)$。由对半径与角度的限制以及 $\psi$ 的下界，
+其积分至少为 $c\sigma(D_+-O_q(\eta))$。在 \eqref{t:completion}
+中减去这两项节省。正半平面上的零深度积分消去
+\eqref{t:mirrorbudget} 的首项，留下探针的下界
+\eqref{t:extra}。
+
+\subsubsection{从割线到有限读取}
+
+从下界减去上界恰好消去 $cD_0$。由于 $c\sigma=B^{-105}$，两个
+界给出
+\[
+ \frac{E(c(1+\sigma))-E(c)}{c\sigma}
+ \ge D_+-O_q(B^{-2}).
+\]
+对每个 $\lambda\ge c(1+\sigma)$，凸性与 $E(c)\ge0$ 蕴含
+$E(\lambda)\ge(\lambda-c)(D_+-O_q(B^{-2}))$。
+为只得到输出探针的界，把输入探针放在最后。按这个次序加入
+$\mathcal X$ 每通道至多增加 \eqref{t:xbudget}。因此
+\begin{equation}
+ \frac{C(\mathcal O(\lambda))}{n}
+ \ge \lambda D_+-O_q(\lambda B^{-2}+c)
+ \qquad (\lambda>0),
+ \label{t:jointprobe}
+\end{equation}
+其中对 $\lambda<c(1+\sigma)$ 非负性就足够。
+
+\begin{proposition}[上锥中的联合饱和]
+\label{t:jointcone}
+设 $\bar o$ 为任一滤波幂模 $\alpha$ 的 $\F_q^n$ 值剩余信号。
+选取 $1\le d'\le n$ 个 $\F_q^n$ 上的仿射形式，其线性部分
+线性无关，并令 $y_1,\ldots,y_{d'}$ 为它们在 $\bar o$ 上的值。
+记 $J_y(f_1,\ldots,f_{d'})$ 为在 $T_*$ 上以齐次剖面 $f_a$ 读取
+$y_a$ 时 $J$ 的联合增量，其中掩码基线按定理~\ref{t:read}
+减去。对这些选择与 $\lambda>0$ 一致地，
+\[
+ \frac{J_y(f_1,\ldots,f_{d'})}{n}
+ \ge \frac{\log q}{n}\sum_{a=1}^{d'}
+     \int_{\Gamma_+}\min\{f_a,\lambda s\}\,d\mu
+     -O_q(\lambda B^{-2}+c).
+\]
+分母 $n$ 是原来的通道数，即便 $d'<n$。
+\end{proposition}
+
+\begin{proof}
+我们先在同一剖面处读取全部坐标。齐次读取剖面
+\[
+ G(P)=\min\{s_+,\,(r-s)_+/(2c),\,((T_0+1)s-r)_+\}
+\]
+在 $\Gamma_+$ 之外为零，并支配 $\Phi$，因为它在 $\Phi$ 的斜率
+范围内等于 $s$。整数信号 $o$ 模 $q$ 与模 $\alpha$ 约化到相同的
+值。因此定理~\ref{t:prules} 与 \eqref{t:jointprobe} 给出
+\[
+ \frac{J_{\bar o}(\lambda G,\ldots,\lambda G)}n
+ \ge \lambda D_+-O_q(\lambda B^{-2}+c).
+\]
+
+现在我们可以先改变坐标，然后再变化读取剖面。线性部分的无关性
+使我们能把给定的形式补全为一个仿射坐标变换
+$\widetilde y=\mathsf A\bar o+v$，其中
+$\mathsf A\in\operatorname{GL}_n(\F_q)$，并对 $d'<a\le n$ 令
+$f_a=0$。在公共剖面 $\lambda G$ 处，这个坐标变换不改变归一化
+增量。事实上，在每个通道使用同一个保持多面体列表。若 $u_j$
+是第 $j$ 个多面体处的份额 $n$-向量，把 $u_1$ 换成
+$\mathsf A u_1+v$，把 $j>1$ 的 $u_j$ 换成 $\mathsf A u_j$。
+这些份额现在之和为 $\widetilde y$。在每个保持多面体的每个顶点
+处与中心处，这些都是局部双射，且定义基线的列表相同。
+
+由定理~\ref{t:read}，零剖面处的额外读取是免费的。在其余读取
+在场时，逐个把 $\widetilde y$ 的剖面从 $f_a$ 变为 $\lambda G$，
+在除以 $n$ 之前至多使基线相减后的联合增量增加
+\[
+ (\log q)\sum_{a=1}^n\int_{\Gamma_+}(\lambda s-f_a)_+\,d\mu.
+\]
+把这个界除以 $n$，从公共剖面的每通道下界中减去，并使用
+$\lambda s-(\lambda s-f_a)_+=\min\{\lambda s,f_a\}$。
+\end{proof}
+
+特别地，当 $f_a$ 在 $\Gamma_+$ 之外为零且对每个 $a$ 有
+$f_a\le\lambda s_+$ 时，这在所示误差内给出独立新鲜标签的增量。
+匹配的上界由在定理~\ref{t:read} 中把剖面从零增加得出。
+
+对单位圆上被 $L_0>0$ 界定的任意剖面，我们可以去掉截断。同样的
+下界成立，用 $f_a$ 代替最小值，每原通道的误差为
+$O_q(L_0/B+c)$。事实上取 $\lambda=L_0 B$。此时截断只影响
+$\Gamma_+$ 中 $0<s<1/B$ 的弧，其角测度为 $O(1/B)$。
+
+对数字定理，取 $n$ 个坐标形式，$f_a=\tau F$，$\lambda=\tau$。
+在 $\Omega$ 上，由 \eqref{a:F}，最小值的两个元素都是 $\tau s$，
+故每个积分至少为 $\tau\Delta$。由于 $B\ge R$ 且
+$\tau=R^{-1/2}$，误差为 $O_q(1/R)$。这证明了对低数字与高种子
+的剩余读取的界，只差引理~\ref{t:transfer}。
+
+\subsection{在切线处的局部化}
+\label{t:tangent}
+
+还剩证明引理~\ref{t:transfer}。我们在探针 $\mathcal X$ 之后的
+$\F_q$ 上工作。本小节中我们以 $c$ 为单位度量深度，故剖面 $f$
+表示实际深度至少为 $cf$。定义~\ref{t:probe-def} 的规则保持这个
+单位变换。特别地，支撑为 $h$ 的副本在这些单位下仍至少提供
+$h$，因为 $c<1$。
+
+固定每度水平动量 $t_0$。我们将符号地分裂每个信号，并保留一个
+局部化在 $s/i=t_0$ 附近的代表元。论证中进入两个不同的宽度。
+首先，用来构造 $\psi$ 的二次函数把 $\psi$ 的图与网格段的仿射
+延拓分开。只有位于比滤波器容差更窄的窗口中的贡献，其深度才能
+接近这个仿射界。对一对被接受的包，任意两个这样的贡献都给出
+一个落在被保留箱中的输出。
+
+反过来，从被保留箱中的一个输出出发，\eqref{t:pin} 只把运算数
+限制在更宽的窗口内。我们选择符号分裂，使余项在这个更宽窗口中
+处处有大的深度。尺度为
+\[
+ \underbrace{B^{-15}}_{\text{切线窗口}}\ll
+ \underbrace{\chi}_{\text{滤波容差}}\le
+ \underbrace{k\chi}_{\text{运算数误差尺度}}\ll
+ \underbrace{B^{-3}}_{\text{分裂窗口}}\ll\eta .
+\]
+
+\subsubsection{深度估计的分次理想}
+
+为把乘积的因子替换为它们的局部代表元，我们需要一个在乘法下
+保持的误差概念。把 $\psi$ 的一个仿射片段延拓为整个区间上的
+下界。按次数加权后，当动量与次数相加时这个界恰好相加。
+
+固定 $1+2\eta\le t_0\le q-2\eta$ 以及 $\psi$ 的一个包含 $t_0$
+的网格单元 $[a_0,b_0]$。记 $\ell(t)=A_0t+C_\ell$ 为 $\psi$
+从该单元的仿射延拓。则 $|A_0|\le2$，$C_\ell=O_q(\eta)$，且在
+$[1,q]$ 上 $\psi\ge\ell$。此外，
+\begin{equation}
+ \psi(t)-\ell(t)>\zeta
+ \quad\text{若 }t\in[1,q],\quad |t-t_0|\ge w_0:=B^{-15}.
+ \label{t:chordgap}
+\end{equation}
+事实上 $\psi(t)\ge Q(t)$ 且
+$Q(t)-\ell(t)=\eta(t-a_0)(t-b_0)$。在所示范围内这个差至少为
+$\eta(B^{-15}-B^{-50})^2>B^{-40}=\zeta$。
+
+公共墙控制非常负的斜率。为从切线附近的计算中排除非常大的正
+斜率，把仿射函数在 $r$ 方向向下倾斜。由于
+$k\sigma=o(\zeta)$，在目标区域上我们可以承受 $k\sigma$ 阶的
+损失。令
+\[
+ \kappa=\sigma/T_0,\qquad
+ \ell_i(P)=A_0s+i C_\ell-\kappa(2T_0s+r)\qquad (i\ge0).
+\]
+在引理~\ref{t:transfer} 的区域上，由于 $s\le qk$ 且
+$r/s\le T_0$，倾斜至多减去 $3qk\sigma$。对控制器元素，我们有
+\begin{equation}
+ h_S(P)-\ell_0(P)\ge
+ (B^{6000}-3)|s|+(B^{6000}-\kappa)(-r)_+ .
+ \label{t:controller-affine}
+\end{equation}
+
+替换代表元必须在所有 $k$ 个因子上保持同样的超出深度 $\zeta$。
+固定一个有限序列的符号分裂及其深度界。在它们生成的、以真正
+信号代数为基础的多项式代数中工作。记 $\mathcal D_i$ 为允许
+导出处处至少为 $\ell_i$ 的非负 PL 深度剖面的元素，
+$\mathcal N_i$ 为允许导出至少为 $\ell_i+\zeta$ 的这类剖面的
+元素。仿射下界本身可以为负。由线性组合规则，这两个集合都是
+向量空间。由于
+\[
+ \ell_i(P)+\ell_j(P')=\ell_{i+j}(P+P'),
+\]
+下卷积给出
+\[
+ \mathcal D_i\mathcal D_j\subset \mathcal D_{i+j},\qquad
+ \mathcal N_i\mathcal D_j\subset \mathcal N_{i+j}.
+\]
+因此对不定元 $Z$，$\bigoplus_{i\ge0}\mathcal N_i Z^i$ 是
+$\bigoplus_{i\ge0}\mathcal D_i Z^i$ 中的分次理想。单位属于
+$\mathcal D_0$，因为控制器一行的元素之和为一，且有剖面
+$h_S\ge\ell_0$。在次数 $i$ 中，若 $x,y\in \mathcal D_i$ 且
+$x-y\in \mathcal N_i$，记 $x\equiv y$，对向量逐分量理解。
+这允许以同一精度 $\zeta$ 反复替换，与门的数目无关。
+
+称选定的深度剖面 $f\ge\ell_i$ 在 $P$ 处\emph{浅}，若
+$f(P)<\ell_i(P)+\zeta$。为证明一个同余，我们只需在第一个剖面
+浅的地方有第二个估计。我们将用两个观察。
+\begin{enumerate}
+\item 若由下卷积给出的乘积剖面浅，则存在一个动量分解，其中
+每个因子剖面都浅。事实上，各超出量（相对于仿射界）非负，
+其和可以做得严格小于 $\zeta$。不要求下确界达到。
+\item 给定 $\mathcal D_i$ 中项的和，除某个剖面浅的地方外，
+它们剖面的最小值已经证明属于 $\mathcal N_i$。若同一和的
+另一个表达式在所有这些点处给出至少为 $\ell_i+\zeta$ 的
+剖面，则两个剖面的最大值在全局证明成员资格。
+\end{enumerate}
+
+\subsubsection{局部代表元}
+
+本小节中记 $z$ 为任一次数 $i$ 的主节点。选择一个剖面 $f_z$，
+处处支配 $h_z$，并在 \eqref{t:good} 上支配 $i\psi(s/i)$。
+由引理~\ref{t:prop} 与在持有 $z$ 的点处的副本，这是可行的。
+特别地，$h_z$ 支配 $K_{\rm com}$ 的支撑函数。把每个坐标符号地
+分裂为 $z=z^*+z^{\rm rem}$，剖面为
+\begin{align}
+ f^*_z(P)&=f_z(P)+B^{20}(|s/i-t_0|-B^{-3})_+,
+ \label{t:star}\\
+ f^{\rm rem}_z(P)&=f_z(P)+B^{20}(B^{-3}-|s/i-t_0|)_+ .
+ \label{t:rem}
+\end{align}
+它们的最小值是 $f_z$，故分裂规则适用。我们给这些分裂使用新
+变量，并保留真正信号之间的每个恒等式。当
+$|s/i-t_0|\le B^{-3}/2$ 时余项剖面至少为 $B^4$。
+
+\begin{claim}[局部化]\label{t:loc}
+剖面 $f_z^*$ 处处支配 $\ell_i$。在它浅的任意点处，
+\[
+ |s/i-t_0|<w_0,\qquad s\ge1,\qquad |r/s|<U,\qquad
+ h_z(P)<\ell_i(P)+\zeta\le B^2.
+\]
+\end{claim}
+
+\begin{proof}
+在 $|s/i-t_0|\le2B^{-3}$ 之外，使用
+\[
+ \ell_i(P)+\zeta\le O_q(|s|+i)+\kappa(-T_0s-r)_+ .
+\]
+\eqref{t:star} 中的罚项支配第一项，因为它至少为
+$\tfrac12 B^{20}|s/i-t_0|$ 且 $i\le B$。公共墙
+$W_0(-T_0s-r)_+$ 支配第二项。
+
+在窗口内，\eqref{t:good} 成立且 $s\ge i$。对
+$r/s<-2T_0$，同一墙至少为 $W_0 T_0s$，覆盖上面的两项。否则
+\[
+ \ell_i(P)\le i\ell(s/i)\le i\psi(s/i)\le f_z^*(P).
+\]
+在浅点处，\eqref{t:chordgap} 现迫使 $|s/i-t_0|<w_0$，且
+$\kappa(2T_0s+r)<\zeta$。因此
+$-2T_0\le r/s<\zeta/\kappa=B^{125}$，严格位于 $[-U,U]$ 之内。
+最后 $h_z\le f_z^*<\ell_i+\zeta\le iq+\zeta<B^2$。
+\end{proof}
+
+特别地，上代表元或下代表元的浅点，其斜率分别满足 $>2g$ 或
+$<-2g$。对主节点中的任一扇形输出，该点必须位于其开扇区中。
+这些结论由附加点处的支撑界得出。它们针对 \eqref{t:star} 中
+所选的特定深度剖面。
+
+\subsubsection{模理想意义下的回路}
+
+我们分别选择了每个主节点的带星代表元。我们必须检验用来计算幂
+的恒等式在商中仍成立。特别地，我们要计入被滤波器丢弃的包。
+
+\paragraph{线性运算。}
+同一次数的主节点之间任何 $\F_q$-线性关系，对其带星代表元模
+$\mathcal N_i$ 成立。带星项之和是相应余项和的负值。在任何带星
+项剖面浅的地方，断言~\ref{t:loc} 把每个余项放进其 $B^{-3}/2$
+窗口内，深度至少为 $B^4>\ell_i+\zeta$。在所有其他点，带星项
+自身有至少为 $\ell_i+\zeta$ 的深度。因此最大值规则在全平面
+证明该关系。特别地，它适用于输出全为主节点的分裂恒等式。
+
+\paragraph{控制器运算。}
+若 $y=C_\pi x$，其中 $C_\pi$ 表示回路中使用的任一置换矩阵，
+则
+\[
+ y^*\equiv C_\pi x^* .
+\]
+使用次数零处的真正矩阵元素。由 \eqref{t:controller-affine}，
+它们属于 $\mathcal D_0$。同一估计表明，若 $h_S$ 浅，则
+$|s|\le B^{-5000}$ 且 $\ell_0(P)\le 1$。若 $f_y^*$ 或
+$h_S*f_x^*$ 浅，则断言~\ref{t:loc} 与浅因子判据给出
+\[
+ |s/i-t_0|<2w_0,\qquad \ell_i(P)+\zeta\le2B^2.
+\]
+在这些点处把差改写为 $C_\pi x^{\rm rem}-y^{\rm rem}$。第二项
+的深度至少为 $B^4$。对第一项的每个控制器支撑至多为 $B^4$ 的
+分解，水平坐标 $s$ 变化至多 $B^{-5996}$。这使运算数留在其余项
+提供 $B^4$ 的窗口内。更大的控制器支撑则自行给出该界。
+
+\paragraph{输入扇形。}
+在阶段 $i$ 的每个分支中，记扇形分裂之前的两个因子信号为 $X$
+与 $Y'$。则
+\[
+ X^*\equiv\sum_{x\ {\rm accepted}}x^*,\qquad
+ (Y')^*\equiv\sum_{y\ {\rm accepted}}y^*.
+\]
+事实上，带有全部包的关系由线性性成立。包代表元的浅点位于其箱
+的开扇区中，且有 $|r/s|<U$，故该箱是正则的。由继承的间隙墙，
+这样的点对 $a$ 的斜率低于 $-2g$，对 $v_{i-1}$ 与
+$\pi^{-1}v_{i-1}$ 的斜率高于 $2g$。在后一情形我们使用 $S$
+包含上保持多面体。对 $Y$，来自 $K_0$ 的墙 $W_0(s+r)$ 反而
+迫使 $r/s<-2g$。由于箱宽至多为 $w_f<g$，每个这样的箱都被
+接受。因此每个被省略的代表元模该理想为零。
+
+\paragraph{滤波乘法。}
+对每对被接受的 $x,y$，我们断言
+\begin{equation}
+ \sum_{w\ {\rm retained}}w^*\equiv x^* y^* .
+ \label{t:multiplication}
+\end{equation}
+包 $w$ 来自分裂真正的乘积 $xy$。我们先利用窄窗口来确定这个
+同余需要证明的点。在该区域上，较宽的窗口将让我们把两个因子
+替换为它们的形式代表元。
+
+设左端某个 $f_w^*$ 或右端 $f_x^*\mathbin{*}f_y^*$ 在 $P$
+处浅。则
+\begin{equation}
+ |s/i-t_0|<w_0,\qquad \ell_i(P)+\zeta\le2B^2,\qquad
+ r/s\in I_w\ \text{对某个被保留的箱 } I_w .
+ \label{t:retained-local}
+\end{equation}
+对左端的项，这由断言~\ref{t:loc} 与扇形墙得出。对乘积，选择
+一个两个因子剖面都浅的分解。记 $t_x=s(P_x)$，
+$t_y=s(P_y)/(i-1)$，$\bar t=s/i$。$t_x,t_y$ 都在 $t_0$ 的
+$w_0$ 邻域内，它们的加权均值 $\bar t$ 也是。仿射界相加。
+利用 $\bar t\ge1$、$|t_x-t_y|<2w_0$ 与 $(i-1)/i^2\le1/4$
+给出
+\[
+ \left|\frac{s(P_x)}s-\frac1i\right|
+ =\frac{(i-1)|t_x-t_y|}{i^2\bar t}
+ \le w_0/2<\chi.
+\]
+输出斜率是以这个第一权重对两个箱斜率的凸组合。它属于
+$[-U,U]$，故至少位于一个闭正则箱中。每个这样的箱都被
+定义~\ref{t:retention} 保留，包括位于内部边界处的两个箱。
+
+接下来我们证明差式在这个区域上有要求的深度。用两种方式展开
+真正的乘积 $xy$ 给出精确恒等式
+\[
+\begin{aligned}
+ \sum_{w\ {\rm retained}} w^*-x^*y^*
+   ={}&-\sum_{w\ {\rm retained}}w^{\rm rem}
+       -\sum_{w\ {\rm discarded}}w\\
+      &+x^{\rm rem}y+x^*y^{\rm rem}.
+\end{aligned}
+\]
+在 \eqref{t:retained-local} 的点处，由 \eqref{t:rem}，第一个和
+有至少 $B^4$ 的深度。对第二个和，我们只需要被丢弃包的副本。
+闭保留箱中的点位于每个被丢弃箱的开扇区之外，即便在公共端点处
+也如此，故墙提供同样的深度。
+
+对最后两个乘积，卷积中使用的所有剖面都支配相应的箱支撑。
+我们只需考虑两个支撑都至多为 $B^4$ 的分解。现在
+\eqref{t:pin} 表明每个运算数的每度水平坐标与 $t_0$ 相差在
+\[
+ w_0+3\chi s\le B^{-15}+3q B^{-11}< B^{-3}/2
+\]
+之内。因此每个乘积中有一个余项提供 $B^4$。于是差式的第二个
+表达式在第一个可能浅的地方给出至少 $\ell_i+\zeta$ 的深度。
+取最大值即证明 \eqref{t:multiplication}。
+
+\subsubsection{恢复 Frobenius 幂}
+
+现在我们可以计算商中的滤波回路。我们断言
+\begin{equation}
+ v_i^*\equiv(u^*)^i\qquad (1\le i\le k).
+ \label{t:power}
+\end{equation}
+$i=1$ 的情形是 $v_1$ 的定义。在阶段 $i$，每个分支使用其被
+接受包的全部对。因此对 \eqref{t:multiplication} 求和并利用
+两个输入扇形同余，就给出两个因子代表元的乘积。由线性关系与
+控制器关系，\eqref{t:rawsum} 变为
+\[
+\begin{aligned}
+ R_i^*&\equiv
+  \pi\big(Y^*(\pi^{-1}v_{i-1}^*)\big)-a^*v_{i-1}^*\\
+ &= (\pi Y^*-a^*)v_{i-1}^*
+ \equiv u^*v_{i-1}^*
+ \equiv (u^*)^i .
+\end{aligned}
+\]
+这里真正置换的每一行中的矩阵元素是正交幂等元，和为一。这些
+恒等式在多项式代数中持续成立，故置换仍保持逐坐标乘法。我们还
+用了 $b=\pi Y=u+a$。
+
+在 $i=k$ 时我们有 $v_k=R_k$。对 $i<k$，我们还须证明间隙分裂
+不改变类。写 $R_i=v_i+d_i$，其中 $d_i$ 是下包。则
+$v_i^*+d_i^*\equiv(u^*)^i$。在 $d_i^*$ 的浅点处，水平坐标
+为正，斜率低于 $-2g$。因此 $v_i^*$ 不可能浅。$(u^*)^i$ 的
+$i$ 重下卷积也不可能浅，因为具有正水平坐标且斜率高于 $2g$ 的
+动量之和仍有高于 $2g$ 的斜率。故在 $d_i^*$ 的每个可能浅点处，
+通过把它写成幂与 $v_i^*$ 之差再加理想中的误差，该同余为
+$d_i^*$ 提供至少 $\ell_i+\zeta$ 的深度。与它自身剖面取最大值
+给出 $d_i^*\equiv0$。这就完成了归纳。
+
+回忆 \eqref{r:line-factorization} 中的多项式
+$(t^Q-t)^r$。该坐标的两个幂在每个有限有理点处一致。为看出
+那里零点的阶，我们必须把它们作为多项式保持相异。这里 $k$ 是
+$q$ 的幂，故取 $k$ 次幂在多项式代数上可加，并固定真正的
+$\F_q$ 值信号 $u$。形式代表元含一个不定元，故不能令
+$(u^*)^k=u^*$。对带余项 $u^{\rm rem}=u-u^*$ 的分解施加
+Frobenius 给出
+\[
+ (u^*)^k=u-(u^{\rm rem})^k,\qquad
+ o-b=\big(o^*-(u^*)^k\big)+o^{\rm rem}-(u^{\rm rem})^k-a .
+\]
+第二个恒等式中括号内的差在输出次数模该理想为零。我们直接界定
+剩余各项。
+
+考虑引理~\ref{t:transfer} 区域中 $s/k$ 位于所选网格单元内的
+$P$。由于单元宽至多为 $B^{-50}$，\eqref{t:rem} 对 $P$ 处的
+$o^{\rm rem}$ 与 $P/k$ 处的 $u^{\rm rem}$ 给出至少 $B^4$ 的
+深度。幂规则对 $(u^{\rm rem})^k$ 给出剖面
+$k f_u^{\rm rem}(P/k)$。$a$ 的下墙提供至少 $B^{10}s$。对第一
+项，\eqref{t:power} 给出至少
+\[
+ \ell_k(P)+\zeta
+ = k\psi(s/k)-\kappa(2T_0s+r)+\zeta
+ \ge (1+\sigma)k\psi(s/k)
+\]
+的深度。事实上，由于 $r/s\le T_0$，倾斜与所要求的增益合起来
+至多需要 $4qk\sigma=o(\zeta)$。恢复单位 $c$ 即给出这个单元上
+的 \eqref{t:boost}。
+
+在每个与所需水平范围相交的网格单元中，在交集中选取 $t_0$。
+我们可为这有限多个推导使用互不相交的辅助变量集合。它们的结论
+都关于同一个真正信号 $o-b$，故取最大值就在整个区域上给出一个
+剖面。这证明了引理~\ref{t:transfer} 并完成了
+定理~\ref{t:pulse} 的证明。\qed
+\nextpart
+\part{高数字}\label{part:clock}

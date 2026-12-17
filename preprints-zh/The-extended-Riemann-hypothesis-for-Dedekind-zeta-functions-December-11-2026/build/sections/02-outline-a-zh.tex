@@ -1,0 +1,517 @@
+\section{RH 证明的纲要}\label{r:outline}
+
+我们继续取 $K=\Q$。我们要为同一变量的多个函数
+寻找~\eqref{r:rank-jump} 中秩增量的张量类比。
+在固定素数 $q$ 处，我们选取它们的数字，
+使得即使计入辅助剩余之后，精确值仍作出很大贡献。
+在变化的素数 $p$ 处，我们用同余式证明：若 RH 不成立，
+则每输出的这一贡献至多为 $o(1)$。
+
+第~\ref{r:determinant}--\ref{r:outline-primes} 节说明
+我们计数哪些素数、以何种重数计数。我们在第~\ref{r:outline-prices}
+与~\ref{r:outline-adelic} 节定义张量泛函，并在第~\ref{r:outline-upper}
+与~\ref{r:outline-lower} 节描述上界与下界。
+
+\subsection{对全部素数共用一个行列式}\label{r:determinant}
+
+我们证明~\eqref{r:normalized-vandermonde}。设 $M\ge2$、
+$H\ge M$ 为整数。对 $[0,H]$ 中互不相同的整数 $y_0,\ldots,y_M$，
+构成 Vandermonde 行列式
+\[
+ n=\det(y_i^j)_{0\le i,j\le M}=\prod_{i<j}(y_j-y_i).
+\]
+固定素数 $p$。在第 $j$ 列，写 $j=kp+s$，$0\le s<p$，
+并把 $Y^j$ 换成 $Y^s(Y^p-Y)^k$。该多项式首一且次数为 $j$，
+故这一换基是三角的，对角元为一。因此 $n$ 不变，
+但由 Fermat 同余式，现在 $p^k$ 整除第 $j$ 列的每个元素。
+
+我们可以在每个素数处分别换基，而只用 $|y_j-y_i|\le H$
+把 $|n|$ 界定一次。得到
+\begin{equation}\label{r:vandermonde-bound}
+ \sum_{p\le M}\sum_{j=1}^M \left\lfloor\frac jp\right\rfloor\log p
+ \ \le\ \log|n|\ \le\ \binom{M+1}{2}\log H.
+\end{equation}
+
+把~\eqref{r:vandermonde-bound} 除以总次数
+$d=\binom{M+1}{2}$ 即得~\eqref{r:normalized-vandermonde}。
+由于 $j/p-1<\lfloor j/p\rfloor\le j/p$，每个素数的贡献
+至多为 $(\log p)/p$，且对固定 $p$ 当 $M$ 增长时趋于该值。
+
+为什么这还不够？对固定素数 $q$，取 $M\ge qx$
+并只保留 $(x,qx]$ 中的素数。由~\eqref{r:interval-pnt}，
+它们的总贡献至多为 $\log q+o(1)$，而 $\log H$
+随 $x$ 增长，因为 $H\ge M$。
+
+取正整数 $m$ 使 $q^m>M$，并令互不相同的整数
+$y_0,\ldots,y_M$ 落在 $[0,q^m)$ 中。于是可取
+$H=q^m$。为匹配 $\log H=m\log q$，我们需要在
+除以次数之后素数和中仍带一个因子 $m$。取 $n$ 的
+幂会使整除界与次数同时乘以同一因子。让我们回到曲线情形，
+看 Bombieri 在所需重数增长时如何控制极点阶。
+
+\subsection{Bombieri 论证中的重数}\label{r:curve}
+
+为计数素域上某些超椭圆曲线上的点，Stepanov 用导数
+对辅助多项式施加高阶消失~\cite[\S2, 引理~1--2]{Stepanov}。
+Bombieri 的简化~\cite[\S II, 引理与定理~1 的证明, (6)--(7)]{Bombieri}
+使用两个乘法映射。它们在有理点处取值后一致，
+尽管一个单射而另一个有非零核。这给出一个在我们要计数的
+全部点处消失的非零函数。为得到重数 $r$，
+我们安排单射映射的像中每个函数都已经是 $r$ 次幂。
+
+设 $\mathcal C$ 是 $Q=r^2$ 元域 $\F_Q$ 上亏格为 $g$ 的
+光滑射影几何整曲线，其中 $r$ 是特征的幂且 $r>(g+1)^2$。
+我们证明
+\begin{equation}\label{r:curvebound}
+             \#\mathcal C(\F_Q)\le Q+(2g+1)r .
+\end{equation}
+若存在有理点，固定一个，记为 $P_\infty$。记
+$L_j=L(jP_\infty)$ 为在 $P_\infty$ 之外无极点、
+且在 $P_\infty$ 处极点阶至多为 $j$ 的有理函数空间。令
+\[
+ a=r-1,\qquad b=r+2g,\qquad U=\{u^r:u\in L_a\}.
+\]
+常数上的 Frobenius 是自同构，故由半线性性，$U$ 是
+维数为 $\dim L_a$ 的 $\F_Q$-空间。
+在 $U\otimes_{\F_Q}L_b$ 上考虑两个 $\F_Q$-线性映射
+\[
+ \Phi(w\otimes v)=w v^Q\in L_{ar+bQ},\qquad
+ \Psi(w\otimes v)=w v\in L_{ar+b}.
+\]
+在每个有理点 $P\ne P_\infty$ 处有 $v(P)^Q=v(P)$，
+故任一张量在两个映射下的像在 $P$ 处取值相同。
+
+例如在射影直线上，$t^r\otimes1-1\otimes t^r$
+属于 $\ker\Psi$，在 $\Phi$ 下的像为 $(t-t^Q)^r$，
+即~\eqref{r:line-factorization} 中的多项式差一个符号。函数
+$t$ 与 $t^Q$ 在仿射有理点处取值相同，但在函数域中
+互不相同。
+
+一般地，选取 $L_a$ 与 $L_b$ 的基，使每个基内的极点
+阶互不相同。这是可行的，因为 $P_\infty$ 是有理点，
+且极点滤链的每一步至多增加一维。若 $u,v$ 的极点阶为
+$i,j$，则 $u^rv^Q$ 的极点阶为 $ri+Qj$。由于 $0\le ri\le ar<Q$，
+这同时确定了 $i$ 与 $j$。于是基张量在 $\Phi$ 下的像
+线性无关。
+
+另一方面，$ar+b=Q+2g$，故 Riemann--Roch 给出
+\[
+ \dim\ker\Psi\ge (r-g)(r+g+1)-(Q+g+1)=r-(g+1)^2>0.
+\]
+取 $\ker\Psi$ 的一个非零元 $\sum_i u_i^r\otimes v_i$。
+它在 $\Psi$ 与 $\Phi$ 下的像就是~\eqref{r:frobenius-twice} 中
+的两个限制。于是 $f$ 是一个非零的 $r$ 次幂，
+在 $P_\infty$ 之外的每个有理点处消失。
+由~\eqref{r:point-count}，
+\[
+ r\big(\#\mathcal C(\F_Q)-1\big)\le ar+bQ.
+\]
+除以 $r$ 即得~\eqref{r:curvebound}，因为
+$1+a+br=Q+(2g+1)r$。若无有理点，该界立即成立。
+
+\subsection{素数和与高度界}\label{r:outline-primes}
+
+回到素数。固定充分大的素数 $q$。
+在第~\ref{r:determinant} 节我们取 $y_0,\ldots,y_M$ 落在
+$[0,q^m)$ 中，故可取 $H=q^m$。为在以重数 $m$ 计数之后
+匹配上界 $m\log q$，我们需要一个主项为 $\log q$ 的素数
+和。
+
+式~\eqref{r:interval-pnt} 在 $(x,qx]$ 上给出这个主项，
+该区间的对数测度为 $\int_x^{qx}dt/t=\log q$。我们可以
+把 $(x,qx]$ 的任一划分的每一块乘以 $q$ 的某个幂来移动它。
+这保持其对数测度不变，但改变了我们计数的素数。
+
+设 $X$ 为一个大参数，$E=E_X$ 为 $\R_{>0}$ 中一族区间，
+满足 $\int_E dt/t=\log q$。
+对 $s>0$，我们计数 $(X/s)E$ 中的素数，权重由
+第~\ref{r:outline-upper} 节的局部计算给出。令
+\begin{equation}\label{r:rh-sum}
+ S(X,s;E)=\sum_{sp/X\in E} d_p\log p,
+ \qquad d_p=\frac{p-1}{p^2}.
+\end{equation}
+这里 $p$ 取遍素数。当 $E=(1,q]$ 时，取 $x=X/s$
+即还原~\eqref{r:interval-pnt} 中的区间。把 $1/p$ 换成
+$d_p=1/p-1/p^2$ 在我们所用的范围内影响可忽略。
+
+\paragraph{一个零点的贡献。}
+若 RH 不成立，则函数方程给出 $\zeta$ 的一个实部严格
+介于 $1/2$ 与 $1$ 之间的零点。我们希望选取 $E$，
+使 $S(X,s;E)$ 在一整段伸缩 $s$ 上都超过 $\log q$。
+我们用 $E$ 构造张量。针对这一个张量的估计的不同部分
+会用到 $E$ 的不同伸缩，故我们需要超出量对所有这些
+伸缩同时成立。
+
+零点如何帮助我们选取区间？$\zeta$ 的显式公式~\eqref{a:explicit}
+把素数幂的光滑加权计数表示为主项、零点上的求和与一个
+余项。我们不能假定存在最右零点。在对数尺度上以方差
+正比于 $\log X$ 的 Gauss 函数作光滑化，可压制虚部
+较大的零点所给的贡献。通过选取比例常数，我们可以分离出
+主贡献。由于 $\zeta$ 在开带形区域内没有实零点，
+它来自一对共轭零点，并随 $\log s$ 振荡。我们保留
+它为正且至少为其振幅一半的那些区间（引理~\ref{a:weighted}）。
+
+为从光滑权重过渡到区间的并，我们安排：把每一点按
+$\log q$ 的倍数平移所得的各权重之和为一。把
+$[0,\log q)$ 划分为短区间。对每个区间随机选取一个平移，
+概率由平移后中点处的权重给出。把这些区间取并后
+取指数，得到 $E$。其对数测度仍为 $\log q$，
+且素数和的期望逼近光滑后的和。以高概率，
+超出量在所选伸缩范围内持续存在，即使把区间两端修剪之后
+也是如此。
+
+\paragraph{需要多大的重数？}
+取 $m$ 为 $q$ 的幂，阶为 $X^{1/2-\delta}$，其中
+$\delta>0$ 充分小，并令 $\xi=\delta/1000$。
+从现在起，$E$ 指修剪后的集合。引理~\ref{a:target}
+对所选范围内的每个 $s$ 给出 $S(X,s;E)\ge\log q+m^{-1+\xi}$。
+定理~\ref{a:oneinterval} 用这种超出量的大小与持续性
+来刻画 RH 的失败。在重数 $m$ 下，该界变为
+\begin{equation}\label{r:sketch-excess}
+             mS(X,s;E)\ge m\log q+m^\xi.
+\end{equation}
+令 $A=\lfloor\sqrt{\log m}\rfloor$。现在我们改为在
+$[0,q^{m+A})$ 中选取整数 $y$，取代 $[0,q^m)$。
+比较~\eqref{r:enlarged-height} 与~\eqref{r:sketch-excess} 得
+\[
+       \log H=(m+A)\log q<m\log q+m^\xi\le mS(X,s;E)
+\]
+对大的 $m$ 成立。我们将用额外数字来区分那些
+模 $q^m$ 相同的取值。
+
+\Needspace{8\baselineskip}
+\subsection{从矩阵的秩到张量泛函}\label{r:outline-prices}
+
+在~\eqref{r:rank-jump} 中我们比较了同一个模 $q^m$ 剩余类中的
+两个整数。现在令 $y$ 取遍 $[0,q^{m+A})$ 中全部整数。
+以
+\[
+                 (1,y,y^2,\ldots,y^{q^{m+A}-1})
+\]
+为行的矩阵由 Vandermonde 插值知其秩为 $q^{m+A}$。若把
+每个 $y$ 换为它模 $q^m$ 的最小非负剩余，就只剩 $q^m$
+个互不相同的行，它们仍线性无关。于是区分
+精确值在秩的对数上得到 $A\log q$。
+
+若我们还知道某些辅助函数模 $q$ 的取值，这一增量
+还剩多少？为看清哪些行仍然相同，我们把每一行幂
+换成只有一个非零元素的向量。
+
+\paragraph{标号矩阵。}
+设 $i$ 取遍一个有限集，$y$ 是 $i$ 的整数值函数。
+记 $e_x$ 为以 $x$ 为指标的基本向量。矩阵
+$\sum_i e_i\otimes e_{y(i)}$ 的每一行只有一个非零元，
+位于标号为 $y(i)$ 的列。它的秩等于 $y$ 的不同取值个数。
+多项式插值把以 $y(i)$ 的幂构成的行化为这个基本向量。
+事实上，对每个可能取值 $b$，可以选一个多项式，
+它在 $b$ 处等于一，在其余取值处等于零。
+
+若用若干个函数作为单个列标号，秩就计数取值的
+不同元组。特别地，把 $y$ 添加到标号上，恰在
+标号相同的两行具有不同 $y$ 值时使秩增加。
+
+\paragraph{一个带额外数字的例。}
+我们把~\eqref{r:digit-split} 推广到全部模 $q^m$ 的剩余类。
+取~\eqref{r:enlarged-height} 中 $A=1$，写
+\[
+ y=u+q^m v,\qquad 0\le u<q^m,\quad 0\le v<q.
+\]
+给定 $u$，只需再一个数字 $v$ 即可确定 $y$。
+令 $b$ 为与 $u,v$ 独立变化的数字。比较辅助剩余 $c$
+的两种取法。我们可以直接给出 $v$ 本身，
+也可以只给出差 $(v-b)\bmod q$。
+
+对每个三元组 $(u,v,b)$ 取一行。从列标号 $u$ 出发，
+先添加 $c$，再添加 $y$。秩为
+\begin{equation}\label{r:label-ranks}
+\begin{array}{c|ccc}
+  & u & (u,c) & (u,c,y)\\ \hline
+ c=v & q^m & q^{m+1} & q^{m+1}\\
+ c=(v-b)\bmod q & q^m & q^{m+1} & q^{m+2}.
+\end{array}
+\end{equation}
+在第一行中 $u,c$ 确定了 $y$，故添加 $y$ 后
+秩不变。在第二行中，给定 $u,c$ 后 $v$ 仍可任取，
+因为可取 $b=(v-c)\bmod q$。于是添加 $y$
+使秩乘以 $q$。这个因子 $q$ 就是
+非零性的类比。
+
+\paragraph{从一个标号到多个指标。}
+对 $i$ 的若干函数 $f_1,\ldots,f_a$，我们为每个取值
+保留一个单独的指标。所得数组即张量
+\[
+             T=\sum_i e_i\otimes e_{f_1(i)}\otimes\cdots
+                                  \otimes e_{f_a(i)}.
+\]
+为把 $y$ 也记录下来，我们把 $e_{y(i)}$ 添加到每个加项上。
+我们称这一运算为\emph{复制} $y$。
+
+\paragraph{为什么要把指标放在平面里？}
+在~\eqref{r:digit-power} 中我们写了 $y=w+z$。若用
+$(w,z)$ 作为单个列标号，添加 $y$ 不能增加
+秩。这一对已经确定了 $y$。我们需要区分
+「两个加项同时可得」与「它们分别可得」。
+
+在\emph{算术张量几何}中，我们把每个张量因子
+赋予辅助平面中的一个点。我们在每个点处
+把各因子归为一组，并在每一组上选一个线性映射。取这些映射的
+张量积称为\emph{张量限制}~\cite[\S\S1.1 与~3.1]{Tensor}。
+对两个指标分处不同点的矩阵，这使我们能对行与
+列取任意的线性组合。
+
+例如取两行，指标为 $i=1,2$，两个加项的取值分别为
+$w_i,z_i$。对每个 $i$ 构造一个数组，
+在 $(w_i,z_i)$ 处为单个 $1$，其余为零。
+所得张量为 $\sum_i e_i\otimes e_{w_i}\otimes e_{z_i}$，
+其中基本向量以各自因子的标号为指标。
+图~\ref{fig:summand-indices} 显示同样的两个非零元，
+$w$ 与 $z$ 先归为一组，然后分置于不同的点。
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=ink]
+  % The two placements of i, w and z in the auxiliary plane.
+  \node at (0,0) {$w$ 与 $z$ 共用一个点};
+  \node at (7.55,0) {$w$ 与 $z$ 分处两点};
+  \foreach \x in {-1.60,5.95}{
+    \fill[ink] (\x,-.60) circle(2.2pt) node[right=2pt] {$i$};
+  }
+  \fill[tealblue] (1.28,-.60) circle(2.2pt) node[right=2pt] {$(w,z)$};
+  \fill[tealblue] (7.55,-.60) circle(2.2pt) node[right=2pt] {$w$};
+  \fill[tealblue] (9.15,-.60) circle(2.2pt) node[right=2pt] {$z$};
+  % With w and z grouped, the four ordered pairs index columns.
+  \begin{scope}[shift={(-2.50,-1.63)},x=1.40cm,y=-.55cm]
+    \foreach \x/\a/\b in {0/1/1,1/1/2,2/2/1,3/2/2}{
+      \node at (\x+.5,-.52) {$(w_{\a},z_{\b})$};
+    }
+    \foreach \j in {1,2}{
+      \node[anchor=east] at (-.045,\j-.5) {$i=\j$};
+    }
+    \fill[tealblue!13] (0,0) rectangle (1,1);
+    \fill[tealblue!13] (3,1) rectangle (4,2);
+    \foreach \x in {1,2,3} \draw[ink!35,thin] (\x,0)--(\x,2);
+    \draw[ink!35,thin] (0,1)--(4,1);
+    \draw[ink!75] (0,0) rectangle (4,2);
+    \foreach \x/\y in {1/0,2/0,3/0,0/1,1/1,2/1}
+      \node at (\x+.5,\y+.5) {$0$};
+    \foreach \x/\y in {0/0,3/1}
+      \node[text=tealblue] at (\x+.5,\y+.5) {$\mathbf{1}$};
+  \end{scope}
+  % At separate points, show the two slices with the same labelled axes.
+  \foreach \offset/\j in {5.16/1,8.59/2}{
+    \begin{scope}[shift={(\offset,-1.63)},x=.91cm,y=-.55cm]
+      \foreach \k in {1,2}{
+        \node at (\k-.5,-.52) {$z_{\k}$};
+        \node[anchor=east] at (-.06,\k-.5) {$w_{\k}$};
+      }
+      \fill[tealblue!13] (\j-1,\j-1) rectangle (\j,\j);
+      \draw[ink!35,thin] (0,1)--(2,1) (1,0)--(1,2);
+      \draw[ink!75] (0,0) rectangle (2,2);
+      \foreach \a in {1,2} \foreach \b in {1,2}{
+        \pgfmathtruncatemacro{\entry}{(\a==\j)*(\b==\j)}
+        \ifnum\entry=1
+          \node[text=tealblue] at (\a-.5,\b-.5) {$\mathbf{1}$};
+        \else
+          \node at (\a-.5,\b-.5) {$0$};
+        \fi
+      }
+      \node at (1,2.52) {$i=\j$};
+    \end{scope}
+  }
+  \draw[ink!30,thin] (3.82,.14)--(3.82,-3.20);
+\end{tikzpicture}
+\caption{每个圆点处作用一个线性映射。左图中 $(w,z)$
+标号一列。右图中 $w$ 标号每一数组的行，$z$ 标号其列。
+这里 $w_1\ne w_2$，$z_1\ne z_2$。}
+\label{fig:summand-indices}
+\end{figure}
+
+在左图，单个线性映射可以把标号 $(w,z)$ 的基本向量
+送到同一点处标号为 $(w,z,w+z)$ 的基本向量，从而添加该和。
+在右图，一个映射作用于两个数组的行，另一个作用于它们的列。
+二者都不能像左图的映射那样，对两个加项的标号联合起作用。
+
+这种分离排除了上述添加和的特定做法。为证明复制 $y$
+确实增加了秩的某个类比量，我们需要一个定量刻画，
+说明一次复制贡献了多少。
+
+从现在起，$H$ 表示特征零中的\emph{几何张量泛函}~\cite{Euclidean}。
+我们用 $H$ 的变化来度量复制的效果。该泛函在张量限制下
+不能增加，在张量积上可加，并随距离线性缩放。
+对两个指标相距一个单位的非零矩阵，$H$ 就是秩的
+对数（第~\ref{r:prices} 节）。
+
+例如，若把一个有 $q$ 种可能取值的指标复制到若干个点，
+则 $H$ 等于 $\log q$ 乘以它们凸包周长的一半，其中
+线段计两次~\cite[定理~5.3]{Euclidean}。
+若从相距一个单位的两个点出发，在它们之间的线段上
+任一点作第三次复制，$H$ 仍为 $\log q$。在单位等边三角形的
+第三个顶点处复制，则把它提升到 $\tfrac32\log q$。
+
+\paragraph{矩阵乘法的一个例。}
+Strassen 引入\emph{张量渐近谱}，部分动机正是研究
+矩阵乘法~\cite{Strassen}。为看清 $H$ 在此问题中的作用，
+考虑两个矩阵相乘的双线性算法。双线性映射的系数构成一个
+张量，每个输入一个指标，输出一个指标。使用
+$R$ 次乘法的算法对每个输入矩阵施加一个线性映射，把所得的
+$R$ 元组逐坐标相乘，再对这些乘积施加一个线性映射。
+因此矩阵乘法张量是逐坐标乘法张量的一个
+张量限制。因此，矩阵乘法张量上的 $H$ 给出
+逐坐标乘法张量上 $H$ 的一个下界。
+
+\Needspace{13\baselineskip}
+对双线性映射，把两个输入与输出置于单位等边三角形的
+顶点。对两个 $s\times s$ 矩阵 $X,Y$，比较返回全部乘积
+$X_{ij}Y_{jk}$ 与返回 $(XY)_{ik}=\sum_j X_{ij}Y_{jk}$ 两种情形。
+求和是输出端的一个线性映射。两个输入仍携带指标
+$j$，但输出不再携带。实线连接 $j$ 出现的
+那些顶点。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex]
+  \foreach \u in {0,6.5}{
+    \begin{scope}[xshift=\u cm]
+      \node[below=2pt] at (-1.15,0) {$X_{ij}$};
+      \node[below=2pt] at (1.15,0) {$Y_{jk}$};
+      \draw[ink!55,densely dashed] (-1.15,0)--(0,1.992)--(1.15,0);
+      \draw[tealblue,line width=1pt] (-1.15,0)--(1.15,0);
+      \fill[tealblue] (-1.15,0) circle(2pt) (1.15,0) circle(2pt);
+    \end{scope}
+  }
+  \draw[tealblue,line width=1pt] (-1.15,0)--(0,1.992)--(1.15,0);
+  \fill[tealblue] (0,1.992) circle(2pt);
+  \draw[ink,fill=white] (6.5,1.992) circle(2pt);
+  \node[above=2pt] at (0,1.992) {$X_{ij}Y_{jk}$};
+  \node[above=2pt] at (6.5,1.992) {$(XY)_{ik}$};
+  \draw[->,semithick] (1.65,.94)--node[above] {对 $j$ 求和} (4.85,.94);
+\end{tikzpicture}
+\end{center}
+在这个例中，$i,j,k$ 的贡献相加。由两个顶点共享的
+指标贡献 $\log s$ 乘以它们的距离。由三个顶点
+共享的指标贡献 $\log s$ 乘以三角形周长的一半
+~\cite[定理~1.1 与~5.3]{Euclidean}。对
+$j$ 求和把它的贡献从 $\tfrac32\log s$ 降到 $\log s$，
+而其余两个不变。于是该泛函在矩阵乘法张量上取值为
+$3\log s$。对两个 $R$ 元组的逐坐标乘法，单个指标由全部
+三个顶点共享。故 $3\log s\le\tfrac32\log R$，从而 $R\ge s^2$。
+矩阵乘法指数更强的下界 $9/4$ 的证明，用到同一谱在
+更一般的度量空间上的几何~\cite[定理~1.1, \S\S1.3 与~3]{MatrixExponent}。
+
+\subsection{阿代尔比较}\label{r:outline-adelic}
+
+回到素数和。我们需要一种方法，即使矩阵各行
+满秩，也能检测出同余关系。对一个素数 $p$，考虑
+\[
+              U=\begin{pmatrix}1&1\\1&1+p\end{pmatrix}.
+\]
+每个元素都是 $p$-进单位，但两行模 $p$ 相同。
+从第二行减去第一行，再从第二列减去第一列，
+得到 $\operatorname{diag}(1,p)$。
+
+两个指标相距一个单位时，$H(U)=\log 2$。
+一个\emph{$p$ 处张量泛函}，记作 $\mathcal P$，
+同样能检测整除性。上述行与列的运算保持它的值不变，
+因为这些运算及其逆在 $p$ 处都是整的。
+把 $\mathcal P$ 正规化，使非零标量 $a$ 满足 $\mathcal P(a)=\log|a|_p$。
+由第~\ref{r:prices} 节的正和规则，
+\[
+ \mathcal P(U)=\mathcal P\bigl(\operatorname{diag}(1,p)\bigr)
+              =\log\bigl(|1|_p+|p|_p\bigr)=\log(1+p^{-1}).
+\]
+于是 $H(U)-\mathcal P(U)>0$。若只去找全部元素的公
+因子，就会漏掉这个差距。
+
+\paragraph{乘积公式。}
+对元素为整数的非零张量 $U$，设 $B_p(U)$ 为 $\mathcal P(U)$
+在定理~\ref{r:input} 所允许的 $p$ 处各泛函上的上确界，
+采用同一正规化（$\lambda=1$）。该定理给出
+\begin{equation}\label{r:outline-pf}
+ 0\le \sum_p\bigl(H(U)-B_p(U)\bigr)\le \log\|U\|_2,
+\end{equation}
+其中 $\|U\|_2$ 是元素构成的 Euclid 范数。每个加项
+非负。若以整数 $n\ne0$ 代替 $U$，则加项为
+$v_p(n)\log p$，上界为 $\log|n|$，这还原了
+~\eqref{r:prime-count} 中用到的乘积公式。这里 $v_p(n)$
+是 $p$ 在 $n$ 中的指数。
+
+在~\eqref{r:outline-pf} 中我们可以在不同素数处作不同的
+整换基，正如~\eqref{r:vandermonde-bound} 那样。为把
+所得各界相加，我们需要在所有素数处是同一个张量 $U$、同一个
+几何张量泛函 $H$。即便对 RH，局部论证也要求我们把根添加
+到系数域上。第~\ref{r:rprices} 节从~\cite[定理~A.1]{Arithmetic}
+推出 $\overline{\Q}$ 上一个 $H$ 的选取，它在所有这些扩张中
+都适用。在指标维数与位置固定的情况下，张量限制上 $H$ 的
+上界对 Zariski 闭包中的非零张量也成立~\cite[引理~2.1--2.3]{Euclidean}。
+
+\paragraph{同一个量的两个界。}
+我们通过添加两类指标把 $T$ 扩大为 $T^+$。
+对某些辅助函数，我们只记录模 $q$ 的剩余。
+对称为\emph{输出}的 $n$ 个函数 $y$，我们记录它们在固定点
+$D/100$ 处的精确值，其中 $D=(1,0)$。
+我们要求每个非零输出值满足 $\log|y|\le m\log q+o(\log m)$。
+由于 $A\log q=o(\log m)$，该界对 $0<|y|<q^{m+A}$
+一致成立。
+
+在 $q$ 处我们度量额外数字的贡献。
+引理~\ref{r:residue} 给出 $\F_q$ 上一个几何张量泛函 $J$，
+对整的 $T$ 满足 $J(\overline T)\le H(T)$。计算
+$J(T^+)$ 时，我们把数组的系数模 $q$ 约化。
+例如，精确值 $0$ 与 $q$ 对应的基本向量
+仍有互不相同的标号。
+
+对每个辅助剩余，设想一个独立的 $q$ 值标号
+已经在持有该剩余的各点处共享。我们允许 $J$ 完全获得
+把该标号复制到指定点所带来的增量。把这些配额之和
+记作 $\mathcal B_{\rm low}$，减去它并除以 $n$，得到
+\emph{每输出的超出量}
+\begin{equation}\label{r:outline-excess-price}
+             e(T)=\frac{J(T^+)-H(T)-\mathcal B_{\rm low}}{n}.
+\end{equation}
+有两处损失使 $ne(T)$ 与仅由精确输出引起的 $J$ 增量
+相差：约化可能把初值从 $H(T)$ 降到 $J(\overline T)$；
+剩余复制也可能用不满其配额。在构造中我们将收回
+几乎全部配额，并在两处损失之后仍保留每输出
+随 $A$ 增长的增益。
+
+若一族满足规模与位置要求，并通过定义~\ref{r:admissible}
+中重数 $m$ 的检验，则称之为\emph{容许的}。
+图~\ref{fig:argument} 显示素数计数从何处进入。
+只有左支用到~\eqref{r:sketch-excess} 中的超出量。
+\begin{itemize}
+\item 给定素数超出~\eqref{r:sketch-excess}，算术论证对
+\emph{每一个}容许族给出 $\limsup_{X\to\infty} e(T)\le0$
+（定理~\ref{r:bound}）。
+\item 仅用区间的长度、间隙与覆盖性质，我们构造
+\emph{一个}容许族，使 $e(T)\ge c_0 A-o(A)$，其中
+$c_0>0$ 固定（定理~\ref{r:construction}）。
+\end{itemize}
+构造所用的 $H$ 与 $J$ 与上界相同。
+把第一个估计用于第二个中的族，得到
+$c_0A-o(A)\le o(1)$，这与 $A$ 趋于无穷矛盾。
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ box/.style={rectangle,rounded corners=2pt,draw=ink!40,fill=ink!3,
+  minimum height=1.24cm,align=center,text width=5.42cm,font=\small},
+ edge/.style={-{Stealth[length=2mm]},draw=ink!80,semithick}]
+\node[box] (zero) at (-3.05,0) {$\zeta$ 的零点，$\frac12<\Re s<1$\\引理~\ref{a:target}};
+\node[box] (data) at (3.05,0) {区间与伸缩\\定义~\ref{a:regular}};
+\node[box] (ex) at (-3.05,-1.65) {素数的超出\\重数为 $m$};
+\node[box] (dig) at (3.05,-1.65) {独立数字\\第~\ref{part:pulse} 与~\ref{part:clock} 部};
+\node[box,draw=tealblue,fill=tealblue!5] (arith) at (-3.05,-3.4)
+ {定理~\ref{r:bound}（第~\ref{part:arithmetic} 部）\\全部容许 $T$ 满足 $e(T)\le o(1)$};
+\node[box,draw=rust,fill=rust!5] (geom) at (3.05,-3.4)
+ {定理~\ref{r:construction}（第~\ref{part:assembly} 部）\\某个容许 $T$ 满足 $e(T)\ge c_0A-o(A)$};
+\draw[edge] (zero)--(data);
+\draw[edge] (zero)--(ex);
+\draw[edge] (data)--(dig);
+\draw[edge] (ex)--(arith);
+\draw[edge] (dig)--(geom);
+\node[font=\small,align=center] (end) at (0,-4.95) {同一个 $H$、$J$，同一个张量，$A\to\infty$};
+\draw[edge] (arith.south)--++(0,-.32)-|(end.165);
+\draw[edge] (geom.south)--++(0,-.32)-|(end.15);
+\end{tikzpicture}
+\caption{RH 证明中 $e(T)$ 的两个界。
+二者都用到第~\ref{part:reads} 部的幂理论。}
+\label{fig:argument}
+\end{figure}

@@ -1,0 +1,273 @@
+\section{按方向拆分整数信号}
+\label{a:packets}
+
+乘积规则给出在数字定理中获得所需重数的一条途径。
+回忆第~\ref{r:challenge} 节中 $\beta=1/m$ 的例子。若 $m$ 个
+水平动量之和为一，且各至多 $1/m$，则它们都必须等于 $1/m$，
+每个因子贡献一个标签。我们必须强制这种近似的分割，
+同时使剩余的贡献在孔径内保持接近一个新鲜数字。
+
+我们先按方向拆分一个整数信号。然后由
+反射（第~\ref{t:mirror} 节）给出一个使 $J$ 很大的输入。
+第~\ref{t:unary} 与~\ref{t:resonance} 节用第~\ref{t:probes} 节的径向
+探针度量该贡献在相乘之后还剩多少。这将构造低数字
+与高数字的起始数据。
+
+我们把每个因子拆成 $\mathcal O_K$ 中的和，并为每个加项指定一个角
+扇区。我们把该加项持于一个在此扇区之外支撑函数很大的
+多面体上。由定义~\ref{r:admissible} 的副本约束，
+这在所关心的尺度上排除扇区之外的贡献。我们把带指定
+扇区与保持多面体的信号称为一个\emph{包}。
+
+为比较各泛函的值，不相交的扇区使我们能
+由和恢复单个加项的信息（定理~\ref{t:knowledge}）。
+我们还必须控制作出该拆分引起的 $J$ 增量。我们将得到
+一个关于已有数据一致的、小的增量误差（第~\ref{t:birth} 节）。
+
+\subsection{整数格中的一个精确拆分}
+
+在 $\Z$ 或带固定整基的 $\mathcal O_K$ 中运算。
+使用第~\ref{a:widths} 节的对数宽度。记
+$U\vee V=\operatorname{conv}(U\cup V)$。我们可以假定每个
+保持多面体都含 $O$，因为中央标号在每处都提供
+每个信号。回路的每一步（或\emph{门}）可以在各保持多面体
+的交集上计算若干信号的函数。施加它之前，我们
+由引理~\ref{t:reveal} 在交集的顶点处插入副本。
+
+在定义~\ref{t:probe-def} 的形式分裂 $x=u+(x-u)$ 中，
+各加项不必是整数信号。这里我们需要实际的值
+与精确恒等式。即便模一个理想的有限共享，也可能
+留下一个在 $p$ 之上检验素数处约化后仍存活的进位。
+下一引理给出这样的恒等式，并界定额外标号
+带来的增量。
+
+\begin{lemma}[精确拆分]\label{a:split}
+设对数宽度为 $h$ 的整数信号 $x$ 持于 $U$ 上。
+对多面体 $A,B$ 与实参数 $g\ge1$，可以扩张
+中心标号张量，在所选环中得到精确恒等式
+\[
+            x=x_A+x_B .
+\]
+两个加项分别持于 $U\vee A$ 与 $U\vee B$。各自对数宽度
+至多 $h+g+O(1)$。增量误差至多为
+\begin{equation}\label{a:spliterror}
+ C(h+g)\int(\min(h_A,h_B)-h_U)_+\,d\mu
+       + C e^{-g}\operatorname{rad}(B),
+\end{equation}
+其中 $\operatorname{rad}(B)=\max_{v\in B}\|v\|$。此处及
+下文的常数可以依赖固定的格与基。
+\end{lemma}
+
+\begin{proof}
+我们在大盒中自由选取一个加项，用相减确定另一个。
+对下界，按盒的边长作约化给出第~\ref{t:finite} 节的
+有限读取。对上界，必须计入 $x$ 变化时各平移盒的并。
+记 $a$ 为格的秩，取 $L=\lceil e^{h+g}\rceil$。
+令 $x_A$ 为在所选基中取遍 $\{0,\ldots,L-1\}^a$ 的新标号。
+令 $x_B=x-x_A$，并如所述复制两个值。
+由范数等价，$x$ 的坐标为 $O(e^h)$，故所述对数宽度
+成立。
+
+令 $H_L=a\log L$，取名义增量
+\[
+                         H_L W(U\vee A\vee B).
+\]
+对下界（它对任一几何张量泛函在任何允许语境中都有效），
+把新副本模 $L$ 约化，保留 $O$ 处的旧标号与
+新标号。对每个旧标号，约化后的配对恰好一次取遍
+$x\bmod L$ 在 $(\Z/L\Z)^a$ 中的全部两份额分解。
+因此一个局部限制给出 $U\vee A,U\vee B$ 上的一个读取，
+其基线恰为所示值。由定理~\ref{t:read}，该读取的
+归一化增量非负，这给出下界。
+
+为得反向界，先为独立对角线支付 $H_L W(U\vee A)$。
+此时 $x_B$ 在 $U$ 上可用。其字母表落在边长为 $L+O(e^h)$ 的盒中，
+故其基数对数至多 $H_L+O(e^{-g})$。在 $B$ 上揭示它
+至多使泛函的值增加
+\[
+          (H_L+O(e^{-g}))\big(W(U\vee B)-W(U)\big).
+\]
+由于 $O\in U$，支撑函数在单位圆上的增量至多为
+$\operatorname{rad}(B)$，故宽度差为 $O(\operatorname{rad}(B))$。
+为把总量与名义增量作比较，用恒等式
+\[
+\begin{aligned}
+ &W(U\vee A)+W(U\vee B)-W(U)-W(U\vee A\vee B)\\
+ &\hspace{35mm}=\int(\min(h_A,h_B)-h_U)_+\,d\mu ,
+\end{aligned}
+\]
+它由 $h_{U\vee A}=\max(h_U,h_A)$ 逐点得出。这给出 \eqref{a:spliterror}。
+\end{proof}
+
+\subsection{控制角划分中的误差}
+
+每个保持多面体在其指定扇区之外必须有大的支撑函数，
+以便在那里排除相应的加项。但 \eqref{a:spliterror} 在
+两个新支撑函数都超过旧支撑函数处向我们收费。我们把新点
+置于一条直线两侧相距很远的位置，而平行于该直线的位移
+小得多。此时两个支撑函数沿该割都很大，但它们只在
+圆周的两段短弧上同时为正。我们称所加的点为\emph{墙}。
+
+\begin{corollary}[扇形分裂]\label{a:fan}
+把圆周分成 $b\ge2$ 个内部非空的弧，使各割中含一对
+对径点。给定 $D_0\ge1$ 与 $0<\epsilon\le1$，令
+\[
+                       Q=(2+h)bD_0/\epsilon .
+\]
+则持于 $U$ 上、对数宽度为 $h$ 的整数信号可以精确拆成
+$b$ 个包之和，总增量误差至多 $\epsilon$。
+对每个开扇区，相应的包持于一个含 $U$ 的多面体上，
+其支撑在该扇区（含其边界）之外至少为 $D_0\|P\|$。
+输出的对数宽度至多 $h+C\log(b+1)\log Q$。每个多面体都是 $U$
+与至多 $C\log(b+1)$ 个范数至多 $Q^C$ 的附加点的凸包。
+对固定划分，共同的界允许各墙的共同选择。
+\end{corollary}
+
+\begin{proof}
+先在对径对处切割。在每个开半圆内把
+有序的扇区列表分成两组，其大小相差至多
+一，再递归继续。每个割都是过 $O$ 的直线。由于
+当前弧长至多 $\pi$，两个新弧就是它与该割确定的两个开半圆
+的交。因此每个最终开弧都是其路径上各开半圆
+的交。通过平分扇区数，我们控制
+深度，与各角的相对大小无关。
+
+在一个割处设 $n$ 为单位法向、$t$ 为单位切向。对
+$n\cdot P>0$ 一侧的子项用 $A=\operatorname{conv}\{O,-Ln\pm2D_0t\}$，
+对另一子项用 $B=\operatorname{conv}\{O,Ln\pm2D_0t\}$，
+其中 $L\ge2D_0$。对 $n\cdot P\le0$ 有
+\[
+       h_A(P)=L|n\cdot P|+2D_0|t\cdot P|\ge D_0\|P\|,
+\]
+而把 $n\cdot P$ 上的不等式反向即得 $h_B$ 的同一界。
+在一个最终开扇区之外，其路径上至少有一个半圆条件
+不成立，故某一继承的墙给出所需界。在单位圆上
+\[
+       \min(h_A,h_B)=\big(2D_0|t\cdot P|-L|n\cdot P|\big)_+.
+\]
+图~\ref{a:fanfig} 右图的两段弧标出该最小值
+为正的方向。其角度总测度为 $O(D_0/L)$，而该最小值
+至多 $2D_0$。因此 \eqref{a:spliterror} 中的积分为 $O(D_0^2/L)$，
+与最小扇区角无关。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}
+\fill[tealblue!14] (0,0)--(-2.1,.7)--(-2.1,-.7)--cycle;
+\fill[rust!14] (0,0)--(2.1,.7)--(2.1,-.7)--cycle;
+\draw[tealblue,thick] (0,0)--(-2.1,.7)--(-2.1,-.7)--cycle;
+\draw[rust,thick] (0,0)--(2.1,.7)--(2.1,-.7)--cycle;
+\draw[->,ink] (-2.65,0)--(2.65,0) node[right] {$n$};
+\draw[->,ink] (0,-1.25)--(0,1.36) node[above] {$t$};
+\node[below left] at (0,0) {$O$};
+\foreach \yy in {-.7,.7}{
+  \fill[tealblue] (-2.1,\yy) circle (1.6pt);
+  \fill[rust] (2.1,\yy) circle (1.6pt);
+}
+\node[above,tealblue] at (-1.7,.82) {$-Ln\pm2D_0t$};
+\node[above,rust] at (1.7,.82) {$Ln\pm2D_0t$};
+\node[below] at (0,-1.48) {各副本的位置};
+\end{scope}
+\begin{scope}[shift={(7,0)}]
+\draw[->,ink] (-1.8,0)--(1.83,0) node[right] {$n$};
+\draw[->,ink] (0,-1.45)--(0,1.44) node[above] {$t$};
+\draw[ink] (0,0) circle (1.18);
+\foreach \aa/\bb in {71.565/108.435,251.565/288.435}{
+\fill[tealblue!18] (0,0)--(\aa:1.18)
+    arc[start angle=\aa,delta angle=36.87,radius=1.18]--cycle;
+\draw[tealblue,very thick] (\aa:1.18)
+    arc[start angle=\aa,delta angle=36.87,radius=1.18];
+\draw[tealblue,thin] (\aa:1.18)--(0,0)--(\bb:1.18);
+}
+\node[below] at (0,-1.48) {动量方向};
+\end{scope}
+\end{tikzpicture}
+\caption{扇形划分中的一个割。左三角形为 $n\cdot P>0$ 一侧的子项
+提供副本，右三角形为另一子项提供。单位圆上只有
+两段高亮的弧对两个支撑函数的重叠有贡献。}
+\label{a:fanfig}
+\end{figure}
+
+取 $L=Q^a$、$g=2a\log Q$，$a\ge1$ 为对固定格充分大的
+绝对常数。沿一条路径有 $O(\log(b+1))$ 次分裂，故每个
+中间对数宽度至多 $h+Ca\log(b+1)\log Q$。每次分裂为每个子项添加两点，
+其范数为 $O(L)$。把 \eqref{a:spliterror} 对 $b-1$ 次分裂求和，至多给出
+\[
+ CbQ^{-a}\Big(\big(h+Ca\log(b+1)\log Q\big)D_0^2+1\Big).
+\]
+由于 $Q\ge4$ 且 $h,b,D_0,\epsilon^{-1}\le Q$，增大固定的
+$a$ 可使它至多 $\epsilon$。
+\end{proof}
+
+每次分裂都使用新鲜独立标号。后续计算中我们
+只用精确恒等式与各副本的位置，故可以两次分裂同一个值
+而不必协调选择。
+
+\subsection{高数字的起始数据}
+
+现在我们用角划分控制一个因子所提供的水平动量的
+比例。对两个因子应用推论~\ref{a:fan}，再对所得两个包 $x,y$
+的乘积应用一次。记 $P_x,P_y$ 为它们的动量，$P_w=P_x+P_y$ 为输出
+动量。当三个水平坐标都为正时，输出斜率 $a_w$ 是
+输入斜率 $a_x,a_y$ 以 $s(P_x)/s(P_w)$ 与 $s(P_y)/s(P_w)$ 为权的加权
+平均。特别地，当 $a_x<a_w<a_y$ 时，
+\[
+       \frac{s(P_x)}{s(P_w)}=\frac{a_y-a_w}{a_y-a_x}.
+\]
+例如在输入斜率为 $-1,3$ 处，输出斜率 $3-4/q$ 迫使
+$s(P_x)=s(P_w)/q$。若两个输入斜率相同，其平均
+不会给出关于该比例的信息。通过分离输入
+扇区并只保留选定的输出扇区，我们可以强制该
+比例为 $1/q$ 阶。
+
+我们把高数字的起始数据称为一个\emph{种子}。除了
+对输入方向的这一限制，我们还需要读取剩余所得 $J$ 增量的
+下界。定理~\ref{t:pulse} 构造该种子。
+第~\ref{part:clock} 部随后用它修正 $\beta_j o$，使
+标签条件与自由修正条件都成立。
+
+保持第~\ref{a:contracts} 节的 $j,R,\tau,F$ 与一致性约定。
+斜率区间 $I$ 的扇区指 $s>0$、$r/s\in I$。若一个多面体的半径
+与顶点数都有 QP 界，则称其具有 QP 规模。
+
+\begin{definition}[高种子]\label{a:seed}
+对高指标 $j$，一个种子由一个含 $n\ge1$ 个通道的中心标号张量 $T$
+与一个对数宽度为 $\operatorname{polylog}(R)$ 的 $\mathcal O_K$ 值信号向量 $o$
+组成。它在无低信号时满足定义~\ref{a:full} 的初值与剩余界，
+故 $T_*=T$、$B=0$。它具有以下附加结构。
+\begin{enumerate}
+\item 向量 $o$ 是 $\operatorname{poly}(R)$ 个向量的带号求和，符号固定。
+每个向量是一个包 $w$，可能被一个依赖标号的通道置换
+作用。该置换持于一个含 $\pm1000D$ 的多面体上。
+\item 每个 $w$ 有两个包因子 $x,y$。三个向量
+$x,y,w$ 的元素在 $\mathcal O_K$ 中，对数宽度为
+$\operatorname{polylog}(R)$，并有指定的 QP 规模保持多面体。
+其斜率区间 $I_x,I_y,I_w$ 闭且长度为正。对所有 $a_i\in I_i$，
+\[
+ a_x<a_w<a_y,\qquad
+ \frac{1}{2q}\le\frac{a_y-a_w}{a_y-a_x}\le\frac2q .
+\]
+取 $g=\operatorname{dist}(I_x,I_y)$，每个区间长度
+至多 $g/q^2$。存在共同的 $M$，
+$1000q\le M\le\operatorname{poly}(R)$，界定 $1/g$ 与全部
+端点绝对值。
+\item $x$ 与 $y$ 的保持多面体在各自扇区之外有支撑函数
+至少 $M^{10}\Vert P\Vert$。
+对 $1/2\le s\le 2$，$w$ 的保持多面体在其扇区内部之外
+支撑至少 $100$。差 $xy-w$ 是若干 $\mathcal O_K$ 值信号之和，
+它们持于这样的多面体上：在所述带与 $I_w$ 的扇区之交上
+支撑处处至少 $100$。乘积与各恒等式都是逐坐标的。
+\item 各 $x$ 因子连同其区间与多面体数据取自一个
+公共列表。该列表的每个条目只计一次，
+与通道数及使用次数无关，有
+\[
+      \sum_x\int_{\text{$I_x$ 的扇区}}s\,d\mu=O(1).
+\]
+\end{enumerate}
+\end{definition}
+
+第二个条件控制 $x$ 所提供的水平动量的比例。第三个用斜率
+表达从乘积 $xy$ 中选出 $w$ 的筛选。最后一个允许由
+同一 $x$ 导出的低信号在各个乘积间复用，同时保持在
+\eqref{r:budget} 之内。

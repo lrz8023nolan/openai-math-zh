@@ -1,0 +1,89 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本目录为 openai/math 仓库 preprints/
+% The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026
+% 中 LaTeX 源码的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+% 引用方式：在主文件中 \documentclass[11pt]{amsart} 之后 \input{preamble-zh}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{amsthm,array,booktabs,needspace,xcolor,tikz,xurl}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns}
+
+% ---- 中文字体（XeLaTeX） ----
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+\definecolor{ink}{HTML}{152F46}
+\definecolor{tealblue}{HTML}{066767}
+\definecolor{rust}{HTML}{A04424}
+\usepackage[hidelinks,bookmarksnumbered,bookmarksdepth=3]{hyperref}
+\hypersetup{pdfauthor={OpenAI},pdftitle={The extended Riemann hypothesis for Dedekind zeta functions},
+  pdfsubject={Prime ideals, Frobenius classes and the zeros of Dedekind zeta functions}}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\E}{\mathbb{E}}
+
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{claim}[theorem]{断言}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{remark}[theorem]{注}
+\newtheorem{example}[theorem]{例}
+\newtheorem{convention}[theorem]{约定}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\title[数域 Dedekind zeta 函数的扩展黎曼假设]{数域 Dedekind zeta 函数的扩展黎曼假设\\[0.4em]
+  {\normalsize The extended Riemann hypothesis for Dedekind zeta functions}\\[0.2em]
+  {\small（非官方中文对照翻译，以英文原文为准）}}
+\author{OpenAI}
+\date{}
+\makeatletter
+% Use the first page's extra top space for the author and date.
+\let\article@title\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\article@title}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\let\editiondate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{%
+  \begingroup\centering
+  \large\authors\par
+  \ifx\editiondate\@empty\else\vskip 4pt\normalfont\normalsize\editiondate\par\fi
+  \endgroup}
+\makeatother
+
+% The description labels in this article already include their punctuation.
+\renewcommand{\descriptionlabel}[1]{\hspace\labelsep\upshape\bfseries #1}
+\renewcommand{\thepart}{\Roman{part}}
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\newcommand{\nextpart}{\par\ifdim\pagetotal>.58\textheight\clearpage\else\bigskip\fi}
+% Bold run-in headings, including any inline mathematics.
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  \z@{.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}%
+  {-.5em}{\normalfont\bfseries\boldmath}}
+\makeatother

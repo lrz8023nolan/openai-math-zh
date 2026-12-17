@@ -1,0 +1,610 @@
+\section{从素数超出到精确副本}
+\label{r:activationch}
+
+为证明定理~\ref{r:bound}，我们必须从单个素数处的同余式过渡到
+输出的\emph{精确}副本的界。对 $n$ 个输出，我们将用特征零中
+原张量上的 $H$ 界定剩余域上扩大张量的 $J$，
+再加剩余副本的配额与 $o(n)$ 的误差。
+
+固定满足 \eqref{a:excess} 的正则数据，以及满足
+第~\ref{r:challenge} 节高度、预算与标签条件的张量族，
+几何张量泛函为 $H,J$。我们先固定 $X$ 与
+全部有限数据（包括 $m$ 与通道数 $n$），
+同时取第~\ref{r:activationtheory} 节的极限。
+只有随后令 $X\to\infty$ 时才需要一致估计。
+
+我们先在已知素数超出的尺度上应用推论~\ref{r:surplus}。
+重数 $m$ 给出，对 $X^{-1}\mathcal H$ 中尺度 $S$ 处作用于 $h(y)$ 的
+传感器，
+\[
+ \Gamma_W\ge m\left(\frac{\log q}{d}+m^{-1+\xi}\right)
+ \quad\text{对比}\quad h_z\le m\frac{\log q}{d}+o(\log m).
+\]
+由于选取 $S$ 的自由很少，我们用角度预算来
+界定先前传感器的贡献 $U$。在较后阶段我们
+可以在固定 $U$ 之后取 $S$ 任意小，但此时不再
+拥有素数超出。我们在这些更小的尺度上通过把 Frobenius
+用于先前的读取来获得盈余。
+
+我们把作用于 $h(y)$ 的传感器称为\emph{高传感器}。它们合计将使归一化压力增加 $o(n)$。
+在安装它们之前，需要 $x_i$ 上的\emph{低传感器}
+来获得标签的初始证书。其贡献必须
+落在 $\mathcal B_{\mathrm{low}}+o(n)$ 之内。然后我们将从这两组
+读取恢复低剩余与精确输出。
+
+\Needspace{4\baselineskip}
+\subsection{低传感器}
+
+\subsubsection{压力与阿基米德范数}
+
+我们需要低传感器剖面的最大值在整个 $S_i$ 上达到 $v_i s$，
+以便恢复 $V_i$ 处的剩余副本。为用单个素数
+认证高传感器的一整个面，我们需要在 $S_i$ 的一个邻域上有
+同一不等式。我们可以按需把这个邻域取得任意小。
+
+对每个 $i$，取 $S_i$ 中一组中心 $a$，对数半径
+$\rho=\eta^3$，其中 $\eta=\exp(-(\log m)^{A_0})$，$A_0$ 大于一
+且大于准多项式界中所有固定指数。
+若 $S_i$ 由 $J_i$ 个区间组成，则 $O(J_i+\rho^{-1}\log q)$ 个中心
+已足够。在 $x_i$ 上每个中心用一个传感器，含两个仿射子句，其
+最小值为帐篷函数
+\[
+ W_a(s)=(1+\eta)v_i s-(v_i/\eta)|s-a|.
+\]
+在 $S_i$ 的对数距离 $\rho$ 之内，某中心满足
+$|1-a/s|\le e^{2\rho}-1<\eta^2$，故 $\max_a W_a(s)\ge v_i s$。
+反之，只在 $a$ 的对数距离 $O(\eta)$ 之内有 $W_a>0$，
+且 $W_a\le(1+\eta)v_i s$。
+
+$K_i$ 上的副本提供 $h_{K_i}$ 上的一个读取。由
+注~\ref{r:envelope}，全部低传感器的极限归一化压力增量
+至多为
+\begin{equation}
+ \sum_i\int (\max_a W_a-h_{K_i})_+\,d\Lambda
+ \le (\log q)\sum_i \int (v_i s-h_{K_i})_+\,d\mu+o(n).
+ \label{r:lowcost}
+\end{equation}
+事实上 $\nu_t\le\Lambda$，且被积函数在有限 $\Lambda$-质量的
+带上受界。对任一在 $s\le0$ 时消失的非负一阶齐次 $U$，
+极坐标给出
+\[
+ \int_{s(P)\in S_i} U(P)\,d\Lambda(P)
+ =\int U(\theta)\,d\mu(\theta)\int_{S_i}\frac{ds}{s}.
+\]
+因此增大斜率与扩大 $S_i$ 每个信号至多增加
+$O(\eta v_i(\log q+J_i))$，这里用到 $\int s_+\,d\mu=1$。
+由 $A_0$ 的选取，这些误差之和为 $o(n)$。
+
+下一个界涉及各扇区的阿基米德范数，即使在压力增量很小时
+它也可能很大。为把帐篷的个数排除在主项之外，我们
+同时变动一个信号上的全部截距。
+
+\begin{lemma}
+\label{r:lowarch}
+低传感器对 \eqref{r:arch} 右端的贡献至多 $n m^{2+60\xi}$，
+即使还有其他传感器在场，对所有充分大的 $m$ 均成立。
+\end{lemma}
+
+\begin{proof}
+把 $x_i$ 上的全部截距都提高同一个充分小的
+$\epsilon>0$。这使各帐篷的最大值提高该量，
+与其个数无关，而哑元不变。
+新帐篷只在 $s\ge s_i/2$ 处为正，且在那里被 $2v_i s$ 界定。
+由对 $h_{K_i}$ 的包络比较，压力的极限增量至多为
+\[
+ \epsilon\int_{\{s\ge s_i/2,\ 2v_i s\ge h_{K_i}\}} d\Lambda
+ =\frac{2\epsilon}{s_i}
+   \int_{\{s>0,\ 2v_i s\ge h_{K_i}\}} s\,d\mu .
+\]
+除以公共增量即界定该信号上各激活速率之和。
+用 \eqref{r:budget} 中的权重对各信号求和，得
+$\sum_{\rm low}(1+h_i)\bar k\le 2n m^{2+50\xi}$。
+为界定 \eqref{r:arch} 中其余二项式项，用
+\eqref{r:pay}，对所有低传感器取同一个 $R$。
+由取 $s_0=s_i/2$ 的引理~\ref{r:sectorbounds}，低传感器上
+$\overline{D_f}$ 之和至多为 $n$ 乘以一个
+准多项式。取 $R$ 为 $\log m$ 的一个足够大的幂，
+使末项之和为 $o(n)$。其他项中的因子 $1+R$
+被 $m^{10\xi}$ 吸收。
+\end{proof}
+
+\subsubsection{标签检验的局部推论}
+
+固定一个非分歧 $p\ge X/m^{5\xi}$ 及其上一个 Frobenius 为 $h^{-1}$ 的位。
+若 $ps$ 落在 $L^\circ$ 的对数距离 $\rho$ 之内，则称 $s>0$ 为\emph{合格}的。
+
+\begin{lemma}
+\label{r:eligible}
+在任一紧的合格 $s$ 集于 $\mathcal M$ 中的原像上，
+信号 $h(y)$ 具有标签 $m$ 的证书，其剖面严格
+高于 $3s(P)/4$；这里先用低传感器作积分界任意小的虚拟程序。
+\end{lemma}
+
+\begin{proof}
+在这个紧原像上应用定理~\ref{r:interface}，间隙取
+$3s(P)/4$。为在水平坐标为 $\sigma$ 的目标处检验假设，
+把抽象代数中的每个动量除以 $\sigma$。这个同胚把目标置于水平
+坐标一，并保持闭加法关系与仿射割的类。
+取 $l\in L^\circ$ 使 $|\log(p\sigma/l)|\le\rho$。
+对所有信号与所有动量用这同一个 $l$，我们在新单位下以间隙 $3/4$
+验证两个初始约束。
+
+持于多面体上的剩余函数通过统一选取代表元提升为
+持于该处的整函数。其支撑函数读取给出全部标签。
+在所选位 $v$ 处有 $h(x_i)^p\equiv x_i\pmod{pR_v}$，因为 $v$ 非分歧且
+Frobenius 为 $h^{-1}$。因此 $h(x_i)$ 有一个标签一的
+证书，其原剖面为 $\max_a W_a(ps(P))/p$。
+当 $s(P)/\sigma\in S_i/l$ 时，
+\[
+ ps(P)=(p\sigma/l)\,(l s(P)/\sigma)
+\]
+落在 $S_i$ 的对数距离 $\rho$ 之内。该剖面此时
+至少为 $V_i\cdot P$，正是 \eqref{r:lowtag} 所需。于是
+\eqref{r:hightag} 恰给出该目标处的检验蕴含。
+定理~\ref{r:interface} 提供同时成立的证书。
+\end{proof}
+
+\subsection{高传感器}
+
+每个高传感器读取一个输出 $w=h(y)$。由 \eqref{r:yheight}，其
+对数宽度至多 $m(\log q)/d+o(\log m)$，关于通道一致。
+尺度 $S$ 处的一批为每个通道含一个传感器。其深度 $a$
+是 $S$ 附近 $W(s)/s$ 的目标值。减小深度使较早的批
+能通过 Frobenius 认证较晚的批。
+
+最后几批必须在模一个周期 $\log\ell\asymp m^2$ 的意义下覆盖各对数尺度。
+我们把这个周期取得这么大，以便辅助分裂素数 $\ell$ 在抽取论证中
+区分半径为 $e^{O(m)}$ 的盒中的元素。下表列出
+各阶段的批数与 \eqref{r:consequence} 中增益对高度的
+盈余 $r$。
+
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+阶段 & 深度 & 批数 & 盈余 $r$ & 盈余来源\\
+\midrule
+1 & $1/2$ & $\asymp\log m$ & $m^\xi/2$ & 素数超出\\
+2 & $1/5$ & $\lceil C_0\log m\rceil$ & $\gg\log m$ & 第 1 阶段的读取\\
+3 & $1/16$ & $O(m^2)$ & $\gg C_0\log m$ & 第 2 阶段的读取\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+在充分小的尺度下每批将增加 $O(ne^{-r/2}/r)$。
+因此在第二阶段以任意固定的 $\log m$ 正倍数作为盈余，
+就足以应付任意大的固定 $C_0$。于是我们可以
+把第三阶段盈余中 $\log m$ 的系数取得足够大，
+以覆盖整个圆周而压力增量可忽略。
+
+\subsubsection{一批的形状}
+
+固定正的对数半径 $r_0<\log 2$，小于 $\mathcal H$ 各区间
+对数长度一致下界的四分之一。每个传感器的非负轨迹必须严格落在
+$S$ 的对数半径 $r_0$ 之内。在三个相继阶段
+使用深度 $a=1/2,1/5,1/16$。对充分小的固定 $r_1>0$
+要求
+\[
+ W(s)<1.1a s\quad(s>0),\qquad
+ W(s)>0.8a s\quad(|\log(s/S)|\le r_1).
+\]
+后一区间称为核心。如第~\ref{r:activationtheory} 节那样记 $f,g$
+为两个传感器子句，我们还要求 $s\le S/2$ 时 $f<0$、$f<g$，
+斜率一致有界，且所有活跃集的对数直径
+任意小。
+
+为实现这些条件，令 $x=s/S$。从
+$W(s)=S(ax-C|x-1|)$ 出发，$C$ 为固定的大数，然后取 $r_1$ 小。
+为使每个面只在短区间上活跃，在缩放坐标中给每个仿射子句
+加上 $(x-1)^2$ 的小正倍数。
+把所得每个二次式替换为它在 $[1/2,2]$ 中一个细
+网上的各切线之最大值。
+切线的误差恰为二次系数乘以
+到其切点距离的平方，故在该处极大切线落在 $x$ 的一个网格之内。
+单调性与两端的严格不等式控制尾部。小的独立
+截距变化保持各要求，包括直径条件（由活跃集的紧性
+与 \eqref{r:facet} 的闭性）。因此我们可以保证 $g_0$ 唯一，
+并在任一新组的共同可微点处运算。一致地，
+\[
+ \max W\ll S,\qquad \overline{D_f}\le 2/S.
+\]
+
+\subsubsection{使用素数超出}
+
+这里我们用到在固定定理~\ref{a:target} 的素数计数集\emph{之后}
+选择伸缩的自由。在 $X^{-1}\mathcal H$ 每个区间的对数中心处
+取一批。在低传感器之后把这些批作为单独一组加入。
+使活跃集的对数直径小于 $\rho/2$。对每个活跃
+面，在其活跃集中选一点 $s$。相应的
+伸缩 $Xs$ 属于 $\mathcal H$。对 \eqref{a:excess} 在该伸缩处计数的
+每个位，我们有 $ps\in L^\circ$ 且
+$p\ge X/m^{2\xi}$。直径界 $\rho/2$ 保证这
+同一个素数使活跃集的整个闭邻域都合格。
+因此引理~\ref{r:eligible} 在帐篷之上给出标签 $m$ 的证书，因为
+$1.1a<3/4$。增益至少为 $m(\log q)/d+m^\xi$。
+
+在 \eqref{r:consequence} 中取 $r=m^\xi/2$。由引理~\ref{r:lowarch}
+与 \eqref{r:budgetB}，带上划线极限中的归一化压力增量
+为
+\[
+ \ll \frac{m^\xi}{Xr}
+ \left(nm^{2+60\xi}+e^{-r/2} nXm^\xi\log m\right)=o(n).
+\]
+这里 $m^{-\xi}/X\le S\le m^\xi/X$，批数为
+$O(\log m)$，且 $1/(1/2-\delta)-2>60\xi$。
+事实上来自低传感器的项为
+$O(nm^{2+60\xi}/X)$，而另一项的指数控制的量
+支配 $m$ 的每个幂。只有这一阶段用素数和的超出。较后阶段
+从较早阶段建立的读取中获得盈余。
+
+\subsubsection{向更小尺度的传播}
+
+在 $X^{-1}\mathcal H$ 之下，我们用固定域的 Chebotarev 素数定理
+恢复主项。另一组不相交的素数将借助已获得的
+读取给出盈余。
+
+在后两个阶段每次添加一批。设前一
+阶段有 $B_0$ 个不相交的核心，中心至多
+$m^\xi/X$，对数总长度 $2r_1B_0\gg\log m$。我们断言在每个
+充分小的尺度 $S$ 处，每个活跃面上至少有
+\begin{equation}
+ m(\log q)/d-1+\kappa B_0,\qquad \kappa=r_1/(2d)
+ \label{r:boost}
+\end{equation}
+的增益。固定其活跃集的一点 $s$，使用两组素数。
+\begin{enumerate}
+\item 对 $ps\in L^\circ$ 用 Frobenius 为 $h^{-1}$ 的位，
+如前面那样取标签 $m$。
+\item 对 $ps$ 落在 $B_0$ 批中任一批的半半径核心内，
+用完全分裂素数之上的全部位。由于那里 $w^p\equiv w$，
+相应的较早传感器给出标签一的剖面
+$W_{\rm old}(ps)/p$。这已足够，因为 $0.8a_{\rm old}>1.1a$。
+\end{enumerate}
+选取对数直径小于 $\min(\rho,r_1)/2$ 的活跃集
+即得所需闭邻域。两组互不相交，因为较早的核心位于
+$O(m^\xi/X)$ 而 $\min L^\circ\ge m^{-\xi}$。对足够小的 $S$，
+所有素数都超过所需的截断值。
+
+对固定的 $m$ 与固定的较早各批，
+Chebotarev 素数定理~\cite[(1.1)]{LO} 的部分求和给出：对任一
+固定的 $0<A<B$，在 $ps\in[A,B]$ 上，当
+$s\downarrow0$ 时两条规则各自在和乘以标签之前给出 $\log(B/A)/d$ 的极限加权和。
+事实上 $d_p=1/p-1/p^2$，修正项趋于零，而第一规则的
+类权重由 \eqref{a:placeweight} 均值为 $1/d$。第二规则中分裂
+素数之上的全部权重之和为一，其密度为 $1/d$。各区间在
+我们令 $s$ 减小之前固定，故可以把这些极限对有限多个
+区间求和。$L^\circ$ 的对数长度至少为
+$\log q-m^{-3}$，每个半半径核心的对数长度为 $r_1$，
+这给出 \eqref{r:boost}。对足够小的 $S$，$s\downarrow0$ 时的
+收敛在整个批中成立。
+
+现在可以在 \eqref{r:consequence} 中取 $r=\kappa B_0/2$，因为这样可以
+吸收高度误差与单位损失。更一般地，若 \eqref{r:budgetB} 的峰
+$P_W$ 至多 $C' S$，$C'>0$，则增量为
+\begin{equation}
+ \ll \frac{C'}{r}\left(SU+ne^{-r/2}\right)
+ \ll C'n e^{-r/2}/r .
+ \label{r:propagatecost}
+\end{equation}
+第二个不等式只需在固定 $U$ 之后取
+$S\le n e^{-r/2}/(1+U)$。隐含常数
+与较早的尺度无关。
+
+\subsubsection{覆盖各伸缩类}
+
+第二阶段用 $\lceil C_0\log m\rceil$ 批，核心互不相交。
+第一阶段有这样的核心 $\gg\log m$ 个，故取 $C'=O(1)$ 时由
+\eqref{r:propagatecost} 总增量为 $o(n)$。在第三
+阶段 $r\ge (\kappa C_0/2)\log m$。取 $C_0>12/\kappa$
+得 $e^{-r/2}\le m^{-3}$，故我们可以承受 $O(m^2)$ 批，
+总增量 $o(n)$。
+
+由 Chebotarev 选一个辅助完全分裂素数 $\ell$，满足
+$m^2\le\log\ell\le2m^2$。安排第三阶段的核心
+\begin{equation}
+ \text{在模 }\ell^{\Z}\text{ 的意义下覆盖正半直线}.
+ \label{r:coverage}
+\end{equation}
+在对数坐标中，在周长为 $\log\ell$ 的圆上取半径 $r_1$ 的网。
+每个中心在足够远处向左都有代表元。因此在所有较早各批
+固定之后，我们可以选取其代表元，减去 $\log\ell$ 的足够大
+倍数以满足 \eqref{r:propagatecost}。由于在每个 $m$ 处
+只作有限多次选择，我们无需 Chebotarev 素数定理中一致的
+误差估计。
+
+\subsection{剩余与精确值的抽取}\label{r:extraction}
+
+各传感器通过信号的幂控制压力。为得到 $T^+$，
+必须为其值附加基本向量。回忆第~\ref{r:rprices} 节的两个标号
+$0$ 与 $\alpha$。在 $(\alpha)$ 处约化\emph{值}会把它们等同，
+这正是低剩余副本所需。精确输出仍必须区分二者。
+
+对低信号我们可以先约化并在 $\F_q$ 上使用 Frobenius。
+对输出我们用 $\F_\ell$ 估计独立信号的压力，
+并在特征零中插值。只有在为精确输出附加
+基本向量之后，我们才在 $(\alpha)$ 处约化系数。
+
+\subsubsection{特征零中的抽取}
+
+我们断言，在所有传感器在场时，每条精确输出腿都可以
+依次添加，极限压力增量为 $O(m^{-2})$。固定一个通道，写
+$w=h(y)$，令 $V=D/100$。我们先在一个独立信号上度量最后
+阶段的传感器贡献，然后通过插值该信号的平移来恢复 $w$。
+
+\paragraph{独立信号。}
+固定一个整基并用最大坐标范数。取
+$O$ 处一个新的标号，取值于
+\[
+ Z=\{z\in\mathcal O_K:\|z\|_{\rm coord}\le e^{C_1m}\},
+\]
+其中 $C_1$ 为充分大的固定常数。对作用于 $w$ 的每个第三阶段
+传感器，在 $z$ 上使用带其两个子句与多一个子句
+$V\cdot P$ 的掩码。子句 $f$ 在零处仍唯一最低。
+由 \eqref{r:coverage} 与各核心的下界，所得
+读取在正水平坐标的一个紧集上达到 $V\cdot P$，该集在模 $\ell^{\Z}$ 下
+覆盖。
+
+我们把这个独立系统称为\emph{催化剂}，因为下面的
+插值会把它与所需的输出腿一起恢复，
+从而使我们能减去其压力。记 $C$ 为其
+$H$-压力，$C_{\rm dum}$ 为其哑压力之和。则
+\begin{equation}
+ C-C_{\rm dum}\ge |V|\log |Z|-o_t(1).
+ \label{r:catalystlower}
+\end{equation}
+事实上，$\ell$ 之上某位处的约化在 $Z$ 上是单射，
+因为对大的 $m$，非零差的绝对范数至多
+$(C_K e^{C_1m})^d<\ell$。这里体现出两个分裂素数的
+分工不同。固定素数 $q$ 适合读取
+一位数字，而增长的素数 $\ell$ 区分盒中的每个元素。
+由引理~\ref{r:residue}，逐扇区几何压力支配
+剩余压力，且哑元相同。在剩余一侧用引理~\ref{r:frobread}
+在 $V$ 处添加一条腿，压力增量为 $O(1/t)$。由定理~\ref{r:masks}，
+删除掩码不能增大归一化压力。剩下的
+线取值为 $|V|\log|Z|$。
+
+\paragraph{用单个公共指标插值。}
+对单个输出，插值指标引起的压力增量可能与
+输出本身一样大。我们通过抽取乘积的首项系数，
+把这个指标在许多副本之间共享。关于插值之前使用张量幂，
+见 \cite[第~16.1 节]{Tensor} 中转述的 Bini 论证。在此步取
+该系统的 $B=m^3$ 份副本，保持各次数腿分开。高度界
+\eqref{r:yheight} 与固定的基给出 $\max\|w\|_{\rm coord}\le e^{O(m)}$，
+故可能取值的个数 $M$ 也至多 $e^{O(m)}$。在 $O,V$
+以及本通道上第三阶段传感器的每一点处添加一个公共对角线
+指标 $c=1,\ldots,BM+1$。这些点落在有界线段上，故这
+增加 $O(m)$，与面数无关。在所有 $B$ 份副本之间共享指标 $c$
+使这部分只有一份贡献。在每份副本中添加一条
+从 $O$ 到 $V$ 的线，其独立标号 $z'$ 落在半径 $e^{C_1m}(1+e^{-m})$ 的盒
+$Z'$ 中。必要时增大 $C_1$，保证对所有 $z\in Z$ 与所有允许的 $c,w$
+都有 $z+cw\in Z'$。
+
+现在可以在每份副本中以仅其哑压力在值
+$z'-cw$ 上添加催化剂掩码。事实上，
+\[
+ z'-cw=-c(w+Y)+cY+z'.
+\]
+由引理~\ref{r:taps}，在前两个子句的各点处我们可以乘以 $c$ 的
+局部副本。于是三个加项分别在 $f$、$g$ 与 $V\cdot P$ 上有读取。
+取它们的最小值即得所需的三子句读取。零读取
+在 $O$ 处也可用，故定理~\ref{r:masks} 适用。
+
+在 $O$ 处限制到满足 $z'=z+cw$、$z\in Z$ 的项，并在那里
+把 $z'$ 换成 $z$。在除 $V$ 之外的所有地方对指标 $c$ 应用
+全一泛函。新的掩码输入 $z'-cw$ 此时为 $z$，与 $c$ 无关。
+只有 $V$ 处的腿仍依赖 $c$。
+对每个指数向量 $0\le e_j<M$，$1\le j\le B$，在 $V$ 处对
+$(c,z'_1,\ldots,z'_B)$ 应用取值为
+\[
+ a_c\prod_{j=1}^B(z'_j)^{e_j},
+ \qquad
+ \sum_{c=1}^{BM+1}a_c c^i=\mathbf 1_{\{i=\sum_j e_j\}}
+ \quad(0\le i\le BM)
+\]
+的线性泛函。特征零中的 Vandermonde 插值给出这些权重。
+对公共指标求和即抽取出 $\prod_j(z_j+cw_j)^{e_j}$ 中尽可能高次的
+系数，即 $\prod_j w_j^{e_j}$。随指数变化，在 $M$ 个不同取值上的
+第二个 Vandermonde 映射在全部副本中恢复基标号 $w_j$，
+等价地恢复 $y_j$，因为 $h$ 是自同构。
+
+于是我们把独立催化剂与新输出腿一起恢复。
+所有映射都作用于普通腿，保持次数腿不变。
+记 $R,R'$ 为原系统在添加新输出副本前后的压力。压力的可加性给出
+\[
+ B(R'+C)\le B(R+|V|\log|Z'|+C_{\rm dum})+O(m).
+\]
+除以 $B$ 并应用 \eqref{r:catalystlower}，得
+\[
+ \overline{R'-R}
+ \le |V|\log(|Z'|/|Z|)+O(m/B)
+ =O(e^{-m}+m^{-2}),
+\]
+因为半径取整贡献 $O_K(e^{-C_1m})$。该界关于所有通道一致。
+同一论证在任一有界正深度处都成立，只要第三阶段核心
+提供所需读取。
+
+\subsubsection{定理~\ref{r:bound} 的证明}
+
+由 \eqref{r:lowcost}、高传感器估计与最后的计算，
+带传感器与精确输出的极限归一化 $H$-压力
+至多为 \eqref{r:entropy} 的右端。在 $(\alpha)$ 处约化。
+由引理~\ref{r:residue} 与哑压力的相等，这也界定
+归一化 $J$-压力。输出的字母表仍索引 $y$ 的
+精确值，即使两个这样的值模 $\alpha$ 相同。
+对覆盖每个 $S_i$ 的低帐篷应用引理~\ref{r:frobread}，
+我们可以在 $t$ 极限中以消失的总增量添加低剩余副本。
+删去全部传感器（这不增大归一化
+压力），恰好剩下 $T^+$。这给出 \eqref{r:entropy}。
+
+\subsection{标签检验的完整深度}
+
+第~\ref{part:assembly} 部的构造只需
+深度 $1/100$。若我们让低传感器支付支撑函数在各方向上
+增量，就可以达到标签检验的完整间隙。
+
+\begin{corollary}[深度与角度预算]\label{r:deeper}
+在定理~\ref{r:bound} 中保持标签检验不变。对固定的
+$0<\tau\le1$ 与 $0<\omega<1$，把 \eqref{r:budget} 换成
+\begin{equation}\label{r:weightedbudget}
+ \sum_i\frac{1+h_i}{s_i v_i}
+   \int (\tau V_i\cdot P-h_{K_i}(P))_+\,d\mu(P)
+ =O(nX^{1-\omega}).
+\end{equation}
+则 \eqref{r:entropy} 成立，最终腿位于 $vD$，
+$0<v\le u_*=\tfrac34\tau$，低腿仍在 $V_i$。
+
+特别地，可以把 \eqref{r:budget} 中的 $2$ 换成任意固定
+$\tau'>0$，并允许该预算的一个固定倍数，取
+$\tau=\min(1,\tau')$。
+\end{corollary}
+
+\begin{proof}
+最后一条断言成立，因为 \eqref{r:weightedbudget} 的被积函数在
+$\tau'$ 对应的角度区域上被 $v_i s$ 界定，在别处消失，且
+对某个 $\omega>0$ 有 $m^{2+50\xi}=O(X^{1-\omega})$。
+只需达到 $u_*$，因为每个输出在 $O$ 处也可用，
+而由引理~\ref{t:reveal}，中间点处的副本是免费的。
+
+\paragraph{逐次深度。}
+一条输出腿维数的对数可能是 $m$ 阶。由 \eqref{r:legmove}，
+即便把该腿移动一小段固定距离，也可能使泛函的值
+增加 $m$ 阶。我们分步移动，直到与 $u_*$ 相距 $O(m^{-2})$，
+此时该移动只改变该值 $O(1/m)$。取一个大的固定整数 $J_*$，
+其值下面指定，并令
+\[
+ \epsilon_j=m^{-2j/J_*}\quad(0\le j\le J_*),\qquad
+ u_0=0,\qquad u_j=u_*-5\epsilon_j\quad(1\le j\le J_*).
+\]
+对充分大的 $m$ 这些深度严格递增。
+在第 $j$ 趟中，把精确输出保留在 $u_{j-1}D$（起初中央标号
+已足够）。如下所述增大低包络，
+添加三阶段高传感器，并在 $u_jD$ 处抽取输出。
+然后删除旧输出腿与全部高传感器。删除普通
+副本是一个局部映射。由定理~\ref{r:masks} 的下界，
+删除这些掩码不能增大归一化压力，因为全部保留的
+传感器只用原标号函数及其私有行。
+
+保留的副本为 $w=h(y)$ 提供 $G_w(P)=u_{j-1}s(P)_+$ 上的读取，
+因为它们在 $O$ 与 $u_{j-1}D$ 两处都给出 $w$。我们将
+把高剖面保持在 $s>0$ 时的 $u_*s$ 之下。在尺度 $S$ 的一批上，
+\eqref{r:budgetB} 中高出此读取的超出量此时满足
+\[
+ P_W\ll (u_*-u_{j-1})S\ll\epsilon_{j-1}S .
+\]
+于是保留前一趟的输出腿在增量的界中省下一个因子
+$\epsilon_{j-1}$。我们用它抵消阿基米德估计中
+$1/\epsilon_j$ 阶的损失。
+
+\paragraph{增大低包络。}
+在第 $j$ 趟中取原低帐篷，把 $v_i$ 换成
+$\theta_j v_i$，其中 $\theta_j=\tau(1-\epsilon_j)$。每一趟使用同样的
+中心。记 $W_a$ 为原未收缩的帐篷，信号 $i$ 的包络
+\[
+ E_{ij}=\max\{h_{K_i},\theta_j\max_a W_a\},\qquad E_{i0}=h_{K_i}
+\]
+关于 $j$ 非减，因为 $h_{K_i}\ge0$。由注~\ref{r:envelope}，
+替换先前低传感器引起的压力增量在带上划线极限中
+至多 $\sum_i\int(E_{ij}-E_{i,j-1})\,d\Lambda$，
+语境为全部保留输出的公共语境。尽管保留的输出逐趟变化，
+每个界只依赖两个包络。因此这些积分
+相消，给出 \eqref{r:lowcost}，其中右端的 $V_i$ 换成
+$\theta_{J_*}V_i$。
+
+引理~\ref{r:eligible} 在水平坐标为 $\sigma$ 的目标处以间隙
+$3\theta_j\sigma/4$ 适用。满足原副本约束的持有函数
+越过这个更小的间隙。低剖面在所要求的带上支配
+$\theta_j V_i\cdot P$，经重标度后足以满足原
+标签一约束。因此高传感器的上阈值
+为 $3\theta_j s/4$。
+
+对高度估计，即使在足够小的截距
+增加之后，正的低帐篷仍被
+$\tau(1-\epsilon_j/2)v_i s$ 界定，因为 $\eta=o(m^{-2})$。
+在所得角度区域
+\[
+  s>0,\qquad h_{K_i}(P)\le\tau(1-\epsilon_j/2)v_i s
+\]
+上有 $(\tau V_i\cdot P-h_{K_i}(P))_+\ge \tau\epsilon_j v_i s/2$。
+于是引理~\ref{r:lowarch} 的导数估计给出
+\[
+ \sum_{\rm low}(1+h_i)\bar k
+ \le \frac{4}{\tau\epsilon_j}
+ \sum_i\frac{1+h_i}{s_i v_i}\int(\tau V_i\cdot P-h_{K_i}(P))_+\,d\mu(P)
+ \ll \frac{nX^{1-\omega}}{\epsilon_j}.
+\]
+\eqref{r:pay} 所需的 $\log m$ 的幂对大的 $m$ 至多为
+$X^{\omega/2}$。因此在第一阶段之前低
+传感器的贡献满足
+\[
+                      U\ll n X^{1-\omega/2}/\epsilon_j.
+\]
+保留的输出不增加高度项。它们只插入由中央标号
+决定的基指标。
+
+\paragraph{补回高度损失。}
+在第 $j$ 趟的三个阶段使用深度 $a=u_*-b \epsilon_j$，$b=2,3,4$。
+要求 $s>0$ 时 $W(s)<(a+\epsilon_j/4)s$，并在对数半径为 $c_1\epsilon_j$ 的
+核心上 $W(s)>(a-\epsilon_j/4)s$。这些界与 $3\theta_j/4$（上端）、
+彼此之间、以及与 $u_j$（下端）都严格分离。
+帐篷 $as-C|s-S|$ 对固定的大 $C$ 与小的固定 $c_1>0$
+满足这些界，因为核心上 $|s-S|/s\le 2c_1\epsilon_j$。
+前述用切线近似与截距的小扰动保持这些严格
+不等式。支撑半径 $r_0$ 与斜率界都是一致的。
+取活跃集的对数直径小于
+$\min(\rho,c_1\epsilon_j)/2$，使证书如前在闭
+邻域上适用。
+
+在对数坐标中，把第一阶段中心置于 $X^{-1}\mathcal H$ 各区间
+的中间半段，核心互不相交且相隔至少一个核心半径。我们可以选取
+$B_1\asymp \epsilon_j^{-1}\log m$ 个这样的中心，常数与
+$J_*$ 无关。$W_+$ 的支集仍落在 $X^{-1}\mathcal H$ 内。
+它们可以重叠，因为只有核心进入后来的素数
+和。以 $r=m^\xi/2$ 对整组应用第一阶段估计。
+由于此时可以用 $P_W\ll\epsilon_{j-1}m^\xi/X$，增量除以 $n$ 为
+\[
+ \ll\frac{\epsilon_{j-1}m^\xi}{Xr}
+ \left(\frac{X^{1-\omega/2}}{\epsilon_j}
+       +e^{-r/2} B_1 X m^\xi\right)
+ \ll m^{2/J_*} X^{-\omega/2}+o(1).
+\]
+末项即便取 $B_1=O(m^2\log m)$ 也趋于零。
+各核心的对数总长度仍为 $\asymp\log m$。
+在 \eqref{r:boost} 中此时 $\kappa=c_1 \epsilon_j/(2d)$。因此
+第二阶段的盈余 $r=\kappa B_1/2$ 至少为 $c_2\log m$，
+其中 $c_2>0$ 为某固定常数，与 $J_*$ 无关。
+
+取 $B_2=\lceil C_0 \epsilon_j^{-1}\log m\rceil$ 个第二阶段批，
+核心互不相交；并为 \eqref{r:coverage} 取 $O(m^2/\epsilon_j)$ 个第三阶段批。
+后者的盈余至少为 $c_3 C_0\log m$，$c_3=c_1/(4d)$。由 $C'\ll\epsilon_{j-1}$ 的
+\eqref{r:propagatecost}，各自的总增量除以 $n$
+被
+\[
+ O_{C_0}\!\left(m^{2/J_*-c_2/2}\right),\qquad
+ O_{C_0}\!\left(m^{2+2/J_*-c_3 C_0/2}\right)
+\]
+界定，因为 $\epsilon_{j-1}/\epsilon_j=m^{2/J_*}$。取 $J_*$ 充分
+大使 $2/J_*<\min(c_2/2,\omega/2)$，再取 $C_0$ 充分大
+使最后的指数为负。于是三个阶段都贡献 $o(n)$，
+因为大的 $X$ 满足 $m\le X$。如前，在后两个阶段可以
+在所有先前数据固定之后选择每个尺度。
+
+\paragraph{恢复最终位置。}
+因此全部 $J_*$ 趟除低传感器相消的增量之外合计贡献 $o(n)$，
+包括每趟 $O(nm^{-2})$ 的抽取开销，
+由有界斜率而一致。在 $(\alpha)$ 处约化并应用
+引理~\ref{r:frobread}，在 $\theta_{J_*} V_i$ 处得到低副本。
+删去传感器。由引理~\ref{t:reveal}，把每份这样的副本
+延拓到 $V_i$ 至多使 $J$ 增加
+\[
+ (\log q)\int\left[(V_i\cdot P-h_{K_i})_+
+              -(\theta_{J_*} V_i\cdot P-h_{K_i})_+\right]d\mu .
+\]
+事实上 $O\in K_i$，且该剩余在 $K_i$ 的每个顶点处
+局部可用。被减去的项抵消最后一个低包络的相应积分。
+丢掉中间腿之后，我们因此
+恢复原来的低预算。把输出腿移动最后距离 $5m^{-2}$
+按 \eqref{r:legmove} 使 $J$ 改变 $O(n/m)$，
+因为去掉未用基元素后每个输出字母表由 \eqref{r:yheight} 至多
+有 $e^{O(m)}$ 个元素，关于通道一致。
+\end{proof}
+\nextpart
+\part{由独立数字构造}\label{part:assembly}
