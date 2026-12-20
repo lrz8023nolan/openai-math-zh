@@ -22,6 +22,7 @@
 | [glossary.md](glossary.md) | 数学术语中英对照表（翻译基准） |
 | [overview-zh/](overview-zh/) | 上游 overview（研究总览）中文版 |
 | [preprints-zh/](preprints-zh/) | 精选手稿中文版——目录结构与上游 `preprints/` 一一对应：`<手稿 Slug>/build/` 内为 LaTeX 中文译稿，`<手稿 Slug>/paper-zh.pdf` 为编译 PDF；[summaries-zh/](preprints-zh/summaries-zh/) 为成果族摘要精译 |
+| [lean-zh/](lean-zh/) | 已译手稿对应的 Lean 形式化中文导读（族 003、102、378、384）；只读上游 `.lean` 源码，不含代码副本 |
 | [progress.md](progress.md) | 翻译进度与认领状态 |
 
 ## 与上游的对应关系

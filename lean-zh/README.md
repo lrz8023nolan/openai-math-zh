@@ -1,0 +1,17 @@
+# Lean 形式化导读索引
+
+本目录为 `openai-math-zh` 已译手稿所对应的上游 Lean 形式化提供中文结构导读。导读只读上游源码，不改动任何 `.lean` 文件；统计与路径基于上游 commit `0a7d702`（2026-12-12，PR #8）。
+
+## 已译 7 篇与 Lean 覆盖情况
+
+| 成果族 | 中文译稿 | 上游是否附带 Lean | Lean 形式化源码（上游） | 导读 |
+|---|---|---|---|---|
+| 003 准黎曼猜想 | [The-Quasi-Riemann-Hypothesis-October-5-2026](../preprints-zh/The-Quasi-Riemann-Hypothesis-October-5-2026/paper-zh.pdf) | 有 | `lean/OAI/NumberTheory/DirichletL/`（另有配套的 `SiegelZeros/`） | [003-QuasiRiemannHypothesis.md](003-QuasiRiemannHypothesis.md) |
+| 102 唯一游戏定理与最优 Max-Cut 难度 | [The-Unique-Games-Theorem-September-23-2026](../preprints-zh/The-Unique-Games-Theorem-September-23-2026/paper-zh.pdf) | 有 | `lean/OAI/Computability/UniqueGames/` | [102-UniqueGamesAndMaxCut.md](102-UniqueGamesAndMaxCut.md) |
+| 102 最优 Max-Cut 难度（同族第二篇） | [A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026](../preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper-zh.pdf) | 有 | `lean/OAI/Computability/MaxCut/` | 同上 |
+| 378 时间指数猜想的证伪 | [The-Exponential-Time-Hypothesis-is-False-October-25-2026](../preprints-zh/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper-zh.pdf) | 有 | `lean/OAI/Algorithms/SubexponentialSAT/` | [378-ExponentialTimeHypothesis.md](378-ExponentialTimeHypothesis.md) |
+| 384 Dedekind zeta 扩展黎曼假设 | [The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026](../preprints-zh/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper-zh.pdf) | 有 | `lean/OAI/NumberTheory/ExtendedRiemannHypothesis/` | [384-ExtendedRiemannHypothesis.md](384-ExtendedRiemannHypothesis.md) |
+| 002 低 Selmer 余秩精确 BSD 公式 | [Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026](../preprints-zh/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/paper-zh.pdf) | 无 | 上游 `lean/docs/` 与 `lean/formalization.yaml` 中无对应目录 | — |
+| 074 三维挂谷极大猜想 | [The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026](../preprints-zh/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper-zh.pdf) | 无 | 同上 | — |
+
+上游为成果族 003、102、378、384 分别提供了 `lean/docs/{003,102,378,384}.md`；002 与 074 只有手稿与 PDF，没有 Lean 形式化，因此本目录没有它们的导读。

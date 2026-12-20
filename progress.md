@@ -49,6 +49,19 @@
 |---|---|---|---|---|
 | 384 | [The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)（Dedekind zeta 函数的扩展黎曼假设） | 成果族 384 全文翻译；11,824 行单文件源码，20 节 + 附录 A + 40 条参考文献，10 幅 tikz 图；118 页。Lean 形式化导读见 [lean-zh/384-ExtendedRiemannHypothesis.md](lean-zh/384-ExtendedRiemannHypothesis.md)（631 文件 / 78,709 行） | ✅ 完成（118 页） | [build/](preprints-zh/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper-zh.pdf) |
 
+## Lean 形式化导读（lean-zh/）
+
+上游 7 篇已译全文手稿中，成果族 003、102、378、384 附有 Lean 形式化，各有中文导读（只读上游源码，不含代码副本）；成果族 002（BSD）与 074（三维挂谷）上游没有 Lean 目录。
+
+| 成果族 | 手稿 | 上游 Lean 源码 | 中文导读 |
+|---|---|---|---|
+| 003 | 准黎曼猜想 | `lean/OAI/NumberTheory/DirichletL/` | [003-QuasiRiemannHypothesis.md](lean-zh/003-QuasiRiemannHypothesis.md) |
+| 102 | 唯一游戏定理、最优 Max-Cut 难度 | `lean/OAI/Computability/UniqueGames/`、`MaxCut/` | [102-UniqueGamesAndMaxCut.md](lean-zh/102-UniqueGamesAndMaxCut.md) |
+| 378 | 时间指数猜想的证伪 | `lean/OAI/Algorithms/SubexponentialSAT/` | [378-ExponentialTimeHypothesis.md](lean-zh/378-ExponentialTimeHypothesis.md) |
+| 384 | Dedekind zeta 扩展黎曼假设 | `lean/OAI/NumberTheory/ExtendedRiemannHypothesis/` | [384-ExtendedRiemannHypothesis.md](lean-zh/384-ExtendedRiemannHypothesis.md) |
+
+索引见 [lean-zh/README.md](lean-zh/README.md)。
+
 ## 成果族目录翻译（contents-zh/）
 
 - 状态：**✅ 完成**——[CONTENTS-zh.md](contents-zh/CONTENTS-zh.md) 覆盖全部 **373 个成果族 / 721 篇手稿**（245 个族带 Lean 形式化标记，已随上游 2026-11 更新同步），编号与上游一一对应，按 17 个学科分组。

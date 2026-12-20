@@ -1,6 +1,6 @@
 # Lean 形式化导读：Dedekind zeta 函数的扩展黎曼假设（成果族 384）
 
-- 论文：The extended Riemann hypothesis for Dedekind zeta functions（上游 `preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/`），中文译稿见 `preprints-zh/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/`
+- 论文：[The extended Riemann hypothesis for Dedekind zeta functions](../preprints-zh/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper-zh.pdf)（中文译稿，对应上游 `preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/`）
 - Lean 源码（上游）：`lean/OAI/NumberTheory/ExtendedRiemannHypothesis/`，官方范围说明见上游 `lean/docs/384.md`
 - 规模：**631 个 `.lean` 文件、78,709 行、3.10 MB**；17 个子目录 + 7 个根级文件；2,165 段 docstring，3,590 个 `theorem`/`lemma` 声明
 - 本导读只读代码，不修改上游 `.lean` 文件
