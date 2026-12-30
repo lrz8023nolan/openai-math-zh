@@ -1,0 +1,291 @@
+\section{扰动与生成极限}
+\label{sec:generation}
+
+我们把流估计与小上闭链构造结合起来，用一个稍加扰动的
+$n$ 元组中的字来逼近额外生成元。然后安排这些逼近，使极限
+$n$ 元组生成整个冯·诺依曼代数。
+当 $(A,C)$ 是 $M$ 中的自由生成 Haar 元组时，我们称 $C$ 为
+$A=(A_1,\ldots,A_n)$ 的一个\emph{补全}。
+
+\subsection{一步扰动}
+
+\begin{proposition}[一步逼近额外生成元]
+\label{prop:perturbation}
+令 $n\geq 3$，并令 $(A_1,\ldots,A_n,C)$ 为有限冯·诺依曼代数
+$(M,\tau)$ 中的自由生成 Haar 元组。对每个
+$\varepsilon>0$，存在 $M$ 的保迹正规自同构
+$\alpha$ 与字 $w\in\F_n$，使得在
+$A_j'=\alpha(A_j)$ 时，
+\begin{equation}
+\label{eq:perturbation}
+ \max_{1\leq j\leq n}\norm{A_j'-A_j}<\varepsilon,
+ \qquad
+ \norm{A_w'-C}<\varepsilon.
+\end{equation}
+元组 $(A_1',\ldots,A_n',C')$，其中 $C'=\alpha(C)$，再次是自由
+生成 Haar 的。此处第二个估计中的目标是
+原来的 $C$；新的补全是
+\[
+ C'=C A_w^*,
+\]
+其中 $A_w$ 在原来的 $n$ 元组上赋值。
+\end{proposition}
+
+\begin{proof}
+选取 $0<\eta<\varepsilon/K$，其中 $K=3\pi$ 如
+\eqref{eq:free-sum}。引理~\ref{lem:small-cocycle} 给出有限
+支撑实系数向量 $h_1$，对 $j\geq2$ 有 $h_j=0$，
+以及字 $w\in\F_n$，使得
+\[
+ \|h_1\|_{\ell^2}<\eta,
+ \qquad
+ \|D_w-\e\|_{\ell^2}<\eta.
+\]
+对这些系数应用命题~\ref{prop:flow}，并记
+$\beta=\beta_1$。其位移估计
+\eqref{eq:generator-displacement} 与 \eqref{eq:word-displacement}
+给出
+\[
+ \max_j\norm{\beta(A_j)-A_j}<\varepsilon,
+ \qquad
+ \norm{\beta(A_w)-C A_w}<\varepsilon.
+\]
+此外，$\beta$ 固定 $S$，因而固定 $C=\exp(\ii S)$。
+
+固定前 $n$ 个符号并把最后一个符号 $c$ 送到 $c w$ 的
+自由群基变换是可逆的：其逆
+固定前 $n$ 个符号并把 $c$ 送到 $c w^{-1}$。由
+引理~\ref{lem:haar-identification}，它诱导 $M$ 的一个保迹
+正规自同构 $\gamma$，满足
+\[
+ \gamma(A_j)=A_j \quad(1\leq j\leq n),
+ \qquad
+ \gamma(C)=C A_w.
+\]
+令 $\alpha=\gamma^{-1}\circ\beta$。由于 $\gamma$ 固定每个
+$A_j$，因而固定 $A_w$，我们有精确恒等式
+\begin{align*}
+ \alpha(A_j)-A_j
+   &=\gamma^{-1}\bigl(\beta(A_j)-A_j\bigr),\\
+ \alpha(A_w)-C
+   &=\gamma^{-1}\bigl(\beta(A_w)-C A_w\bigr).
+\end{align*}
+自同构是等距的，所以这些恒等式证明
+\eqref{eq:perturbation}，并且因子次序如所示。
+原来自由生成 Haar 元组在 $\alpha$ 下的像
+再次是这样的元组。最后，
+\[
+ C'=\alpha(C)=\gamma^{-1}(C)=C A_w^*,
+\]
+因为 $\beta(C)=C$ 且
+$\gamma(C A_w^*)=C A_w A_w^*=C$。
+\end{proof}
+
+\subsection{生成极限}
+
+我们记录将控制迭代的初等连续性估计。对两个酉 $d$ 元组
+$U=(U_1,\ldots,U_d)$ 与
+$V=(V_1,\ldots,V_d)$，令
+\[
+ d_2(U,V)=\max_{1\leq j\leq d}\normtwo{U_j-V_j}.
+\]
+若 $v$ 是长度为 $|v|$ 的群字，对其乘积作望远镜求和给出
+\[
+ \normtwo{U_v-V_v}\leq |v|\,d_2(U,V).
+\]
+事实上，在任一侧乘以酉元保持
+迹 $L^2$ 范数，并且
+$\normtwo{U_j^*-V_j^*}=\normtwo{U_j-V_j}$。
+因此，有限字多项式
+$F=\sum_{\nu=1}^q c_\nu v_\nu$ 满足
+\begin{equation}
+\label{eq:word-polynomial-lipschitz}
+ \normtwo{F(U)-F(V)}
+ \leq L(F)d_2(U,V),
+ \qquad
+ L(F)=\sum_{\nu=1}^q |c_\nu|\,|v_\nu|.
+\end{equation}
+同一望远镜论证也给出算子范数下的连续性。
+
+\begin{proof}[定理~\ref{thm:rank-step} 的证明]
+固定 $n\geq3$，并令 $M=L(\F_{n+1})$，带其典范正规化
+迹与典范自由生成 Haar 元组
+\[
+ (A_1^{(0)},\ldots,A_n^{(0)},C^{(0)}).
+\]
+记 $A^{(k)}=(A_1^{(k)},\ldots,A_n^{(k)})$。选取序列
+$(y_j)_{j\geq1}$，它在 $L^2(M,\tau)$ 中稠密，并由初始
+元组的有理复群字代数中的元素组成。这样的序列由
+引理~\ref{lem:haar-identification} 存在；系数在
+$\mathbb{Q}+\ii\mathbb{Q}$ 中使该代数可数。令 $r_0=1$。
+
+我们归纳构造自由生成 Haar 元组 $(A^{(k)},C^{(k)})$ 与
+正数 $r_k$。假定构造已经
+到达阶段 $k-1$，其中 $k\geq1$。阶段 $k$ 的选取
+按下列次序作出。
+
+首先，对每个 $1\leq j\leq k$，选取 $n+1$ 个变量中群字的有限线性组合
+$F_{j,k}$，使得
+\begin{equation}
+\label{eq:stage-old-approximation}
+ \normtwo{
+ F_{j,k}(A^{(k-1)},C^{(k-1)})-y_j
+ }<2^{-k}.
+\end{equation}
+这是可能的，因为当前补全元组生成 $M$，
+并且其群字代数在 $L^2(M,\tau)$ 中稠密。
+令 $H_k\geq0$ 为 \eqref{eq:word-polynomial-lipschitz} 中有限多个常数
+$L(F_{j,k})$ 的公共界。选取
+\begin{equation}
+\label{eq:stage-tolerance}
+ 0<\varepsilon_k<
+ \min\left\{\frac{r_{k-1}}2,\,
+                  \frac{2^{-k}}{1+H_k}\right\}.
+\end{equation}
+
+接着对
+$(A^{(k-1)},C^{(k-1)})$ 以容差 $\varepsilon_k$ 应用命题~\ref{prop:perturbation}。
+令 $\alpha_k$ 与 $w_k\in\F_n$ 为其自同构与字，并令
+\[
+ A_j^{(k)}=\alpha_k(A_j^{(k-1)}),
+ \qquad
+ C^{(k)}=\alpha_k(C^{(k-1)}).
+\]
+新的补全元组是自由生成 Haar 的，并且
+\begin{equation}
+\label{eq:stage-perturbation}
+ \max_j\norm{A_j^{(k)}-A_j^{(k-1)}}<\varepsilon_k,
+ \qquad
+ \norm{A_{w_k}^{(k)}-C^{(k-1)}}<\varepsilon_k.
+\end{equation}
+特别地，最后一个表达式接近旧的补全，
+正如 \eqref{eq:stage-old-approximation} 所需。
+
+现在定义 $n$ 个变量中的字多项式
+\[
+ G_{j,k}(X)=F_{j,k}(X,X_{w_k})
+ \qquad(1\leq j\leq k).
+\]
+由于 $\normtwo{x}\leq\norm{x}$，方程
+\eqref{eq:word-polynomial-lipschitz}、
+\eqref{eq:stage-old-approximation} 与
+\eqref{eq:stage-perturbation} 蕴含
+\begin{align}
+\label{eq:stage-new-approximation}
+ \normtwo{G_{j,k}(A^{(k)})-y_j}
+ &\leq
+ \normtwo{F_{j,k}(A^{(k)},A_{w_k}^{(k)})
+       -F_{j,k}(A^{(k-1)},C^{(k-1)})}
+ \notag\\
+ &\qquad
+ +\normtwo{F_{j,k}(A^{(k-1)},C^{(k-1)})-y_j}
+ \notag\\
+ &<H_k\varepsilon_k+2^{-k}<2\cdot2^{-k}.
+\end{align}
+这一估计把 $A_{w_k}^{(k)}$ 用作
+$F_{j,k}$ 的单个酉槽。因此
+\eqref{eq:stage-tolerance} 中选取的容差并不依赖
+扰动随后产生的字的长度。
+
+最后，令 $L_k\geq0$ 为有限多个多项式 $G_{j,k}$ 的公共
+$L^2$-Lipschitz 界，并选取
+\begin{equation}
+\label{eq:future-budget}
+ 0<r_k\leq
+ \min\left\{\frac{r_{k-1}}2,\,
+                  \frac{2^{-k}}{1+L_k}\right\}.
+\end{equation}
+这些常数由
+\eqref{eq:word-polynomial-lipschitz} 有限。它们在 $w_k$
+已知之后选取，所以字长的任何增加都在未来步骤的
+预算中得到容纳。最小值中的两个量都
+为正，归纳可以继续。
+
+图~\ref{fig:iteration} 记录这一选取次序以及
+预算在控制所有后续扰动中的作用。
+\begin{figure}[htbp]
+\centering
+\input{figures/iteration}
+\caption{阶段 $k$ 的选取沿箭头进行。见证
+字 $w_k$ 只在 $\varepsilon_k$ 固定之后才找到。更长的
+见证字可能增大代入多项式 $G_{j,k}$ 的 Lipschitz 界
+$L_k$，所以其长度只影响未来预算 $r_k$。
+这一预算界住阶段 $k$ 之后的总变化，并
+在极限中保持目标逼近。}
+\label{fig:iteration}
+\end{figure}
+
+对 $\ell>k$，预算的几何递减给出
+\[
+ \varepsilon_\ell<\frac{r_{\ell-1}}2
+       \leq \frac{r_k}{2^{\ell-k}}.
+\]
+因此使用 \eqref{eq:stage-perturbation}，对 $p>k$ 得到
+\[
+ \max_j\norm{A_j^{(p)}-A_j^{(k)}}
+ \leq\sum_{\ell=k+1}^{p}\varepsilon_\ell
+ \leq r_k.
+\]
+由于 $r_k\leq2^{-k}r_0$，每个序列 $(A_j^{(k)})_k$ 在
+算子范数下收敛到酉元 $A_j^{(\infty)}$，并且
+\begin{equation}
+\label{eq:generator-tail}
+ \max_j\norm{A_j^{(\infty)}-A_j^{(k)}}\leq r_k.
+\end{equation}
+极限是酉元，因为酉群范数闭。
+对每个非单位约化字 $v\in\F_n$，
+\[
+ \tau(A_v^{(\infty)})
+   =\lim_{k\to\infty}\tau(A_v^{(k)})=0,
+\]
+由每个固定字赋值与迹的算子范数连续性。
+因此极限元组具有自由 Haar 字
+分布。
+
+剩下证明该元组生成 $M$。对每个
+$j\leq k$，方程 \eqref{eq:stage-new-approximation}、
+\eqref{eq:future-budget} 与 \eqref{eq:generator-tail} 给出
+\begin{align}
+\label{eq:limit-target-approximation}
+ \normtwo{G_{j,k}(A^{(\infty)})-y_j}
+ &\leq
+ \normtwo{G_{j,k}(A^{(\infty)})-G_{j,k}(A^{(k)})}
+  +\normtwo{G_{j,k}(A^{(k)})-y_j}
+ \notag\\
+ &\leq L_k r_k+2\cdot2^{-k}
+ \leq3\cdot2^{-k}.
+\end{align}
+固定 $j$ 并令 $k\to\infty$ 且 $k\geq j$，表明
+$y_j$ 属于 $A^{(\infty)}$ 的字代数的 $L^2$ 闭包。
+由于诸 $y_j$ 稠密，该字代数在整个
+$L^2(M,\tau)$ 中稠密。
+
+要从这一稠密性过渡到冯·诺依曼生成，令
+$N=W^*(A_1^{(\infty)},\ldots,A_n^{(\infty)})$。标准
+有限迹条件期望 $E_N:M\to N$ 是
+保迹的，并延拓为 $L^2(M,\tau)$ 到 $L^2(N,\tau)$ 上的正交投影。
+特别地它是
+$L^2$-压缩的，并固定 $N$ 的每个元素。
+每个 $G_{j,k}(A^{(\infty)})$ 属于 $N$，所以
+\[
+ \normtwo{E_N(y_j)-y_j}
+ \leq 2\normtwo{G_{j,k}(A^{(\infty)})-y_j}
+ \longrightarrow0.
+\]
+因此该投影固定稠密族 $(y_j)$，并且是
+$L^2(M,\tau)$ 上的恒等。对 $x\in M$，由 $\tau$ 的忠实性这蕴含
+$E_N(x)=x$，从而 $N=M$。
+
+极限元组现在是 $M$ 中的自由生成 Haar
+$n$ 元组。引理~\ref{lem:haar-identification} 提供从
+$L(\F_n)$ 到 $M=L(\F_{n+1})$ 的单位、保迹、正规
+$*$-同构，从而证明定理。
+\end{proof}
+
+\begin{remark}
+只要求前 $n$ 个生成元在算子
+范数下收敛。补全 $C^{(k)}$ 可以变化而无极限。
+目标逼近在 $L^2$ 中，并且条件
+期望论证允许逼近多项式的算子范数
+随 $k$ 增长。
+\end{remark}

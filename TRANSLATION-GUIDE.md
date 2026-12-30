@@ -130,7 +130,7 @@ git sparse-checkout set --no-cone '/README.md' '/CONTENTS.md' '/overview.tex' '/
 
 ## 9. 当前进度（2026-12-20）
 
-全文翻译 **8** 篇完成（数字为中文 PDF 页数）：
+全文翻译 **9** 篇完成（数字为中文 PDF 页数）：
 
 | Slug | 页数 | 备注 |
 |---|---|---|
@@ -142,10 +142,11 @@ git sparse-checkout set --no-cone '/README.md' '/CONTENTS.md' '/overview.tex' '/
 | Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026 | 71 | 成果族 002 主论文；上游无 Lean |
 | The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026 | 118 | 成果族 384；amsart 复刻原版式；有 Lean 导读 `lean-zh/384-ExtendedRiemannHypothesis.md` |
 | The-irrationality-exponent-of-pi-is-2-September-24-2026 | 20 | 成果族 017；多文件 `article` + natbib；有 Lean 导读 `lean-zh/017-IrrationalityExponentPi.md` |
+| An-isomorphism-of-the-free-group-factors-September-23-2026 | 20 | 成果族 287；多文件 `article` + 1 幅 tikz 流程图；有 Lean 导读 `lean-zh/287-FreeGroupFactors.md` |
 
-`lean-zh/` 只收有上游 Lean 形式化的成果族（003、017、102、378、384），索引见 `lean-zh/README.md`。002 与 074 上游没有 Lean 形式化。
+`lean-zh/` 只收有上游 Lean 形式化的成果族（003、017、102、287、378、384），索引见 `lean-zh/README.md`。002 与 074 上游没有 Lean 形式化。
 
-**待译**：004 希尔伯特第十（ℚ）、032 CM Hodge 猜想、143 希尔伯特第十六、246 Cannon、287 自由群因子；另有 074 四维挂谷（约 13700 行，工作量约两倍）与 003 族另两篇（9-30 初版、Landau–Siegel 零点）可选。`summaries-zh/032` 已按现行 5 篇手稿重写。
+**待译**：004 希尔伯特第十（ℚ）、032 CM Hodge 猜想、143 希尔伯特第十六、246 Cannon；另有 074 四维挂谷（约 13700 行，工作量约两倍）与 003 族另两篇（9-30 初版、Landau–Siegel 零点）可选。`summaries-zh/032` 已按现行 5 篇手稿重写。
 
 上游同步方法：fetch 最新 main → 重跑 §7 的解析/拼装管线 → 对比 `contents_parsed.json` 差异（新增族需补 tsv 译文）。2026-12-30 已同步至 `0364b3e`。
 

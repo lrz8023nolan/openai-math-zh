@@ -1,0 +1,27 @@
+\begin{tikzpicture}[
+  stage/.style={draw=blue!45!black, rounded corners=2pt,
+    fill=blue!3, text width=3.65cm, minimum height=2.1cm,
+    align=center, inner sep=7pt, font=\small},
+  choice/.style={-{Stealth[length=2.3mm]}, thick, draw=blue!45!black},
+  node distance=9mm and 9mm
+]
+\node[stage] (old) {$F_{j,k}$\\[3pt]
+  在当前元组中\\逼近 $y_1,\ldots,y_k$};
+\node[stage, right=of old] (epsilon) {$\varepsilon_k$\\[3pt]
+  由 $H_k$ 与 $r_{k-1}$\\选取容差};
+\node[stage, right=of epsilon] (word) {$\alpha_k,\ w_k$\\[3pt]
+  扰动元组；\\逼近旧的 $C^{(k-1)}$};
+\node[stage, below=of word] (new) {$G_{j,k}$\\[3pt]
+  代入见证字：\\
+  $F_{j,k}(X,X_{w_k})$};
+\node[stage, below=of epsilon] (budget) {$L_k,\ r_k$\\[3pt]
+  选取\\Lipschitz 界；\\固定未来预算};
+\node[stage, below=of old] (tail) {尾部控制\\[3pt]
+  $\sum_{\ell>k}\varepsilon_\ell\leq r_k$\\
+  保持先前的逼近};
+\draw[choice] (old) -- (epsilon);
+\draw[choice] (epsilon) -- (word);
+\draw[choice] (word) -- (new);
+\draw[choice] (new) -- (budget);
+\draw[choice] (budget) -- (tail);
+\end{tikzpicture}

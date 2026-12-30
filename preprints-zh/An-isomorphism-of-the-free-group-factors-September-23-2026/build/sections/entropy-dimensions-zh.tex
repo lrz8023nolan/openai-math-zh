@@ -1,0 +1,98 @@
+\section{自由熵维数与冯·诺依曼生成元}
+\label{sec:entropy-dimensions}
+
+对迹冯·诺依曼代数中的有界自伴元组 $Z$，
+令 $\delta(Z)$ 与 $\delta_0(Z)$ 表示 Voiculescu 的微态自由
+熵维数。第二个是使用扰动半圆族存在时的熵的修正版本。记 $\delta^*(Z)$
+与 $\delta^\star(Z)$ 为分别通过
+非微态自由熵 $\chi^*$ 与自由 Fisher 信息
+$\Phi^*$ 定义的非微态维数。我们使用
+\cite[Section~2.4]{voiculescu2002entropy} 与
+\cite[Section~4.1.1]{connes_shlyakhtenko2005} 中的约定。
+
+由它们的定义，这四个量都只依赖元组的联合
+迹 $*$-分布。这弱于在冯·诺依曼生成元更换下的不变性：两个元组可以生成
+同一个冯·诺依曼代数而不具有相同的联合分布。
+上面证明的同构表明，这四个维数在这样的更换下确实改变。
+
+\begin{corollary}[对冯·诺依曼生成元的依赖性]
+\label{cor:entropy-dimensions}
+令 $M=L(\F_2)$ 带其典范迹。对每个整数 $n\geq2$，
+存在自伴 $n$ 元组 $X^{(n)}$ 与自伴
+$2n$ 元组 $Y^{(n)}$，使得
+\[
+ W^*(X^{(n)})=W^*(Y^{(n)})=M
+\]
+并且
+\[
+ \delta(X^{(n)})=\delta_0(X^{(n)})=n,
+ \qquad
+ \delta^*(Y^{(n)})=\delta^\star(Y^{(n)})=n.
+\]
+因此，$\delta,\delta_0,\delta^*,\delta^\star$ 中没有一个在更换
+迹冯·诺依曼代数的有限自伴 $W^*$-生成元组时
+保持不变。每一个都在单一因子 $L(\F_2)$ 的这类
+生成元组上取无界值。
+\end{corollary}
+
+\begin{proof}
+固定整数 $n\geq2$。定理~\ref{thm:main} 与定理~\ref{thm:rank-step} 的相继
+应用提供一个单位、正规、
+保迹 $*$-同构
+\[
+ \theta_n:L(\F_n)\longrightarrow M;
+\]
+对 $n=2$ 可以取恒等。若 $Z$ 是
+$L(\F_n)$ 中任意有限自伴元组，并且 $p$ 是非交换 $*$-多项式，则
+\[
+ \tau_M\bigl(p(\theta_n(Z))\bigr)=\tau_{L(\F_n)}\bigl(p(Z)\bigr).
+\]
+因此用 $\theta_n$ 作逐坐标搬运保持联合
+迹 $*$-分布，从而保持四个维数中的每一个。
+正规性与满射性还给出
+$W^*(\theta_n(Z))=\theta_n(W^*(Z))$。
+
+令 $S^{(n)}=(s_1,\ldots,s_n)$ 为 $L(\F_n)$ 的半圆实现中
+一个自由独立、方差为一的半圆
+元组
+\cite[Remarks~1.10--1.11]{voiculescu1990}。它作为冯·诺依曼代数生成 $L(\F_n)$，
+并且标准半圆计算给出
+\[
+ \delta(S^{(n)})=\delta_0(S^{(n)})=n;
+\]
+对 $\delta$ 见 \cite[Section~2.4(c) and (d)]{voiculescu2002entropy}，
+对 $\delta_0$ 见 \cite[Section~5, opening paragraph]{brannan_elzinga_harris_yamashita2023}。
+令 $X^{(n)}=\theta_n(S^{(n)})$。前面的
+搬运观察证明所需的生成性与两个
+微态值。
+
+对非微态维数，令 $u_1,\ldots,u_n$ 为
+$L(\F_n)$ 中的典范群酉元，并令
+\[
+ a_j=\frac{u_j+u_j^*}{2},\qquad
+ b_j=\frac{u_j-u_j^*}{2\ii},\qquad
+ G^{(n)}=(a_1,b_1,\ldots,a_n,b_n).
+\]
+这些分量自伴，并且 $u_j=a_j+\ii b_j$ 与
+$u_j^*=a_j-\ii b_j$。因此它们作为单位 $*$-代数生成代数群代数
+$\C\F_n$，并作为冯·诺依曼代数生成 $L(\F_n)$。在搬运之前，对这一元组应用 Mineyev 与 Shlyakhtenko 的群代数定理
+\cite[Theorem~4.1]{mineyev_shlyakhtenko2005}。它给出
+\[
+ \delta^*(G^{(n)})=\delta^\star(G^{(n)})
+ =\beta_1^{(2)}(\F_n)-\beta_0^{(2)}(\F_n)+1=n.
+\]
+此处 $\beta_0^{(2)}(\F_n)=0$ 与 $\beta_1^{(2)}(\F_n)=n-1$ 是
+自由群通常的 $L^2$-Betti 数；见
+\cite[Section~2.1.1]{connes_shlyakhtenko2005}。定义
+$Y^{(n)}=\theta_n(G^{(n)})$。再次，其联合迹 $*$-分布
+不变，并且它生成 $M$，从而证明其余断言。
+取 $n=2$ 与 $n=3$ 给出同一因子的生成元上的不同值，而令 $n$ 增大给出无界性。
+\end{proof}
+
+非微态计算在搬运之前使用
+$\C\F_n$ 的代数生成元。搬运后的元组都作为
+冯·诺依曼代数生成 $L(\F_2)$，但当 $n$ 变化时，它们的代数 $*$-代数
+并不保持固定。因此该推论涉及
+$W^*$-生成，并且与
+\cite[Theorem~4.1]{mineyev_shlyakhtenko2005} 中的代数生成元
+不变性相容。

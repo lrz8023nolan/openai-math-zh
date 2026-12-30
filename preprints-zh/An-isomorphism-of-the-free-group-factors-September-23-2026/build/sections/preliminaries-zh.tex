@@ -1,0 +1,112 @@
+\section{迹预备与一个自由和估计}\label{sec:prelim}
+全文中，$(M,\tau)$ 是带忠实正规迹态的冯·诺依曼代数。我们记
+\[
+ \normtwo{x}=\tau(x^*x)^{1/2},\qquad \norm{x}=\text{$x$ 的算子范数}.
+\]
+$M$ 在 $\normtwo{\cdot}$ 下的希尔伯特空间完备化是 $L^2(M,\tau)$，内积为 $\langle x,y\rangle=\tau(y^*x)$，对第一个变量线性。左乘给出它的 $M$ 的忠实正规表示。$*$-同构是保持乘法与伴随的双射复线性映射。冯·诺依曼代数之间的线性映射称为\emph{正规的}，若它超弱连续。我们使用有限冯·诺依曼代数的标准事实，包括有界 Borel 函数演算、Kaplansky 稠密性，以及到冯·诺依曼子代数上的保迹条件期望。该期望延拓为 $L^2(M,\tau)$ 到该子代数 $L^2$ 空间上的正交投影。第~\ref{sec:amplification} 节另行回顾放大约定。
+
+一族单位子代数 $(B_i)_{i\in I}$ 称为\emph{自由的}，若对每个整数 $r\geq1$ 以及满足下列条件的任意元素选取，
+\[
+ \tau(b_1\cdots b_r)=0
+ \quad\text{每当}\quad
+ b_j\in B_{i_j},\quad \tau(b_j)=0,\quad
+ i_j\ne i_{j+1}\ (1\leq j<r).
+\]
+单位 $*$-代数的自由性传递到它们生成的冯·诺依曼代数。事实上，有界强逼近在有限迹代数中给出有界 $L^2$ 逼近；对乘积作望远镜求和表明其迹在这类逼近下连续。把逼近元中心化即证明该断言。当自由分量的不相交收集被分组时，自由性也保持：它们的代数张成由标量以及中心化元素的约化乘积组成，同一定义适用于所得约化乘积。
+
+\subsection{Haar 元组与正规同构}
+\begin{definition}
+$M$ 中的一个\emph{自由生成 Haar $d$ 元组}是酉元组 $U=(U_1,\ldots,U_d)$，使得 $W^*(U)=M$ 且
+\[
+ \tau(U_g)=0\qquad(g\in\F_d\setminus\{e\}).
+\]
+此处 $U_g$ 是约化群字 $g$ 在 $U$ 中的赋值，逆字母按伴随赋值。
+\end{definition}
+
+\begin{lemma}[由生成 Haar 元组所作的等同]\label{lem:haar-identification}
+对 $M$ 中一个自由生成 Haar $d$ 元组 $U$，赋值 $\lambda(x_j)\mapsto U_j$ 延拓为一个单位、正规、保迹的 $*$-同构 $L(\F_d)\to M$。
+\end{lemma}
+\begin{proof}
+以 $g\in\F_d$ 为指标的向量 $U_g$ 是规范正交的，因为
+$\tau(U_h^*U_g)=\tau(U_{h^{-1}g})=\mathbf 1_{g=h}$。
+它们张成 $L^2(M,\tau)$。要看出这一点，令 $\eta$ 正交于它们的张成。选取 $\eta_m\in M$ 在 $L^2$ 中收敛到 $\eta$。正规泛函 $f_m(x)=\tau(\eta_m^*x)$ 在范数下收敛到 $f(x)=\langle x,\eta\rangle$，因为 $\norm{f_m-f}_{M^*}\leq\normtwo{\eta_m-\eta}$。正规线性泛函空间 $M_*$ 在 $M^*$ 中范数闭，所以 $f$ 是正规的。它在超弱稠密的字代数上为零，因而在整个 $M$ 上为零。于是 $\eta=0$。
+
+因此映射 $V:\ell^2(\F_d)\to L^2(M,\tau)$，$V\delta_g=U_g$，是酉的。它把 $\lambda(x_j)$ 与用 $U_j$ 左乘相互缠绕。用 $V$ 作共轭等同它们的二次交换子。右边的二次交换子是 $W^*(U)=M$ 的忠实正规左表示，所以这一空间等同给出所断言的同构。它保持迹，因为 $V\delta_e=1$。
+\end{proof}
+
+特别地，$M$ 中两个同样大小的自由生成 Haar 元组由一个正规保迹自同构相联系。Haar 元组的分量代数是自由的：展开中心化 Laurent 多项式把断言归结为非单位群字的迹，而有界逼近给出冯·诺依曼闭包的自由性。
+
+为完整起见，对 $d\geq2$，$L(\F_d)$ 是 $\mathrm{II}_1$ 因子。其典范迹 $\tau(x)=\langle x\delta_e,\delta_e\rangle$ 是忠实且正规的。每个非单位约化字有无穷多个不同共轭：选取一个字母 $a$，使其幂在 $a^kga^{-k}$ 的两端都不引起消去。$2d$ 个字母中至多两个被排除，随后约化长度趋于无穷。中心元素的傅里叶系数在共轭类上为常数，并构成一个 $\ell^2$ 向量，所以单位以外的每个系数都为零。迹表示的忠实性意味着中心由标量组成。无穷多个规范正交群酉元表明该因子是无穷维的。
+
+\subsection{有界对数的共轭}
+固定一个自由生成 Haar 元组 $(A_1,\ldots,A_n,C)$，令 $\Gamma=\F_n$，并记 $A_g$ 为前 $n$ 个变量中以 $g\in\Gamma$ 为指标的字。令
+\begin{equation}\label{eq:logarithm}
+ S=\arg(C),\qquad S_g=A_gSA_g^*\quad(g\in\Gamma),
+\end{equation}
+其中辐角取值于 $(-\pi,\pi]$。正规算子的有界 Borel 函数演算在 $W^*(C)$ 中定义这一对数；见 \cite[Theorem~7.1]{haase2020}。由于 $C$ 的谱分布在圆周上均匀，
+\[
+ S=S^*,\quad \norm{S}\leq\pi,\quad \tau(S)=0,\quad e^{\ii S}=C,
+ \qquad W^*(S)=W^*(C).
+\]
+
+\begin{lemma}[共轭分量的自由性]\label{lem:conjugates}
+代数 $A_gW^*(C)A_g^*$，$g\in\Gamma$，构成自由族。特别地，每个 $S_g$ 与由所有 $b\ne g$ 的 $S_b$ 生成的冯·诺依曼代数自由。
+\end{lemma}
+\begin{proof}
+考虑中心化元素 $A_{g_j}c_jA_{g_j}^*$ 的乘积，其中 $c_j\in W^*(C)$ 且 $g_j\ne g_{j+1}$。迹的循环性把它的迹改写为
+\[
+ \tau\bigl(c_1 A_{g_1^{-1}g_2}c_2\cdots
+          A_{g_{r-1}^{-1}g_r}c_r A_{g_r^{-1}g_1}\bigr).
+\]
+所有内部群元素都是非单位的，因而中心化。若最后一个群元素是单位，则省略它；否则它也中心化。$W^*(A_1,\ldots,A_n)$ 与 $W^*(C)$ 的自由性使所示迹为零。对单个因子，这就是 $\tau(c_1)=0$。关于其他分量的断言由分组自由子代数得到。
+\end{proof}
+
+对 $A_j,A_j^*$ 与 $S$ 中的单项式，定义其\emph{标签}为它的群符号在 $\Gamma$ 中的乘积，按次序读取并忽略每次出现的 $S$。
+\begin{lemma}[群标签与迹]\label{lem:labels}
+标签非单位的单项式迹为零。标签为单位的单项式可以表成变量 $S_g$ 的乘积（或常数 $1$）。
+\end{lemma}
+\begin{proof}
+对第一个断言，合并相邻的群符号以及 $S$ 的相邻幂。去掉单位群因子。把 $S$ 的每个多项式分成其标量迹与中心化部分。所有交替因子都中心化的项，由群代数与 $W^*(S)$ 的自由性，迹为零。去掉一个标量因子允许约化到更少的交替因子，而不改变总群标签。对因子个数归纳，最终要么得到一个中心化交替乘积，要么得到一个标签仍非单位的单个群元素。二者迹都为零。
+
+对第二个断言，相继使用 $A_g S=S_g A_g$ 把每个群因子移到右边。最终群因子恰好是标签，因此为 $1$。
+\end{proof}
+
+\subsection{与支撑大小无关的界}
+对 $\Gamma$ 上有限支撑实函数 $k$，令
+\[
+ s(k)=\sum_{g\in\Gamma}k(g)S_g.
+\]
+下文系数范数 $\norm{k}_{\ell^2}$ 与算子的迹 $L^2$ 范数 $\normtwo{\cdot}$ 相区别。
+下一个估计使用自由积 Khintchine 不等式背后的产生、湮灭与对角分解；见 Ricard 与
+Xu~\cite[Section~2, Lemmas~2.1--2.3 and Corollary~2.4]{ricard_xu2006}。
+我们纳入标量自伴论证，以给出一个不依赖加项个数的显式常数。
+\begin{lemma}[自由和的范数]\label{lem:free-sum}
+对每个这样的 $k$，
+\begin{equation}\label{eq:free-sum}
+ \norm{s(k)}\leq K\norm{k}_{\ell^2},\qquad K=3\pi.
+\end{equation}
+\end{lemma}
+\begin{proof}
+我们对有限自由子代数族以及各自成分中的中心化自伴 $z_j$，证明更一般的界
+\begin{equation}\label{eq:general-free-sum}
+ \norm{\sum_j z_j}
+ \leq 2\Bigl(\sum_j\normtwo{z_j}^2\Bigr)^{1/2}
+       +\max_j\norm{z_j}
+\end{equation}
+
+在它们生成代数的迹 $L^2$ 空间中工作。自由性把该空间等同于标量向量与约化中心化张量空间的正交和，后者相继成分指标互不相同。要核对这一等同，取约化中心化字的内积。若连接点处的两个字母属于不同成分，自由性给出零。若它们属于同一成分，把它们的乘积分成其迹与中心化部分；后者再次贡献为零，而标量项缩短两个字。迭代给出不同指标序列的正交性，以及对匹配序列的张量积内积。约化字张成稠密，理由与引理~\ref{lem:haar-identification} 中所用论证相同。
+
+令 $P_j$ 投影到以成分 $j$ 开始的约化张量上，并令 $L_{z_j}$ 表示左乘。在 $(1-P_j)L^2$ 上，乘法以 $z_j$ 为前缀，所以
+\[
+ B_j=P_jL_{z_j}(1-P_j),\qquad \norm{B_j}\leq\normtwo{z_j}.
+\]
+诸 $B_j$ 的值域正交。对每个向量 $\xi$，这给出
+\[
+ \norm{\sum_jB_j\xi}^2
+   =\sum_j\norm{B_j\xi}^2
+   \leq\Bigl(\sum_j\normtwo{z_j}^2\Bigr)\norm{\xi}^2.
+\]
+相反方向的块是 $B_j^*$，因为 $z_j$ 自伴。块 $(1-P_j)L_{z_j}(1-P_j)$ 为零。其余对角块 $P_jL_{z_j}P_j$ 作用在相互正交的子空间上；它们的和的范数至多为 $\max_j\norm{z_j}$。把这三部分相加即证明 \eqref{eq:general-free-sum}，因为左表示是忠实的。
+
+把这一界应用于 $z_g=k(g)S_g$。$\normtwo{S_g}$ 与 $\norm{S_g}$ 都不超过 $\pi$，并且 $\max_g\abs{k(g)}\leq\norm{k}_{\ell^2}$。这证明 \eqref{eq:free-sum}。
+\end{proof}

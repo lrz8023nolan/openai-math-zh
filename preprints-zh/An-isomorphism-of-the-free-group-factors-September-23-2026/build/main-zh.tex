@@ -1,0 +1,90 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本目录为 openai/math 仓库 preprints/An-isomorphism-of-the-free-group-factors-September-23-2026
+% 中 LaTeX 源码的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\documentclass[11pt]{article}
+\input{preamble-zh}
+\title{自由群因子的一个同构\\[0.6em]
+ {\large\textmd{An isomorphism of the free group factors}}\\[0.2em]
+ {\small\textmd{（非官方中文对照翻译，以英文原文为准）}}}
+\author{OpenAI}
+\date{2026 年 9 月 23 日}
+\begin{document}
+\maketitle
+\begin{abstract}
+我们正面解决自由群因子同构问题，证明
+$L(\F_2)$ 与 $L(\F_3)$ 作为迹冯·诺依曼代数同构。
+经典的自由群因子二择一原理于是推出：所有插值
+自由群因子，包括 $L(\F_\infty)$，彼此同构，并且
+基本群为 $\R_{>0}$。
+\end{abstract}
+
+\section{引言}
+对离散群 $G$，其群冯·诺依曼代数为
+\[
+ L(G)=\{\lambda(g):g\in G\}'',\qquad
+ (\lambda(g)\xi)(h)=\xi(g^{-1}h),\quad \xi\in\ell^2(G),
+\]
+典范迹为 $\tau(x)=\langle x\delta_e,\delta_e\rangle$。
+记 $\F_n$ 为 $n$ 个生成元上的自由群，$\F_\infty$ 为可数无穷多个生成元上的自由群。自由群因子出现在 Murray 与 von Neumann 的奠基性工作中 \cite{murray_vonneumann1943}。它们的非超有限性把它们与超有限因子区分开来，但并不能区分它们的秩；见 \cite[p.~518]{radulescu1992} 中的历史叙述。对互异的 $m,n\geq2$，$L(\F_m)$ 与 $L(\F_n)$ 是否同构，成为有限因子分类中的中心问题。Dykema 的引言 \cite[p.~123]{dykema1994} 记录了早期历史，并把提出秩同构问题的功劳归于 Kadison。
+
+自由概率提供了通过生成分布研究这些因子的途径。Voiculescu 发展了约化自由积框架 \cite{voiculescu1985} 及其半圆与圆模型 \cite{voiculescu1990}。他的压缩结果表明 $L(\F_\infty)$ 的基本群包含每个正有理数，R\u adulescu 把这一点推广到每个正实数 \cite{radulescu1992}。Dykema 与 R\u adulescu 独立构造了实参数 $r>1$ 的插值因子 $L(\F_r)$，并建立了它们的放大演算 \cite{dykema1994,radulescu1994}。这些结果把秩的变化与正规化角联系起来。它们还给出一个二分：插值自由群因子要么全部同构，要么两两不同构。包含无穷参数的版本属于 R\u adulescu \cite[Corollary~4.7]{radulescu1994}；亦见 \cite[Theorem~1.1]{goldbring_pi2025} 中的精确重述。
+
+因此放大演算把秩与角的大小联系起来，而二分把分类归结为两种选择。要选定同构的那一种，只需在两个不同的有限秩之间构造一个同构。我们的构造性结果是如下秩比较。
+\begin{theorem}[相邻秩的同构]
+\label{thm:rank-step}
+对每个整数 $n\geq3$，存在一个单位、保迹、正规的
+$*$-同构
+\[
+ L(\F_n)\cong L(\F_{n+1}).
+\]
+\end{theorem}
+
+该构造在 $L(\F_{n+1})$ 内给出一个自由生成的 Haar $n$ 元组。在秩三与秩四处应用它，再用已建立的放大公式，即得标题结论。
+\begin{theorem}\label{thm:main}
+存在一个单位、正规、保迹的 $*$-同构
+\[
+ \Phi:L(\F_2)\longrightarrow L(\F_3).
+\]
+\end{theorem}
+
+这给出自由群因子同构问题的肯定解答。结合经典二分，这证明所有插值自由群因子，包括无穷秩因子，彼此同构。因此它们的基本群都是 $\R_{>0}$。我们在推论~\ref{cor:all-interpolated} 中陈述并证明这些推论；构造性秩比较本身并不使用插值。
+
+自由熵提供了区分秩的另一途径。自由半圆 $n$ 元组生成 $L(\F_n)$ \cite[Remarks~1.10--1.11]{voiculescu1990}，并且自由熵维数 $\delta=n$ \cite[Section~2.4(c),(d)]{voiculescu2002entropy}。Voiculescu 询问有限自伴元组的 $\delta$ 是否只依赖它所生成的迹冯·诺依曼代数 \cite[Section~2.6]{voiculescu2002entropy}。这样的不变性将区分有限秩。我们的同构给出相反结论：推论~\ref{cor:entropy-dimensions} 给出否定回答，并对 $\delta_0$、$\delta^*$ 与 $\delta^\star$ 证明同样的失效。这四个维数中的每一个，都在 $L(\F_2)$ 的有限自伴生成元组上取到每个整数值 $n\geq2$。证明对微态维数 $\delta,\delta_0$ 搬运半圆元组，对非微态维数 $\delta^*,\delta^\star$ 搬运群代数元组；这两族元组不必重合。
+
+固定 $n\geq3$。我们从 $L(\F_{n+1})$ 中一个自由生成的 Haar 元组 $(A_1,\ldots,A_n,C)$ 出发，并用有界 Borel 函数演算令 $S=\arg(C)$。对 $g\in\F_n$，令 $A_g$ 表示 $A_1,\ldots,A_n$ 中相应的字。共轭 $A_gSA_g^*$ 驱动 $C^*(A_1,\ldots,A_n,S)$ 中的一个多项式微分方程。一个形式迹恒等式以及实际解的矩的解析性证明矩保持。所得映射穿过生成元之间的关系，保持算子范数，并延拓为正规保迹自同构。
+
+系数是有限支撑实向量 $h_j\in\ell^2(\F_n)$，按上闭链规则延拓到群字：
+\[
+ D_{x_j}=h_j,\qquad D_{gb}=D_g+\lambda(g)D_b,
+ \qquad \F_n=\langle x_1,\ldots,x_n\rangle.
+\]
+在迹保持已经确立之后，一个自由和估计给出命题~\ref{prop:flow} 中时间为一的自同构 $\beta_1$ 的两个界，其中 $w\in\F_n$：
+\[
+ \norm{\beta_1(A_j)-A_j}\leq3\pi\|h_j\|_{\ell^2},\qquad
+ \norm{\beta_1(A_w)-CA_w}\leq3\pi\|D_w-\delta_e\|_{\ell^2}.
+\]
+因此小的生成元系数使元组几乎不动，而上闭链值接近 $\delta_e$ 则使一个选定的字逼近 $CA_w$。
+
+系数问题在引理~\ref{lem:small-cocycle} 中解决。对每个 $m\geq1$，我们选取一个字 $w_m$，使 $m$ 个选定的非单位前缀 $p_1,\ldots,p_m$ 构成自由族。取 $j\geq2$ 时 $h_j=0$，其上闭链值为 $D_{w_m}=T_mh_1$，其中 $T_m=1+\sum_{j=1}^m\lambda(p_j)$。一个显式 Catalan 矩计数表明，$T_mT_m^*/m$ 的谱测度收敛到一个在零点没有原子的测度。于是 $T_mT_m^*$ 的截断逆给出一个小的 $\ell^2$ 向量，它在 $T_m$ 下的像接近 $\delta_e$。一个实对称论证与最后的截断给出有限支撑实系数，正如多项式流所要求。
+
+一次自由群基变换现在给出一个自同构：它在算子范数下任意小地移动每个 $A_j$，同时使移动后的 $A_j$ 中的一个字逼近\emph{旧}变量 $C$；这是命题~\ref{prop:perturbation}。我们迭代这一步，只在当前逼近字已经固定之后才选取每个未来误差预算。前 $n$ 个坐标在范数下收敛，因此它们的联合 Haar 分布得以保持。互补坐标可以在每一步变化。生成性另行证明：极限元组的字代数在外围迹 $L^2$ 空间中稠密，然后保迹条件期望把它的冯·诺依曼闭包等同于整个因子。
+
+解析与代数成分都有已确立的先例。Voiculescu 的 cyclomorphy 定理把代数自由自伴生成元上的保迹多项式向量场指数化 \cite[Theorem~3.8]{voiculescu2002cyclomorphy}。我们的流使用 Haar 酉元与一个固定的有界对数，因此穿过它们关系的下降直接由矩证明。Guionnet 与 Shlyakhtenko 的自由单调输运通过对半圆系统的适当扰动作解析变量替换来构造同构 \cite{guionnet_shlyakhtenko2014}；本文论证使用小自同构以及改变生成元组大小的迭代。上闭链乘积法则是 Fox 自由微分演算的系数形式 \cite[\S1, equation~$(1.2)'$]{fox1953}。自由和的支撑无关范数估计使用约化自由积 Khintchine 不等式背后的产生、湮灭与对角分解 \cite[\S2]{ricard_xu2006}。我们完整给出此处所需的估计与矩论证。
+
+Shlyakhtenko 最近的预印本宣布把指定的 Fuchs 群因子等同于插值自由群因子 \cite{shlyakhtenko2026fuchsian}。其主要构造在 $L(\F_2)$ 内找到一个交换子的自由补，使用有限自同构与极限生成论证。在两种构造中，极限分布与外围代数的生成都需要分别注意。此处小上闭链估计使吸收一个额外自由生成元成为可能，而自适应误差预算保持生成所需的逼近。下文不使用该预印本的任何结果。
+
+第~\ref{sec:prelim} 节提供构造中所用的自由概率与表示事实。第~\ref{sec:flow} 节与第~\ref{sec:cocycle} 节构造自同构及其系数，第~\ref{sec:generation} 节完成极限论证。第~\ref{sec:amplification} 节证明定理~\ref{thm:main} 及其经典推论。第~\ref{sec:entropy-dimensions} 节证明自由熵维数对生成元的依赖性。
+
+\input{sections/preliminaries-zh}
+\input{sections/flow-zh}
+\input{sections/cocycle-zh}
+\input{sections/generation-zh}
+\input{sections/amplification-zh}
+\input{sections/entropy-dimensions-zh}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

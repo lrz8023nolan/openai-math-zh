@@ -1,0 +1,438 @@
+\section{具有指定字值的小上闭链}
+\label{sec:cocycle}
+
+令 $n\geq 3$ 且 $\Gamma=\F_n$，自由生成元为
+$x_1,\ldots,x_n$。我们使用系数向量上的左正则作用，
+\[
+  (\lambda(g)h)(b)=h(g^{-1}b),
+  \qquad g,b\in\Gamma,
+\]
+并记 $\tau_\Gamma(X)=\langle X\e,\e\rangle$ 为 $L(\Gamma)$ 上的典范
+迹。给定有限支撑实向量
+$h_1,\ldots,h_n$，令 $D$ 为由
+\[
+  D_{x_j}=h_j,
+  \qquad D_{gb}=D_g+\lambda(g)D_b
+\]
+确定的上闭链。
+本节的构造使 $h_1$ 与
+$D_w-\e$ 在 $\ell^2(\Gamma)$ 中都很小，并且所有其他生成元
+系数为零。在时间为一处，命题~\ref{prop:flow} 把
+这两个系数界转化为生成元位移以及移动后的字与 $CA_w$ 之间误差的算子范数界。
+字 $w$ 与 $h_1$ 的支撑允许依赖所需精度。
+这一系数法则是 Fox 自由微分
+演算的上闭链形式~\cite[Section~1, equations~$(1.2)'$, (1.5)--(1.6), and
+Section~2, equations~(2.1)--(2.2)]{fox1953}：
+相继字母贡献其生成元系数，并被前面的前缀平移。我们在下文显式使用该法则。
+
+\begin{lemma}[具有指定字值的小系数]
+\label{lem:small-cocycle}
+令 $n\geq 3$ 且 $\eta>0$。
+存在字 $w\in\Gamma$ 与有限支撑实
+系数向量 $h$，使得由
+\[
+  h_1=h,\qquad h_j=0\quad(2\leq j\leq n)
+\]
+确定的上闭链满足
+\begin{equation}
+\label{eq:small-cocycle}
+  \|h\|_{\ell^2}<\eta,
+  \qquad
+  \|D_w-\e\|_{\ell^2}<\eta.
+\end{equation}
+\end{lemma}
+
+\subsection{自由前缀字}
+
+对 $j\geq 1$，令
+\begin{equation}
+\label{eq:cocycle-prefixes}
+  a=x_1,
+  \qquad b_j=x_2^j x_3 x_2^{-j},
+  \qquad p_0=e,
+  \qquad p_j=(a b_1)\cdots(a b_j).
+\end{equation}
+对 $m\geq 1$ 还令
+\begin{equation}
+\label{eq:cocycle-word-operator}
+  w_m=p_m a,
+  \qquad T_m=1+\sum_{j=1}^m\lambda(p_j).
+\end{equation}
+
+\begin{lemma}[自由前缀与上闭链值]
+\label{lem:cocycle-prefixes}
+对每个 $m\geq 1$，元素 $p_1,\ldots,p_m$ 自由生成
+$\Gamma$ 的一个自由子群。若 $h_1=h$ 且对 $j\geq 2$ 有 $h_j=0$，
+则
+\begin{equation}
+\label{eq:cocycle-word-value}
+  D_{w_m}=T_m h.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+先考虑 $b_1,\ldots,b_m$ 中的非空约化字。
+合并相同指标的相邻幂，把它写成
+\[
+  b_{j_1}^{q_1}\cdots b_{j_l}^{q_l},
+  \qquad q_i\in\mathbb Z\setminus\{0\},
+  \qquad j_i\ne j_{i+1}.
+\]
+它在 $x_2,x_3$ 中的展开是
+\[
+  x_2^{j_1}x_3^{q_1}
+  x_2^{j_2-j_1}x_3^{q_2}\cdots
+  x_2^{j_l-j_{l-1}}x_3^{q_l}x_2^{-j_l}.
+\]
+每个所示 $x_3$ 幂都非零，并且每个中间的 $x_2$
+幂都非零。这个字不能约化为单位。
+因此诸 $b_j$ 是它们生成子群的自由基。
+自由积分解
+\[
+  \Gamma=\langle a\rangle *\langle x_2,\ldots,x_n\rangle
+\]
+于是表明 $a,b_1,\ldots,b_m$ 自由生成它们的子群：
+来自
+$\langle a\rangle$ 与 $\langle b_1,\ldots,b_m\rangle$ 的非单位元素的交替乘积
+在所示自由积中也是约化的。
+
+在 $a,b_1,\ldots,b_m$ 上的抽象自由群中，固定 $a$
+并把每个 $b_j$ 送到 $a b_j$ 的替换，其逆由
+$b_j\mapsto a^{-1}b_j$ 给出，并且再次固定 $a$。
+因此
+\[
+  u_j=a b_j,\qquad 1\leq j\leq m,
+\]
+构成自由族。在以
+$u_1,\ldots,u_m$ 为自由基的抽象自由群上，定义两个自同态
+\[
+  \varphi(u_j)=u_1\cdots u_j,
+  \qquad
+  \psi(u_1)=u_1,
+  \qquad
+  \psi(u_j)=u_{j-1}^{-1}u_j\quad (j\geq 2).
+\]
+对每个 $j$，消去给出
+\begin{align*}
+  \psi\varphi(u_j)
+    &=u_1(u_1^{-1}u_2)\cdots(u_{j-1}^{-1}u_j)=u_j,\\
+  \varphi\psi(u_j)
+    &=(u_1\cdots u_{j-1})^{-1}(u_1\cdots u_j)=u_j
+       \quad (j\geq 2),
+\end{align*}
+并且第二个恒等式对 $j=1$ 也成立。
+因此 $\varphi$ 与 $\psi$ 是互逆自同构。
+由于 $p_j=u_1\cdots u_j$，这证明关于
+诸 $p_j$ 的断言。
+
+对上闭链断言，逆法则
+$D_{x_j^{-1}}=-\lambda(x_j^{-1})D_{x_j}$ 表明 $D$ 在
+由 $x_2,\ldots,x_n$ 生成的子群上为零。
+特别地，$D_{b_j}=0$。
+$w_m$ 中 $a$ 的正出现分别有前缀
+$p_0,p_1,\ldots,p_m$，并且没有其他 $a$
+或 $a^{-1}$ 的出现。
+因此相继应用上闭链恒等式给出
+\[
+  D_{w_m}=\sum_{j=0}^m\lambda(p_j)h=T_mh.
+\]
+\end{proof}
+
+\subsection{前缀和的谱测度}
+
+令
+\begin{equation}
+\label{eq:cocycle-positive-operator}
+  Q_m=T_mT_m^*,
+  \qquad
+  \mu_m(B)=\tau_\Gamma\bigl(1_B(Q_m/m)\bigr)
+\end{equation}
+对 Borel 集 $B\subseteq[0,\infty)$。
+由谱定理与 $\tau_\Gamma$ 的正规化，这些是概率测度。
+
+我们寻求一个小向量 $h$，使 $T_mh$ 接近 $\e$。下面的谱
+极限在零点没有原子。它将允许我们在正规化谱中选取一个小的固定
+截断，然后使 $m$ 充分大，使得
+被丢弃的投影有小迹。在剩余谱上，
+$Q_m$ 的逆的范数至多为一个固定常数乘以 $m^{-1}$。
+逆界控制系数范数，而被丢弃的
+迹控制逼近误差。
+下面的 Catalan 计数是 Voiculescu 自由概率框架中
+与圆系统相关的矩计算；
+见~\cite{voiculescu1985} 与~\cite[Definition~1.9 and Remark~1.11]{voiculescu1990}。
+我们显式给出字计数与极限密度的正规化。
+
+\begin{lemma}[前缀和的谱极限]
+\label{lem:cocycle-spectrum}
+测度 $\mu_m$ 弱收敛到概率测度
+\begin{equation}
+\label{eq:cocycle-limit-density}
+  d\nu(x)=\frac{1}{2\pi}\sqrt{\frac{4-x}{x}}
+           \,1_{(0,4)}(x)\,dx.
+\end{equation}
+特别地，$\nu(\{0\})=0$。
+\end{lemma}
+
+\begin{proof}
+记 $V_j=\lambda(p_j)$ 且 $V_0=1$。
+引理~\ref{lem:cocycle-prefixes} 蕴含：$V_1,\ldots,V_m$
+及其逆中的一个字，若它在这些自由符号中的字约化为单位，则迹为一，否则
+迹为零。
+这一迹法则在给定正则表示内部适用。
+事实上，对 $H=\langle p_1,\ldots,p_m\rangle$，当 $Ht$ 遍历 $H$ 的右陪集时，空间
+$\ell^2(Ht)$ 是 $H$ 的左正则表示的
+约化副本。
+向量 $\e$ 落在副本 $\ell^2(H)$ 中。
+因此其向量态在多项式以及所考虑的谱投影上与
+$H$ 的典范迹一致。
+
+固定整数 $r\geq 1$。展开 $Q_m^r$ 给出
+\begin{equation}
+\label{eq:cocycle-moment-expansion}
+  \tau_\Gamma(Q_m^r)
+  =\sum_{i_1,\ldots,i_{2r}\in\{0,\ldots,m\}}
+    \tau_\Gamma\bigl(
+      V_{i_1}V_{i_2}^*\cdots V_{i_{2r-1}}V_{i_{2r}}^*
+    \bigr).
+\end{equation}
+每个加项是零或一。在等于一的加项中，每个
+用到的非零指标必须至少出现两次，因为只出现一次的生成元
+不能在自由约化下消失。
+因此至多有 $r$ 个不同的非零指标。
+
+若恰好出现 $r$ 个不同非零指标，则全部 $2r$ 个位置
+都非单位，并且每个指标恰好出现两次。
+两次出现有相反指数，这已经由
+把单位字阿贝尔化得到。
+把相同指标的两个位置配对。对所选字，这一匹配是
+唯一的。
+一列相邻逆消去产生
+非交叉匹配：在其他对之后被删除的一对只能
+包围已经删除的对，并且两个已删除对不能
+交叉。
+反之，端点处指数相反的非交叉匹配，通过删除最内
+对并归纳进行，约化为单位。
+$\{1,\ldots,2r\}$ 的每个非交叉完美匹配在每对的两个端点处
+有相反奇偶性。要看出这一点，
+严格位于该对内部的位置必须在它们自身之间匹配，所以它们的个数是偶数。
+\eqref{eq:cocycle-moment-expansion} 中的符号交替；
+因此每个非交叉完美匹配都有所需的
+相反符号。
+
+非交叉完美匹配的个数是
+\[
+  \Cat_r=\frac{1}{r+1}\binom{2r}{r}.
+\]
+为完整起见，在第一个位置的伙伴处分裂一个匹配给出递推
+$c_0=1$ 与 $c_r=\sum_{j=0}^{r-1}c_jc_{r-1-j}$。
+其形式生成级数满足 $C(z)=1+zC(z)^2$，
+所以常数项为一的解是
+$(1-\sqrt{1-4z})/(2z)$；二项展开给出所示
+系数 $\Cat_r$。
+对每个匹配，用 $\{1,\ldots,m\}$ 中的不同指标标记其 $r$ 对，给出
+\[
+  (m)_r=m(m-1)\cdots(m-r+1)
+\]
+种选取，当 $m<r$ 时值为零。
+按各对的第一个端点排序使这一计数
+不含糊，并且等指标匹配的唯一性
+防止重复计数。
+因此来自恰好 $r$ 个不同指标的贡献是
+$\Cat_r(m)_r$。
+
+每个其余有贡献的项至多有 $r-1$ 个不同
+非零指标。这包括每个带单位加项的项：这样的项至多有 $2r-1$ 个非单位位置，
+而它所用的每个指标至少出现两次。
+对固定的 $r$，指定单位位置以及其余位置
+分成等指标类的模式只有有限多个。带 $k\leq r-1$ 个类的模式
+至多有 $m^k$ 种标记。对这些模式求和给出
+$O_r(m^{r-1})$ 界，其常数只依赖 $r$。
+我们已经证明
+\begin{equation}
+\label{eq:cocycle-catalan-moments}
+  \tau_\Gamma(Q_m^r)
+    =\Cat_r(m)_r+O_r(m^{r-1}),
+  \qquad
+  \int x^r\,d\mu_m(x)\longrightarrow\Cat_r.
+\end{equation}
+
+下一步论证从矩到弱收敛的过渡。
+对 $r=1$，直接展开给出
+$\tau_\Gamma(Q_m)=m+1$，所以 $\mu_m$ 的一阶矩
+以二为界。Markov 不等式给出在
+$[0,\infty)$ 上的胎紧性。
+对每个固定整数 $r\geq 1$，
+\eqref{eq:cocycle-catalan-moments} 中的矩收敛，也应用于 $r+1$，给出
+\[
+  \sup_m\int x^{r+1}\,d\mu_m(x)<\infty,
+  \qquad
+  \sup_m\int_{(R,\infty)}x^r\,d\mu_m(x)
+    \leq \frac{1}{R}\sup_m\int x^{r+1}\,d\mu_m(x)
+    \longrightarrow 0
+\]
+当 $R\to\infty$。
+因此，若一个子列弱收敛到概率
+测度 $\mu$，则其矩过渡到极限。
+更显式地，把弱收敛应用于有界连续
+函数 $\min\{x^r,R^r\}$ 并使用所示尾界；
+对 $\mu$ 的相应界，通过先把
+弱收敛应用于 $x^{r+1}$ 的有界截断得到。
+令 $R\to\infty$ 即证明
+\begin{equation}
+\label{eq:cocycle-subsequence-moments}
+  \int x^r\,d\mu(x)=\Cat_r\qquad(r\geq 0).
+\end{equation}
+
+\eqref{eq:cocycle-limit-density} 中的密度实现这些
+矩，包括零阶矩。记
+$B(a,b)=\int_0^1t^{a-1}(1-t)^{b-1}\,dt$ 为欧拉 beta 积分。
+替换
+$x=4t$ 与 beta 积分对每个整数 $r\geq 0$ 给出
+\begin{align*}
+  \frac{1}{2\pi}\int_0^4 x^{r-1/2}(4-x)^{1/2}\,dx
+    &=\frac{4^{r+1}}{2\pi}
+      B\left(r+\frac12,\frac32\right)\\
+    &=\frac{(2r)!}{r!(r+1)!}
+      =\Cat_r.
+\end{align*}
+中间等式来自
+$B(\tfrac12,\tfrac32)=\pi/2$ 与递推
+$B(a+1,b)=aB(a,b)/(a+b)$。
+特别地，该密度总质量为一。
+
+这些矩唯一决定
+$[0,\infty)$ 上的一个概率测度。
+事实上，$\Cat_r\leq 4^r$。若满足
+\eqref{eq:cocycle-subsequence-moments} 的测度在
+$[4+\epsilon,\infty)$ 上对某个 $\epsilon>0$ 有质量 $c>0$，则
+\[
+  4^r\geq\Cat_r\geq c(4+\epsilon)^r
+\]
+对每个 $r$ 成立，对大的 $r$ 得到矛盾。
+因此其支撑包含于 $[0,4]$。
+在这一紧区间上，连续函数的一致多项式逼近表明，全部矩相等蕴含
+测度相等。
+因此每个子列弱极限都是 $\nu$。
+胎紧性现在给出整个序列
+$\mu_m$ 到 $\nu$ 的弱收敛。
+最后，$\nu$ 有所示可积密度，因而在零点
+没有原子。
+\end{proof}
+
+\subsection{截断求逆与有限系数}
+
+
+
+\begin{proof}[引理~\ref{lem:small-cocycle} 的证明]
+使用上面的算子 $T_m,Q_m$ 与测度 $\mu_m$。
+由于 $\nu(\{0\})=0$，选取充分小的固定 $d>0$，使得
+\[
+  \nu([0,d])<\frac{\eta^2}{16}.
+\]
+区间 $[0,d]$ 闭，所以弱收敛与
+Portmanteau 不等式给出
+\[
+  \limsup_{m\to\infty}\mu_m([0,d])
+     \leq\nu([0,d])<\frac{\eta^2}{16}.
+\]
+因此可以选取充分大的 $m$，使得
+\begin{equation}
+\label{eq:cocycle-cutoff-choices}
+  \mu_m([0,d])<\frac{\eta^2}{8},
+  \qquad
+  \frac{1}{dm}<\frac{\eta^2}{16}
+\end{equation}
+都成立。在构造的其余部分保持这一 $d$ 与这一 $m$ 固定。
+
+令
+\[
+  E_m=1_{(dm,\infty)}(Q_m),
+  \qquad R_m=f_m(Q_m),
+  \qquad
+  f_m(x)=
+  \begin{cases}
+    0,&0\leq x\leq dm,\\
+    x^{-1},&x>dm.
+  \end{cases}
+\]
+因此 $R_m$ 是有界正算子，并且
+$\norm{R_m}\leq (dm)^{-1}$。
+谱定理给出
+\begin{equation}
+\label{eq:cocycle-cutoff-identities}
+  Q_m R_m=E_m,
+  \qquad R_m Q_m R_m=R_m,
+  \qquad
+  \tau_\Gamma(1-E_m)=\mu_m([0,d]).
+\end{equation}
+特别地，这些运算允许 $Q_m$ 有核或任意
+小的非零谱。
+定义系数向量
+\[
+  h^{(0)}=T_m^*R_m\e\in\ell^2(\Gamma).
+\]
+按所示次序使用 $Q_m=T_mT_m^*$ 给出
+\begin{align}
+\label{eq:cocycle-cutoff-target}
+  T_mh^{(0)}&=E_m\e,\\
+\label{eq:cocycle-cutoff-error}
+  \|T_mh^{(0)}-\e\|_{\ell^2}^2
+    &=\tau_\Gamma(1-E_m)<\frac{\eta^2}{8},\\
+\label{eq:cocycle-cutoff-size}
+  \|h^{(0)}\|_{\ell^2}^2
+    &=\langle R_mQ_mR_m\e,\e\rangle
+      =\tau_\Gamma(R_m)
+      \leq\frac{1}{dm}<\frac{\eta^2}{16}.
+\end{align}
+
+向量 $h^{(0)}$ 有实系数。
+要直接核对此事，令 $J$ 表示 $\ell^2(\Gamma)$ 上的逐系数复
+共轭。
+每个左移位在标准基下是实的，所以 $J$ 与
+$T_m,T_m^*$ 以及 $Q_m$ 交换，并且 $J\e=\e$。
+与 $Q_m$ 的实多项式交换，通过一致
+逼近延拓到 $Q_m$ 的实连续函数。
+连续函数
+\[
+  x\longmapsto \min\{1,\max\{0,l(x-dm)\}\},
+  \qquad l=1,2,\ldots,
+\]
+在 $Q_m$ 的谱上逐点收敛到
+$1_{(dm,\infty)}(x)$，并且有一致界。
+它们的函数演算强收敛到 $E_m$，因此
+$J$ 也与 $E_m$ 交换。
+最后，
+\[
+  R_m=E_m g_m(Q_m),
+  \qquad g_m(x)=\frac{1}{\max\{dm,x\}},
+\]
+其中 $g_m$ 在 $[0,\infty)$ 上实且连续。
+因此 $J$ 也与 $R_m$ 交换，从而证明
+$Jh^{(0)}=h^{(0)}$。
+
+实有限支撑系数向量在
+$\ell^2(\Gamma)$ 的实子空间中稠密。
+选取这样的向量 $h$，使得
+\[
+  \|h-h^{(0)}\|_{\ell^2}
+       <\frac{\eta}{4(m+1)}.
+\]
+初等界 $\norm{T_m}\leq m+1$ 与
+\eqref{eq:cocycle-cutoff-error}--\eqref{eq:cocycle-cutoff-size}
+给出
+\begin{align*}
+  \|h\|_{\ell^2}
+    &<\frac{\eta}{4}+\frac{\eta}{4(m+1)}<\eta,\\
+  \|T_mh-\e\|_{\ell^2}
+    &<\frac{\eta}{\sqrt{8}}+\frac{\eta}{4}<\eta.
+\end{align*}
+对这一有限支撑的 $h$，形成
+$h_1=h$ 且所有其他生成元值为零的上闭链，并取 $w=w_m$。
+方程~\eqref{eq:cocycle-word-value} 给出 $D_w=T_mh$，从而证明
+\eqref{eq:small-cocycle}。
+
+选取次序是先 $d$，再 $m$，然后
+有限系数逼近。最后的逼近使用
+已经固定的算子 $T_m$ 的范数；引理不要求
+$h$ 的支撑大小对 $\eta$ 一致有界。
+\end{proof}
