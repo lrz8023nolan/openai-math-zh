@@ -1,8 +1,8 @@
-# The Rational Hodge Conjecture for CM Abelian Varieties and K3 Surfaces
-# 复 CM 阿贝尔簇的有理 Hodge 猜想与 K3 曲面
+# The Rational Hodge Conjecture for CM Abelian Varieties
+# CM 阿贝尔簇的有理 Hodge 猜想
 
-> **编号 032** ｜ 学科：代数与复几何 ｜ Lean 形式化：**无**
-> 本页对应本族全部 8 篇手稿（4 篇核心详译 + 4 篇配套）｜ 基于上游 commit `adc7f12`（2026-10-06）｜ [成果族中文目录](../contents-zh/CONTENTS-zh.md)
+> **编号 032** ｜ 学科：代数与复几何 ｜ Lean 形式化：**有**（[lean/docs/032.md](https://github.com/openai/math/blob/main/lean/docs/032.md)）
+> 本页对应本族当前全部 5 篇手稿 ｜ 基于上游 commit `0364b3e`（2026-12-27）｜ [成果族中文目录](../../contents-zh/CONTENTS-zh.md)
 
 ---
 
@@ -16,67 +16,74 @@
 
 > 证明具有复乘的复阿贝尔簇的有理 Hodge 猜想：此类簇上的每个有理 Hodge 类都是有理代数闭链类的线性组合。作为推论得到 CM 阿贝尔簇的广义 Hodge 猜想、有限域上阿贝尔簇的 Tate 猜想，以及任意特征下阿贝尔簇的 Hodge 标准猜想。
 
-**链接**：[paper.pdf](https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-September-30-2026/paper.pdf)
+**链接**：[paper.pdf](https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf)
 
-## Manuscript 2 ｜ 手稿二（核心）：The rational Hodge conjecture for products of K3 surfaces
-
-**Abstract（原文）**
-
-> We prove the rational Hodge conjecture for every finite product of projective complex K3 surfaces: every rational Hodge class is algebraic. The factors may be distinct or repeated, with no restrictions on their Picard numbers, periods, or endomorphism fields.
-
-**摘要（中译）**
-
-> 证明每个射影复 K3 曲面有限乘积的有理 Hodge 猜想：每个有理 Hodge 类都是代数的。因子可以不同或重复，对其 Picard 数、周期或自同态域无任何限制。
-
-**链接**：[hodge-conjecture-products-k3.pdf](https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-products-of-K3-surfaces-October-4-2026/hodge-conjecture-products-k3.pdf)
-
-## Manuscript 3 ｜ 手稿三（核心）：Algebraicity of Kuga–Satake Correspondences for K3 Surfaces
+## Manuscript 2 ｜ 手稿二：Algebraic Kuga–Satake correspondences and Hodge conjectures on a K3 quadratic locus
 
 **Abstract（原文）**
 
-> We prove that the Kuga–Satake correspondence is algebraic for every smooth projective complex K3 surface. More precisely, the prescribed embedding of its transcendental cohomology into the cohomology of its Kuga–Satake abelian variety is induced by a rational algebraic cycle, with the fixed normalization and full even-Clifford target. The result also holds for isogenous Kuga–Satake models with the transported embedding.
+> We prove the rational Hodge and generalized Hodge conjectures in every cohomological degree of every self-power of a projective complex K3 surface whose transcendental quadratic space, with its cup-product form, admits a rational isometric embedding in $`\mathbb U_{\mathbb Q}^{\oplus2}\perp\langle-1\rangle^4`$. This includes every ample <i>P</i>-polarized K3 surface, including all Picard jumps, for $`P=\mathbb U\oplus D_8(-1)\oplus D_4(-1)`$. On this locus we construct algebraic correspondences inducing every prescribed standard even-Clifford Kuga–Satake tensor. More generally, for any projective complex K3 surface, algebraicity of one exact standard even-Clifford Kuga–Satake tensor implies both conjectures for every self-power.
 
 **摘要（中译）**
 
-> 证明每个光滑射影复 K3 曲面的 Kuga–Satake 对应都是代数的：其超越上同调到 Kuga–Satake 阿贝尔簇上同调的指定嵌入由一个有理代数闭链诱导（固定正规化与完整偶 Clifford 靶）。结论对带迁移嵌入的同源 Kuga–Satake 模型同样成立。
+> 对超越二次空间（连同杯积型）可有理等距嵌入 $`\mathbb U_{\mathbb Q}^{\oplus2}\perp\langle-1\rangle^4`$ 的射影复 K3 曲面，在每个自乘幂的每个上同调次数上证明有理 Hodge 猜想与广义 Hodge 猜想。这包括 $`P=\mathbb U\oplus D_8(-1)\oplus D_4(-1)`$ 的每个丰沛 <i>P</i>-极化 K3 曲面，含全部 Picard 跳跃。在该轨迹上构造诱导每个指定标准偶 Clifford Kuga–Satake 张量的代数对应。更一般地，对任意射影复 K3 曲面，只要一个精确的标准偶 Clifford Kuga–Satake 张量是代数的，则每个自乘幂上的两个猜想都成立。
 
-**链接**：[manuscript.pdf](https://github.com/openai/math/blob/main/preprints/Algebraicity-of-Kuga-Satake-Correspondences-for-K3-Surfaces-October-3-2026/manuscript.pdf)
+**链接**：[paper.pdf](https://github.com/openai/math/blob/main/preprints/Algebraic-Kuga-Satake-correspondences-and-Hodge-conjectures-on-a-K3-quadratic-locus-September-30-2026/paper.pdf)
 
-## Manuscript 4 ｜ 手稿四（核心）：Weil classes and Hodge classes on abelian powers
+## Manuscript 3 ｜ 手稿三：Weil classes and Hodge classes on abelian powers
 
 **Abstract（原文）**
 
-> We prove the rational Hodge conjecture in every codimension on every self-power of a complex abelian sixfold with an imaginary-quadratic action and a compatible polarization whose rational homological Hermitian form is hyperbolic of signature $`(3,3)`$. We also prove it in every codimension on every self-power of a complex abelian variety of dimension at most five admitting an imaginary-quadratic action. Both results include nonsimple varieties and special periods with additional endomorphisms.
+> We prove the rational Hodge conjecture in every codimension on every self-power of a complex abelian sixfold with an imaginary-quadratic action and a compatible polarization whose rational homological Hermitian form is hyperbolic of signature $`(3,3)`$. We also prove it in every codimension on every self-power of a complex abelian variety of dimension at most five admitting an imaginary-quadratic action. Both results include nonsimple varieties and special periods with additional endomorphisms. The proof uses the companion theorem on the rational Hodge conjecture for CM abelian varieties.
 
 **摘要（中译）**
 
-> 对具有虚二次作用与相容极化（有理同调 Hermite 型符号 $`(3,3)`$ 双曲）的复阿贝尔六重簇的每个自乘幂，在每个余维数证明有理 Hodge 猜想；对维数至多 5、可虚二次作用的复阿贝尔簇同样成立。两个结果都包括非单簇与带额外自同态的特殊周期。
+> 对具有虚二次作用与相容极化（有理同调 Hermite 型符号 $`(3,3)`$ 双曲）的复阿贝尔六重簇的每个自乘幂，在每个余维数证明有理 Hodge 猜想；对维数至多 5、容许虚二次作用的复阿贝尔簇同样成立。两个结果都包括非单簇与带额外自同态的特殊周期。证明用到配套的 CM 阿贝尔簇有理 Hodge 猜想定理。
 
-**链接**：[paper.pdf](https://github.com/openai/math/blob/main/preprints/Weil-classes-and-Hodge-classes-on-abelian-powers-September-30-2026/paper.pdf)
+**链接**：[paper.pdf](https://github.com/openai/math/blob/main/preprints/Weil-classes-and-Hodge-classes-on-abelian-powers-October-6-2026/paper.pdf)
 
-## Other manuscripts ｜ 本族其他配套手稿（4 篇）
+## Manuscript 4 ｜ 手稿四：Abelian covers, Gale correspondences, and the Hodge conjecture for powers
 
-5. **[Algebraic Kuga–Satake correspondences and Hodge conjectures on a K3 quadratic locus](https://github.com/openai/math/blob/main/preprints/Algebraic-Kuga-Satake-correspondences-and-Hodge-conjectures-on-a-K3-quadratic-locus-September-30-2026/paper.pdf)** — 在超越二次空间可有理等距嵌入 $`\mathbb U_{\mathbb Q}^{\oplus2}\perp\langle-1\rangle^4`$ 的 K3 二次轨迹上证明有理 Hodge 与广义 Hodge 猜想（含每个丰沛 <i>P</i>-极化 K3 曲面），并构造诱导标准偶 Clifford Kuga–Satake 张量的代数对应。
-6. **[Abelian covers, Gale correspondences, and the Hodge conjecture for powers](https://github.com/openai/math/blob/main/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-September-30-2026/paper.pdf)** — 在连通阿贝尔覆盖完全标记变分的每个张量 Hodge 一般点的雅可比自乘幂上证明有理 Hodge 猜想；并对至多两个同次方程切出的对角完全交的一般成员证明。
-7. **[Algebraicity of Weil classes on split abelian eightfolds](https://github.com/openai/math/blob/main/preprints/Algebraicity-of-Weil-classes-on-split-abelian-eightfolds-September-18-2026/paper.pdf)** — 证明分裂 Weil 型阿贝尔八重簇上每个有理 Weil 类都是代数的（任意虚二次域与相容极化型）。
-8. **[A Conditional Reduction for Algebraic Kuga–Satake Correspondences](https://github.com/openai/math/blob/main/preprints/A-Conditional-Reduction-for-Algebraic-Kuga-Satake-Correspondences-September-10-2026/paper.pdf)** — 条件性约化：一个诱导非零映射的代数对应足以恢复指定的完整 Kuga–Satake 对应（初始对应的存在性仍是假设）。
+**Abstract（原文）**
+
+> We prove the rational Hodge conjecture on every self-power of the Jacobian at each tensor Hodge-generic point of the full marked variation of a connected abelian cover of curves. This holds in every base genus and for every compatible branching pattern. For any CM abelian variety, the conclusion also holds for every self-power of its product with the Jacobian, on the same Hodge-generic locus. We also prove the conjecture on every self-power of a very general member of the full smooth labelled family of diagonal complete intersections cut out by at most two equations of a common degree, in every dimension and every degree at least two.
+
+**摘要（中译）**
+
+> 在连通曲线阿贝尔覆盖的完全标记变分的每个张量 Hodge 一般点，对该点雅可比的每个自乘幂证明有理 Hodge 猜想。结论对每个底亏格与每个相容分歧型成立。对任意 CM 阿贝尔簇，在同一 Hodge 一般轨迹上，该簇与上述雅可比乘积的每个自乘幂也满足猜想。还对由至多两个同次方程切出的对角完全交的完全光滑标记族中很一般成员的每个自乘幂证明该猜想，维数任意、次数至少为 2。
+
+**链接**：[paper.pdf](https://github.com/openai/math/blob/main/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026/paper.pdf)
+
+## Manuscript 5 ｜ 手稿五：A Conditional Reduction for Algebraic Kuga–Satake Correspondences
+
+**Abstract（原文）**
+
+> For a polarized K3 surface whose primitive cohomology has full orthogonal Hodge group, one algebraic correspondence inducing a nonzero map from that cohomology to the second cohomology of an abelian variety suffices to recover the prescribed full Kuga–Satake correspondence. We give an equivalent condition using holomorphic one-forms on a generically finite surface cover. If this input holds very generally in a polarized component, the prescribed correspondence is algebraic throughout that component, for every choice of standard data on the transcendental part. The existence of the initial correspondence remains a hypothesis.
+
+**摘要（中译）**
+
+> 对原始上同调具有完整正交 Hodge 群的极化 K3 曲面，只要有一个代数对应诱导从该上同调到某个阿贝尔簇二次上同调的非零映射，就足以恢复指定的完整 Kuga–Satake 对应。文中用一般有限曲面覆盖上的全纯 1-形式给出等价条件。若该输入在某个极化分支上很一般地成立，则对该分支上超越部分的每一种标准数据选取，指定对应都是代数的。初始对应的存在性仍是假设。
+
+**链接**：[paper.pdf](https://github.com/openai/math/blob/main/preprints/A-Conditional-Reduction-for-Algebraic-Kuga-Satake-Correspondences-September-10-2026/paper.pdf)
 
 ## Main result ｜ 主结果（成果族陈述）
 
 **Original.**
 
-> Proves the rational Hodge conjecture for every complex CM abelian variety, in every dimension and codimension. Through Milne's theorems, this also gives the Tate conjecture for all abelian varieties over finite fields and the Hodge standard conjecture for abelian varieties in every characteristic. Companion results prove rational Hodge for arbitrary products of projective complex K3 surfaces and algebraicity of the Kuga–Satake correspondence for every such surface.
+> Proves the rational Hodge conjecture for every complex CM abelian variety, in every dimension and codimension. Through Milne's theorems, this also gives the Tate conjecture for all abelian varieties over finite fields and the Hodge standard conjecture for abelian varieties in every characteristic.
 
 **中译。**
 
-> 对每个复 CM（复乘）阿贝尔簇，在**每个维数与余维数**下证明有理 Hodge 猜想。经由 Milne 的定理，这同时给出有限域上所有阿贝尔簇的 Tate 猜想，以及每种特征下阿贝尔簇的 Hodge 标准猜想。配套结果对射影复 K3 曲面的任意乘积证明有理 Hodge 猜想，并证明每个此类曲面的 Kuga–Satake 对应的代数性。
+> 对每个复 CM（复乘）阿贝尔簇，在每个维数与余维数下证明有理 Hodge 猜想。经由 Milne 的定理，这同时给出有限域上所有阿贝尔簇的 Tate 猜想，以及每种特征下阿贝尔簇的 Hodge 标准猜想。
 
 ## Background ｜ 背景与意义（编者注）
 
-Hodge 猜想是千禧年大奖难题之一：断言复代数簇上每个（有理系数）Hodge 类都是代数闭链类的有理线性组合。阿贝尔簇是其最重要的试验场；CM 阿贝尔簇（自同态环足够大的一类）因结构刚性而成为最有希望突破的情形。K3 曲面与阿贝尔簇的联系由 Kuga–Satake 构造建立——把 K3 的超越上同调嵌入某个阿贝尔簇的上同调——因此「Kuga–Satake 对应是否代数」长期以来是把 K3 的 Hodge 猜想归约到阿贝尔簇的关键悬案。若本族成立，则：CM 阿贝尔簇情形完全解决；射影 K3 曲面的任意乘积情形解决；Kuga–Satake 对应对每个射影复 K3 曲面都是代数的。这些都是数十年的核心问题。
+Hodge 猜想断言复代数簇上每个有理 Hodge 类都是代数闭链类的有理线性组合。CM 阿贝尔簇因自同态环足够大、结构刚性较强，长期是该猜想最重要的试验场之一。本族当前主结果针对这一情形；配套手稿讨论若干 K3 轨迹、阿贝尔簇自乘幂与完全交自乘幂上的 Hodge 类，以及在额外假设下恢复 Kuga–Satake 对应的条件性约化。
 
-注意：本族**无** Lean 形式化，结果目前只是「声称」。
+上游在 2026 年 10 月 7 日撤回了三篇早期手稿：*Algebraicity of Weil classes on split abelian eightfolds*、*Algebraicity of Kuga–Satake Correspondences for K3 Surfaces*、*The rational Hodge conjecture for products of K3 surfaces*。撤回说明指出，其中一处符号错误使稳定化迹相消论证失效，并影响两篇依赖手稿。因此本页不再把这三篇列为现行结果。
+
+本族主定理“CM 阿贝尔簇上的有理 Hodge 类是代数的”附有 Lean 形式化；论文中关于有限域 Tate 猜想与任意特征 Hodge 标准猜想的推论不在该形式化范围内。
 
 ---
 
-> ⚠️ 原文结果未经同行评审。译文为 AI 辅助翻译 + 人工校对，术语以 [glossary.md](../glossary.md) 为准；译文与英文原文冲突时以英文原文为准。
+> ⚠️ 原文结果未经同行评审。译文为 AI 辅助翻译 + 人工校对，术语以 [glossary.md](../../glossary.md) 为准；译文与英文原文冲突时以英文原文为准。

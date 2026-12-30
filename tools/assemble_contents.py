@@ -29,7 +29,7 @@ for path in sorted(glob.glob('tools/zh/zh_*.tsv')):
         num, title, desc, lean = parts
         zh[num] = (title, desc, lean == '1')
 
-print('translated:', len(zh), '| expected: 372')
+print('translated:', len(zh), '| expected:', len(by_num))
 missing = [n for n in by_num if n not in zh]
 extra   = [n for n in zh if n not in by_num]
 print('missing:', missing if missing else 'none')
@@ -41,11 +41,14 @@ groups = {}
 for num, f in by_num.items():
     groups.setdefault(f['subject'], []).append(num)
 
+n_man = sum(len(by_num[n]['manuscripts']) for n in by_num)
+n_lean = sum(1 for f in by_num.values() if f['lean'])
+
 out = io.StringIO()
 out.write('# 成果族中文目录（CONTENTS-zh）\n\n')
-out.write('> **722 篇手稿，372 个成果族。** 编号与上游 [CONTENTS.md](https://github.com/openai/math/blob/main/CONTENTS.md) 一一对应，可对照阅读。\n')
+out.write(f'> **{n_man} 篇手稿，{len(by_num)} 个成果族。** 编号与上游 [CONTENTS.md](https://github.com/openai/math/blob/main/CONTENTS.md) 一一对应，可对照阅读。\n')
 out.write('> 手稿标题保留英文并链接至上游 PDF；「Lean」表示该族附有 [Lean 形式化](https://github.com/openai/math/tree/main/lean)。\n\n')
-out.write('> ⚠️ 原文结果处于不同验证阶段，未经同行评审；译文以英文原文为准。基于上游 commit `adc7f12`（2026-10-06）。\n\n')
+out.write('> ⚠️ 原文结果处于不同验证阶段，未经同行评审；译文以英文原文为准。基于上游 commit `0364b3e`（2026-12-27）。\n\n')
 
 subjects_sorted = sorted(groups, key=lambda s: min(int(n) for n in groups[s]))
 for si, subj in enumerate(subjects_sorted, 1):
@@ -60,5 +63,4 @@ for si, subj in enumerate(subjects_sorted, 1):
     out.write('---\n\n')
 
 open('contents-zh/CONTENTS-zh.md', 'w', encoding='utf-8').write(out.getvalue())
-n_man = sum(len(by_num[n]['manuscripts']) for n in by_num)
-print('written contents-zh/CONTENTS-zh.md |', len(by_num), 'families |', n_man, 'manuscripts |', sum(1 for f in by_num.values() if f['lean']), 'with Lean')
+print('written contents-zh/CONTENTS-zh.md |', len(by_num), 'families |', n_man, 'manuscripts |', n_lean, 'with Lean')

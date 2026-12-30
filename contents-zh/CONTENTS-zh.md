@@ -1,11 +1,11 @@
 # 成果族中文目录（CONTENTS-zh）
 
-> **722 篇手稿，372 个成果族。** 编号与上游 [CONTENTS.md](https://github.com/openai/math/blob/main/CONTENTS.md) 一一对应，可对照阅读。
+> **764 篇手稿，382 个成果族。** 编号与上游 [CONTENTS.md](https://github.com/openai/math/blob/main/CONTENTS.md) 一一对应，可对照阅读。
 > 手稿标题保留英文并链接至上游 PDF；「Lean」表示该族附有 [Lean 形式化](https://github.com/openai/math/tree/main/lean)。
 
-> ⚠️ 原文结果处于不同验证阶段，未经同行评审；译文以英文原文为准。基于上游 commit `adc7f12`（2026-10-06）。
+> ⚠️ 原文结果处于不同验证阶段，未经同行评审；译文以英文原文为准。基于上游 commit `0364b3e`（2026-12-27）。
 
-## 1. 未分类（未分类，373 个族）
+## 1. 数论（Number theory，37 个族）
 
 **001. Milne 有理性猜想与代数特化。** 证明 Milne 有理性猜想：对 $`\overline{\mathbb Q}`$ 上具有好约化的阿贝尔簇，特化 Hodge 类与补除子积在有理数上配对，且与上同调理论的选取无关。结合成果 032，对每个剩余特征 <i>p</i>，每个特化 Hodge 类同时在所有素于 <i>p</i> 的实现与晶状实现中由单个有理代数闭链表示。
 
@@ -21,7 +21,7 @@
 
 **003. 准黎曼猜想。** 证明每个狄利克雷 <i>L</i> 函数（包括 $`\zeta(s)`$）在 $`\Re s\gt 7/8`$ 内无零点，解决准黎曼猜想。对 $`\mathbb Q(\sqrt{-3})`$ 上每个有限阶 Hecke <i>L</i> 函数，同一半平面也无零点。配套论文给出 $`\Re s\gt 11/12`$ 无零点半平面的另一证明。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/003.md)）
 
-&emsp;[The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane $`\Re s\gt 7/8`$](https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf)
+&emsp;[The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re <i>s</i> &gt; 7/8](https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf)
 
 &emsp;[The Quasi-Riemann Hypothesis (alternate 11/12 proof)](https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf)
 
@@ -184,6 +184,78 @@
 **031. Galois 群开同态的 Uchida 猜想。** 证明 Uchida 猜想：数域的（可能无限的）可解闭 Galois 扩张的 Galois 群之间的每个连续开同态，都来自唯一一个反向的等变域嵌入。不需要对核的限制，也不需要单独的分圆相容性假设。
 
 &emsp;[Open Homomorphisms of Global Solvably Closed Galois Groups](https://github.com/openai/math/blob/main/preprints/Open-Homomorphisms-of-Global-Solvably-Closed-Galois-Groups-October-5-2026/open-homomorphisms-solvably-closed-galois-groups.pdf)
+
+**382. 算术张量几何、周期与超越性。** 证明 ℂ 上的 Schanuel 猜想及其对每个素数的 <i>p</i>-进类似。特别地，<i>e</i> 与 π 代数无关。复情形还蕴含四指数猜想。实指数域的一阶理论可判定，回答 Tarski 问题。数 π、ζ(3)、ζ(5)、… 代数无关，多重 zeta 值满足 Zagier 维数公式。Mumford–Tate 猜想对 ℂ 的有限生成子域上的阿贝尔簇与 1-motive 成立。Leopoldt 猜想与 Gross–Kuz’min 猜想对每个数域与每个素数成立。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/382.md)）
+
+&emsp;[Arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf)
+
+&emsp;[Adelic comparison for tensors and Hodge filtrations](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf)
+
+&emsp;[Monodromy and algebraic relations among periods](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf)
+
+&emsp;[Schanuel’s conjecture](https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf)
+
+&emsp;[The Mumford–Tate conjecture for abelian varieties](https://github.com/openai/math/blob/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf)
+
+&emsp;[Algebraic independence of odd zeta values](https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf)
+
+&emsp;[The conjectures of Leopoldt and Gross–Kuz’min](https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf)
+
+&emsp;[The p-adic Schanuel conjecture](https://github.com/openai/math/blob/main/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf)
+
+**383. 丢番图问题。** 证明每个数域上的 <i>abc</i> 猜想以及 Vojta 截断高度猜想的有效形式。对满足 <i>a</i> + <i>b</i> = <i>c</i> 的互素正整数，当 ε &gt; 0 为有理数时，$`c\le K_{\varepsilon}\operatorname{rad}(abc)^{1+\varepsilon}`$ 中的最小常数 $`K_{\varepsilon}`$ 可计算。论文还证明特征零有限生成域上的 Lang 几何猜想与强 Bombieri–Lang。在亏格至少 2 的光滑射影曲线上，有理点个数由亏格与数域单独界定。第三篇论文证明复混合志村簇的有效 Zilber–Pink。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/383.md)）
+
+&emsp;[The abc conjecture](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf)
+
+&emsp;[Vojta’s conjecture and strong Bombieri–Lang](https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf)
+
+&emsp;[Effective Zilber–Pink for mixed Shimura varieties](https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf)
+
+**384. Dedekind zeta 函数的扩展黎曼假设。** 证明黎曼假设并将其推广到每个数域。Dedekind zeta 函数在带形 0 &lt; Re <i>s</i> &lt; 1 中的每个零点实部都是 1/2。对任意数域上的狄利克雷 <i>L</i> 函数与有限阶 Hecke <i>L</i> 函数同样成立。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/384.md)）
+
+&emsp;[The extended Riemann hypothesis for Dedekind zeta functions](https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf)
+
+**385. Beal 猜想与 powerful 数列。** 证明 Beal 猜想。若正整数满足 $`x^i+y^j=z^k`$ 且 $`i,j,k\ge 3`$，则三个底有公共素因子。指数相等时给出费马大定理。论文还解决正整数 Nagell–Ljunggren 方程与有理数上带符号的 Catalan 方程。若正整数的每个素因子至少出现两次，则称为 powerful。更强的结果——不存在三个 powerful 整数构成公差为一或二的等差数列——推出 Erdős–Mollin–Walsh 猜想。证明使用算术张量几何的高度不等式。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/385.md)）
+
+&emsp;[Beal’s conjecture and primes of order three](https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf)
+
+&emsp;[The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions](https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf)
+
+&emsp;[Simultaneous adelic comparison and arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf)
+
+&emsp;[Absolute spectral height inequalities on the projective line](https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf)
+
+**386. BSD 秩猜想与 Tate–Shafarevich 群。** 对 ℚ 上每条椭圆曲线，有理点群的秩等于其 <i>L</i> 函数在 1 处的零点阶。这在千禧年大奖表述下解决 Birch–Swinnerton-Dyer 猜想。这些曲线及其所有对称幂满足黎曼假设。数域上每个阿贝尔簇的 Tate–Shafarevich 群有限。在正特征中证明除子的 Tate 猜想。对整体函数域上的阿贝尔簇，由此得到 Tate–Shafarevich 群有限性与完整 BSD 公式。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/386.md)）
+
+&emsp;[On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ](https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf)
+
+&emsp;[Finiteness of Tate–Shafarevich groups of abelian varieties over number fields](https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf)
+
+&emsp;[The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers](https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf)
+
+&emsp;[The Tate conjecture for divisors in positive characteristic](https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf)
+
+**387. 数域上阿贝尔簇的 BSD 猜想。** 对数域 <i>K</i> 上每个阿贝尔簇 <i>A</i>，$`L(A/K,s)`$ 在 1 处的 Taylor 级数从次数 $`\mathrm{rank}\,A(K)`$ 开始，首项系数为 Birch–Swinnerton-Dyer 所预言的值。周期、高度与整 Selmer 复形在综合算术上同调中定义一个体积。与欧拉乘积比较给出该系数的绝对值。Frobenius 迹和中的相消使 <i>L</i> 在实数 $`s>1`$ 上保持为正。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/387.md)）
+
+&emsp;[Artin holomorphy and positive interpolation](https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf)
+
+&emsp;[Synthetic arithmetic cohomology I. Construction and Riemann–Roch](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf)
+
+&emsp;[Synthetic arithmetic cohomology II. Comparison to Galois cohomology](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/paper.pdf)
+
+&emsp;[Synthetic arithmetic cohomology III. Periods, heights and regulators](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/paper.pdf)
+
+&emsp;[The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over ℚ](https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf)
+
+&emsp;[Synthetic arithmetic cohomology IV. <i>L</i>-functions of abelian varieties](https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf)
+
+&emsp;[The Birch and Swinnerton-Dyer conjecture for abelian varieties over number fields](https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf)
+
+&emsp;[Artin twists and the equivariant Birch and Swinnerton-Dyer conjecture](https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf)
+
+---
+
+## 2. 代数与复几何（Algebraic and complex geometry，36 个族）
 
 **032. CM 阿贝尔簇的有理 Hodge 猜想。** 对每个复 CM 阿贝尔簇，在任意维数与余维数下证明有理 Hodge 猜想。经由 Milne 的定理，这也给出有限域上所有阿贝尔簇的 Tate 猜想，以及任意特征下阿贝尔簇的 Hodge 标准猜想。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/032.md)）
 
@@ -429,6 +501,10 @@
 
 &emsp;[Global quantum geometric Langlands at irrational level](https://github.com/openai/math/blob/main/preprints/Global-quantum-geometric-Langlands-at-irrational-level-October-4-2026/quantum-langlands.pdf)
 
+---
+
+## 3. 实与复分析（Real and complex analysis，16 个族）
+
 **071. Koebe 圆域猜想。** 解决 Koebe 圆域猜想的存在性部分：黎曼球面上的每个域共形等价于一个补分支均为圆盘或点的域。还证明带共形可去边界的圆域是刚性的——到另一圆域的每个共形等价都是 Möbius 变换，建立 He–Schramm 猜想的这一方向。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/071.md)）
 
 &emsp;[Removable Boundaries and Rigidity of Circle Domains](https://github.com/openai/math/blob/main/preprints/Removable-Boundaries-and-Rigidity-of-Circle-Domains-September-23-2026/paper.pdf)
@@ -514,6 +590,10 @@
 **086. 三线性希尔伯特变换的 <i>L</i>³ 界。** 证明带移位 $`x-t`$、$`x-2t`$、$`x-3t`$ 的主值三线性希尔伯特变换从 $`L^3(\mathbb R)^3`$ 到 $`L^1(\mathbb R)`$ 有界。解决标准猜想中斜率 1、2、3 的 <i>L</i>³ 指数情形。
 
 &emsp;[An <i>L</i><sup>3</sup> bound for the trilinear Hilbert transform](https://github.com/openai/math/blob/main/preprints/An-L3-bound-for-the-trilinear-Hilbert-transform-October-5-2026/paper.pdf)
+
+---
+
+## 4. 凸几何与度量几何（Convex and metric geometry，15 个族）
 
 **087. Mahler 猜想、函数不等式与极坐标乘积辛宽度。** 在每个维数解决对称与非对称几何 Mahler 猜想：体积积的最小化子分别是 Hanner 多面体与单纯形，所有等号情形均已分类。相应的锐利函数 Mahler 不等式同样成立。对 <i>n</i> ≥ 2，维数 2n 的每个对称极坐标乘积 $`K\times K^\circ`$ 的 Gromov 宽度为 4。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/087.md)）
 
@@ -605,6 +685,10 @@
 
 &emsp;[A sharp entropy bound and the simplex inequality for isotropic constants](https://github.com/openai/math/blob/main/preprints/A-sharp-entropy-bound-and-the-simplex-inequality-for-isotropic-constants-October-5-2026/isotropic-simplex.pdf)
 
+---
+
+## 5. 理论计算机科学（Theoretical computer science，43 个族）
+
 **102. 唯一游戏猜想与最优近似阈值。** 证明 Khot 的唯一游戏猜想。独立的直接归约还在无权图上建立：Max-Cut 超过 Goemans–Williamson 比值的近似是 NP 难的，顶点覆盖低于因子 2 的近似是 NP 难的，Min-UnCut 与有向反馈点集的任意固定常数因子近似是 NP 难的。这些直接证明使用已有的 PCP 与 Label Cover 难度结果。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/102.md)）
 
 &emsp;[The Unique Games Theorem](https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf)
@@ -651,7 +735,7 @@
 
 &emsp;[A cubic lower bound for border determinantal complexity of the permanent](https://github.com/openai/math/blob/main/preprints/A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026/A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026.pdf)
 
-**109. 低于 $`n\log n`$ 的整数乘法。** 在单台固定有限字母表、有限多条一维纸带的图灵机上，对每个输入长度以确定性最坏情形时间 $`O(n(\log n)^{1-\kappa})`$（$`\kappa=2^{-182}`$）精确相乘两个 <i>n</i> 位整数。这否定 Schönhage–Strassen 的 $`n\log n`$ 最优性猜想（普通多纸带位模型）。
+**109. 低于 $`n\log n`$ 的整数乘法。** 在单台固定有限字母表、有限多条一维纸带的图灵机上，对每个输入长度以确定性最坏情形时间 $`O(n(\log n)^{1-\kappa})`$（$`\kappa=2^{-182}`$）精确相乘两个 <i>n</i> 位整数。这否定 Schönhage–Strassen 的 $`n\log n`$ 最优性猜想（普通多纸带位模型）。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/109.md)）
 
 &emsp;[Integer multiplication below n log n](https://github.com/openai/math/blob/main/preprints/Integer-multiplication-below-n-log-n-September-23-2026/paper.pdf)
 
@@ -801,7 +885,7 @@
 
 **138. $`O(2^{0.49n})`$ 时间的子集和。** 对最坏情形子集和问题给出一致的随机化经典算法：在多项式位输入上以普通 $`O(2^{0.49n})`$ 字随机存取时间运行（<i>n</i> 计整数个数）。时间界在每次执行上成立，每个输入上成功概率至少 2/3。输入可含重复正整数；机器字有 $`O(n+b)`$ 位（<i>b</i> 为最大输入位长）。
 
-&emsp;[Subset Sum in Time $`O(2^{0.49n})`$](https://github.com/openai/math/blob/main/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026/subset-sum.pdf)
+&emsp;[Subset Sum in Time O(2<sup>0.49<i>n</i></sup>)](https://github.com/openai/math/blob/main/preprints/Subset-Sum-in-Time-2-power-0-49n-October-4-2026/subset-sum.pdf)
 
 &emsp;[A Low-Space Algorithm for Worst-Case Subset Sum](https://github.com/openai/math/blob/main/preprints/A-Low-Space-Algorithm-for-Worst-Case-Subset-Sum-September-26-2026/paper.pdf)
 
@@ -830,6 +914,36 @@
 **142. 素域上的确定性多项式因子分解。** 给出一致的确定性算法：在位复杂度关于 $`(n+1)\log p`$ 多项式内完全分解素域 𝔽<sub>p</sub> 上每个非零稠密 <i>n</i> 次多项式（含重数）。素数以二进制给出。不需要随机性、整数分解或本原根神谕，也不需要 GRH 假设。
 
 &emsp;[Deterministic Polynomial Factorization over Prime Fields](https://github.com/openai/math/blob/main/preprints/Deterministic-Polynomial-Factorization-over-Prime-Fields-October-4-2026/Deterministic-Polynomial-Factorization-over-Prime-Fields.pdf)
+
+**378. 时间指数猜想的证伪。** 对每个固定的 $`k\ge2`$，给出一个确定性算法，以时间 $`(n+m)^{O_k(1)}2^{n/(\log n)^{1/2+o(1)}}`$ 精确计数 $`k`$-CNF 公式的可满足赋值。由此得到 $`\mathsf{E}^{\mathsf{NP}}`$ 中一个语言在无穷多个输入长度上的超线性电路下界。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/378.md)）
+
+&emsp;[The Exponential Time Hypothesis is False](https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf)
+
+**379. 欧几里得张量几何及其在复杂性与组合中的应用。** 欧几里得张量价格给出算术层级的严格分离、任意域上哈密顿圈的电路下界、特征非 2 时积和式的电路下界，以及对固定花瓣数的无向日葵族的指数界。任意域上平方矩阵乘法指数为 $`9/4`$。有限阿贝尔傅里叶变换的对数指数为 $`1/2`$。纸带上的整数乘法在一台固定机器上用时 $`n(1+\log n)^{1/2+o(1)}`$，变元数弱 ETH 给出匹配的对数指数。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/379.md)）
+
+&emsp;[Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf)
+
+&emsp;[Paths, trees and grids separate Valiant’s hierarchy](https://github.com/openai/math/blob/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf)
+
+&emsp;[Circuit lower bounds for Hamiltonian cycle and the permanent](https://github.com/openai/math/blob/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf)
+
+&emsp;[The logarithmic exponent of finite Fourier transforms](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026/paper.pdf)
+
+&emsp;[The logarithmic exponent of integer multiplication on tapes](https://github.com/openai/math/blob/main/preprints/The-logarithmic-exponent-of-integer-multiplication-on-tapes-November-24-2026/paper.pdf)
+
+&emsp;[The matrix multiplication exponent is nine fourths](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf)
+
+&emsp;[An exponential bound for sunflowers](https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf)
+
+**380. 强多项式时间线性规划。** 给出确定性算法，以关于变量数与约束数的多项式步数求解任意实系数线性规划，回答 Smale 第九问题。有界简单有理多面体的图直径可以关于其面数超多项式，从而否定多项式 Hirsch 猜想。对任意事先给定的面维数次多项式界，例子可选得即使跨越此类面的移动也需要超多项式步。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/380.md)）
+
+&emsp;[Strongly polynomial linear programming](https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf)
+
+&emsp;[Superpolynomial graph diameter of simple polytopes](https://github.com/openai/math/blob/main/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf)
+
+---
+
+## 6. 动力系统与遍历理论（Dynamical systems and ergodic theory，12 个族）
 
 **143. 希尔伯特第十六问题：极限环的一致界。** 解决希尔伯特第十六问题的一致有界性断言：实平面多项式向量场的孤立周期轨道个数由只依赖次数的有限常数界定。对经典五次 Liénard 系统，精确最大值为两个极限环。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/143.md)）
 
@@ -892,6 +1006,10 @@
 &emsp;[Triple ergodic averages with distinct integer slopes](https://github.com/openai/math/blob/main/preprints/Triple-ergodic-averages-with-distinct-integer-slopes-October-4-2026/triple-ergodic-distinct-slopes.pdf)
 
 &emsp;[Pointwise convergence of triple ergodic averages for mixing transformations](https://github.com/openai/math/blob/main/preprints/Pointwise-convergence-of-triple-ergodic-averages-for-mixing-transformations-October-4-2026/pointwise-triple-ergodic-averages-mixing-transformations.pdf)
+
+---
+
+## 7. 组合数学（Combinatorics，37 个族）
 
 **155. 三维周期铺砌的反例。** 构造 ℤ³ 中的有限平移铺块：它能铺满空间但不容许完全周期铺砌，在最小可能的格维数否定周期铺砌猜想。其单位立方加厚给出 ℝ³ 中的同样反例，即使允许任意实平移向量。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/155.md)）
 
@@ -1067,6 +1185,10 @@
 
 &emsp;[Unbounded Violations of the Square-Root Degree Bound](https://github.com/openai/math/blob/main/preprints/Unbounded-Violations-of-the-Square-Root-Degree-Bound-September-26-2026/Unbounded-Violations-of-the-Square-Root-Degree-Bound-September-26-2026.pdf)
 
+---
+
+## 8. 代数（Algebra，18 个族）
+
 **193. Serre 交重数猜想。** 对任意正则局部环上非零有限生成模证明 Serre 交重数 $`\chi^R(M,N)`$ 的严格正性，条件为 $`M\otimes_R N`$ 有限长且 $`\dim M+\dim N=\dim R`$。这解决正性猜想，包括分歧混合特征情形。
 
 &emsp;[Positivity of Serre's Intersection Multiplicity](https://github.com/openai/math/blob/main/preprints/Positivity-of-Serres-Intersection-Multiplicity-September-23-2026/paper.pdf)
@@ -1160,6 +1282,10 @@
 &emsp;[Foulkes' conjecture for the sixth symmetric power](https://github.com/openai/math/blob/main/preprints/Foulkes-Conjecture-for-the-Sixth-Symmetric-Power-September-25-2026/main.pdf)
 
 &emsp;[Quadratic stabilization of the canonical Foulkes--Howe map](https://github.com/openai/math/blob/main/preprints/Quadratic-Stabilization-of-the-Canonical-Foulkes-Howe-Map-September-25-2026/paper.pdf)
+
+---
+
+## 9. 概率与统计力学（Probability and statistical mechanics，29 个族）
 
 **211. 随机平面地图的几何相图、扩散与谱。** 临界 Fortuin–Kasteleyn 平面地图在 $`0\lt q\le4`$ 时收敛到刘维尔量子引力球面、<i>q</i> &gt; 4 时收敛到布朗连续随机树，建立面–树几何相变。对 FK–Ising 与生成树加权地图，平稳随机游走收敛到极限球面上的刘维尔布朗运动。FK–Ising 谱结果还给出特征值与热迹的收敛（以所述布朗/LQG 输入为前提）。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/211.md)）
 
@@ -1429,6 +1555,10 @@
 
 &emsp;[The sharp singularity rate for biased symmetric sign matrices](https://github.com/openai/math/blob/main/preprints/The-sharp-singularity-rate-for-biased-symmetric-sign-matrices-October-4-2026/biased-symmetric-sign-singularity.pdf)
 
+---
+
+## 10. 数理逻辑（Mathematical logic，6 个族）
+
 **240. Shelah 最终范畴性与指定阈值障碍。** 在 ZFC 中证明 Shelah 最终范畴性猜想：对每个 Löwenheim–Skolem 数的界，存在一致阈值，使抽象初等类在阈值之上一个基数处的范畴性蕴含同一尾部的所有基数处的范畴性。范畴性指给定基数下同构意义唯一。在连续统假设下，某个提出的特定 Hanf 阈值不必充分。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/240.md)）
 
 &emsp;[A CH obstruction to a prescribed categoricity threshold](https://github.com/openai/math/blob/main/preprints/A-CH-Obstruction-to-a-Prescribed-Categoricity-Threshold-September-24-2026/paper.pdf)
@@ -1456,6 +1586,10 @@
 **245. 纯型系统中弱规范化蕴含强规范化。** 对每个纯型系统证明弱规范化蕴含强规范化：若每个合法上下文中的合法表达式都有 <i>β</i>-范式，则每个 <i>β</i>-约化序列终止。这解决 <i>β</i>-Barendregt–Geuvers–Klop 猜想，包括非函数规则与开上下文。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/245.md)）
 
 &emsp;[Weak and strong normalization in pure type systems](https://github.com/openai/math/blob/main/preprints/Weak-and-strong-normalization-in-pure-type-systems-September-25-2026/paper.pdf)
+
+---
+
+## 11. 群论（Group theory，14 个族）
 
 **246. Cannon 猜想。** 每个边界同胚于 <i>S</i>² 的词双曲群都容许核对数有限、在双曲三维空间上正常余紧的等距作用，证明 Cannon 猜想。每个无挠的此类群因此是闭双曲三维流形的基本群。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/246.md)）
 
@@ -1528,6 +1662,10 @@
 **259. 无固定价格的群。** 构造有限生成群，其两个本质自由概率测度保持作用的 cost 不同，否定回答一般固定价格问题。其 Bernoulli 作用的 cost 有界离开 1，而一列有限高扩张的 cost 趋于 1。
 
 &emsp;[A group without fixed price](https://github.com/openai/math/blob/main/preprints/A-group-without-fixed-price-October-5-2026/unequal-costs-rank-100-amalgam.pdf)
+
+---
+
+## 12. 数学物理（Mathematical physics，25 个族）
 
 **260. 时空 Penrose 不等式：包围面积、电荷、旋转与反德西特扩展。** 在主导能量、弱未来俘获、正包围面积与所述衰减假设下，对每个空间维数 <i>n</i> ≥ 3 的光滑单端渐近平坦初值，证明锐利包围面积时空 Penrose 不等式：以最小包围面积自下界定不变 ADM 质量，在附加视界假设下有等号刚性。带电上面积界处理双层三维数据；高维纯电扩展使用匹配的中性定理。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/260.md)）
 
@@ -1697,6 +1835,10 @@
 
 &emsp;[A Nearly Quartic Separation Between Randomized and Quantum Query Complexity](https://github.com/openai/math/blob/main/preprints/A-Nearly-Quartic-Separation-Between-Randomized-and-Quantum-Query-Complexity-October-5-2026/quartic-query-separation.pdf)
 
+---
+
+## 13. 算子代数（Operator algebras，19 个族）
+
 **285. Baum–Connes 与 Kadison–Kaplansky 的反例。** 经由有理单射性失效与装配映射满射性的独立失效，否定无系数约化 Baum–Connes 猜想。有限生成无挠例子见证单射性失效。另外，一个无挠群在其约化群 C*-代数中有非平凡投影，否定 Kadison–Kaplansky 猜想。
 
 &emsp;[A torsion-free counterexample to reduced Baum–Connes injectivity](https://github.com/openai/math/blob/main/preprints/A-Torsion-Free-Counterexample-to-Reduced-Baum-Connes-Injectivity-September-23-2026/paper.pdf)
@@ -1797,6 +1939,10 @@
 
 &emsp;[Weak pure infiniteness and O-infinity absorption](https://github.com/openai/math/blob/main/preprints/Weak-pure-infiniteness-and-O-infinity-absorption-September-25-2026/paper.pdf)
 
+---
+
+## 14. 拓扑学（Topology，19 个族）
+
 **304. 每个维数的 Hilbert–Smith 猜想。** 每个在连通有限维拓扑流形上忠实且联合连续作用的局部紧第二可数豪斯多夫群都是李群。这证明无边界豪斯多夫第二可数流形上所有有限维数的 Hilbert–Smith 猜想。
 
 &emsp;[The Hilbert–Smith conjecture in every finite dimension](https://github.com/openai/math/blob/main/preprints/The-Hilbert-Smith-conjecture-in-every-finite-dimension-September-23-2026/paper.pdf)
@@ -1885,6 +2031,24 @@
 
 &emsp;[A Counterexample to Wall's D(2) Problem](https://github.com/openai/math/blob/main/preprints/A-Counterexample-to-Walls-D2-Problem-October-6-2026/wall-d2-counterexample.pdf)
 
+**381. 怪球面与光滑庞加莱猜想。** 光滑四维庞加莱猜想不成立。Khovanov 同调检测到在每个柄分解中都需要一柄与三柄的怪四维球面，也检测到标准 $`S^4`$ 中纽结群为无限循环的光滑纽结二维球面。非阿贝尔单极子次数给出无穷多个两两不微分同胚的 $`S^4`$ 光滑结构，其 Yamabe 不变量至多 $`-8\sqrt{2}\,\pi`$；其中一个恰为该值，且没有任何共形类达到。该球面生成有向光滑同伦四维球面连通和幺半群的自由循环子幺半群。整个幺半群不是有限生成的。在一个无穷族中，只要指标集不交，连通和就不微分同胚，除非两者皆空；允许重复并忽略定向时亦然。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/381.md)）
+
+&emsp;[Exotic four-spheres detected by Khovanov homology](https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf)
+
+&emsp;[Gluing, sweep operators and skein width in dimension four](https://github.com/openai/math/blob/main/preprints/Gluing-sweep-operators-and-skein-width-in-dimension-four-December-4-2026/paper.pdf)
+
+&emsp;[A smoothly knotted two-sphere with infinite cyclic knot group](https://github.com/openai/math/blob/main/preprints/A-smoothly-knotted-two-sphere-with-infinite-cyclic-knot-group-December-4-2026/paper.pdf)
+
+&emsp;[Polynomial monopole degrees and infinitely many exotic four-spheres](https://github.com/openai/math/blob/main/preprints/Polynomial-monopole-degrees-and-infinitely-many-exotic-four-spheres-December-4-2026/paper.pdf)
+
+&emsp;[The exact Yamabe invariant of an exotic four-sphere](https://github.com/openai/math/blob/main/preprints/The-exact-Yamabe-invariant-of-an-exotic-four-sphere-December-4-2026/paper.pdf)
+
+&emsp;[The connected-sum monoid of smooth homotopy four-spheres](https://github.com/openai/math/blob/main/preprints/The-connected-sum-monoid-of-smooth-homotopy-four-spheres-December-4-2026/paper.pdf)
+
+---
+
+## 15. 泛函分析（Functional analysis，11 个族）
+
 **322. Tingley 球面等距问题。** 解决 Tingley 问题：非零实巴拿赫空间单位球面之间的每个满射等距都唯一延拓为整个空间上的满射实线性等距。不施加维数限制，故单位球面的度量几何决定巴拿赫空间到线性等距。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/322.md)）
 
 &emsp;[A positive solution to Tingley’s problem](https://github.com/openai/math/blob/main/preprints/A-positive-solution-to-Tingleys-problem-September-23-2026/paper.pdf)
@@ -1944,6 +2108,10 @@
 **332. <i>ℓ</i>₁ 的度量 Markov 余型与希尔伯特空间 Lipschitz 延拓。** 证明实 <i>ℓ</i>₁ 有度量 Markov 余型二，回答 Mendel–Naor 问题。因此，从实希尔伯特空间任意子集到 <i>ℓ</i>₁ 的每个 Lipschitz 映射都以普适乘性损失延拓到全空间，解决此目标的 Ball 延拓问题。
 
 &emsp;[Metric Markov Cotype Two of <i>ℓ</i><sub>1</sub>](https://github.com/openai/math/blob/main/preprints/Metric-Markov-Cotype-Two-of-l1-October-5-2026/l1-markov-cotype.pdf)
+
+---
+
+## 16. 微分几何（Differential geometry，29 个族）
 
 **333. 曲面到 ℝ⁴ 的光滑等距浸入。** 每个闭光滑黎曼曲面都容许到 ℝ⁴ 的光滑等距浸入，解决四维等距浸入问题的闭曲面形式。这包括不可定向曲面与任意高斯曲率的度量。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/333.md)）
 
@@ -2101,6 +2269,10 @@
 
 &emsp;[A Three-Dimensional Counterexample to Integer-Degree Harmonic Dimension Comparison](https://github.com/openai/math/blob/main/preprints/A-Three-Dimensional-Counterexample-to-Integer-Degree-Harmonic-Dimension-Comparison-September-26-2026/paper.pdf)
 
+---
+
+## 17. 偏微分方程（Partial differential equations，16 个族）
+
 **362. 相对论 Vlasov–Maxwell 的整体光滑性。** 证明三维单物种相对论 Vlasov–Maxwell 系统的大数据整体存在唯一性。光滑容许初值可以任意，只要粒子密度紧支撑、电磁场能量有限且各阶导数有界；解在每个有限时间区间上保持光滑。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/362.md)）
 
 &emsp;[Global classical solutions of the three-dimensional relativistic Vlasov–Maxwell system](https://github.com/openai/math/blob/main/preprints/Global-classical-solutions-of-the-three-dimensional-relativistic-Vlasov-Maxwell-system-September-23-2026/paper.pdf)
@@ -2189,11 +2361,7 @@
 
 **377. 无穷调和函数的内部 $`C^{1,\alpha}`$ 正则性。** 证明每个维数 <i>d</i> ≥ 3 中有界无穷调和函数的一致内部 $`C^{1,\alpha_d}`$ 正则性（正指数只依赖维数）。梯度在半单位球上的上确界范数与 Hölder 半范数由单位球上振荡的维数相关常数倍界定。指数非显式。
 
-&emsp;[Uniform Interior $`C^{1,\alpha}`$ Estimates for Infinity-Harmonic Functions](https://github.com/openai/math/blob/main/preprints/Uniform-Interior-C1alpha-Estimates-for-Infinity-Harmonic-Functions-October-4-2026/interior-c1-infinity-harmonic.pdf)
-
-**378. 时间指数猜想的证伪。** 对每个固定的 $`k\ge2`$，给出一个确定性算法，以时间 $`(n+m)^{O_k(1)}2^{n/(\log n)^{1/2+o(1)}}`$ 精确计数 $`k`$-CNF 公式的可满足赋值。由此得到 $`\mathsf{E}^{\mathsf{NP}}`$ 中一个语言在无穷多个输入长度上的超线性电路下界。（[Lean 形式化](https://github.com/openai/math/blob/main/lean/docs/378.md)）
-
-&emsp;[The Exponential Time Hypothesis is False](https://github.com/openai/math/blob/main/preprints/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper.pdf)
+&emsp;[Uniform Interior C<sup>1,α</sup> Estimates for Infinity-Harmonic Functions](https://github.com/openai/math/blob/main/preprints/Uniform-Interior-C1alpha-Estimates-for-Infinity-Harmonic-Functions-October-4-2026/interior-c1-infinity-harmonic.pdf)
 
 ---
 

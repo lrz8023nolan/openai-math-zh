@@ -4,7 +4,7 @@
 
 ## 1. 项目定位与合规底线
 
-- 本项目是 **openai/math（722 篇 AI 生成数学手稿，Apache-2.0）的非官方中文对照阅读版**。
+- 本项目是 **openai/math（截至 `0364b3e` 为 764 篇 AI 生成数学手稿，Apache-2.0）的非官方中文对照阅读版**。
 - 必须保留：LICENSE（Apache-2.0）、NOTICE.md 修改标注、每篇首页的「非官方中文对照翻译，以英文原文为准」声明。
 - 定位是阅读辅助，不是官方译本；术语以仓库根目录 `glossary.md` 为准。
 
@@ -13,7 +13,7 @@
 ```
 openai-math-zh/
 ├── README.md / LICENSE / NOTICE.md / progress.md / glossary.md
-├── contents-zh/CONTENTS-zh.md      # 373 成果族中文目录（脚本生成）
+├── contents-zh/CONTENTS-zh.md      # 382 成果族中文目录（脚本生成）
 ├── preprints-zh/
 │   ├── <上游手稿 Slug>/            # 每篇全文翻译一个目录，Slug 与上游完全一致
 │   │   ├── build/                  # 中文 LaTeX 译稿（对应上游 build/）
@@ -96,11 +96,11 @@ openai-math-zh/
 
 | 文件 | 用途 |
 |---|---|
-| `parse_contents.py` | 解析上游 CONTENTS.md → `contents_parsed.json`（373 族/721 篇/245 Lean） |
+| `parse_contents.py` | 解析上游 CONTENTS.md → `contents_parsed.json`（382 族/764 篇/255 Lean） |
 | `patch.py` | 修补解析器漏抓的 2 篇（CAT(0) 括号路径问题） |
 | `enrich.py` | 从 overview.tex 回填学科标签 |
-| `assemble_contents.py` | 拼装 CONTENTS-zh.md，内置 373/721/245 校验；上游更新后重跑即可 |
-| `tools/zh/zh_*.tsv` | 373 条目录译文（`编号\t标题\t描述\tlean`）；族有更新时改 tsv 再重跑拼装 |
+| `assemble_contents.py` | 拼装 CONTENTS-zh.md，按解析结果校验族数；上游更新后重跑即可 |
+| `tools/zh/zh_*.tsv` | 382 条目录译文（`编号\t标题\t描述\tlean`）；族有更新时改 tsv 再重跑拼装 |
 
 翻译中间产物（分段译文）曾放在 `tools/<paper>_parts/`，最终会拼回 sections/；这个环节可选，直接写 sections/ 也可以。
 
@@ -144,13 +144,13 @@ git sparse-checkout set --no-cone '/README.md' '/CONTENTS.md' '/overview.tex' '/
 
 `lean-zh/` 只收有上游 Lean 形式化的成果族（003、102、378、384），索引见 `lean-zh/README.md`。002 与 074 上游没有 Lean 形式化。
 
-**待译**：004 希尔伯特第十（ℚ）、017 π 无理性指数、032 CM Hodge 猜想（建议顺带重写已过时的 summaries-zh/032）、143 希尔伯特第十六、246 Cannon、287 自由群因子；另有 074 四维挂谷（约 13700 行，工作量约两倍）与 003 族另两篇（9-30 初版、Landau–Siegel 零点）可选。
+**待译**：004 希尔伯特第十（ℚ）、017 π 无理性指数、032 CM Hodge 猜想、143 希尔伯特第十六、246 Cannon、287 自由群因子；另有 074 四维挂谷（约 13700 行，工作量约两倍）与 003 族另两篇（9-30 初版、Landau–Siegel 零点）可选。`summaries-zh/032` 已按现行 5 篇手稿重写。
 
-上游同步方法：fetch 最新 main → 重跑 §7 的解析/拼装管线 → 对比 `contents_parsed.json` 差异（新增族需补 tsv 译文）。2026-11 曾同步一次（7ef5c0c→4eaee87）。
+上游同步方法：fetch 最新 main → 重跑 §7 的解析/拼装管线 → 对比 `contents_parsed.json` 差异（新增族需补 tsv 译文）。2026-12-30 已同步至 `0364b3e`。
 
 ## 10. Git 与交付约定
 
-- 分工：AI 完成翻译与编译并 commit；**Nolan 手动 push** 到 github.com/lrz8023nolan/openai-math-zh（HTTPS + 凭据管理器，静默认证）。
+- 分工：AI 完成翻译与编译；每次推送前由用户指定将哪些变更合并为一个 commit，默认由用户用 Git Bash 手动 push 到 github.com/lrz8023nolan/openai-math-zh。只有用户明确指示时，助手才直接操作该 GitHub 库。
 - commit 粒度：一次任务一个完整 commit；多篇合并交付时可并入一个 commit（须用户同意）。
 - commit message 用英文，说明：论文 Slug、源码行数、页数、编译结果。
 - 编译中间产物（aux/log/out/bbl/blg/toc/brf/synctex）已在 .gitignore；`paper-zh.pdf` 与译稿源码都提交。

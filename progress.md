@@ -1,6 +1,6 @@
 # 翻译进度与认领状态
 
-> 「摘要精译」指 summaries-zh/ 下的标准论文式对照翻译（标题／摘要／主结果中英对照 + 背景注解）；「全文翻译」指与上游 preprints/ 目录一一对应的完整论文中文版（LaTeX 复刻）；「成果族目录」指 contents-zh/CONTENTS-zh.md 的 372 族中文目录。
+> 「摘要精译」指 summaries-zh/ 下的标准论文式对照翻译（标题／摘要／主结果中英对照 + 背景注解）；「全文翻译」指与上游 preprints/ 目录一一对应的完整论文中文版（LaTeX 复刻）；「成果族目录」指 contents-zh/CONTENTS-zh.md 的中文目录。
 
 ## 目录结构说明
 
@@ -17,7 +17,7 @@
 | 003 | 准黎曼猜想 | 数论 | ✅ | ✅ 完成 | [003-quasi-riemann-hypothesis.md](preprints-zh/summaries-zh/003-quasi-riemann-hypothesis.md) |
 | 004 | ℚ 上的希尔伯特第十问题 | 数论 | ❌ | ✅ 完成 | [004-hilbert-tenth-q.md](preprints-zh/summaries-zh/004-hilbert-tenth-q.md) |
 | 017 | π 的无理性指数为 2 | 数论 | ✅ | ✅ 完成 | [017-irrationality-exponent-pi.md](preprints-zh/summaries-zh/017-irrationality-exponent-pi.md) |
-| 032 | CM 阿贝尔簇 Hodge 猜想与 K3 | 代数与复几何 | ❌ | ✅ 完成 | [032-cm-hodge-k3.md](preprints-zh/summaries-zh/032-cm-hodge-k3.md) |
+| 032 | CM 阿贝尔簇的有理 Hodge 猜想 | 代数与复几何 | ✅ | ✅ 完成 | [032-cm-hodge-k3.md](preprints-zh/summaries-zh/032-cm-hodge-k3.md) |
 | 074 | 挂谷问题（三维/四维） | 实与复分析 | ❌ | ✅ 完成 | [074-kakeya-3d-4d.md](preprints-zh/summaries-zh/074-kakeya-3d-4d.md) |
 | 102 | 唯一游戏猜想 | 理论计算机科学 | ✅ | ✅ 完成 | [102-unique-games.md](preprints-zh/summaries-zh/102-unique-games.md) |
 | 143 | 希尔伯特第十六问题：极限环一致界 | 动力系统与遍历理论 | ✅ | ✅ 完成 | [143-hilbert-16-limit-cycles.md](preprints-zh/summaries-zh/143-hilbert-16-limit-cycles.md) |
@@ -32,7 +32,7 @@
 |---|---|---|---|---|
 | 102-1 | [The-Unique-Games-Theorem-September-23-2026](https://github.com/openai/math/blob/main/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf)（唯一游戏定理） | 102 唯一游戏猜想 | ✅ 完成（59 页） | [build/](preprints-zh/The-Unique-Games-Theorem-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-Unique-Games-Theorem-September-23-2026/paper-zh.pdf) |
 | 102-2 | [A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026](https://github.com/openai/math/blob/main/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf)（最优 Max-Cut 难度的直接证明） | 102 唯一游戏猜想 | ✅ 完成（37 页） | [build/](preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper-zh.pdf) |
-| — | 其余 6 篇精选 | — | ⏳ 待译 | 逐篇推进，流程同上 |
+| — | 004、017、032、143、246、287 等精选全文 | — | ⏳ 待译 | 摘要精译已完成；全文按篇推进 |
 
 **上游新增（2026-10-27 同步，上游 commit `7ef5c0c`）**：
 
@@ -64,12 +64,13 @@
 
 ## 成果族目录翻译（contents-zh/）
 
-- 状态：**✅ 完成**——[CONTENTS-zh.md](contents-zh/CONTENTS-zh.md) 覆盖全部 **373 个成果族 / 721 篇手稿**（245 个族带 Lean 形式化标记，已随上游 2026-11 更新同步），编号与上游一一对应，按 17 个学科分组。
-- 后续深化：各手稿摘要的中文翻译与逐节精读，通过 issue 认领（见 CONTRIBUTING.md，待建）。
+- 状态：**✅ 完成**——[CONTENTS-zh.md](contents-zh/CONTENTS-zh.md) 覆盖全部 **382 个成果族 / 764 篇手稿**（255 个族带 Lean 形式化标记，已随上游 2026-12-27 更新同步），编号与上游一一对应，按 17 个学科分组。
+- 后续深化：各手稿摘要的中文翻译与逐节精读。认领说明尚未单独成文。
 
 ## 上游同步
 
 - 目录翻译基于上游 commit `adc7f12`（2026-10-06）。
 - 2026-10-27 同步至上游 commit `7ef5c0c`，新增 ETH 证伪论文全文翻译（见上表）。
 - 2026-12-17 同步至上游 commit `0a7d702`（2026-12-12，PR #8），新增成果族 384 全文翻译与 Lean 导读（见上表）。
+- 2026-12-30 同步至上游 commit `0364b3e`（2026-12-27，PR #11），中文目录更新为 382 族 / 764 篇 / 255 个 Lean 标记；重写已过时的 `summaries-zh/032`。已译 7 篇全文对应的上游源码在此次更新中未改动。
 - 上游承诺持续补充 Lean 形式化与修订。上游更新后，本表将标记过时译文。
