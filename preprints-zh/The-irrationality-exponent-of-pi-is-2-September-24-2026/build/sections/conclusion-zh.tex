@@ -1,0 +1,151 @@
+\section{参数选择与定理~\ref{thm:main} 的证明}
+\label{sec:parameters}
+
+我们现在把插值定理与行列式估计结合起来。
+选取的次序至关重要：维数在逼近尺度之前固定，并且所有这些数据都在多项式
+次数趋于无穷之前固定。
+
+\begin{lemma}\label{par:constants}
+对每个实数 \(\nu>2\)，存在正有理数
+\(\theta,A,B,C\)，使得
+\begin{equation}\label{par:inequalities}
+0<\theta<A<B<1,\qquad
+\nu(A-\theta)>1-\theta,\qquad
+C>1,\quad B<1/C,\quad B<C\theta<1.
+\end{equation}
+随后可以选取 \(0<\eta<1\)，使得
+\begin{equation}\label{par:gap}
+g:=\nu\bigl(A(1-\eta)-\theta\bigr)-(1-\theta)>0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+选取有理数 \(b\) 满足 \(1/2<b<1-1/\nu\)。
+对充分小的正有理数 \(\delta\)，令
+\(\theta=1-\delta\) 且 \(A=1-b\delta\)。则 \(0<\theta<A<1\)，并且
+\[
+\nu(A-\theta)-(1-\theta)
+=\bigl(\nu(1-b)-1\bigr)\delta>0,
+\]
+而
+\[
+\theta-A^2=(2b-1)\delta-b^2\delta^2>0.
+\]
+因此区间 \((A/\theta,1/A)\) 非空。
+在这一区间中选取有理数 \(C\)。由于 \(A>\theta\)，有
+\(C>1\)；由于 \(\theta<A\)，又有
+\(C\theta<\theta/A<1\)。
+现在在 \(A\) 与
+\(\min(1/C,C\theta)\) 之间选取有理数 \(B\)。这证明 \eqref{par:inequalities}。
+最后，\(\eta=0\) 处的严格不等式允许在 \eqref{par:gap} 中取充分小的
+\(\eta>0\)。
+\end{proof}
+
+这一构造中所用的两个不等式作用不同。
+不等式 \(\nu(A-\theta)>1-\theta\) 提供
+逼近误差间隙。不等式 \(A^2<\theta\) 允许
+\(A/\theta<C<1/A\)，从而可以选取 \(B\)，使得
+\(CB<1\)，\(C\theta/B>1\)，并且 \(B/A>1\)。结合第~\ref{det:section} 节的
+满单纯形计数，这三个比值使依赖维数的误差趋于零，同时碰撞节省
+趋于无穷。我们现在选取一个同时实现
+这两项要求的有限维数；它在整个次数极限中保持固定。
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+固定 \(\nu>2\)。为得到矛盾，假定存在任意
+大的正整数 \(q\)，使某个 \(p\in\ZZ\) 满足
+\begin{equation}\label{par:good}
+\left|\pi-\frac pq\right|\le q^{-\nu}.
+\end{equation}
+固定引理~\ref{par:constants} 中的 \(\theta,A,B,C,\eta,g\)，并令
+\(\varepsilon_0=\min(g/2,1/2)\)。
+先选取充分大的 \(F_0>2/\theta\)，使得
+\(\nu/F_0<\varepsilon_0/3\)。
+
+对整数 \(m\)，令
+\begin{equation}\label{par:dimension}
+K=\lfloor C^m\rfloor,\qquad
+w_0=B^{-m},\qquad
+v_0=2K\theta^m w_0.
+\end{equation}
+这些是可容许的有理插值数据：
+\begin{equation}\label{par:volume}
+K\theta^m\le(C\theta)^m<1,\qquad
+K\frac{w_0}{v_0}\theta^m=\frac12.
+\end{equation}
+当 \(m\to\infty\) 时相关极限为
+\begin{equation}\label{par:limits}
+\frac{K}{w_0}\le(CB)^m\longrightarrow0,\qquad
+v_0\sim2\left(\frac{C\theta}{B}\right)^m\longrightarrow\infty,
+\qquad
+\frac{m}{v_0}\longrightarrow0.
+\end{equation}
+用命题~\ref{det:comparison} 的记号，这些选取给出
+\begin{equation}\label{par:collision-growth}
+L=\frac{\eta^2K\theta^m}{(m+1)v_0A^m}
+ =\frac{\eta^2(B/A)^m}{2(m+1)}\longrightarrow\infty.
+\end{equation}
+因此，取 \(\Lambda=4\log2\) 与 \(c=(\log2)/4\)，选取充分大的
+\(m\)，使得
+\begin{equation}\label{par:dimension-margin}
+\frac{\Lambda F_0m+2\log2}{v_0}+\frac{100K}{w_0}
+ <\frac{\varepsilon_0}{3},
+\qquad cL>2.
+\end{equation}
+固定这一 \(m\)，从而固定 \(K,w_0,v_0\)。
+
+其余常数现在已经固定。逐次选取满足 \eqref{par:good} 的逼近
+\(p_i/q_i\)，其中
+\(w_i=\lceil\log q_i\rceil\)，使它们对
+定理~\ref{geom:interpolation} 充分大，并且另外满足
+\begin{equation}\label{par:weight-margin}
+\Lambda\sum_{i=1}^m\frac1{w_i}
++\frac{\theta+\log4+\log(2K)+\nu+\log(200K)}{w_*}
+ <\frac{\varepsilon_0}{3},
+\qquad w_*=\min_{i>0}w_i.
+\end{equation}
+这是可能的：先对每个 \(w_i\) 施加充分大的下界，
+使用 \(\sum_i1/w_i\le m/w_*\)，然后施加
+逐次几何阈值。所假定的分母
+无界，所以任何有限序列的这类要求都可以满足。
+权重分离的阈值独立于中心。
+对充分大的 \(q_i\)，有 \(p_i\ne0\)，从而
+\(c_{ji}=jr_i\)，\(r_i=2\ii p_i/q_i\)，在每个坐标中对 \(j\)
+互不相同。不要求不同坐标之间独立。
+
+利用 \eqref{det:arith-error}、\eqref{det:translation-bound}、
+\eqref{det:hol-error} 与 \eqref{det:analytic-error}，误差之和
+恰好是
+\[
+\begin{aligned}
+E_{\rm ar}+E_{\rm an}
+&=\frac{\nu}{F_0}
+ +\frac{\Lambda F_0m+2\log2}{v_0}+\frac{100K}{w_0}\\
+&\quad +\Lambda\sum_i\frac1{w_i}
+ +\frac{\theta+\log4+\log(2K)+\nu+\log(200K)}{w_*}.
+\end{aligned}
+\]
+我们的三项选取使它小于 \(\varepsilon_0\)。
+特别地它小于 \(g\)，同时
+\(cL>2>1+E_{\rm ar}+E_{\rm an}\)。
+命题~\ref{det:comparison} 的全部假设现在成立，
+得到矛盾。该命题中的次数 \(H\) 只在刚才选定的维数、权重与中心
+固定之后才趋于无穷。
+
+我们对每个固定的 \(\nu>2\)，排除了任意大 \(q\) 满足
+\eqref{par:good} 的可能。这给出所需的最终下界，
+并且实际上带有严格不等式。该矛盾允许未约分
+分数与零误差。若 \(\pi\) 是有理数，则具有任意大分母的精确表示
+将与它矛盾；因此
+\(\pi\) 是无理数。
+
+最后把单位区间分成 \(N\) 等份，并对
+\(0,\pi,\ldots,N\pi\) 模一应用鸽巢原理。存在 \(p\in\ZZ\)
+与 \(1\le q\le N\)，使得
+\[
+0<\left|\pi-\frac pq\right|\le\frac1{qN}\le\frac1{q^2}.
+\]
+约分之后，同一误差至多是约化分母平方的倒数。这些误差随 \(N\to\infty\) 趋于零；
+无理性迫使约化分母无界。
+因此定义不等式中每个小于二的指数都出现无穷多次。于是 \(\mu(\pi)\ge2\)，而已经证明的上界
+给出 \(\mu(\pi)=2\)。
+\end{proof}

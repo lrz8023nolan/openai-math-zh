@@ -1,0 +1,153 @@
+\section{Flint--Hills 级数及其推广}\label{sec:series}
+
+我们先证明推论~\ref{thm:flinthills}。Alekseyev 证明
+经典 Flint--Hills 级数收敛需要
+\(\mu(\pi)\le5/2\) \cite[Corollary~4]{alekseyev}；Meiburg 证明
+\(\mu(\pi)<5/2\) 是充分的 \cite[Theorem~2.5]{meiburg}。
+我们纳入定理~\ref{thm:main} 的这一推论所需的简短间距论证。记
+\(\|x\|=\min_{p\in\ZZ}|x-p|\) 为到最近整数的距离。
+
+\begin{lemma}[二进间距估计]\label{series:dyadic}
+设 \(\alpha>0\) 为无理数。假定对某个 \(c>0\) 与
+\(1<\nu<5/2\)，
+\[
+ \|q\alpha\|\ge c q^{1-\nu}\qquad(q\in\ZZ,\ q\ge1).
+\]
+则
+\[
+ \sum_{q=1}^{\infty}\frac{1}{q^3\|q\alpha\|^2}<\infty.
+\]
+\end{lemma}
+
+\begin{proof}
+固定正整数 \(K\)，并令
+\(d=c(2K)^{1-\nu}\)。对 \(K\le q<2K\)，圆周 \(\RR/\ZZ\) 上的点
+\(q\alpha\) 到零的距离至少为
+\(d\)。两个不同的这种点的圆周距离也至少为
+\(d\)：把假设用于它们的非零整数
+差，其绝对值小于 \(2K\)，并使用
+\(1-\nu<0\)。
+
+在从零出发的任一半圆周上，把这些距离按
+递增次序排列。它们的第一个距离至少为 \(d\)，并且每个
+相继距离至少增加 \(d\)。因此这些距离
+至少为 \(d,2d,3d,\ldots\)。\(\alpha\) 的任何正整数倍都不落在
+半圆周的任一端点。因此
+\[
+ \sum_{K\le q<2K}\frac{1}{q^3\|q\alpha\|^2}
+ \le \frac{2}{K^3d^2}\sum_{j=1}^{\infty}\frac{1}{j^2}
+ =O\bigl(K^{2\nu-5}\bigr).
+\]
+隐含常数只依赖 \(c\) 与 \(\nu\)。
+由于 \(2\nu-5<0\)，对 \(K=1,2,4,\ldots\) 求和即证明
+断言。
+\end{proof}
+
+\begin{proof}[推论~\ref{thm:flinthills} 的证明]
+固定满足 \(2<\nu<5/2\) 的实数 \(\nu\)，并按
+定理~\ref{thm:main} 选取正整数 \(Q\)。在该定理中取最近
+整数分子，得到
+\[
+ \|q\pi\|\ge q^{1-\nu}\qquad(q\ge Q).
+\]
+同一定理已经确立 \(\pi\) 的无理性。因此
+\[
+ c=\min\left(\{1\}\cup
+       \left\{q^{\nu-1}\|q\pi\|:q\in\ZZ,\ 1\le q<Q\right\}\right)>0.
+\]
+于是对每个正整数 \(q\)，包括 \(Q\) 以下有限多个例外，都有
+\(\|q\pi\|\ge c q^{1-\nu}\)。
+因此引理~\ref{series:dyadic} 给出
+\begin{equation}\label{series:distance-sum}
+ \sum_{q=1}^{\infty}\frac{1}{q^3\|q\pi\|^2}<\infty.
+\end{equation}
+
+对每个正整数 \(n\)，选取到 \(n/\pi\) 最近的非负整数
+\(q\)，并按 \(q\) 把整数 \(n\) 分组。
+则 \(|n-q\pi|\le\pi/2\)。\(q=0\) 的那一组是有限的，并且它在
+Flint--Hills 级数中的各项有限，
+因为 \(\pi\) 的无理性排除了对正整数 \(n\) 有
+\(\sin n=0\)。对每个 \(q\ge1\)，其组落在长度
+\(\pi<4\) 的区间中，所以至多包含四个整数。
+该组中的每个整数都满足
+\[
+ n\ge\pi(q-1/2)\ge\frac{\pi q}{2}.
+\]
+正弦在 \([0,\pi/2]\) 上的凹性还给出
+\[
+ |\sin n|=|\sin(n-q\pi)|
+ \ge\frac{2}{\pi}|n-q\pi|
+ \ge\frac{2}{\pi}\|q\pi\|.
+\]
+因此由 \(q\ge1\) 指标的那一组的贡献
+至多为
+\[
+ \frac{8}{\pi}\frac{1}{q^3\|q\pi\|^2}.
+\]
+对这一界求和并使用 \eqref{series:distance-sum}，即证明
+\(\sum_{n\ge1}n^{-3}\sin^{-2}n\) 收敛，其中角以
+弧度计。
+\end{proof}
+
+
+同一间距论证给出双参数族的收敛判别法。
+
+\begin{corollary}[广义 Flint--Hills 级数]\label{series:generalized}
+对固定实数 \(a,b>0\)，级数
+\[
+ \sum_{n=1}^{\infty}\frac{1}{n^a|\sin n|^b}
+\]
+在角以弧度计时收敛，当且仅当
+\(a>\max\{1,b\}\)。
+\end{corollary}
+
+\begin{proof}
+先假定 \(a>\max\{1,b\}\)，并选取 \(\varepsilon>0\)
+使得 \(a>\max\{1,b\}+b\varepsilon\)。
+定理~\ref{thm:main}，像上面那样把有限多个例外分母
+吸收进一个正常数，给出对一切 \(q\ge1\) 有
+\(\|q\pi\|\ge c_\varepsilon q^{-1-\varepsilon}\)。
+对整数 \(K\ge1\)，令 \(d=c_\varepsilon(2K)^{-1-\varepsilon}\)。
+如同引理~\ref{series:dyadic} 的证明，\(\RR/\ZZ\) 上满足
+\(K\le q<2K\) 的点 \(q\pi\) 彼此 \(d\)-分离，
+并且到零的距离至少为 \(d\)。至多有 \(K\) 个点，所以半圆周排序给出
+\[
+ \sum_{K\le q<2K}\frac{1}{q^a\|q\pi\|^b}
+ \le 2K^{-a}d^{-b}\sum_{j=1}^{K}j^{-b}
+ \ll_{a,b,\varepsilon}
+ \begin{cases}
+ K^{1-a+b\varepsilon},&0<b<1,\\
+ K^{1-a+\varepsilon}\log(2K),&b=1,\\
+ K^{b-a+b\varepsilon},&b>1.
+ \end{cases}
+\]
+由 \(\varepsilon\) 的选取，\(K\) 的每个幂都是负的；
+对 \(K=1,2,4,\ldots\) 求和，并在 \(b=1\) 时计入对数因子，
+即证明
+\(\sum_{q\ge1}q^{-a}\|q\pi\|^{-b}\) 收敛。
+使用与前一证明相同的最近倍数分组。
+\(q=0\) 的组是有限的，而由 \(q\ge1\) 指标的组
+贡献至多
+\[
+ 4(2/\pi)^a(\pi/2)^b q^{-a}\|q\pi\|^{-b}.
+\]
+这证明所需的收敛。
+
+若 \(a\le1\)，包括边界 \(a=1\)，则
+\(|\sin n|\le1\) 把该级数从下方与发散
+级数 \(\sum n^{-a}\) 相比较。剩下考虑 \(1<a\le b\)。
+令 \(p_j/q_j\) 为 \(\pi\) 的连分数渐近分数，
+其正整数分子趋于无穷。它们满足
+\[
+ |\sin p_j|=|\sin(p_j-\pi q_j)|
+ \le|p_j-\pi q_j|<q_j^{-1}.
+\]
+由于 \(p_j/q_j\to\pi\)，最终有 \(p_j\le(\pi+1)q_j\)，从而
+\[
+ \frac{1}{p_j^a|\sin p_j|^b}
+ >p_j^{-a}q_j^b\ge(\pi+1)^{-b}p_j^{b-a}.
+\]
+当 \(a=b\) 时这些加项有正下界离开零，而当 \(a<b\) 时趋于
+无穷。因此该级数在整个
+\(1<a\le b\) 上也发散，包括其边界 \(a=b>1\)。
+\end{proof}

@@ -1,0 +1,425 @@
+\section{算术与解析行列式估计}
+\label{det:section}
+
+插值现在提供插值行列式所需的代数秩，其意义见
+\cite[Section~6]{laurent1991}。我们从一个满行子式的
+算术下界出发，再把它的各行平移到精确对数
+周期，以得到解析上界。
+
+本节中除 $H$ 以外的全部参数都固定。记
+\[
+ w\alpha=\sum_{i=1}^m w_i\alpha_i,
+ \qquad w_* =\min_{1\le i\le m}w_i,
+ \qquad \omega=2\pi\ii.
+\]
+令 $\nu>2$，并假定整数 $p_i$ 与 $q_i\ge2$ 满足
+\begin{equation}
+ \left|\pi-\frac{p_i}{q_i}\right|\le q_i^{-\nu},
+ \qquad w_i=\lceil\log q_i\rceil,
+ \qquad r_i=\frac{2\ii p_i}{q_i}
+ \quad(1\le i\le m).
+ \label{det:approximations}
+\end{equation}
+假定 $p_i\ne0$，并且 $m,K,w_0,v_0,\theta,w_1,\ldots,w_m$
+满足定理~\ref{geom:interpolation} 的假设，其中心为
+$c_{ji}=jr_i$，$0\le j<K$。特别地，对 $i>0$，$w_i$ 是正整数，
+而 $w_0$ 与 $v_0$ 是正有理数。固定
+$F_0>2/\theta$，并令
+\begin{equation}
+ T_i=\left\lceil\frac{F_0w_i}{v_0}\right\rceil,
+ \qquad
+ G_i(t)=\sum_{1\le k<T_i}\frac{(-1)^{k+1}t^k}{k}.
+ \label{det:truncations}
+\end{equation}
+空和为零。第一个省略项的权重为
+$v_0T_i\ge F_0w_i>w_i/\theta$。因此替换
+$u_i\mapsto u_i+G_i(t)-\log(1+t)$ 是保持加权滤过的可逆替换。
+它在每个权小于 $H$ 的有限系数空间上诱导可逆映射。于是把
+定理~\ref{geom:interpolation} 中的对数换成这些 $G_i$ 仍保持
+满射性。
+
+\subsection{满行秩子式及其算术大小}
+
+用单项式
+\[
+ P(Y,X)=Y^hX^\alpha,
+ \qquad h\in\ZZ_{\ge0},\quad \alpha\in\ZZ_{\ge0}^m,
+ \qquad w_0h+w\alpha\le H
+\]
+作为列，并用三元组
+\[
+ \rho=(j,s,\beta),\qquad
+ 0\le j<K,\quad s\in\ZZ_{\ge0},\quad\beta\in\ZZ_{\ge0}^m,
+ \qquad v_0s+\frac{w\beta}{\theta}<H
+\]
+作为行。矩阵元是下列多项式中 $t^su^\beta$ 的系数：
+\begin{equation}
+ P\bigl(1+t,jr_1+G_1(t)+u_1,\ldots,jr_m+G_m(t)+u_m\bigr).
+ \label{det:matrix}
+\end{equation}
+对一切充分大且充分可除的 $H$，按
+定理~\ref{geom:interpolation} 所允许的方式，选取一个使用每一行的
+方子式 $\Delta_H\ne0$。记其大小为 $M=M_H$，并令
+\begin{equation}
+ \bar b=\bar b_H=\frac{1}{MH}\sum_{\rho=(j,s,\beta)}w\beta.
+ \label{det:bbar}
+\end{equation}
+单纯形的初等格点计数给出
+\begin{equation}
+ M\sim
+ \frac{K\theta^mH^{m+1}}{(m+1)!\,v_0\prod_{i=1}^m w_i},
+ \qquad 0\le\bar b\le\theta.
+ \label{det:row-count}
+\end{equation}
+事实上，按 $H$ 缩放后，边长为 $H^{-1}$ 的格点盒是
+固定单纯形的 Riemann 和。其体积为
+$\theta^m/((m+1)!v_0\prod_iw_i)$；其边界体积为零，所以
+行定义中的严格不等式不影响主项。我们总是在全部权重与
+中心都已固定之后，才令 $H$ 趋于无穷。
+
+\begin{lemma}[算术下界]\label{det:arithmetic}
+令 $\Lambda=4\log2$，并定义
+\begin{equation}
+ E_{\rm ar}
+ =\frac{\Lambda F_0m}{v_0}
+  +\Lambda\sum_{i=1}^m\frac1{w_i}+\frac{\theta}{w_*}.
+ \label{det:arith-error}
+\end{equation}
+则刚才选取的每个子式都满足
+\begin{equation}
+ \frac{\log|\Delta_H|}{MH}
+ \ge -(1-\bar b)-E_{\rm ar}.
+ \label{det:lower}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+令 $L_i=\operatorname{lcm}(1,\ldots,T_i-1)$，若
+$T_i=1$ 则理解为 $1$，并令
+\[
+ D_H=\prod_{i=1}^m L_i^{\lfloor H/w_i\rfloor}.
+\]
+把列 $Y^hX^\alpha$ 乘以 $\prod_iq_i^{\alpha_i}$，并把行
+$(j,s,\beta)$ 乘以 $\prod_iq_i^{-\beta_i}$。缩放后的矩阵元为零，
+除非 $\alpha\ge\beta$ 按分量成立；否则它是
+\[
+ \prod_i\binom{\alpha_i}{\beta_i}
+ [t^s](1+t)^h
+ \prod_i\bigl(q_i(jr_i+G_i(t))\bigr)^{\alpha_i-\beta_i}.
+\]
+此处 $q_ijr_i=2\ii jp_i\in\ZZ[\ii]$。由于 $G_i$ 的系数属于
+$L_i^{-1}\ZZ$，这一矩阵元的分母整除
+$\prod_iL_i^{\alpha_i-\beta_i}$，后者整除 $D_H$。因此把
+缩放矩阵的每个元素都乘以 $D_H$，得到
+$\ZZ[\ii]$ 上一个行列式非零的矩阵。非零高斯整数的
+模至少为 $1$，所以
+\begin{equation}
+ \begin{aligned}
+ \log|\Delta_H|
+ &\ge -M\log D_H
+      -\sum_{\text{列 }\alpha}\sum_i\alpha_i\log q_i\\
+ &\quad+\sum_{\text{行 }\beta}\sum_i\beta_i\log q_i.
+ \end{aligned}
+ \label{det:clearing}
+\end{equation}
+对每个选定列，$\sum_i\alpha_i\log q_i\le w\alpha\le H$。
+又有 $0\le w_i-\log q_i<1$，因此
+\[
+ \sum_{\text{行 }\beta}\sum_i\beta_i\log q_i
+ \ge MH\bar b-\sum_{\text{行 }\beta}\sum_i\beta_i
+ \ge MH\bar b-\frac{MH\theta}{w_*}.
+\]
+
+为完整起见，$\log\operatorname{lcm}(1,\ldots,n)\le\Lambda n$。
+要看出这一点，阶乘赋值公式表明 $(\ell,2\ell]$ 中每个素
+幂都把它的对数素权重贡献给
+$\log\binom{2\ell}{\ell}$；后者的其余贡献都
+非负。因此最小公倍数的对数在这一区间上的增量
+至多为 $2\ell\log2$。对直到大于 $n$ 的最小二次幂的
+二进区间求和，至多得到
+$4n\log2$。因此
+\[
+ \frac{\log D_H}{H}
+ \le\Lambda\sum_i\frac{T_i}{w_i}
+ \le\frac{\Lambda F_0m}{v_0}+\Lambda\sum_i\frac1{w_i}.
+\]
+代入 \eqref{det:clearing} 即证明 \eqref{det:lower}。
+\end{proof}
+
+\subsection{平移到整函数}
+
+对每个多重指标 $a\in\ZZ_{\ge0}^m$ 与每个选定列 $P$，
+定义整函数
+\begin{equation}
+ f_{a,P}(z)=[u^a]P(e^z,z+u_1,\ldots,z+u_m).
+ \label{det:test-functions}
+\end{equation}
+我们把 $(f_{a,P})_P$ 看作以选定列为指标的整函数行向量。对
+$P=Y^hX^\alpha$，它有显式矩阵元
+\begin{equation}
+ f_{a,P}(z)=
+ \begin{cases}
+ \displaystyle\binom{\alpha}{a}e^{hz}z^{|\alpha|-|a|},&a\le\alpha,\\
+ 0,&\text{否则}.
+ \end{cases}
+ \label{det:test-monomials}
+\end{equation}
+特别地，只有满足 $wa\le H$ 的指标 $a$ 才能有贡献。
+
+\begin{lemma}[精确行平移]\label{det:translation}
+\eqref{det:matrix} 的每一行 $\rho=(j,s,\beta)$ 都是至多
+\begin{equation}
+ Q_H=(\lfloor H\rfloor+1)^{2m}
+          (\lfloor H/v_0\rfloor+1)
+ \label{det:term-count}
+\end{equation}
+个如下形式的行向量的标量倍之和：
+\[
+ \bigl([t^\ell]f_{a,P}(j\omega+\log(1+t))\bigr)_P,
+ \qquad a\ge\beta,\quad wa\le H,\quad0\le\ell\le s.
+\]
+每个与指标 $a$ 一起出现的标量 $\xi$ 都满足
+\begin{equation}
+ \begin{aligned}
+ |\xi|&\le\exp\{-\nu w(a-\beta)+H E_{\rm tr}\},\\
+ E_{\rm tr}
+ &=\frac{\nu}{F_0}+\frac{\log2}{v_0}
+   +\frac{\log4+\log(2K)+\nu}{w_*}.
+ \end{aligned}
+ \label{det:translation-bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+令
+\[
+ \epsilon_i=j(r_i-\omega),\qquad
+ \tau_i(t)=G_i(t)-\log(1+t).
+\]
+由于 $e^{j\omega}=1$，\eqref{det:matrix} 中的替换可以
+写成 $Y=e^z$，$X_i=z+u_i+\epsilon_i+\tau_i(t)$，其中
+$z=j\omega+\log(1+t)$。先在变量 $u_i$ 中展开，再
+在常数 $\epsilon_i$ 与尾部 $\tau_i$ 中展开，得到精确的行
+向量恒等式
+\begin{align}
+ \text{行}_{j,s,\beta}
+ ={}&\sum_{\substack{a\ge\beta\\wa\le H}}
+       \binom a\beta
+       \sum_{0\le d\le a-\beta}\binom{a-\beta}{d}
+       \epsilon^{a-\beta-d}
+       \sum_{k=0}^s
+       \left([t^k]\prod_i\tau_i(t)^{d_i}\right)
+ \nonumber\\[-2pt]
+ &\hspace{35mm}\cdot
+ \bigl([t^{s-k}]f_{a,P}(j\omega+\log(1+t))\bigr)_P.
+ \label{det:row-identity}
+\end{align}
+这一恒等式中的全部标量因子都独立于列
+$P$。因此这是一个可以直接应用行列式
+多重线性的恒等式。
+
+尾部乘积至少以阶 $\sum_i d_iT_i$ 消失。
+因此 \eqref{det:row-identity} 中的非零系数满足
+\begin{equation}
+ \sum_i d_iw_i\le\frac{v_0}{F_0}\sum_i d_iT_i
+ \le\frac{v_0s}{F_0}<\frac{H}{F_0}.
+ \label{det:tail-budget}
+\end{equation}
+在 $|t|=1/2$ 上，
+\[
+ |\tau_i(t)|
+ \le\sum_{k\ge T_i}\frac{2^{-k}}k\le1.
+\]
+于是 Cauchy 系数估计把
+\eqref{det:row-identity} 中的尾部系数界为 $2^k\le2^s$。由
+\eqref{det:approximations}，
+\[
+ |\epsilon_i|\le2Kq_i^{-\nu}
+ \le2K e^\nu e^{-\nu w_i}.
+\]
+此外
+$\binom a\beta\binom{a-\beta}{d}\le4^{|a|}$ 且
+$|a|\le H/w_*$。结合这些不等式并使用
+\eqref{det:tail-budget}，对每个非零标量得到
+\[
+ \log|\xi|
+ \le-\nu w(a-\beta)+\frac{\nu H}{F_0}
+       +\frac{H\log2}{v_0}
+       +\frac{H(\log4+\log(2K)+\nu)}{w_*}
+\]
+零标量也满足所需的界。最后，$a$ 与 $d$ 的每个坐标
+都至多为 $H$，因为 $w_i\ge1$，而 $0\le k\le H/v_0$。这证明了项数计数与
+本引理。
+\end{proof}
+
+\subsection{重复的 Taylor 次数迫使二次节省}
+
+插值行列式的 Taylor 展开消去重复
+次数 \cite[Theorem~1]{laurent2000}。我们的行落入不同的
+横向指标组，因此这一相消只在
+固定组内使用。下一个界对全部行选取都是一致的。
+
+\begin{lemma}[碰撞估计]\label{det:collision}
+从引理~\ref{det:translation} 的每个行展开中选取一个平移后的检测行，
+并去掉其标量因子。令 $T$ 为
+所得方阵，并令 $n_a$ 为其指标为 $a$ 的行数。取
+\begin{equation}
+ c=\frac{\log2}{4},\qquad
+ E_{\rm hol}=\frac{100K}{w_0}+\frac{\log2}{v_0}
+             +\frac{\log(200K)}{w_*},
+ \label{det:hol-error}
+\end{equation}
+存在量 $\rho_H\to0$，它独立于所有这些行
+选取以及选定列，使得
+\begin{equation}
+ |\det T|
+ \le\exp\left\{-c\sum_a n_a^2+MH(E_{\rm hol}+\rho_H)\right\}.
+ \label{det:collision-bound}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+令 $R=100K$。方程~\eqref{det:test-monomials} 在 $|z|\le R$ 上给出
+\[
+ |f_{a,P}(z)|\le
+ \exp\left\{H\left(\frac R{w_0}
+                      +\frac{\log(2R)}{w_*}\right)\right\}
+ =:\mathcal D_H.
+\]
+展开
+\[
+ f_{a,P}(z)=\sum_{d\ge0}c_{a,d,P}(z/R)^d.
+\]
+Cauchy 估计给出 $|c_{a,d,P}|\le\mathcal D_H$。$T$ 的一行是
+在某个中心 $j$ 处阶为 $\ell\le s$ 的检测。由于
+\[
+ |j\omega+\log(1+t)|
+ \le2\pi(K-1)+\log2<50K=R/2
+ \qquad(|t|=1/2),
+\]
+它在 $(z/R)^d$ 上的值的模至多为 $2^\ell2^{-d}$。
+
+在这些幂级数行中展开行列式。该展开
+绝对收敛：系数行列式的模至多为
+$M!\mathcal D_H^M$，并且对全部次数的乘积界 $2^{-d}$ 之和
+有限。若两行有相同的对 $(a,d)$，则它们的
+系数向量 $(c_{a,d,P})_P$ 一致，该加项消失。
+因此每个非零加项在每个组
+$a$ 内都有不同次数，从而
+\[
+ \sum_{\text{行}}d\ge\sum_a\binom{n_a}{2}.
+\]
+把几何衰减的一半用于这一下界，并把
+另一半自由地对全部非负次数求和。由于
+$\sum\ell\le MH/v_0$，这给出
+\[
+ |\det T|
+ \le M!\mathcal D_H^M2^{MH/v_0}
+       2^{-\frac12\sum_a\binom{n_a}{2}}
+       (1-2^{-1/2})^{-M}.
+\]
+因为 $\sum_a n_a=M$，所示不等式成立，例如可取
+\[
+ \rho_H=\frac{\log M+\frac14\log2
+                    -\log(1-2^{-1/2})}{H}.
+\]
+方程~\eqref{det:row-count} 表明，在上文规定的固定
+参数下 $\rho_H\to0$。
+\end{proof}
+
+\subsection{与两种情形的比较}
+
+令
+\begin{equation}
+ E_{\rm an}=E_{\rm tr}+E_{\rm hol}.
+ \label{det:analytic-error}
+\end{equation}
+
+令 $0<A<1$ 为横向权重设定截断 $AH$，并令
+$0<\eta<1$ 为行的一个比例。主要算术代价是
+$1-\bar b$。在行列式展开的每一项中，若至少
+$\eta M$ 行满足 $wa\le AH$，则它们给出碰撞节省；
+否则满足 $wa>AH$ 的行提供逼近误差因子。
+我们寻求大于 $1-\bar b+E_{\rm ar}+E_{\rm an}$ 的节省，并
+在第~\ref{sec:parameters} 节选取 $A$ 与 $\eta$。
+
+\begin{proposition}[行列式比较]\label{det:comparison}
+令 $0<A<1$ 且 $0<\eta<1$，并定义
+\begin{equation}
+ g=\nu\bigl(A(1-\eta)-\theta\bigr)-(1-\theta),
+ \qquad
+ L=\frac{\eta^2K\theta^m}{(m+1)v_0A^m}.
+ \label{det:budgets}
+\end{equation}
+若
+\begin{equation}
+ g>0,\qquad
+ E_{\rm ar}+E_{\rm an}<g,
+ \qquad
+ cL>1+E_{\rm ar}+E_{\rm an}.
+ \label{det:contradiction-conditions}
+\end{equation}
+则逼近 \eqref{det:approximations} 与插值
+假设不能同时成立。
+\end{proposition}
+
+\begin{proof}
+令
+\[
+ D_A(H)=\#\{a\in\ZZ_{\ge0}^m:wa\le AH\},
+ \qquad L_H=\frac{\eta^2M}{H D_A(H)}.
+\]
+现在在维数 $m$ 中的单纯形计数以及
+\eqref{det:row-count} 表明
+\[
+ D_A(H)\sim\frac{(AH)^m}{m!\prod_iw_i},
+ \qquad L_H\longrightarrow L.
+\]
+用引理~\ref{det:translation} 中的行恒等式展开
+$\Delta_H$。对一组带指标
+$a_\rho$ 的项选取，它们标量因子的乘积的模至多为
+\[
+ \exp\left\{-\nu\sum_\rho wa_\rho
+             +\nu MH\bar b+MH E_{\rm tr}\right\}.
+\]
+项选取至多有 $Q_H^M$ 种。对每一种应用
+引理~\ref{det:collision}。
+
+先假定其中至少 $\eta M$ 个指标满足 $wa\le AH$。
+这样的指标至多有 $D_A(H)$ 个，所以 Cauchy--Schwarz 给出
+\[
+ \sum_a n_a^2\ge\frac{(\eta M)^2}{D_A(H)}=MH L_H.
+\]
+标量主指数 $-\nu\sum_\rho w(a_\rho-\beta_\rho)$ 是
+非正的，因为 $a_\rho\ge\beta_\rho$。丢掉它之后，再除以 $MH$，
+留下上界 $-cL_H+E_{\rm an}+\rho_H$。
+
+在另一情形，多于 $(1-\eta)M$ 个指标满足 $wa>AH$。
+因此 $\sum_\rho wa_\rho\ge MH A(1-\eta)$。丢掉
+非正的碰撞项，留下上界
+$-\nu(A(1-\eta)-\bar b)+E_{\rm an}+\rho_H$。
+在对行列式展开求和之前取绝对值，得到
+\begin{equation}
+ \begin{aligned}
+ \frac{\log|\Delta_H|}{MH}
+ &\le E_{\rm an}+\varepsilon_H+
+       \max\{-cL_H,-\nu(A(1-\eta)-\bar b)\},\\
+ \varepsilon_H&=\rho_H+\frac{\log Q_H}{H}\longrightarrow0.
+ \end{aligned}
+ \label{det:upper}
+\end{equation}
+此处全部界对行项选取都是一致的。
+
+对第二种情形，两个主指数之间的间隙
+至少为 $g$，因为 $\bar b\le\theta$ 给出
+\[
+ \nu(A(1-\eta)-\bar b)-(1-\bar b)
+ =\nu A(1-\eta)-1-(\nu-1)\bar b\ge g.
+\]
+在 \eqref{det:contradiction-conditions} 下，\eqref{det:upper} 中最大值内部的两个量，
+在加上
+$E_{\rm an}+\varepsilon_H$ 之后，对一切充分大的 $H$ 都严格小于
+$-(1-\bar b)-E_{\rm ar}$。对第一个量，使用 $L_H\to L$ 与 $1-\bar b\le1$；对第二个量，
+使用所示的一致间隙。这与
+引理~\ref{det:arithmetic} 矛盾。
+\end{proof}

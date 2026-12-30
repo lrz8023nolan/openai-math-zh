@@ -1,0 +1,234 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本目录为 openai/math 仓库 preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026
+% 中 LaTeX 源码的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\documentclass[11pt]{article}
+\input{preamble-zh}
+\title{\(\pi\) 的无理性指数为 2\\[0.6em]
+ {\large\textmd{The irrationality exponent of \(\pi\) is \(2\)}}\\[0.2em]
+ {\small\textmd{（非官方中文对照翻译，以英文原文为准）}}}
+\author{OpenAI}
+\date{2026 年 9 月 24 日}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+我们证明 \(\pi\) 的无理性指数为 \(2\) 这一猜想。
+作为推论，经典 Flint--Hills 级数
+\(\sum_{n\ge1}1/(n^3\sin^2 n)\) 收敛，其中角以弧度计。
+\end{abstract}
+
+\section{引言}\label{sec:introduction}
+
+对无理实数 \(x\)，其\emph{无理性指数}
+（亦称无理性度量）为
+\[
+\mu(x)=\sup\left\{\nu>0:
+0<\left|x-\frac pq\right|<q^{-\nu}
+\text{ 对无穷多组互素的 }p,q\in\ZZ,\ q\ge2\right\}.
+\]
+鸽巢原理给出 \(\mu(x)\ge2\)。上界限制有理数以例外精度
+逼近 \(x\) 的频繁程度；仅有无理性并不能给出有限上界。
+对通常的正圆周常数，预期值为 \(2\)。Waldschmidt
+在 \cite[p.~265]{waldschmidt} 中记录了相应的依赖 epsilon
+的逼近猜想。我们的主结果证明了它。
+
+\begin{theorem}\label{thm:main}
+\(\pi\) 的无理性指数为 \(2\)。更精确地，对每个
+实数 \(\nu>2\)，存在整数 \(Q(\nu)\)，使得
+\[
+\left|\pi-\frac pq\right|\ge q^{-\nu}
+\qquad(p\in\ZZ,\ q\in\ZZ,\ q\ge Q(\nu)).
+\]
+\end{theorem}
+
+该不等式适用于一切整数分子与分母，
+不论分数是否已约分。阈值可以依赖
+\(\nu\)，且论证并不有效地给出它。特别地，
+指数为 \(2\) 不同于形如 \(c/q^2\) 的一致正下界，
+也等价地不同于连分数不完全商有界。
+
+相关的 Flint--Hills 问题由 Pickover 普及，并由
+Alekseyev \cite{alekseyev} 讨论。它询问
+\[
+\sum_{n\ge1}\frac{1}{n^3\sin^2 n}
+\]
+是否收敛，其中角以弧度计。非常接近
+\(\pi\) 的整数倍的整数会使个别分母变小。有理逼近
+界控制这类小值出现的频繁程度，而不只是它们
+各自的大小。
+
+\begin{corollary}\label{thm:flinthills}
+经典 Flint--Hills 级数收敛。
+\end{corollary}
+
+Alekseyev 证明收敛需要
+\(\mu(\pi)\le5/2\) \cite[Corollary~4]{alekseyev}；
+Meiburg 证明了充分的严格条件 \(\mu(\pi)<5/2\)
+\cite[Theorem~2.5]{meiburg}。定理~\ref{thm:main} 给出这一
+条件。第~\ref{sec:series} 节包含此处所需蕴含的一个
+简短二进证明。所引两条判别法都没有处理
+\(5/2\) 处的等号边界。
+
+更一般地，对固定实数 \(a,b>0\)，考虑级数族
+\[
+\sum_{n=1}^{\infty}\frac{1}{n^a|\sin n|^b}.
+\]
+定理~\ref{thm:main} 与第~\ref{sec:series} 节的间距论证表明，
+在角以弧度计时，该级数收敛当且仅当
+\(a>\max\{1,b\}\)；见推论~\ref{series:generalized}。
+
+\subsection{定量逼近与相关工作}
+
+Mahler 1953 年的文章 \cite{mahler1953} 通过对对数的幂
+构造多项式系数组合并证明行列式非零，确立了 \(\pi\) 的
+有限无理性指数。它对一切至少为二的分母给出显式
+指数 \(42\)，并陈述了最终可改进到 \(30\)。Mignotte
+细化了该构造，对一切这类分母得到指数 \(21\)，并
+最终得到 \(20\) \cite[Theorem~1]{mignotte1974}。Chudnovsky 发展了
+对指数函数的 Hermite--Pad\'e 近似，并给出精确的
+渐近估计 \cite{chudnovsky1982}。
+
+Hata 的积分构造给出界
+\(\mu(\pi)\le8.01604539\ldots\) \cite{hata1993}；Zudilin 叙述了
+该值背后的同时对数逼近与分母
+算术 \cite[Theorem~2]{zudilin2004}。
+Salikhov 的对称积分方法将其改进为
+\(7.606308\ldots\) \cite{salikhov,salikhov2010}。
+Zeilberger 与 Zudilin 把参数实验同严格的
+算术与渐近分析结合起来，得到
+\(7.103205334137\ldots\) \cite{zeilbergerzudilin}。
+Bai 2026 年 9 月的预印本声称，通过对后一
+积分作双指数变体，可进一步得到界
+\(\mu(\pi)<7.101862832357\) \cite{Bai2026}。这些定量界只是背景，
+不是我们证明的输入。
+
+与三角级数的联系也有更长的历史：
+Mahler 在 \cite[Section~16]{mahler1953} 中把逼近估计用于
+正弦分母的 Dirichlet 级数。对经典 Flint--Hills
+问题，Dan 关于广义级数的近期工作 \cite{Dan2026}
+以及 L\'opez Zapata 的连分数判别法
+\cite{LopezZapata2026} 仍未判定收敛性。Mantzakouras 与
+L\'opez Zapata 先前的收敛声称已于
+2026 年 9 月撤回，因为其证明并未确立收敛性
+或所断言的无理性界 \cite{MantzakourasLopezZapata2025}。
+Carella 同时声称指数为二以及更强的不完全商
+有界性质 \cite{Carella2022}。此处不用这两项声称。更强断言的
+展示证明含有一个符号障碍。\footnote{按
+\cite[Theorem~8.1, Equations~(52) and~(55)]{Carella2022} 的记号，令
+\(C=p_{n+1}-\pi q_{n+1}-1/q_n\)。渐近分数估计
+\(\lvert p_{n+1}-\pi q_{n+1}\rvert<1/q_{n+2}<1/q_n\)
+给出 \(-2/q_n<C<0\)。因此对大的 \(n\) 有 \(\sin C<0\)，与
+该论证中的正下界矛盾。这一异议针对
+更强断言的展示证明；它并不判定
+指数为二的声称，也不判定更强结论的真伪。}
+
+\subsection{证明提纲}
+
+证明使用一个多变量插值定理构造
+非零行列式，然后比较其绝对值的两个不相容估计。
+这一组织方式与 Laurent 讨论的插值行列式
+方法有关 \cite[Section~6]{laurent1991}。
+逐次分离的逼近分母在 Roth 的多变量方法中
+已经起核心作用 \cite[Sections~2--3]{roth1960}。
+我们的应用需要不同的插值陈述，它适应
+对数曲线，并且阈值独立于曲线的中心。
+
+\paragraph{规定系数。}
+此处 jet 指有限的 Taylor 系数包。给
+坐标 \(Y,X_1,\ldots,X_m\) 以正权重，并保留满足
+一个加权次数不等式的多项式单项式。它们的指数
+向量填满一个单纯形。在每个点 \((1,c_{j1},\ldots,c_{jm})\) 处，
+作替换
+\[
+ Y=1+t,\qquad X_i=c_{ji}+u_i+\log(1+t).
+\]
+之后展开。变量 \(t\) 沿对数曲线；变量 \(u_i\)
+是横向位移。定理~\ref{geom:interpolation} 指出，
+在有限多个中心处——对每个 \(i\)，这些中心的
+\(X_i\) 坐标两两不同——低于规定加权截断的
+每个系数包都可以同时实现。\(X_1,\ldots,X_m\)
+的权重在中心位置已知之前逐次选定。
+这些权重留下的多项式系数多于规定的 Taylor
+系数，但仅凭这一维数计数并不能证明在这些
+特殊中心处满秩。
+
+第~\ref{geom:section} 节的证明从坐标方向与交换微分
+方向之间的局部重数比较开始。导数持续性与
+分离尺度限制任何代数障碍；随后对数留数
+迫使坐标为常值。这一阶段与
+Philippon 的零点估计方法 \cite{philippon1986} 以及
+Farhi 的 Roth 引理中的分离多重次数
+\cite[Section~5.2]{farhi2006} 有关。由此得到的曲线
+不等式，用曲线的加权次数来界住中心处的总加权接触。
+它在通常爆发上给出正性，而消失则给出
+全部所要求的系数。逐曲线正性
+与渐近 jet 生成之间的关系，在 Demailly 的工作中
+是熟悉的 \cite[Section~6]{demailly1992}；此处所用可能奇异概形上的
+加权、多中心陈述则被显式证明。
+
+\paragraph{使行列式变小的两种方式。}
+假定固定指数 \(\nu>2\) 允许分母无界的
+例外接近逼近。逐次选取其中有限多个，
+并令 \(c_{ji}=2\ii j p_i/q_i\)。它们逼近
+公共对数周期 \(2\pi\ii j\)。用保滤过变换
+截断对数之后，插值给出
+\(\QQ(\ii)\) 上一个行独立的矩阵。使用
+全部行的一个方子式非零。消去其分母给出算术
+下界。
+
+对解析界，把每一行平移到精确周期，并
+在横向变量中展开。指标 \(a\) 表示所选
+横向系数。对多项式列 \(P\)，
+\[
+ [u^a]P(e^z,z+u_1,\ldots,z+u_m)
+\]
+是 \(z\) 的整函数。各行在
+\(z=2\pi\ii j+\log(1+t)\) 之后检测它的 Taylor 系数。因此具有相同 \(a\) 的行检测
+相同的整函数。把这些函数按 \(z\) 展开时，
+该组内重复的 Taylor 次数会消去一个
+行列式项。于是不同次数迫使组的大小出现二次节省。
+这使用了也出现在
+\cite[Theorem~1]{laurent2000} 中的 Taylor 展开机制。若许多行具有小的加权
+横向指标，则组数太少，无法避开这一节省。若
+这样的行很少，则许多大指标反而提供小
+有理逼近误差的幂。第~\ref{det:section} 节在对展开求和之前，
+对两种情形都证明一致界。
+
+\paragraph{为何满单纯形与分离选取至关重要。}
+\(Y\) 的多项式次数与各 \(X_i\) 的次数共用一个
+预算。因此插值体积与算术列代价
+都来自满单纯形。把 \(m+1\) 维的行计数
+与 \(m\) 维的横向指标计数相比较，产生
+一个可随 \(m\) 增长的碰撞节省，而其他误差
+则减小。第~\ref{sec:parameters} 节对每个固定的
+\(\nu>2\) 安排这一点，然后选取满足全部
+插值阈值的逼近分母。这些阈值独立于中心，
+从而避免循环选取。只有在维数、权重与中心都已
+固定之后，多项式次数才趋于无穷。最后一节
+用介于 \(2\) 与 \(5/2\) 之间的固定指数证明推论~\ref{thm:flinthills}，
+并在推论~\ref{series:generalized} 中建立精确的收敛判别法。
+
+\paragraph{约定与输入。}
+所有对数都是自然对数；\(\log(1+t)\) 表示它在
+零点的幂级数。记 \(\ii^2=-1\)，并令多重指标具有非负
+整数分量。对它们，\(\alpha!=\prod_i\alpha_i!\) 且
+\(\binom\alpha\beta=\prod_i\binom{\alpha_i}{\beta_i}\)，
+后者除非 \(\beta\le\alpha\) 按坐标成立，否则为零。几何在
+\(\CC\) 上，曲线指整代数曲线。我们使用
+带孤立局部重数的多项式 B\'ezout、通常爆发、
+nef-plus-ample、最终 Proj 恢复、Serre 消灭，以及曲线的光滑
+射影模型。它们的确切假设在使用时核对；
+不假定 \(\pi\) 的任何先前无理性界。
+
+\input{sections/interpolation-zh}
+\input{sections/determinant-zh}
+\input{sections/conclusion-zh}
+\input{sections/series-zh}
+
+\renewcommand{\bibfont}{\raggedright}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
