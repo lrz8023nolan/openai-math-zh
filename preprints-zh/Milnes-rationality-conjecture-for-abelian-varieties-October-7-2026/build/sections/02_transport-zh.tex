@@ -1,0 +1,346 @@
+\section{通过 Hodge 型整模型的运送}
+\label{sec:transport}
+
+在取原阿贝尔簇的一个幂之后，我们用特殊纤维上的一个拟同源把一个有理 Hodge 类运送到一个辅助簇，并且同一等式在每个实现中成立。辅助簇可以选为 CM 型，或带有指定的可容许 Hodge 滤过。这些选取服务于证明的不同部分，但共享张量构造以及下文命题~\ref{prop:transport} 中的有理正规化。
+
+在本节中，有理同调空间上的极化写成有理交错形式，使用 Tate 直线的固定 Betti 平凡化。若其相似特征为 \(c\)，则乘子为 \(c^r\) 的交错形式 \(\xi:V^{2r}\to\Q\) 指
+\begin{equation}
+ \xi(gv_1,\ldots,gv_{2r})=c(g)^r\xi(v_1,\ldots,v_{2r}).
+ \label{eq:transport-multiplier}
+\end{equation}
+这样的形式被视为带有其余维数 \(r\) Tate 扭转的张量。所有同态与极化都可以是有理的：同源范畴中的一个同构在上同调上诱导通常的同构，包括其张量构造。
+
+我们称滤过等晶体数据具有有限局部域下降，若它们由一个等晶体连同其张量，在某个有限扩张 \(H/\Q_p\) 的最大非分歧子域 \(H_0\) 上作标量扩张得到，并带有 \(H\) 上的一个滤过。标量扩张是到 \(\Kzero H\)。这一条件将使我们能在有限局部域上应用弱可容许性。对忠实表示中的一个群，保持张量的等同指尊重一个有限有理张量族及其比较实现的等同，该族的稳定化子是该群。
+
+\begin{proposition}[运送]
+\label{prop:transport}
+设 \(A/\Qbar\) 为正维数阿贝尔簇，在 \(w\) 处有好约化，并令 \(V=H_1(A(\C),\Q)\)。假定
+\[
+ G\subset\GSp(V,\psi)
+\]
+连通约化，其 Hodge 同态 \(h\) 给出 \(A\) 的 Hodge 结构，并且其共轭类 \(X\) 使这一包含成为 Hodge 嵌入。设 \(\gamma\) 为余维数 \(r\) 的有理 Hodge 类，在 \(V\) 上由满足 \eqref{eq:transport-multiplier} 的交错形式表示。
+
+则存在正整数 \(n\)、一个辅助好约化阿贝尔簇 \(B\)、一个拟同源 \(a:A_0^n\to B_0\)，以及 \(B\) 上余维数 \(r\) 的有理 Hodge 类 \(\kappa\)，使得对第一因子包含 \(j:A_0\to A_0^n\)，
+\begin{equation}
+ (aj)^*\kappa_0=\gamma_0.
+ \label{eq:transport-class}
+\end{equation}
+该等式在每个 \(\ell\ne p\) 的 \(\ell\)-进实现中，以及在延拓到 \(\Cw\) 之后的晶状实现中同时成立。还可以施加下列两种进一步指定之一。
+\begin{enumerate}
+\item 簇 \(B\) 是 CM 型，定义在 \(\Qbar\) 上，并在 \(w\) 处有所示好约化。
+\item 令 \(D_A=H^1_{\mathrm{cris}}(A_0/W(\F))[1/p]\)。假定 \(\mathcal F_A\) 是 \(D_A\) 上次数 \(0,1\) 的滤过，定义在 \(\Kzero\) 的一个有限扩张上，弱可容许，并且连同指定 \(G\)-结构的特殊化张量具有有限局部域下降。还假定在一个几何的保持张量等同之后，它落在原 Hodge 滤过的 \(G\)-轨道中。则 \(B\) 可以定义在 \(\Cw\) 内 \(\Kzero\) 的一个有限扩张 \(K/\Kzero\) 上，并且可以选取 \(a\) 使得
+\begin{equation}
+ a^*\Fil^1H^1_{\mathrm{dR}}(B/K)
+       =(\mathcal F_A^1)^{\oplus n}.
+ \label{eq:transport-prescribed-filtration}
+\end{equation}
+这里的等式在一个共同有限扩张与晶状--de Rham 等同之后作出。为讨论这个 \(B\) 上的 Hodge 类，选取 \(K\) 的一个代数闭包的复嵌入，延拓 \(\Qbar\) 的固定嵌入。
+\end{enumerate}
+在第二种情形，\(\kappa\) 的实现由 Hodge 型模型的典范张量截面与极化提供。在第一种情形，这些与其绝对 Hodge 类的通常实现与特殊化一致。
+\end{proposition}
+
+我们为证明准备两个成分。第一，我们扩大给定的 Hodge 数据，使整模型定理在每个素数处适用，同时其有理表示仍是 \(V\) 的若干拷贝之和。第二，我们通过在其晶状周期之上选取一个带标架的局部 Shimura 点并应用整一致化，来实现一个指定的可容许滤过。所得阿贝尔提升保留该点的整张量与特殊纤维标记。在这些准备之后，证明构造运送后的张量，并用有理除子相交将其正规化。
+
+\subsection{一个辅助的强可容许数据}
+
+我们回顾将要使用的整模型假设。对约化群 \(H_p/\Q_p\)，一个全 Bruhat--Tits 稳定化子是固定其扩张 building 中一点的光滑群概形。其单位分支是相应的 parahoric 群概形。现在令 \((H,X_H)\) 为 \(\Q\) 上的 Shimura 数据。按 \cite[Definition~2.1.6]{KisinZhou2025} 的术语，三元组 \((H,X_H,\mathcal H)\) 称为\emph{强可容许}，若 \((H,X_H)\) 是 Hodge 型，\(\mathcal H\) 是 \(H_{\Q_p}\) 的一个全稳定化子且特殊纤维连通，\(H_{\Kzero}\) 的一个极大 \(\Kzero\)-分裂环面的中心化子是 \(R\)-光滑的，并且当 \(p=2\) 时 \(\Kzero\) 上的相对根系是约化的。这里 \(R\)-光滑性是 \cite[\S2.4]{KisinZhouEarlier} 中用于环面的条件。我们只对分裂环面的标量限制的乘积与扩张使用它，对这些对象它由 \cite[Proposition~2.4.6]{KisinZhouEarlier} 成立。
+
+\begin{lemma}[辅助 Hodge 数据]
+\label{lem:auxiliary-datum}
+设
+\[
+ (G,X)\lhook\joinrel\longrightarrow
+ (\GSp(V,\psi),X_{\mathrm{Siegel}})
+\]
+为一个 Hodge 嵌入，其中 \(G\) 连通且相似特征为 \(c\)。对每个素数 \(p\)，存在全实域 \(P\)、连通约化群 \(J\)，以及 Hodge 嵌入
+\[
+ (J,X_J)\lhook\joinrel\longrightarrow
+ (\GSp(W,\psi_W),X'_{\mathrm{Siegel}})
+\]
+具有下列性质。
+\begin{enumerate}
+\item 存在由
+\[
+ G\longrightarrow J\longrightarrow\Res_{P/\Q}G_P
+\]
+诱导的 Shimura 数据包含，其中第一个映射是对角的，而 \(J\) 是标量限制中相似乘子一致的子群。
+\item 群 \(J_{\Q_p}\) 拟分裂，并且有一个全连通稳定化子 \(\mathcal J\)，使 \((J,X_J,\mathcal J)\) 强可容许。
+\item 作为有理 \(J\)-表示，
+\begin{equation}
+ W\simeq (V\otimes_{\Q}P)^{\oplus m}
+ \label{eq:transport-copies}
+\end{equation}
+对某个正整数 \(m\) 成立。形式 \(\psi_W\) 以共同特征 \(c\) 为乘子，并且 \(\mathcal J\to\GL(W_{\Q_p})\) 延拓为到 \(\GL(\Lambda_p)\) 的闭浸入，其中 \(\Lambda_p\) 是一个自对偶 \(\Z_p\)-格。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+选取分裂 \(G_{\Q_p}\) 的 \(\Q_p\) 的一个有限扩张。多项式逼近连同 Krasner 引理 \cite[Propositions~7.60--7.61 and Corollary~7.62]{MilneANT} 给出一个全实数域 \(P\)，其在 \(p\) 处的完备化分裂 \(G_{\Q_p}\)。例如，在 \(p\) 处逼近一个分裂扩张的本原元的极小多项式，并在实位处逼近一个有互异实根的多项式。所得数域可以在 \(p\) 之上只有一个位；这一额外条件并不需要。
+
+定义乘子纤维积
+\begin{equation}
+ J=(\Res_{P/\Q}G_P)
+       \mathbin{\times}_{\Res_{P/\Q}\mathbf G_m}\mathbf G_m,
+ \label{eq:equal-multiplier-group}
+\end{equation}
+其中最后一个映射是对角的。Hodge 余特征，或按约定取其逆，与 \(c\) 配对为 \(1\)。由于 \(c\) 通过 \(G^{\mathrm{ab}}\) 分解，它在该环面上的特征是本原的。因此 \(\ker(G^{\mathrm{ab}}\to\mathbf G_m)\) 是环面，而 \(\ker(c:G\to\mathbf G_m)\) 连通约化。正合列
+\[
+ 1\longrightarrow\Res_{P/\Q}(\ker c)_P
+ \longrightarrow J\xrightarrow{c}\mathbf G_m\longrightarrow1
+\]
+证明 \(J\) 连通且约化。此外，
+\begin{equation}
+ J^{\mathrm{der}}=\Res_{P/\Q}G_P^{\mathrm{der}}.
+ \label{eq:auxiliary-derived}
+\end{equation}
+
+在 \(U=V\otimes_\Q P\) 上的作用，连同交错形式 \(\Tr_{P/\Q}\psi_P\)，给出 \(J\) 的一个辛嵌入，相似特征为 \(c\)。对角 Hodge 同态给出 \(X_J\)。伴随 Hodge 型与 Cartan 对合公理从 \(X\) 的相应公理逐分量得出。我们还检验：延拓全实域不会引入一个 Hodge 同态平凡的有理伴随因子。把一个有理单伴随因子写成 \(\Res_{L/\Q}H\)，其中 \(L\) 全实。\(P\otimes_\Q L\) 的每个域因子 \(L'\) 都是全实的，并且 \(L\) 的每个实嵌入延拓为 \(L'\) 的一个实嵌入。因此 \(H\) 的一个非平凡 Hodge 分量的存在性在每个所得有理因子中持续。最后，对角权是有理的，迹形式是一个极化。这证明 \((J,X_J)\) 是 Hodge 型 Shimura 数据。
+
+局部条件如下。令 \(P\otimes\Q_p=\prod_{v\mid p}P_v\)，并选取 \(G_{P_v}\) 的一个分裂极大环面 \(T_v\)。\(c\) 在 \(T_v\) 上的特征有一个余特征截面：Hodge 余特征的一个共轭与它配对为 \(1\)，并且分裂环面的所有余特征都定义在 \(P_v\) 上。同一论证适用于 \(G_{P_v}^{\mathrm{ab}}\)。因此由这些 \(T_v\) 得到的 \(J_{\Q_p}\) 的极大环面，以及 \(J_{\Q_p}\) 的阿贝尔化，具有形式
+\begin{align}
+ T_J&\simeq\mathbf G_m\times
+       \prod_{v\mid p}\Res_{P_v/\Q_p}\mathbf G_m^{\operatorname{rk}G-1},
+       \label{eq:auxiliary-torus}\\
+ J_{\Q_p}^{\mathrm{ab}}&\simeq\mathbf G_m\times
+       \prod_{v\mid p}\Res_{P_v/\Q_p}
+                    \mathbf G_m^{\dim G^{\mathrm{ab}}-1}.
+       \label{eq:auxiliary-abelianization}
+\end{align}
+这些 \(P_v\) 上的分裂 Borel 给出 \(J_{\Q_p}\) 的一个 Borel，因此该群拟分裂。由其导出群是分裂群的限制之积，见 \eqref{eq:auxiliary-derived}。那些分裂群中超特殊顶点给出的顶点给出 \(J_{\Q_p}\) 的一个 very special parahoric。\eqref{eq:auxiliary-abelianization} 中余特征模的惯性余不变量是无挠的，因为该模是置换模的直和。因此全稳定化子由 \cite[Lemma~4.2.4]{KisinZhouEarlier} 连通。
+
+一个极大 \(\Kzero\)-分裂环面的中心化子由 \eqref{eq:auxiliary-torus} 经非分歧基扩张得到；其环面因子仍是诱导分裂环面与 \(\mathbf G_m\)。它由 \cite[Proposition~2.4.6]{KisinZhouEarlier} 是 \(R\)-光滑的。最后，分裂根系的限制给出约化的相对根系，在 \(p=2\) 时也如此。这些正是 \cite[Proposition~5.3.8]{KisinZhou2025} 构造中的强可容许性检验。它们使用所规定的 Hodge 嵌入，而不是 \(G\) 是某个特定点的全 Mumford--Tate 群这一断言。
+
+从刚才构造的表示 \(U\) 出发，应用 \cite[Proposition~2.1.9]{KisinZhou2025}。其证明先把 \(U\) 与一个辅助全实 \(\Q\)-向量空间作张量，再取直和，最后应用辛自对偶构造。群在那个额外向量空间因子上平凡作用。在最后的构造中，由 \(c\) 扭转的对偶表示通过其辛形式与 \(U\) 等同。因此每个所得有理直和项都是 \(U\) 的一个拷贝，并带有同一乘子。这给出 \eqref{eq:transport-copies}，连同 \(\psi_W\) 与 \(\Lambda_p\)。所引命题的断言包括 \(p=2\)；其证明通过 \cite[Lemma~2.1.8]{KisinZhou2025} 使用约化相对根条件。
+\end{proof}
+
+选取充分小的 neat 的与 \(p\) 互素的水平 \(K^p\)，并令 \(K_p=\mathcal J(\Z_p)\)。适配嵌入给出整模型 \(\mathcal S_K\) 及其泛阿贝尔概形。可以选取一个有理 \(\Z_{(p)}\)-格，其完备化为 \(\Lambda_p\)。我们使用定义其稳定化子 \(\mathcal J\) 的一个有限张量族，如 \cite[\S2.1.4]{KisinZhou2025}。任何额外的有理 \(J\)-不变张量都可以在清除分母之后加入该族。事实上，它们的整稳定化子条件已经在一般纤维上成立；\(\mathcal J\) 的平坦性使它在 \(\mathcal J\) 本身上成立。因此加入它们既不改变群概形，也不改变其张量平凡化。
+
+所加张量在每个实现中有相容截面，如下。在本段中使用同调一次实现，即相应 \(H^1\) 的对偶，使其参照表示为 \(W\)。对系数域 \(k_\nu\) 上的这样一个实现 \(H_\nu\)，令
+\[
+ \mathcal P_\nu=\operatorname{Isom}_{\{s_\alpha\}}
+                    (W\otimes k_\nu,H_\nu)
+\]
+为其保持原定义张量的标架挠子。对一个有理 \(J\)-不变张量 \(u\) 与一个标架 \(e\)，令 \(u_\nu=e(u)\)。两个标架相差 \(J\) 的一个元素，因此该定义与标架无关，并从挠子的一个平凡化下降。在清除 \(u\) 的固定分母之后，它也整地成立。
+
+Betti 与 étale 标架挠子由 \cite[\S2.1.4]{KisinZhou2025} 的典范张量截面提供。泛 Breuil--Kisin--Fargues 模及其结构张量的构造给出晶状挠子及其与那些截面的相容性 \cite[\S\S2.1.13--2.1.14]{KisinZhou2025}。事实上，一个把每个 \(s_\alpha\) 送到其指定实现的比较映射把标架 \(e\) 送到 \(e\) 的比较；因此它把 \(e(u)\) 送到在新标架中求值的同一张量。于是它对每个所加不变量 \(u\) 保持 \(u_\nu\)，并不要求 \(u\) 是所选定义张量的表达式。在 \(\Qbar\) 上的一个提升处，由引理~\ref{lem:comparison}，这些是其有理 Hodge 张量的实现。它们的晶状特殊化与提升无关，因为它们是在固定晶状标架挠子中的求值。
+
+同一观察适用于同源。一个保持定义张量的拟同源在那些张量被保持的每个实现中等同它们的标架挠子。因此它也保持所有所加不变张量。这证明下文将使用的张量比较与同时保持；平坦性只用于保持整稳定化子不变。
+
+命题~\ref{prop:transport} 的指定~\textup{(1)} 直接使用特殊点定理 \cite[Theorem~2.2.7]{KisinZhou2025}。下一引理只对指定~\textup{(2)} 需要，此时滤过已经事先指定。
+
+\subsection{实现一个指定的可容许滤过}
+
+对点 \(x\in\mathcal S_K(\F)\)，令 \(C_x\) 为相应阿贝尔簇，并令
+\[
+ \mathbb D_x=H^1_{\mathrm{cris}}(C_x/W(\F)),\qquad
+ D_x=\mathbb D_x[1/p].
+\]
+晶状结构张量记为 \(s_{\alpha,0,x}\)；远离 \(p\) 的张量记为 \(s_{\alpha,\ell,x}\)。它们是典范张量截面的特殊化，并且与 \(x\) 的所选提升无关。
+
+\emph{张量同源类} \(\mathcal I_x\) 由那些点 \(y\in\mathcal S_K(\F)\) 组成：存在一个拟同源 \(C_x\to C_y\) 保持 \(s_{\alpha,0}\) 以及每个 \(\ell\ne p\) 的 \(s_{\alpha,\ell}\)。我们强调这一定义涉及阿贝尔簇的实际拟同源。它是 \cite[\S2.2.4]{KisinZhou2025} 中定义的类。
+
+\begin{lemma}[可容许滤过的实现]
+\label{lem:admissible-realization}
+设 \((J,X_J,\mathcal J)\) 强可容许，且 \(J_{\Q_p}\) 拟分裂，并选取上文的适配嵌入与 neat 水平。设 \(x\in\mathcal S_K(\F)\) 有到特征零的提升。假定 \(D_x\) 上的一个滤过 \(\mathcal F\)，在 \(\Kzero\) 的一个有限扩张之后，具有下列性质：
+\begin{enumerate}
+\item 所得滤过等晶体是可容许的；
+\item 几何上其滤过由 \(X_J\) 所规定共轭类中的一个 \(J\)-值余特征诱导。
+\end{enumerate}
+则在有限延拓该域之后，存在 \(y\in\mathcal I_x\)、一个保持张量的拟同源 \(b:C_x\to C_y\)，以及延拓赋值环上的一个提升 \(\widetilde y\)，使得在晶状--de Rham 等同下
+\[
+ b^*\Fil^1 H^1_{\mathrm{dR}}(C_{\widetilde y})=\mathcal F^1.
+\]
+
+特别地，若滤过等晶体及其张量数据具有有限局部域下降，并且 \(\mathcal F\) 弱可容许，则条件~\textup{(1)} 成立。
+\end{lemma}
+
+\begin{proof}
+记 \(k=\F\)，并令 \(\breve E\) 为完备局部反射域。我们在 \(\Kzero\) 的一个共同有限扩张 \(K\) 上工作，它包含 \(\breve E\) 以及 \(\mathcal F\) 的一个定义域。下文每次进一步的域扩张都是有限的。令 \(K_p=\mathcal J(\Z_p)\)。
+
+我们先固定群约定与上同调约定之间的关系。令 \(\rho:J_{\Q_p}\to\GL(W_{\Q_p})\) 为适配同调表示，并令 \(\rho^\vee\) 为其对偶。选取 \cite[\S2.1.14]{KisinZhou2025} 的保持张量等同 \(\mathbb D_x\simeq\Lambda_p^\vee\otimes_{\Z_p}W(k)\)。局部 shtuka 参数是 \(b_x\in J(\Kzero)\)，而这一上同调 Dieudonné 模上的晶状 Frobenius 是
+\[
+ F_x=\rho^\vee(\sigma(b_x))\circ\sigma.
+\]
+\(b_x\) 上额外的 \(\sigma\) 来自与向量 shtuka 的比较：其特殊纤维模是 \((\sigma^{-1})^*(\mathbb D_x^\vee)\) \cite[Example~2.3.4 and Remark~2.3.10]{PappasRapoport2024}。用 \(\{\mu\}\) 记 \(X_J\) 所规定的类；则 \([b_x]\in B(J,\mu^{-1})\)。
+
+为精确起见，通过其带标记的 Rapoport--Zink 解释，把一般线性晶状周期旗与 \(D_x\) 上相应的滤过簇等同。若一个形变 \(\mathcal H\) 有特殊纤维标记 \(q:\mathcal H_k\dashrightarrow C_x[p^\infty]\)，这一等同把它的周期送到 \((q^*)^{-1}\Fil^1H^1_{\mathrm{dR}}(\mathcal H)\)。通过忠实 Hodge 表示的推出给出交换周期方块
+\[
+\begin{array}{ccc}
+M_{\mathcal J,b_x,\mu,K_p}&\longrightarrow&M_{\GL,\rho(b_x),\rho(\mu)}\\
+\pi_{\mathrm{GM}}\downarrow&&\downarrow\pi_{\mathrm{GM}}\\
+\mathcal F_{J,\mu}&\longrightarrow&\operatorname{Flag}(D_x).
+\end{array}
+\]
+下方映射是闭浸入：稳定忠实滤过的抛物子群与 \(J\) 的交是 \(\mu\) 的抛物子群。定义 \(f_{\mathcal F}\) 为像为 \(\mathcal F\) 的唯一 \(J\)-旗。它由条件~\textup{(2)} 存在。该方块使用晶状周期与上文的对偶 Frobenius 下降，因此并不选取 \(\sigma\) 到分歧滤过域的延拓。当 \(q=b^{-1}\) 时，其右下周期恰好是 \(b^*\Fil^1\)。
+
+\medskip\noindent
+\emph{指定周期之上的一个带标架点。}
+忠实滤过等晶体的可容许性意味着 \(f_{\mathcal F}\) 在一般线性周期旗簇中的像落在其可容许轨迹中。为在该方块的上同调坐标中看出这一点，令 \(U\) 为实现 \((D_x,\mathcal F)\) 的一个晶状表示。其晶状比较把 untilt 之外的相应向量丛与 \(U\otimes\mathcal O\) 等同。滤过 de Rham 比较把 untilt 处的修改与标准格 \(U\otimes B_{\mathrm{dR}}^+\) 等同。它们粘合成 Fargues--Fontaine 曲线上的平凡丛 \(U\otimes\mathcal O\)，这正是一般线性可容许性条件。由于 \(\rho\) 忠实，\(\rho^{-1}(Z_{\GL(W)})\subset Z_J\)：一个作为标量作用的元素与 \(J\) 的忠实像交换。因此 \cite[Proposition~3.1.1(i), (3.1.9)]{PappasRapoport2024} 中的可容许轨迹恒等式把 \(f_{\mathcal F}\) 放入 \(\mathcal F_{J,\mu}^{\mathrm{adm}}\)。
+
+该轨迹是晶状周期映射
+\[
+ \pi_{\mathrm{GM}}:
+ M_{\mathcal J,b_x,\mu,K_p}
+       \longrightarrow\mathcal F_{J,\mu}^{\mathrm{adm}}
+\]
+的像。该映射是 étale 的 \cite[\S3.1.1, (3.1.4)]{PappasRapoport2024}。它在经典点 \(f_{\mathcal F}\) 处的纤维非空；\(K\) 上的一个 étale 刚空间在 \(K\) 的一个有限扩张上有点。在作出该扩张之后，选取
+\begin{equation}
+ z\in M_{\mathcal J,b_x,\mu,K_p}(K),
+ \qquad \pi_{\mathrm{GM}}(z)=f_{\mathcal F}.
+ \label{eq:transport-framed-point}
+\end{equation}
+特别地，\(z\) 既提供整水平，也提供有理等晶体标记。若 \(C\) 是 \(K\) 的完备代数闭包，其模描述给出一个实际 \(\mathcal J\)-挠子 \(\mathcal P_z\)、一个由 \(\mu\) 界定的 Frobenius 同构，并且对充分大的 \(a\)，一个同构
+\[
+ i_a:\mathcal J_{Y_{[a,\infty)}(C^\flat)}
+      \xrightarrow{\ \sim\ }
+      \mathcal P_z|_{Y_{[a,\infty)}(C^\flat)},
+ \qquad
+ \varphi_{\mathcal P_z}\circ\varphi^*i_a
+       =i_a\circ\varphi_{b_x}.
+\]
+这些正是 \cite[\S3.1.1]{PappasRapoport2024} 中的挠子与环带标架。其相应的 pro-étale \(\mathcal J(\Z_p)\)-挠子给出整张量标架。因此整结构与 Frobenius 相容标架是所选点的一部分，连同它们的全部张量相容性。
+
+\medskip\noindent
+\emph{整实现及其特殊纤维。}
+我们的适配数据是整体 Hodge 型：群概形是一个全连通 Bruhat--Tits 稳定化子，并且所选 Hodge 嵌入在 \(\Lambda_p\) 上是整的。中心也满足 \cite[\S4.1]{PappasRapoport2024} 的分裂秩假设。事实上，其乘子为一的实子群保持正定形式 \(\psi_W(v,h(i)w)\) 并且紧。因此其实分裂秩至多为 \(1\)，而有理权环面在 \(\Q\) 上提供一个分裂中心方向；两个分裂秩都是 \(1\)。这里的模型是 \cite[\S2.1.11 and Theorem~2.1.12]{KisinZhou2025} 中的模型，由这一适配 Hodge 嵌入得到，并满足 Pappas--Rapoport 刻画。条件 \((U_x)\) 由 \cite[Corollary~6.3]{GleasonLimXu2026} 成立；亦见 \cite[Remark~4.10.4]{PappasRapoport2024}。因此 \cite[Theorem~4.10.6]{PappasRapoport2024} 把整局部 Shimura 簇表示为一个正规形式概形 \(\mathfrak M_{\mathcal J,b_x,\mu}\)，并给出态射
+\[
+ \Theta_x:\mathfrak M_{\mathcal J,b_x,\mu}
+          \longrightarrow\widehat{\mathcal S_K}.
+\]
+更精确地，\cite[\S4.10.2, (4.10.2)--(4.10.6)]{PappasRapoport2024} 把这一形式概形等同于 Siegel Rapoport--Zink 空间拉回的张量相容开闭部分。这一构造把泛 \(\mathcal J\)-shtuka 的拉回与其重言带标架 shtuka 等同，并把忠实向量实现与泛 \(p\)-可除群等同。
+
+其刚一般纤维是局部 Shimura 簇 \cite[Proposition~3.5.1(i)]{PappasRapoport2024}。这一刚一般纤维的经典点 \(z\) 给出 \(\operatorname{Spf}\mathcal O_K\to\mathfrak M_{\mathcal J,b_x,\mu}\)。事实上它落在一个形式仿射图卡的一般纤维中；对一个特殊形式图卡，可以取其标准一般纤维覆盖中包含 \(z\) 的一个仿射样成员。形式图卡环的求值是整的，并且其定义理想映到 \(\mathcal O_K\) 的拓扑幂零元。令 \(z_0\) 为特殊点，并令 \(y=\Theta_x(z_0)\) 与 \(\widetilde y=\Theta_x(z)\)。形式映射 \(\widetilde y\) 通过限制到 \(y\) 的一个仿射邻域，给出整模型在 \(\mathcal O_K\) 上的一个点。泛阿贝尔概形的拉回给出 \(C_{\widetilde y}\) 及其 \(p\)-可除群 \(\mathcal H_z\)。
+
+我们明确记录这一点处的整比较。对 \(K\) 的一个一致化元 \(\pi\)，令 \(\mathfrak S=W(k)[[u]]\)，其中 \(u\mapsto\pi\)，并令 \(E_\pi(u)\) 生成其核。\(z\) 的晶状表示与整水平给出 \cite[\S3.5]{PappasRapoport2024} 的 \(\mathcal J\)-Breuil--Kisin 挠子，带有
+\[
+ \Phi:\varphi^*\mathcal P_{\mathrm{BK}}[1/E_\pi]
+             \xrightarrow{\ \sim\ }
+             \mathcal P_{\mathrm{BK}}[1/E_\pi].
+\]
+它到 \(\GL(\Lambda_p)\) 的推出是 \(\mathcal H_z\) 的 Breuil--Kisin 模。在 \(u=0\) 处约化，再接上文固定的对偶 Frobenius 下降，因此给出 \(\mathcal H_{z,k}\) 的实际 Dieudonné 格。\cite{PappasRapoport2024} 的命题~3.5.1 比较这个已经构造的带标架点的两个特殊化。在 \cite[Theorem~2.2.5]{KisinZhou2025} 的坐标中它给出
+\[
+ g\in X_{\mathcal J}(\mu^{-1},b_x),\qquad
+ \mathbb D(\mathcal H_{z,k})
+       =\rho^\vee(\sigma(g))\mathbb D_x\subset D_x.
+\]
+事实上，这一格上的 Frobenius 矩阵，写在其诱导基中，是
+\[
+ \rho^\vee\!\left(
+       \sigma(g^{-1}b_x\sigma(g))\right)\circ\sigma,
+\]
+这解释了 Deligne--Lusztig 条件与格公式中的同一 Frobenius 下降。
+
+\medskip\noindent
+\emph{阿贝尔标记与滤过。}
+在一致化中保持恒等的与 \(p\) 互素坐标。\cite[\S4.10.3]{PappasRapoport2024} 中其特殊纤维的描述，或等价地 \cite[Theorem~2.2.5]{KisinZhou2025} 的同源类映射，给出 \(y=i_x(g)\) 以及一个保持晶状张量与每个与 \(p\) 互素张量的阿贝尔拟同源 \(b:C_x\to C_y\)。其晶状标记正是刚才用于 \(\mathcal H_z\) 的那个，因为一致化由带标记的 Siegel Rapoport--Zink 空间诱导。
+
+该空间的晶状周期映射是其泛形变的 Hodge 滤过被其标记拉回。因此 \(\Theta_x\) 与重言 shtuka 的相容性以及 \eqref{eq:transport-framed-point} 给出
+\[
+ b^*\Fil^1H^1_{\mathrm{dR}}(C_{\widetilde y}/K)
+       =\mathcal F^1.
+\]
+形变判别法 \cite[Proposition~2.2.3]{KisinZhou2025} 具体地被满足：滤过是 \(\mu\) 型，并且晶状结构张量与 \(z\) 的 \(\mathcal J(\Z_p)\)-标架中的整 étale 张量比较。有界整 shtuka 及其环带标架是在使用这一判别法或比较特殊化之前得到的。所有所引整体 Hodge 型与强可容许结果在 \(p=2\) 时也适用。
+
+最后，在有限局部域下降下，弱可容许不等式限制到下降后的 Frobenius 子对象。Colmez--Fontaine 定理 \cite[Theorem~A]{ColmezFontaine2000} 使那些下降数据可容许，并且标量扩张提供条件~\textup{(1)}。
+\end{proof}
+
+\subsection{运送命题的证明}
+
+\begin{proof}[命题~\ref{prop:transport} 的证明]
+\medskip\noindent
+\emph{原点及其约化。}
+应用引理~\ref{lem:auxiliary-datum}。选取一个有理 \(J\)-等变等同 \(W=(V\otimes_\Q P)^{\oplus m}\)，并令 \(n=m[P:\Q]\)。选取 \(P\) 的一组基，其第一个向量为 \(1\)。所得在对角点 \(h\) 处 Hodge 结构与 \(V^{\oplus n}\) 的等同使第一因子映射等于
+\begin{equation}
+ v\longmapsto(v\otimes1,0,\ldots,0).
+ \label{eq:transport-first-factor}
+\end{equation}
+因此有理同调/同源对应 \cite[Corollary~6.9]{MilneShimura} 使该点处的阿贝尔簇 \(C\) 与 \(A^n\) 同源。固定实现这一等同的一个有理同源 \(f:A^n\to C\)。
+
+我们解释这一起点的域与约化断言。Hodge 嵌入把它映到带有限水平的极化簇 \(C\) 的 Siegel 点。阿贝尔簇 \(C\) 定义在 \(\Qbar\) 上：清除 \(f\) 中的一个分母把它实现为 \(A^n\) 对其挠点有限子群的商，并且每个这样的子群都定义在 \(\Qbar\) 上。其有理极化与有限水平也下降到 \(\Qbar\)，因为 \(\Qbar\) 上阿贝尔簇之间的同态在代数闭域扩张之后并不增大 \cite[Corollary~20.4]{MilneAV}。在充分小的有限水平处，Hodge 嵌入诱导到其像上的有限态射 \cite[Theorem~5.16]{MilneShimura}。因此它在一个 \(\Qbar\)-点上的纤维由 \(\Qbar\)-点组成。这把对角点放在 \(\Qbar\) 上的典范模型上。
+
+在一个有限数域扩张之后，簇 \(C\) 有好约化，因为它与 \(A^n\) 同源 \cite[Chapter~IV, Theorem~3.5]{MilneAVNotes}。其极化与与 \(p\) 互素的水平在进一步有限扩张之后延拓。整 Hodge 型模型是一般纤维在适配 Siegel 模型中闭包的正规化。因此这一有限正规化的赋值判别法把我们的点延拓到其整模型。把约化记为 \(x\)。有理同源 \(f\) 特殊化为拟同源 \(f_0:A_0^n\to C_x\)。
+
+\medskip\noindent
+\emph{迹张量及其下降。}
+接着把定义 \(\gamma\) 的交错形式作 \(P\)-多重线性延拓并取其迹。与到 \eqref{eq:transport-copies} 中第一拷贝的投影复合给出
+\begin{equation}
+ \eta=\Tr_{P/\Q}(\gamma_P)\circ
+              (\operatorname{pr}_1)^{\otimes 2r}
+       \in\bigwedge^{2r}W^*.
+ \label{eq:transport-trace-tensor}
+\end{equation}
+对 \(r=0\)，这解释为标量迹。等乘子条件意味着 \(\eta\) 在 \(J\) 下有乘子 \(c^r\)。在 \eqref{eq:transport-first-factor} 上，其限制是
+\begin{equation}
+ j^*f^*\eta_C=[P:\Q]\gamma.
+ \label{eq:transport-trace-restriction}
+\end{equation}
+类 \(\eta_C\) 理解为其 Tate 扭转。
+
+我们把这一半不变量变成整模型定理直接适用的无扭转张量。把 \(\psi_W^{-1}\in\bigwedge^2W\) 写成逆辛双向量，并把
+\begin{equation}
+ u_\psi=\psi_W\otimes\psi_W^{-1},\qquad
+ u_\eta=\eta\otimes(\psi_W^{-1})^{\otimes r}
+ \label{eq:transport-untwisted-tensors}
+\end{equation}
+列入结构张量。两者都是 \(W\) 与 \(W^*\) 的通常张量构造中的 \(J\)-不变张量；并不需要单独平凡化的 Tate 对象。它们可以如上所述做成整的并加入定义族。它们在 \(x\) 处的晶状与与 \(p\) 互素实现是从原点的特殊化，比较约定如上固定。
+
+\phantomsection
+\label{par:transport-tensor-descent}
+整个有限结构张量族，包括 \(u_\psi\) 与 \(u_\eta\)，具有有限局部域下降。为看出这一点，选取一个有限扩张 \(L/\Q_p\)，使原数域点定义在其赋值环上，并令 \(L_0\) 为其最大非分歧子域。\cite[\S2.1.4]{KisinZhou2025} 的典范 étale 张量截面拉回到该点后是 \(\Gal(\overline L/L)\)-不变的。把张量函子 \(D_{\mathrm{cris},L}\) 应用于这些从单位对象出发的态射，把它们放入 \(L_0\) 上的晶状张量空间。由好约化比较，它们到 \(\Kzero\) 的延拓恰好是族 \(s_{\alpha,0,x}\)。映射 \(f_0\) 也在有限剩余域扩张之后下降，因此这一下降在其标记下被保留。与一个指定滤过的有限定义域取复合，因此对全部数据给出一个有限局部域。并不断言也不需要 \(L_0\) 上的保持张量平凡化。
+
+\medskip\noindent
+\emph{提升的两种选取。}
+对指定~(1)，把 \cite[Theorem~2.2.7]{KisinZhou2025} 应用于 \(x\)。它给出点 \(y\in\mathcal I_x\)，带有一个特殊点提升以及一个保持张量的拟同源 \(b:C_x\to C_y\)。特殊点提升提供一个 CM 阿贝尔簇 \(B\)。典范 Shimura 簇上的特殊点由其反射域上的典范模型理论是代数的 \cite[Definition~12.8 and Proposition~14.14]{MilneShimura}，因此 \(B\) 及其水平数据可以取在 \(\Qbar\) 上。给定的局部提升指定它们在 \(w\) 处的嵌入及其好约化 \(B_0=C_y\)。
+
+对指定~(2)，用 \(f_0^*\) 把 \(D_x\) 与 \(D_A^{\oplus n}\) 等同，并指定直和滤过 \(\mathcal F_A^{\oplus n}\)。它弱可容许，并具有所需的有限局部域下降。它也落在所需的 \(J\)-余特征轨道中。事实上，运送后的 \(G\) 中一个把 \(D_A\) 上原滤过送到 \(\mathcal F_A\) 的几何元素在 \(W\) 中 \(V\) 的所有拷贝上对角作用；它在 \(J\) 中的像把 \(D_x\) 上的原滤过送到指定滤过。这里所用的保持张量等同来自初始点与比较，因此也包括 \(J\)-结构张量。几何共轭可以在一个有限扩张上实现，因为相应的同构概形是有限型的。引理~\ref{lem:admissible-realization} 现在给出 \(y\)、其提升 \(B\)，以及一个保持张量的拟同源 \(b:C_x\to B_0\)，带有指定的标记滤过。这对 \(a=bf_0\) 证明 \eqref{eq:transport-prescribed-filtration}。
+
+\medskip\noindent
+\emph{一个共同的有理正规化。}
+在两种指定中，仍需恢复扭转类并用单个有理标量将其正规化。选取提升后 Shimura 点的一个复描述。其由 \(W\) 给出的有理标记提供对应于 \(\eta\) 的有理 Hodge 类 \(\eta_B\)，以及对应于 \(\psi_W\) 的有理除子类 \(\theta_B\)。把 \(C\) 上的类似类记为 \(\theta_C\)，并令
+\[
+ \theta_*=f_0^*\theta_{C,0}\in\NS(A_0^n)\otimes_\Z\Q.
+\]
+类 \(\theta_*\) 是有理 ample 的。\(u_\psi\) 的张量保持表明，在每个实现中
+\begin{equation}
+ a^*\theta_{B,0}=\lambda_v\theta_*,
+ \label{eq:transport-local-similitudes}
+\end{equation}
+带有一个非零局部标量 \(\lambda_v\)。令 \(D=n\dim A\)。与 \(\theta_*^{D-1}\) 配对给出
+\begin{equation}
+ \lambda_v=
+ \frac{\deg\bigl(a^*\theta_{B,0}\cdot\theta_*^{D-1}\bigr)}
+      {\deg(\theta_*^D)}=:\lambda\in\Q^\times.
+ \label{eq:transport-rational-similitude}
+\end{equation}
+两个相交数都指同一阿贝尔簇上的有理除子类；它们的闭链类迹在每个实现中相同。分母为正，因为 \(\theta_*\) 是 ample 的，而分子由 \eqref{eq:transport-local-similitudes} 非零。因此 \eqref{eq:transport-local-similitudes} 中的所有标量，包括晶状的那个，都是单个有理数 \(\lambda\)。
+
+\(u_\eta\) 的保持连同 \eqref{eq:transport-rational-similitude} 随后同时给出
+\begin{equation}
+ a^*\eta_{B,0}=\lambda^r f_0^*\eta_{C,0}
+ \label{eq:transport-eta-scaling}
+\end{equation}
+事实上，逆双向量按 \(\lambda^{-1}\) 缩放，因此 \eqref{eq:transport-untwisted-tensors} 中无扭转张量的等式恰好给出 \eqref{eq:transport-eta-scaling}。令
+\[
+ \kappa=\frac{\lambda^{-r}}{[P:\Q]}\eta_B.
+\]
+特殊化 \eqref{eq:transport-trace-restriction} 并使用 \eqref{eq:transport-eta-scaling} 证明 \eqref{eq:transport-class}。
+
+对任意局部提升，刚才所用的晶状实现是无歧义的：典范模型提供无扭转张量 \(u_\eta\)，而代数极化提供其 Tate 直线与逆双向量。比较同构与这些运算在晶状实现中定义 \(\eta_B\)，并与其典范 étale 张量一致。因此任何用代数除子运算表示该类的恒等式，在所有实现中以相同有理系数特殊化。对 \(\Qbar\)-值 CM 提升，这些也是通常的绝对 Hodge 与 de Rham 实现。这完成两种构造。
+\end{proof}
+
+\begin{corollary}[Hodge 类的 CM 运送]
+\label{cor:cm-transport}
+设 \(A/\Qbar\) 为正维数阿贝尔簇，在 \(w\) 处有好约化，并设 \(\gamma\in H^{2r}(A(\C),\Q(r))\) 为一个有理 Hodge 类，其中 \(0\leq r\leq\dim A\)。存在正整数 \(n\)、一个在 \(w\) 处有好约化的 CM 阿贝尔簇 \(B/\Qbar\)、\(B\) 上余维数 \(r\) 的有理 Hodge 类 \(\kappa\)，以及拟同源 \(a:A_0^n\to B_0\)，使得
+\[
+ \gamma_0=(aj)^*\kappa_0,
+\]
+其中 \(j:A_0\to A_0^n\) 是第一因子包含。这是每个与 \(p\) 互素实现中以及延拓到 \(\Cw\) 的晶状上同调中，通常绝对 Hodge 特殊化的一个等式。
+\end{corollary}
+
+\begin{proof}
+选取 \(V=H_1(A(\C),\Q)\) 上的一个极化 \(\psi\)，并令 \(G=\MT(V)\)。Mumford--Tate 群连通约化，并由其 Hodge 张量表征 \cite[Section~3, Propositions~3.4 and~3.6]{Deligne1982}。Hodge 同态及其 \(G(\R)\)-共轭类定义 Hodge 型的 Mumford--Tate Shimura 数据，带有忠实辛表示
+\[
+ G\hookrightarrow\GSp(V,\psi).
+\]
+极化提供有理权与 Cartan 对合条件。Mumford--Tate 群的定义排除一个 Hodge 同态平凡的伴随因子。类 \(\gamma\) 连同其 Tate 扭转被 \(G\) 固定。等价地，它在 \(V\) 上的交错形式有乘子 \(c^r\)，其中 \(c\) 是相似特征。因此命题~\ref{prop:transport} 的第一种备选适用，并给出所述数据与同时等式。
+\end{proof}

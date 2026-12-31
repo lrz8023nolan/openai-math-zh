@@ -1,0 +1,206 @@
+\section{平衡 Weil 类}\label{sec:weil}
+
+设 \(A/\Qbar\) 在固定位 \(w\) 处有好约化，并设一个 CM 域 \(E\) 在同源意义下作用在 \(A\) 上。我们把其复共轭写成 \(e\mapsto\bar e\)。假定一个极化 \(\lambda\) 在 \(E\) 上诱导这一对合。令
+\[
+ V=H_1(A(\C),\Q),\qquad \dim_E V=2s,\qquad
+ g=\dim A=s[E:\Q],
+\]
+其中 \(s\geq 1\)。我们假定 \(E\) 的每个嵌入处的 Hodge 重数是 \((s,s)\)。极化是满足
+\[
+ \psi(ex,y)=\psi(x,\bar e y)
+\]
+的交错形式 \(\psi:V\times V\longrightarrow\Q(1)\)。
+
+\begin{definition}\label{def:weil-space}
+与 \(E\) 相关的\emph{Weil 类}的有理空间是子空间
+\[
+ W_E^s(A)\subset
+ \bigwedge\nolimits_{\Q}^{2s} V^\vee\otimes\Q(s)
+       =H^{2s}(A(\C),\Q(s)),
+\]
+其到 \(E\) 的一个分裂域 \(\Omega\) 的标量扩张是
+\begin{equation}\label{eq:weil-pure-space}
+ W_E^s(A)\otimes_\Q\Omega
+ =\bigoplus_{\tau:E\hookrightarrow\Omega}
+       \bigwedge\nolimits_\Omega^{2s}V_\tau^\vee
+          \otimes\Q(s)_\Omega.
+\end{equation}
+这里每个直和项在其他特征空间上按零延拓。右边是 Galois 稳定的，因此它定义所示有理子空间。
+\end{definition}
+
+平衡重数意味着 \(W_E^s(A)\) 的每个元素都是 Hodge 类：\eqref{eq:weil-pure-space} 中每个行列式有无扭转型 \((s,s)\)。我们把它作为绝对 Hodge 类的相容实现来使用；见 \cite{Deligne1982}。其支撑的同一特征空间描述在特殊化之后仍然成立，因为 \(E\)-作用相容地特殊化。
+
+我们的目标是这些特殊化类的 Lefschetz 配对性质。事实上，约化满足一个由其有理自同态决定的二分。令 \(\dagger\) 为约化极化的 Rosati，并令
+\begin{equation}\label{eq:weil-U}
+ \mathcal U=
+ \{u\in\End^0(A_0):u^\dagger=u,\quad
+                      ue=\bar e u\ \text{for every }e\in E\}.
+\end{equation}
+
+\begin{proposition}\label{prop:weil}
+每个 \(\gamma\in W_E^s(A)\) 在 \(w\) 处满足 Lefschetz 配对性质。更精确地，若 \eqref{eq:weil-U} 中的 \(\mathcal U\) 没有可逆元，则所有互补配对为零。若它有可逆元，则 \(\gamma_0\) 是一个同时有理 Lefschetz 类。
+\end{proposition}
+
+我们先证明消失备选。对另一备选，一个可逆的 \(u\) 提供一个除子，其形式在每个 \(E\)-特征空间上分别非退化。我们将提升这一除子并用它得到行列式类的一个有理恒等式。
+
+\subsection{正交备选}
+
+\begin{lemma}\label{lem:weil-orthogonality}
+若 \(\mathcal U\) 不含可逆元，则 \(W_E^s(A)\) 中一个类的每个特殊化，在每个上同调实现中，都与所有互补 Lefschetz 类正交。
+\end{lemma}
+
+\begin{proof}
+我们证明逆否命题。一个非零配对将产生一个在某个 \(E\)-特征空间上非退化的除子形式。然后我们将证明具有这一性质的 \(\mathcal U\) 中的有理自同态是可逆的。
+
+固定一个实现，并把它的系数域延拓到一个代数闭域 \(\Omega\)。在晶状分量处，我们还包括用于特殊化类的系数延拓。在本证明中，\(V_\tau\) 也表示 \(A_0\) 的一次上同调对偶中相应的特征空间，通过特殊化与比较等同。把 \(L^j_\Omega(A_0)\) 写成 \(j\) 个除子类乘积的 \(\Omega\)-张成。由于 \([E:\Q]\geq2\)，有 \(g-2s\geq0\)。Lefschetz 代数上的硬 Lefschetz 给出
+\begin{equation}\label{eq:weil-hard-lefschetz}
+ L^{g-s}_\Omega(A_0)
+        =\psi_0^{g-2s}L^s_\Omega(A_0).
+\end{equation}
+硬 Lefschetz 到这一代数的限制，包括对晶状上同调，由 \cite[Theorem~5.9]{Milne1999} 的 Lefschetz 对应得出。
+
+假定一个 Weil 类与 \(D_1\cdots D_s\psi_0^{g-2s}\) 非平凡配对，并选取一个支撑在 \(V_\tau\) 上、贡献非零的纯项。这一项已经在 \(V_\tau\) 上次数为 \(2s\)，因此非零最高次乘积中再没有因子可以使用该空间。一个使用 \(V_{\bar\tau}\) 的来自 \(\psi_0\) 的因子也使用 \(V_\tau\)；因此极化因子对这一对中的两个空间都不作贡献。于是 \(V_{\bar\tau}\) 上全部 \(2s\) 个次数必须来自 \(s\) 个除子因子。每个次数为二，因此每个必须贡献其到 \(V_{\bar\tau}\) 的限制，并且那些限制有非零乘积。
+\[
+ (t_1D_1+\cdots+t_sD_s)^s\big|_{V_{\bar\tau}}
+\]
+中 \(t_1\cdots t_s\) 的系数是该乘积的 \(s!\) 倍。因此这些除子的某个 \(\Omega\)-线性组合限制为 \(V_{\bar\tau}\) 上的非退化交错形式。
+
+我们确定哪些自同态可以给出这些限制。令 \(p_\xi\in E\otimes_\Q\Omega\) 为特征空间投影。Rosati 满足 \(p_\xi^\dagger=p_{\bar\xi}\)。一个除子在 \(\psi_0\) 下对应于一个 Rosati 对称自同态 \(t\)。定义
+\begin{equation}\label{eq:weil-block-projection}
+ \Pi(t)=\sum_\xi p_{\bar\xi}t p_\xi.
+\end{equation}
+这一运算发生在 \(\End^0(A_0)\otimes_\Q\Omega\) 内部。此外，
+\[
+ (p_{\bar\xi}t p_\xi)^\dagger
+       =p_{\bar\xi}t^\dagger p_\xi,
+ \qquad
+ \Pi(t)e=\bar e\Pi(t).
+\]
+因此 \(\Pi(t)\in\mathcal U\otimes_\Q\Omega\)。反之，这些恰好是 \eqref{eq:weil-U} 中第二个方程所允许的块。对 \(x,y\in V_\xi\)，形式 \(\psi_0(x,ty)\) 只依赖于 \(p_{\bar\xi}t p_\xi\)。因此按 \eqref{eq:weil-block-projection} 投影保持所论的全部同嵌入限制。
+
+在 \(V_{\bar\tau}\) 上非退化是 \(\mathcal U\otimes_\Q\Omega\) 上的一个多项式开条件，并且我们已经证明这一开集非空。有理向量空间 \(\mathcal U\) 的有理点在延拓到 \(\Omega\) 之后 Zariski 稠密。因此存在有理的 \(u\in\mathcal U\)，使 \(\psi_0(\cdot,u\cdot)\) 在 \(V_{\bar\tau}\) 上非退化。
+
+为证明可逆性，我们使用如下事实：一个非零 \(E\)-稳定阿贝尔子簇在 \(E\) 的每个嵌入处有非零同调空间。假定 \(u\) 不可逆，并选取整数 \(N>0\) 使 \(Nu\) 是一个自同态。约化单位分支 \(C=((\ker(Nu))^0)_{\mathrm{red}}\) 是一个正维数阿贝尔子簇。关系 \(ue=\bar e u\) 使 \(C\) 在 \(E\) 的有理作用下稳定。这一作用是含幺的，因此忠实。选取 \(E\) 的一个本原元 \(e\) 以及整数 \(M>0\)，使 \(Me\) 通过 \(C\) 的一个整自同态作用。上同调的外代数描述与正规化最高次拉回在每个实现中给出 \cite[Appendix, Proposition~(A.2)(a),(b)]{Milne1999}
+\[
+ \det\bigl(n-e\mid H^1(C)\bigr)
+    =M^{-2\dim C}\deg\bigl([Mn]-Me\bigr)
+\]
+对每个使右边映射为同源的整数 \(n\) 成立。除有限多个整数外都有这一性质。右边是有理的并且与实现无关。因此多项式插值给出 \(\Q[T]\) 中一个特征多项式，在晶状上同调中也相同。其根落在 \(e\) 的共轭之中，并且有理性迫使它们的重数相等。由于 \(C\ne0\)，\(E\) 的每个嵌入以正重数出现。同一陈述在所选实现中对一次同调成立。有理 Poincaré 可约性 \cite[Proposition~12.1]{MilneAV} 使包含 \(C\hookrightarrow A_0\) 在每个实现中于一次同调上单射。这一包含是 \(E\)-等变的，并且其像被 \(u\) 零化。因此 \(H_1(C)\) 的非零 \(\bar\tau\)-特征空间表明 \(u\) 的核与 \(V_{\bar\tau}\) 非平凡相交。这样一个向量落在 \(\psi_0(\cdot,u\cdot)|_{V_{\bar\tau}}\) 的根中，矛盾。
+
+因此一个非零配对将给出 \(\mathcal U\) 的一个可逆元。取逆否命题证明该引理。论证分别适用于每个实现，因此这一情形中所有配对有共同有理值零。
+\end{proof}
+
+\subsection{有理直和项上的一个除子恒等式}
+
+在本节其余部分，假定 \(u\in\mathcal U\) 可逆。它给出 \(A_0\) 上一个有理除子 \(D^u\)，交错形式为
+\begin{equation}\label{eq:weil-extra-divisor}
+ D^u(x,y)=\psi_0(x,uy).
+\end{equation}
+这一形式非退化，并且只把 \(E\) 的每个嵌入与自身配对：\(u\) 交换相反特征空间，而 \(\psi_0\) 配对相反特征空间。
+
+指定滤过运送将先把 \(A_0\) 换成一个幂，再换成一个同源的特殊纤维 \(B_0\)。我们将通过 \(B_0\) 上的一个有理投影保留第一因子，并把该投影、其像上的 \(E\)-作用以及运送后的除子提升到 \(B\)。下一引理解释所得除子恒等式：一个在那些特征空间上分别非退化的除子生成它们的行列式类。这里有理投影指有理自同态代数中的一个幂等元。
+
+\begin{lemma}\label{lem:weil-divisor-span}
+设 \(B\) 为一个复阿贝尔簇，设 \(R\in\End^0(B)\) 为一个有理投影，并假定存在代数作用 \(E\longrightarrow R\End^0(B)R\)，其单位映到 \(R\)。令 \(T=\operatorname{im}(R)\) 为有理一次同调中的像，其中 \(\dim_E T=2s\)；所示自同态在 \(\ker(R)\) 上按零作用。假定 \(B\) 上存在有理除子类 \(D\)，使得 \(R^*D=D\)，并且在分裂 \(E\) 之后其交错形式为
+\[
+ D=\sum_\tau D_\tau,
+ \qquad D_\tau\in\bigwedge\nolimits^2 T_\tau^\vee\otimes\Q(1),
+\]
+其中每个 \(D_\tau\) 非退化。则其标量扩张为
+\[
+ \bigoplus_\tau\bigwedge\nolimits^{2s}T_\tau^\vee\otimes\Q(s)
+\]
+并在互补直和项上按零延拓的有理子空间，由 \(B\) 上的有理 Lefschetz 类组成。
+\end{lemma}
+
+\begin{proof}
+对 \(b\in E\)，令 \(\widetilde b\in\End^0(B)\) 在 \(T\) 上按 \(b\) 作用、在补上按零作用。它拉回一个有理除子仍是有理除子：清除 \(\widetilde b\) 中的一个分母，并使用乘以 \(N\) 在 \(H^2\) 上按 \(N^2\) 作用。在一个分裂域 \(\Omega\) 上，选取 Tate 直线基，有
+\[
+ (\widetilde b^*D)^s
+       =\left(\sum_\tau\tau(b)^2D_\tau\right)^s.
+\]
+坐标 \(x_\tau=\tau(b)\) 是 \(E\) 底层有理向量群的标量扩张上的独立坐标。在相应的向量值多项式
+\begin{equation}\label{eq:weil-coefficient-polynomial}
+ P((x_\tau)_\tau)=\left(\sum_\tau x_\tau^2D_\tau\right)^s
+\end{equation}
+中，\(x_\tau^{2s}\) 的系数是 \(D_\tau^s\)。非退化性使这一系数非零，因此它张成 \(\bigwedge^{2s}T_\tau^\vee\otimes\Q(s)_\Omega\)。
+
+令 \(M\) 为 \(b\in E\) 时 Lefschetz 类 \((\widetilde b^*D)^s\) 的有理张成。有理点集 \(E\) 在其向量群中 Zariski 稠密，在延拓到 \(\Omega\) 之后也如此。任何零化 \(M\otimes_\Q\Omega\) 的线性泛函零化 \eqref{eq:weil-coefficient-polynomial} 在那些点上的全部求值。因此它零化该多项式，从而零化每个系数。每个 \(D_\tau^s\) 属于 \(M\otimes_\Q\Omega\)。
+
+这证明标量扩张之后所需的包含。两个子空间都是有理的；对它们的商应用忠实标量扩张证明 \(\Q\) 上的包含。特别地，它为所述子空间中每个有理类给出有理系数，并不要求单个嵌入直线定义在 \(\Q\) 上。
+\end{proof}
+
+\subsection{保持除子的一个提升}
+
+我们现在构造引理~\ref{lem:weil-divisor-span} 所适用的辅助簇。为运送 Weil 类，我们使用那些 \(E\)-线性极化相似，其行列式具有与余维数 \(s\) Tate 扭转相同的变换律。选取 Betti Tate 直线的一组有理基，令 \(c\) 为 \(\GSp(V,\psi)\) 的乘子，并令
+\begin{equation}\label{eq:weil-group}
+ G=\{a\in\GSp(V,\psi)\cap\GL_E(V):
+                         \det_E(a)=c(a)^s\}.
+\end{equation}
+在一个 \(\Q\)-代数 \(R\) 上的点处，行列式等式在 \((E\otimes_\Q R)^\times\) 中，右边对角嵌入。
+
+\begin{lemma}\label{lem:weil-group}
+\(A\) 的 Hodge 同态通过 \(G\) 分解，并且其共轭类通过所示嵌入定义一个 Hodge 型 Shimura 数据。在一个代数闭系数域上，\(H^1\) 上相应滤过的轨道恰好由对偶极化配对的那些 \(E\)-稳定 Lagrangian 组成，它们在 \(E\) 的每个嵌入处维数为 \(s\)。使用其 Tate 直线的一组基，\eqref{eq:weil-pure-space} 中每个交错形式按 \(c^s\) 变换。
+\end{lemma}
+
+\begin{proof}
+极化把 \(V_\tau\) 与 \(V_{\bar\tau}\) 配对，并且不配对其他特征空间对。在一个代数闭域上，在每对共轭中选取一个嵌入。\(G\) 的一个元素由 \(c\) 以及满足 \(\det(a_\tau)=c^s\) 的矩阵 \(a_\tau\in\GL_{2s}\) 指定；相反空间上的矩阵随后由极化决定。特别地，
+\[
+ \ker(c:G\longrightarrow\mathbb G_m)
+       \simeq\prod_{\{\tau,\bar\tau\}}\SL_{2s}.
+\]
+乘子几何上满射。因此 \(G\) 连通约化，并且与 \(E\)-线性极化相似群有相同的伴随群。
+
+两个 Hodge 特征在每个嵌入处出现 \(s\) 次。它们的乘积是极化乘子，因此 Hodge 同态满足 \eqref{eq:weil-group} 中的行列式条件。其权是有理且中心的。在伴随李代数上，Hodge 型属于 \((-1,1),(0,0),(1,-1)\)，这由权一表示得出。由极化，\(i\) 的像的共轭是一个 Cartan 对合。在 \(E\) 的极大全实子域的每个实嵌入处，伴随群有酉符号 \((s,s)\)。其 Hodge 同态在那里非平凡，因此没有有理单伴随因子有平凡 Hodge 同态。这些是给定 Hodge 嵌入的 Shimura 数据条件。
+
+在 \(H^1\) 上极化仍配对相反特征空间。一个 \(E\)-稳定 Lagrangian 由每对之一处的一个 \(s\) 维子空间指定；相反嵌入处的子空间是其零化子。因子 \(\SL_{2s}\) 在这些子空间上可迁，如同定理~\ref{thm:filtration} 的上同调轨道计算。最后，一个交错行列式形式在 \(a_\tau v_1,\ldots,a_\tau v_{2s}\) 上求值被乘以 \(\det(a_\tau)=c^s\)。这证明所述变换律。
+\end{proof}
+
+\begin{proof}[命题~\ref{prop:weil} 的证明]
+消失备选是引理~\ref{lem:weil-orthogonality}。假定 \(u\) 可逆，并使用 \eqref{eq:weil-extra-divisor} 中的除子 \(D^u\)。
+
+\medskip\noindent
+\emph{一个保持除子的滤过。}
+
+令 \(\mathcal D=H^1_{\mathrm{cris}}(A_0/W(\F))[1/p]\)，取其反变约定，并令 \(\beta\) 为对偶极化配对，取值于斜率一的等晶体直线。\(\mathcal D\) 上的作用满足
+\[
+ \beta(ux,y)=\beta(x,uy),\qquad
+ \beta(ex,y)=\beta(x,\bar e y),\qquad ue=\bar e u.
+\]
+所有这些自同态与极化都有有限域下降。定理~\ref{thm:filtration} 在一个具有有限局部域下降的有限扩张上提供一个弱可容许滤过 \(\Fil^1\mathcal D=L\)，它是 \(E\)-稳定且 \(u\)-稳定的，对 \(\beta\) 是 Lagrangian，并且在 \(E\) 的每个嵌入处维数为 \(s\)。由引理~\ref{lem:weil-group}，它几何上落在所需的 \(G\)-轨道中。命题~\ref{prop:transport} 中的 \hyperref[par:transport-tensor-descent]{有限下降论证} 表明，其全部有限 Hodge 型结构张量族通过晶状比较从原数域点下降。与 \(L\) 的局部定义域取复合，给出其指定滤过条款所需的共同有限局部域下降。
+
+\medskip\noindent
+\emph{运送与第一有理直和项。}
+把命题~\ref{prop:transport} 应用于 \(G\) 与 \(\gamma\) 以及这一滤过。它给出一个提升 \(B\)、一个拟同源 \(a:A_0^n\longrightarrow B_0\)，以及 \(B\) 上一个有理 Hodge 类 \(\kappa\)，使得
+\[
+ f_0=aj:A_0\longrightarrow B_0,\qquad
+ f_0^*\kappa_0=\gamma_0
+\]
+在所考虑的实现中同时成立。\(B\) 上由 \(a\) 标记的滤过是所选滤过的 \(n\) 个拷贝的直和。这里 \(j\) 包含第一因子。映射 \(f_0\) 把 \(A_0\) 等同于 \(B_0\) 的一个有理直和项。其收缩 \(q_0\) 与相应投影 \(R_0\) 是
+\begin{equation}\label{eq:weil-projector-identity}
+ q_0=\operatorname{pr}_1a^{-1},\qquad R_0=f_0q_0.
+\end{equation}
+因此 \(q_0f_0=\id\) 且 \(R_0^2=R_0\)。用 \(q_0\) 拉回 \(f_0^*\kappa_0=\gamma_0\) 给出
+\[
+ R_0^*\kappa_0=q_0^*\gamma_0.
+\]
+用 \(e\mapsto f_0e q_0\) 在 \(\operatorname{im}(R_0)\) 上按 \(E\) 作用，并在补上按零作用。还令 \(D_0=q_0^*D^u\)。
+
+\medskip\noindent
+\emph{提升投影、作用与除子。}
+投影与这一 \(E\)-作用保持重复滤过。由推论~\ref{cor:filtration-divisor}，\(D^u\) 对第一直和项上所选滤过满足除子提升条件。由 \(q_0=\operatorname{pr}_1a^{-1}\) 诱导的晶状映射尊重该滤过以及 \(B_0\) 上的标记重复滤过。因此 \(D_0=q_0^*D^u\) 在 \(B\) 上满足同一条件。把引理~\ref{lem:lift-hom} 应用于 \(R_0\)、\(E\) 在 \(\operatorname{im}(R_0)\) 上作用的一组有限 \(\Q\)-基，以及由 \(D_0\) 定义的对称同态 \(h_{D_0}:B_0\to B_0^\vee\)。把它们的提升记为 \(R\)、相应的映射基以及 \(h_D\)。特殊化的单射性保持 \(R^2=R\)、该基的有理乘法表及其单位 \(R\)。因此它给出代数作用 \(E\to R\End^0(B)R\)。对称映射 \(h_D\) 定义一个有理除子类 \(D\)。此外，\(q_0R_0=q_0\)，故
+\[
+ R_0^\vee h_{D_0}R_0=h_{D_0}.
+\]
+单射性把这一恒等式提升为 \(R^\vee h_DR=h_D\)，这恰好是 \(R^*D=D\)。因此所需的投影、作用与除子都存在于同一个辅助簇 \(B\) 上。
+
+\medskip\noindent
+\emph{有理恒等式及其特殊化。}
+现在考虑 \(B\) 的一个复实现处的有理 Betti 上同调。直和项 \(T=\operatorname{im}(R)\) 在 \(E\) 的每个嵌入处维数为 \(2s\)。\(D\) 的形式支撑在这一直和项上，并且非退化地把每个嵌入与自身配对。此外 \(R^*\kappa\) 支撑在这一直和项的纯行列式空间上。这些断言可以在延拓到任意一个与 \(p\) 互素的实现之后检验：对除子，它们由其指定特殊化得出；对 Hodge 类，它们由等式 \(R_0^*\kappa_0=q_0^*\gamma_0\) 与 \(\gamma_0\) 的纯支撑得出。运送后实现的相容性随后在 Betti 上同调中给出这些支撑与非退化断言。
+
+引理~\ref{lem:weil-divisor-span} 现在把有理 Betti 类 \(R^*\kappa\) 表示为 \(B\) 上有理除子类乘积的有限有理线性组合。命题~\ref{prop:transport} 中的实现与特殊化相容性，连同除子与同态的那些相容性，把这一恒等式在每个分量中以相同有理系数特殊化。因此 \(R_0^*\kappa_0\) 是一个同时有理 Lefschetz 类。最后，
+\[
+ \gamma_0=f_0^*R_0^*\kappa_0,
+\]
+因为 \(R_0f_0=f_0\)。有理同态的拉回保持同时有理 Lefschetz 类，因此 \(\gamma_0\) 也如此。于是其互补迹是一个共同有理相交数，从而证明第二备选与该命题。
+\end{proof}

@@ -1,0 +1,95 @@
+\section{比较与有理 Lefschetz 类}
+\label{sec:preliminaries}
+
+我们先把定理~\ref{thm:main} 中的实现放进共同记号，并把它的结论表述为上同调类的一个性质。本质的函子事实是：这一性质在有理拉回下保持。我们还记录一个判别法，它将在实现合适的 Hodge 滤过之后提升一个额外除子。
+
+我们在同源意义下的阿贝尔簇范畴中工作。因此 \(\Hom^0(X,Y)=\Hom(X,Y)\otimes_\Z\Q\)，并且除子可以有有理系数。有理同态的拉回在 \(H^1\) 上定义，并延拓到其外代数。若 \(Nf\) 是一个实际同态，则在 \(H^{2r}\) 上
+\begin{equation}\label{eq:rational-pullback}
+ f^*=N^{-2r}(Nf)^*.
+\end{equation}
+这一约定在所有实现中相同。
+
+对阿贝尔簇 \(X/\F\)，令
+\[
+ k_\ell=\Q_\ell\quad(\ell\ne p),\qquad k_p=\Cw,
+\]
+并在 \(v=\ell\ne p\) 时把 \(H_v^{2r}(X)(r)\) 写成其 \(\ell\)-进上同调，在 \(v=p\) 时写成延拓到 \(\Cw\) 的晶状上同调。杯积通常不写杯符号。所有迹映射与除子类都取其闭链类正规化。Betti Tate 直线 \(\Q(r)\) 通过比较为其他实现提供扭转。因此 \(\Tr_v\) 是带最高 Tate 扭转的最高上同调上的迹，并把零闭链的类送到它的次数。对一个好约化提升，\(\gamma_{0,\ell}\) 表示其绝对 Hodge 实现的光滑真特殊化，而 \(\gamma_{0,p}\) 表示从 \(\Kzero\) 延拓到 \(\Cw\) 的 de Rham--晶状特殊化。在构造滤过时，我们把一次晶状上同调保持在 \(\Kzero\) 上，并分别指定滤过域的每次延拓。
+
+我们使用阿贝尔上同调的外代数描述，以及有理同态在 \(H^1\) 上的忠实性；对与特征互素的实现，见 \cite[Theorems~12.5 and~15.1]{MilneAV}。统一的 Weil 上同调形式体系，包括晶状上同调、外幂、闭链正规化迹与投影公式，见 \cite[Section~1 and Appendix, Proposition~(A.2)]{Milne1999}。远离 \(p\) 的光滑真特殊化见 \cite[Theorem~20.4]{MilneLEC}。
+
+\subsection{Hodge 张量的比较}
+
+\begin{lemma}\label{lem:comparison}
+对一个有好约化的阿贝尔簇，一个绝对 Hodge 类的实现与 de Rham 及晶状比较同构相容。特别地，由其 \(p\)-进 étale 实现得到的 \(p\)-进晶状张量，在标量扩张之后，与定理~\ref{thm:main} 中的 de Rham--晶状实现一致。这些相容性尊重张量运算、对偶、Tate 扭转、除子类与有理同态。
+
+同一断言适用于在 \(\Kzero\) 的有限扩张上有好约化的辅助阿贝尔簇，此时使用其定义域的一个代数闭包的复嵌入。
+\end{lemma}
+
+\begin{proof}
+对 \(\Qbar\) 上的阿贝尔簇，Deligne 的绝对 Hodge 定理 \cite[Main Theorem~2.11]{Deligne1982} 与 Blasius 的比较定理 \cite[Theorems~0.3 and~5.3]{Blasius1994} 给出该断言。晶状比较与 de Rham 比较的相容性是 \cite[\S5.1]{Blasius1994} 的一部分。对具有完美剩余域的完备混合特征离散赋值环的表述见 \cite[Theorem~5.6.3]{Moonen1998}；该定理之后的段落解释如何去掉数域假设。\(\Kzero\) 的有限扩张落在该范围内。所述函子性是比较同构的函子性。
+\end{proof}
+
+这里所用的抽象复嵌入不必连续。为看出它可以选得与 \(\Qbar\subset\C\) 相容，取 \(\overline{\Kzero}/\Qbar\) 的一个超越基，把它嵌入 \(\C/\Qbar\) 的一个超越基，再代数地延拓。基数允许这一构造。并不由此推出一般辅助提升下降到 \(\Qbar\)。
+
+\subsection{共同的有理 Lefschetz 空间}
+
+令 \(\Lef^r(X)\) 为余维数 \(r\) 的除子的有理多项式表达式空间，模数值等价。我们使用下列已确立的性质：
+\begin{enumerate}[label=(\roman*)]
+ \item 其闭链映射是单射，并且 \(\Lef^r(X)\otimes_\Q k_v\) 是 \(H_v^{2r}(X)(r)\) 中由除子生成的子空间；
+ \item 相交与次数给出完美配对
+ \[
+   \Lef^r(X)\times\Lef^{\dim X-r}(X)\longrightarrow\Q;
+ \]
+ \item 阿贝尔簇同态的推出在每个实现中保持由除子生成的子空间；
+ \item 硬 Lefschetz 及其逆限制到这些子空间。
+\end{enumerate}
+这些是 \cite[Proposition~5.2, Corollaries~5.3 and~5.5, Theorem~5.9]{Milne1999}，并采用作者对定理~5.9 证明的更正。晶状上同调包含在内。把它的系数域延拓到 \(\Cw\) 保持这些陈述。我们把 \(\Lef^r(X)\) 中一个固定元素的实现元组称为一个\emph{同时有理 Lefschetz 类}。
+
+\begin{definition}
+一个元组 \(\alpha=(\alpha_v)_v\)，其中 \(\alpha_v\in H_v^{2r}(X)(r)\)，若对每个 \(\delta\in\Lef^{\dim X-r}(X)\)，数 \(\Tr_v(\alpha_v\delta_v)\) 都是 \(\Q\) 中同一个数的像，则称它具有 \emph{Lefschetz 配对性质}。
+\end{definition}
+
+同时有理代数类具有这一性质，由相交公式得出。该性质在有理线性组合下封闭。我们还需要下列额外的封闭性质。
+
+\begin{lemma}\label{lem:pairing-functorial}
+若 \(\alpha\) 在 \(Y\) 上具有 Lefschetz 配对性质，且 \(f\in\Hom^0(X,Y)\)，则 \(f^*\alpha\) 在 \(X\) 上具有该性质。
+\end{lemma}
+
+\begin{proof}
+若 \(r>\dim Y\)，则输入类为零；若 \(r>\dim X\)，则其拉回为零。因此可以假定 \(f\) 是实际同态且 \(r\leq\min(\dim X,\dim Y)\)。对 \(\delta\in\Lef^{\dim X-r}(X)\)，类 \(f_*\delta_v\) 在每个实现中落在余维数 \(\dim Y-r\) 的 Lefschetz 子空间中。选取 \(\Lef^{\dim Y-r}(Y)\) 的有理基 \(a_i\) 与 \(\Lef^r(Y)\) 的有理基 \(b_j\)。矩阵 \(M_{ij}=\deg(a_i b_j)\) 是可逆有理矩阵。若 \(f_*\delta_v=\sum_i c_{i,v}(a_i)_v\)，投影公式给出
+\[
+ \sum_i c_{i,v}M_{ij}=\deg(\delta f^*b_j).
+\]
+右边是与 \(v\) 无关的有理数。求解这一个有理方程组表明对每个 \(v\) 有 \(c_{i,v}=c_i\in\Q\)。因此 \(f_*\delta\) 是同时有理 Lefschetz。再应用一次投影公式即得断言。对有理的 \(f\)，使用 \eqref{eq:rational-pullback}。
+\end{proof}
+
+\subsection{提升一个指定的有理同态}
+
+第二种运送构造将产生一个带有选定 Hodge 滤过的阿贝尔提升。随后的判别法提升已经在其特殊纤维上指定的代数投影、域作用与除子。其输入是一个有理代数同态，而不是上同调空间之间的任意映射。
+
+在下一引理中，\(R\) 是有限覆盖 \(W(\F)\) 的完备混合特征离散赋值环，分式域为 \(K\)。对阿贝尔概形 \(\mathcal X/R\)，Hodge 滤过被视为
+\(H^1_{\mathrm{cris}}(X_0/W(\F))[1/p]\otimes_{\Kzero}K\)
+的一个滤过。
+
+\begin{lemma}\label{lem:lift-hom}
+设 \(\mathcal X,\mathcal Y\) 为 \(R\) 上的阿贝尔概形，特殊纤维为 \(X_0,Y_0\)，并设 \(f_0\in\Hom^0(X_0,Y_0)\)。若其反变晶状映射保持 Hodge 滤过，则 \(f_0\) 唯一地提升为有理同态 \(\mathcal X\to\mathcal Y\)。
+
+特别地，具有这一性质的对称有理同态 \(X_0\to X_0^\vee\) 提升为一般纤维上的一个有理除子类。有限多个这样的提升映射之间的代数恒等式仍然成立。
+\end{lemma}
+
+\begin{proof}
+晶状映射已经与 Frobenius 交换。有理滤过 Dieudonné 模的全忠实性给出相应 \(p\)-可除群的一个有理态射；见 \cite{Grothendieck1970} 以及 \cite[\S4.2(v)]{IllusiePisa} 中的完美剩余域表述。等价地，晶状比较首先给出 Tate 模上的有理映射。乘以一个整数 \(N\)，同时清除其 Tate 格分母与 \(f_0\) 的分母。Tate 延拓定理 \cite[Theorem~4]{Tate1967} 把所得 \(p\)-可除群的整一般纤维映射延拓到 \(R\) 上。特殊纤维 Dieudonné 函子的忠实性把它的约化等同于由 \(Nf_0\) 诱导的映射。这里在反演 \(p\) 之后的相等已经是整映射的相等，因为整 Dieudonné 模是无挠的。整数 \(N\) 在构造的其余部分固定。
+
+Serre--Tate 形变理论的指定映射形式现在给出每个 \(R/\mathfrak m_R^n\) 上的提升 \cite[p.~432]{Grothendieck1970}。也可以从固定对象表述 \cite[Theorem~2.3.3]{IllusiePisa} 如下推出。在 \(X_0\times Y_0\) 上形成剪切 \(s_0(x,y)=(x,y+Nf_0(x))\)。提升后的 \(p\)-可除群映射在乘积 \(p\)-可除群上给出同一剪切。把现有的乘积形变视为带有两个相差 \(s_0\) 的特殊纤维标记。全忠实性把剪切提升为这些带标记形变之间的代数同构；其第二分量限制到 \(X\) 提升 \(Nf_0\)。唯一性使这些映射在每个有限阶相容。
+
+形式存在性把所得形式映射代数化 \cite[Tag~0A42]{StacksProject}：其源在完备诺特环 \(R\) 上是真的，其靶是分离且有限型的。除以固定的 \(N\) 给出所需的有理提升。刚性给出有理同态上特殊化的唯一性与单射性 \cite[Proposition~20.1 and Corollary~20.2]{MilneAV}。
+
+若 \(f_0\) 对称，单射性表明其提升对称。通常的等同
+\[
+ \NS(X_K)\otimes\Q
+   \simeq\Hom(X_K,X_K^\vee)^{\mathrm{sym}}\otimes\Q
+\]
+在必要时作有限扩张之后给出有理除子类 \cite[Proposition~17.2]{MilneAV}。最后，映射之间的一个恒等式特殊化为给定恒等式，因此单射性也证明它在上方成立。
+\end{proof}
+
+引理~\ref{lem:lift-hom} 中被提升的只是特殊纤维上指定的有理代数映射。并不断言 \(p\)-可除群的任意 \(\Q_p\)-线性映射是有理代数映射。我们还使用离散赋值环上阿贝尔概形之间一般纤维同态的延拓：它们的 Néron 映射性质把这样的同态唯一地延拓到底空间上 \cite[Definition~5.1 and Example~5.3]{Conrad2003}。因此清除一个有理分母使这些映射的特殊化有定义。

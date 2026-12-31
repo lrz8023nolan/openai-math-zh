@@ -1,0 +1,231 @@
+\section{CM 约化与推论}
+\label{sec:reduction}
+
+主证明中剩下的一步是把 CM Hodge 类表示为平衡 Weil 类的拉回。连同 CM 运送与命题~\ref{prop:weil}，这将证明定理~\ref{thm:main}。然后我们导出两个特殊化推论。
+
+\subsection{作为 Weil 类拉回的 CM 类}
+
+我们给出这里所需形式的 CM 约化。到分裂 Weil 型阿贝尔簇上类的更强约化归功于 Deligne 与 Andr\'e \cite{Andre1992}；重建见 \cite[Theorem~1 and Section~4]{Milne2020}。对我们的应用只需平衡符号与一个相容极化，我们用幂上的有理幂等元直接证明这一形式。
+
+\begin{lemma}[CM 约化]
+\label{lem:cm-reduction}
+设 \(A/\Qbar\) 为 CM 型阿贝尔簇，在 \(w\) 处有好约化，并设 \(r>0\)。对每个有理 Hodge 类 \(\gamma\in H^{2r}(A(\C),\Q(r))\)，存在有限多个在 \(w\) 处有好约化的阿贝尔簇 \(B_i/\Qbar\)、有理同态 \(f_i\colon A\to B_i\)，以及有理 Weil 类 \(\eta_i\in H^{2r}(B_i(\C),\Q(r))\)，使得
+\begin{equation}
+\label{eq:cm-pullback-decomposition}
+                 \gamma=\sum_i f_i^*\eta_i.
+\end{equation}
+每个 \(B_i\) 有一个 CM 域 \(K\) 的作用，使得 \(H_1(B_i(\C),\Q)\) 在 \(K\) 上秩为 \(2r\)，在 \(K\) 的每个嵌入处 Hodge 符号为 \((r,r)\)，并且一个极化在 \(K\) 上诱导复共轭。该等式在定理~\ref{thm:main} 所用的全部实现中同时特殊化。
+\end{lemma}
+
+\begin{proof}
+我们先确定可以支撑一个有理 Hodge 类的特征空间分量。对每个这样的分量，我们构造 \(A\) 的一个幂的平衡阿贝尔因子，其 Weil 类拉回到该分量上。然后取这些有理拉回空间之和，给出 \(\Q\) 上的分解。
+
+\medskip\noindent
+\emph{平衡特征空间分量。}
+令 \(V=H_1(A(\C),\Q)\)。我们始终在同源意义下工作。存在一个 CM 代数 \(E'\)，它是 CM 域的乘积，作用在 \(A\) 上，使得 \(V\) 在 \(E'\) 上自由且秩为一。为得到它，把 \(A\) 在同源意义下分解为单 CM 因子，并取它们 CM 域的乘积，对每个重复因子给一个单独标签。沿一个同源把这一作用运回，给出 \(A\) 本身上的所述作用。
+
+选取一个有限 Galois CM 域 \(K\subset\Qbar\)，包含 \(E'\) 所有因子的像，并令 \(S=\Hom_{\Q\text{-alg}}(E',K)\)。则
+\[
+                V_K:=V\otimes_{\Q}K=\bigoplus_{\rho\in S}V_\rho,
+                \qquad \dim_K V_\rho=1.
+\]
+在延拓到 \(\C\) 之后，Hodge 分解对该分解是对角的。在下面的线性代数计算中我们省略共同的 Tate 扭转。次数 \(2r\) 的交错形式分解为
+\[
+ \bigwedge^{2r}V_K^*
+     =\bigoplus_{\substack{\Delta\subset S\\ |\Delta|=2r}}L_\Delta,
+ \qquad
+ L_\Delta=
+ \bigwedge^{2r}\left(\bigoplus_{\rho\in\Delta}V_\rho\right)^*,
+\]
+其中右边每个形式在其他直和项上按零延拓。每个 \(L_\Delta\) 是一维的，并且有确定的 Hodge 型。
+
+假定 \(\gamma\) 在 \(L_\Delta\) 中的分量非零。由于 \(\gamma\) 是有理的，它在 \(L_{\sigma\Delta}\) 中的分量是该分量的半线性共轭，并且对每个 \(\sigma\in\Gal(K/\Q)\) 非零。因此 Hodge 条件意味着每个 \(\sigma\Delta\) 包含两种 Hodge 型各 \(r\) 条直线。我们称这样的子集在所有共轭下平衡。
+
+\medskip\noindent
+\emph{一个具有平衡符号的阿贝尔因子。}
+固定这些子集之一 \(\Delta\)。在同源意义下的范畴中形成阿贝尔簇 \(A\otimes_{\Q}K\)：它是 \(A\) 的一个幂，其指标空间是 \(K\) 的底层有理向量空间。\(K\) 在这一指标空间上的正则作用是通过该幂的有理自同态的作用。其有理同调是
+\[
+ T=V\otimes_{\Q}K,\qquad
+ \dim_\Q T=[K:\Q]\dim_\Q V.
+\]
+与系数空间 \(V_K\) 不同，我们这里把 \(T\) 视为一个 \(\Q\)-向量空间，\(K\) 作用在其第二个因子上。阿贝尔簇仍在 \(\Qbar\) 上。两个因子上的作用给出有理代数
+\[
+ E'\otimes_{\Q}K\simeq\prod_{\rho\in S}K,
+ \qquad e\otimes k\longmapsto\bigl(\rho(e)k\bigr)_{\rho\in S}
+\]
+的一个作用。令 \(e_\Delta\) 为在 \(\Delta\) 上坐标为 \(1\)、其余为 \(0\) 的幂等元。它是 \(A\otimes_{\Q}K\) 的一个有理自同态，因此其像是同源意义下的一个阿贝尔簇 \(B_\Delta\)。特别地，这一构造并不要求 \(\Delta\) 的 Galois 不变性。记
+\[
+                   U=H_1(B_\Delta(\C),\Q)=e_\Delta T.
+\]
+指标域作用 \(K\) 保持 \(U\)。
+
+现在把 \(U\) 的系数延拓到 \(K\)，并用固定包含 \(K\subset\C\) 把 \(K\) 的嵌入与 \(\Gal(K/\Q)\) 等同。指标因子在 \(\tau\) 处的求值把它在 \(T\otimes_\Q K\) 中的特征空间与 \(V_K\) 等同。在该特征空间中，幂等元恰好保留由 \(\tau\Delta\) 标号的直和项。因此
+\begin{equation}
+\label{eq:cm-embedding-summand}
+                  U_\tau=\bigoplus_{\rho\in\Delta}V_{\tau\rho},
+\end{equation}
+并且同一描述在延拓到 \(\C\) 之后成立。明确地，幂等元在嵌入对 \((\xi,\tau)\) 处的求值为 \(1\)，当且仅当对某个 \(\rho\in\Delta\) 有 \(\xi=\tau\rho\)。因此对每个 \(\tau\) 有 \(\dim_K U_\tau=2r\)。由于 \(K\) 是 Galois 的并且 \(\Delta\) 在所有共轭下平衡，每个 \(U_\tau\) 有两种 Hodge 型各 \(r\) 条直线。因此 \(U\) 在 \(K\) 上秩为 \(2r\)，\(\dim B_\Delta=r[K:\Q]\)，并且所需 Hodge 符号是 \((r,r)\)。
+
+\medskip\noindent
+\emph{一个相容极化。}
+令 \(\psi\) 为 \(V\) 上的一个有理极化形式，并给指标空间 \(K\) 装备正定有理对称形式
+\[
+                       t(k,l)=\Tr_{K/\Q}(k\bar l).
+\]
+形式 \(\Psi=\psi\otimes t\) 是幂 \(A\otimes_{\Q}K\) 上的一个有理极化形式：其交错与 Hodge 性质由 \(\psi\) 的相应性质得出，其正性由把与 \(\psi\) 相关的正对称形式与 \(t\) 作张量得出。一个正整数倍给出一个实际极化。对 \(a\in K\)，
+\[
+                       t(ak,l)=t(k,\bar a l),
+\]
+因此 \(\Psi\) 的 Rosati 对合在指标域作用上诱导共轭。把 \(\Psi\) 限制到 \(B_\Delta\)。这仍是一个极化，并且由于 \(U\) 是 \(K\)-稳定的，其伴随恒等式仍在 \(K\) 上诱导共轭。这一限制并不要求 \(e_\Delta\) 自伴。
+
+\medskip\noindent
+\emph{拉回与有理张成的下降。}
+因子 \(B_\Delta\) 现在具有定义其 Weil 类所需的域作用、平衡符号与极化。在同调上由
+\[
+                      v\longmapsto e_\Delta(v\otimes 1)
+\]
+定义的有理同态 \(f_\Delta\colon A\to B_\Delta\) 对 Weil 类有所需效果。在分裂系数之后，它在 \(K\) 的恒等嵌入处的分量是投影
+\[
+                 \bigoplus_{\rho\in S}V_\rho
+                    \longrightarrow
+                 \bigoplus_{\rho\in\Delta}V_\rho.
+\]
+因此拉回把 \(\bigwedge^{2r}U_{\id}^*\) 同构地映到 \(L_\Delta\) 上。更一般地，由 \(\tau\) 标号的分量拉回到 \(L_{\tau\Delta}\) 上。有理 Weil 类空间 \(W_K^r(B_\Delta)\) 在恢复扭转之后由
+\[
+ W_K^r(B_\Delta)\otimes_{\Q}K
+       =\bigoplus_{\tau:K\hookrightarrow K}
+                         \bigwedge^{2r}U_\tau^*(r)
+\]
+表征。特别地，\(f_\Delta^*W_K^r(B_\Delta)\) 是一个有理子空间，其到 \(K\) 的延拓包含 \(L_\Delta(r)\)。
+
+对这些支撑 \(\gamma\) 的有限多个子集取这些有理拉回空间之和。其标量扩张包含 \(\gamma\) 的每个分量，因此包含 \(\gamma\) 本身。由于标量扩张在对一个有理子空间的商上是单射，该和已经在 \(\Q\) 上包含 \(\gamma\)。这用有理 Weil 类证明 \eqref{eq:cm-pullback-decomposition}。注意单个嵌入分量不必下降到 \(\Q\)；这一下降论证只用整个 Weil 类空间及其拉回。
+
+\medskip\noindent
+\emph{好约化与特殊化。}
+所有构造使用 \(A\) 的幂的有限多个有理自同态及其像。因此它们存在于 \(\Qbar\) 上，并且连同映射在一个有限扩张之后下降到一个共同数域。选取该扩张使 \(A\) 在由 \(w\) 指定的位处有好约化。对任意 \(\ell\ne p\)，\(B_\Delta\) 的有理 Tate 模是 \(A\) 的幂的有理 Tate 模的一个 Galois 稳定直和项。它在该位处非分歧。Néron--Ogg--Shafarevich 判别法给出 \(B_\Delta\) 在那里的好约化；它也表明构造中所用的同源不影响这一结论 \cite[Chapter~IV, Theorem~3.5]{MilneAVNotes}。所得好约化簇之间的有理同态在清除分母之后特殊化。有理 Hodge 类等式 \eqref{eq:cm-pullback-decomposition} 被其相容实现与特殊化尊重，并且在每个分量中有相同有理系数。这证明最后的断言。
+\end{proof}
+
+\begin{corollary}
+\label{cor:cm-pairing}
+Lefschetz 配对性质对 \(\Qbar\) 上在 \(w\) 处有好约化的 CM 阿贝尔簇上每个有理 Hodge 类的特殊化成立。
+\end{corollary}
+
+\begin{proof}
+在余维数零，该类是单位的有理倍数，因此断言由除子相交数与正规化迹的相容性得出。在正余维数，使用引理~\ref{lem:cm-reduction}。命题~\ref{prop:weil} 给出每个 \(\eta_i\) 的特殊化的 Lefschetz 配对性质。引理~\ref{lem:pairing-functorial} 在有理拉回与有理线性组合下保持这一性质。把它应用于 \eqref{eq:cm-pullback-decomposition} 证明该断言。
+\end{proof}
+
+\subsection{主定理的证明}
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+情形 \(r=0\) 如前一推论由除子相交数得出。这包括 \(\dim A=0\)，此时阿贝尔簇是一个点。若 \(r=\dim A\)，一个有理最高类是点类的有理倍数；其正规化迹被特殊化保持，并且互补乘积是 \(1\)。因此可以假定 \(0<r<\dim A\)。
+
+推论~\ref{cor:cm-transport} 给出一个在 \(w\) 处有好约化的 CM 阿贝尔簇 \(B/\Qbar\)、\(B\) 上一个有理 Hodge 类 \(\kappa\)、一个拟同源 \(a\colon A_0^n\to B_0\)，以及第一因子包含 \(j\colon A_0\to A_0^n\)，使得
+\[
+                            \gamma_0=(aj)^*\kappa_0
+\]
+在所考虑的全部实现中同时成立。推论~\ref{cor:cm-pairing} 给出 \(\kappa_0\) 的 Lefschetz 配对性质，而引理~\ref{lem:pairing-functorial} 给出 \(\gamma_0\) 的该性质。因此对 \(A_0\) 上每个指定的互补除子类乘积，定理~\ref{thm:main} 中所有正规化迹等于一个有理数。这证明该定理。
+\end{proof}
+
+\subsection{一个固定好理论中的特殊化}
+
+我们现在用 CM 运送把每个有理 Hodge 类的特殊化放入一个固定的有理 Tate 类理论。
+
+继续固定 \(\Qbar\subset\C\)、\(p\) 与 \(w\)，其中 \(\F\)、\(\Kzero\) 与 \(\Cw\) 如引言。令 \(\mathcal S_0\) 为 Milne 的 \(\F\)-簇类，其连通分支是阿贝尔簇与射影空间的乘积。定理~\ref{thm:main} 的 CM 情形，通过对互补 Lefschetz 类的线性，满足 \cite[Theorem~4.5]{Milne2009} 的假设。在变动任何阿贝尔簇或 Hodge 类之前，固定由该定理提供的 \(\mathcal S_0\) 上有理 Tate 类的一个好理论 \(\mathcal R\)。
+
+对 \(\rho\in\mathcal R^r(X)\)，当 \(\ell\ne p\) 时把 \((\rho)_\ell\) 写成其 \(\ell\)-进分量，并把 \((\rho)_p\) 写成其原生晶状 Tate 分量，落在
+\[
+ H^{2r}_{\mathrm{cris}}(X/W(\F))[1/p](r)
+\]
+中。我们使用该理论的三个性质。其空间是被拉回保持的有理向量空间，其实现映射是单射，并且 CM Hodge 类的特殊化属于它。这些分别是公理~\textup{(R1)}、\textup{(R4)} 以及好性公理~\textup{(R3)} 中的性质 \cite[Definitions~2.1 and~3.1]{Milne2009}。下列推论把最后一个性质推广到所有有理 Hodge 类，同时保持这一个理论固定。
+
+\begin{corollary}[所有有理 Hodge 类的特殊化]
+\label{cor:all-hodge-specialization}
+对每个维数 \(d\) 的阿贝尔簇 \(A/\Qbar\)，在 \(w\) 处有好约化 \(A_0/\F\)，每个 \(0\leq r\leq d\)，以及每个有理 Hodge 类
+\[
+ \gamma\in H^{2r}(A(\C),\Q(r)),
+\]
+存在唯一类 \(\rho_\gamma\in\mathcal R^r(A_0)\) 使得
+\[
+ (\rho_\gamma)_\ell=\gamma_{0,\ell}\quad(\ell\ne p),\qquad
+ (\rho_\gamma)_p\otimes 1=\gamma_{0,p}.
+\]
+与 \(p\) 互素的等式在 \(H^{2r}_{\acute{e}t}(A_0,\Q_\ell(r))\) 中；晶状等式在
+\[
+ H^{2r}_{\mathrm{cris}}(A_0/W(\F))[1/p](r)
+       \otimes_{\Kzero}\Cw
+\]
+中。特殊化分量是定理~\ref{thm:main} 的那些。该断言对每个素数 \(p\) 成立，包括 \(p=2\)，其中素数、位与理论在 \(A\) 与 \(\gamma\) 变动之前固定。
+\end{corollary}
+
+\begin{proof}
+在余维数零，取单位的相应有理倍数，它由从点的拉回属于该理论。这也覆盖 \(d=0\)。在最高余维数 \(r=d>0\)，取点类的 \(q\) 倍，其中 \(q\in\Q\) 是 \(\gamma\) 的正规化迹。点类属于 \(\mathcal R^d(A_0)\) \cite[\S2.3]{Milne2009}，并且其正规化迹是一。迹与特殊化的相容性在这些情形给出所需分量。
+
+现在假定 \(0<r<d\)。从推论~\ref{cor:cm-transport} 选取 CM 簇 \(B\)、Hodge 类 \(\kappa\) 以及有理同态
+\[
+ b=aj\in\Hom^0(A_0,B_0),\qquad
+ \gamma_0=b^*\kappa_0.
+\]
+该等式在所有所述实现中成立，带有 \(\kappa\) 的通常绝对 Hodge 特殊化。公理~\textup{(R3)} 给出一个类 \(\rho_\kappa\in\mathcal R^r(B_0)\)，满足
+\[
+ (\rho_\kappa)_\ell=\kappa_{0,\ell}\quad(\ell\ne p),\qquad
+ (\rho_\kappa)_p\otimes1=\kappa_{0,p}.
+\]
+
+选取整数 \(N>0\) 使 \(h=Nb\) 是实际同态 \(A_0\to B_0\)。由 \cite[Definition~2.1]{Milne2009} 的公理~\textup{(R1)}，\(h\) 的拉回保持该理论。由于 \(\mathcal R^r(A_0)\) 是一个 \(\Q\)-向量空间，可以令
+\[
+ \rho_\gamma=N^{-2r}h^*\rho_\kappa\in\mathcal R^r(A_0).
+\]
+分量映射的函子性与 \eqref{eq:rational-pullback} 给出
+\begin{align*}
+ (\rho_\gamma)_\ell
+   &=N^{-2r}h^*\kappa_{0,\ell}
+     =b^*\kappa_{0,\ell}=\gamma_{0,\ell}
+       &&(\ell\ne p),\\
+ (\rho_\gamma)_p\otimes1
+   &=N^{-2r}h^*\kappa_{0,p}
+     =b^*\kappa_{0,p}=\gamma_{0,p}.
+\end{align*}
+第二行在从 \(\Kzero\) 延拓到 \(\Cw\) 之后取。\textup{(R1)} 中的拉回适用于任意同态 \(h\)，并且有理标量乘法允许任意分母 \(N\)。因此论证既不需要同源也不需要可分性，并且在 \(p\mid N\) 时仍然有效，包括在 \(p=2\)。
+
+最后，两个具有所需分量的类对任意一个 \(\ell\ne p\) 有相同的 \(\ell\)-进分量。由~\textup{(R4)}，该分量映射的单射性使它们相等。因此该类在固定理论中唯一，并且与辅助选取无关。
+\end{proof}
+
+这一上同调从属陈述本身并不给出代数闭链，也不证明 Hodge 猜想或 Tate 猜想。构造发生在固定约化位处：其 CM 辅助簇可以有维数 \(n\dim A\)，并且映射 \(b\) 在特殊纤维之间。它并不提供同维数的 CM 提升，也不提供一般纤维之间的映射。
+
+\subsection{好约化之后的代数性}
+
+CM Hodge 定理 \cite[Theorem~1.1]{OpenAICMHodge2026} 与我们的 CM 运送结合，加强前述特殊化陈述。它是下列推论的额外输入，而不是定理~\ref{thm:main} 证明的输入。
+
+\begin{corollary}[有理 Hodge 类的代数特殊化]
+\label{cor:algebraic-specialization}
+如定理~\ref{thm:main} 固定素数与位。设 \(A/\Qbar\) 为维数 \(d\) 的阿贝尔簇，在 \(w\) 处有好约化 \(A_0/\F\)，并设 \(\gamma\in H^{2r}(A(\C),\Q(r))\) 为一个有理 Hodge 类，其中 \(0\leq r\leq d\)。存在一个有理代数闭链 \(z_\gamma\in\operatorname{CH}^r(A_0)_{\Q}\) 使得
+\[
+ \operatorname{cl}_\ell(z_\gamma)=\gamma_{0,\ell}
+       \quad(\ell\ne p),\qquad
+ \operatorname{cl}_{\mathrm{cris}}(z_\gamma)\otimes1=\gamma_{0,p}.
+\]
+晶状等式在
+\[
+ H^{2r}_{\mathrm{cris}}(A_0/W(\F))[1/p](r)
+       \otimes_{\Kzero}\Cw
+\]
+中。这对每个素数 \(p\) 成立，包括 \(p=2\)。因此对每个 \(y\in\operatorname{CH}^{d-r}(A_0)_{\Q}\)，\(\gamma_{0,\ell}\operatorname{cl}_\ell(y)\)（\(\ell\ne p\)）与 \(\gamma_{0,p}\operatorname{cl}_{\mathrm{cris}}(y)\) 的迹都是同一个有理数 \(\deg(z_\gamma\cdot y)\)。
+\end{corollary}
+
+\begin{proof}
+在余维数零或最高余维数，如前一证明使用单位或点类的相应有理倍数。这包括维数零。对 \(0<r<d\)，使用推论~\ref{cor:cm-transport} 给出的 CM 簇 \(B\)、有理 Hodge 类 \(\kappa\) 以及映射
+\[
+ b=aj\in\Hom^0(A_0,B_0),\qquad \gamma_0=b^*\kappa_0,
+\]
+其中等式在每个所述实现中成立。
+
+由 \cite[Theorem~1.1]{OpenAICMHodge2026}，\(\kappa\) 是 \(B_{\C}\) 上一个有理代数闭链的 Betti 类。可以选取一个定义在 \(\Qbar\) 上的代表：在固定射影簇 \(B\) 的 Hilbert 概形中展开其有限多个分量，并在同一几何连通分支上选取一个 \(\Qbar\)-点。泛平坦族保持 Betti 闭链类。因此存在 \(Z\in\operatorname{CH}^r(B)_{\Q}\)，其类为 \(\kappa\)。把 \(B\) 与 \(Z\) 下降到一个数域，并延拓所选位使 \(B\) 有阿贝尔概形模型。特殊化给出 \(Z_0\in\operatorname{CH}^r(B_0)_{\Q}\)。闭链类与光滑真特殊化以及 de Rham--晶状比较的相容性把它的类分别等同于 \(\kappa_{0,\ell}\) 与 \(\kappa_{0,p}\)。特别地，同一有理闭链 \(Z_0\) 给出每个实现。
+
+选取 \(N>0\) 使 \(h=Nb\) 为实际同态 \(A_0\to B_0\)，并令
+\[
+ z_\gamma=N^{-2r}h^*Z_0\in\operatorname{CH}^r(A_0)_{\Q}.
+\]
+这里 \(h^*\) 是光滑簇之间的 Chow 拉回，由图像与精细相交定义；它既不要求 \(h\) 平坦也不要求可分。闭链类的函子性与 \eqref{eq:rational-pullback} 给出所需等式。有理系数允许这一分母，即使 \(p\mid N\)；晶状实现已经反演了 \(p\)。最后，闭链类与乘积及正规化迹的相容性对每个 \(y\) 给出所述相交数。
+\end{proof}
+
+这一结论只涉及固定位处的特殊纤维。它既不断言特征零下任意阿贝尔簇的 Hodge 猜想，也不把 \(z_\gamma\) 提升到原一般纤维。并不声称表示闭链在有理等价模下唯一，也不作不同约化位之间的比较。

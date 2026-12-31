@@ -64,9 +64,15 @@
 |---|---|---|---|---|
 | 039 | [Nagatas-Conjecture-for-Plane-Curves-September-23-2026](https://github.com/openai/math/blob/main/preprints/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/main.pdf)（平面曲线的 Nagata 猜想） | 成果族 039 主手稿全文翻译；多文件 `article`，引言 + 4 节正文 + 推论，1 幅 tikz 图，17 条参考文献；21 页。Lean 形式化导读见 [lean-zh/039-NagataConjecture.md](lean-zh/039-NagataConjecture.md)。039 的 Lean 同时覆盖同族另一篇极大 Seshadri 常数，该篇本次未译。 | ✅ 完成（21 页） | [build/](preprints-zh/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/paper-zh.pdf) |
 
+**成果族 001**：
+
+| # | 手稿（Slug） | 说明 | 状态 | 译稿 / PDF |
+|---|---|---|---|---|
+| 001 | [Milnes-rationality-conjecture-for-abelian-varieties-October-7-2026](https://github.com/openai/math/blob/main/preprints/Milnes-rationality-conjecture-for-abelian-varieties-October-7-2026/paper.pdf)（阿贝尔簇的 Milne 有理性猜想） | 成果族 001 全文翻译；多文件 `article`，引言 + 5 节正文，1 幅 tikz 图，参考文献用 `thebibliography`；30 页。上游 `lean/docs/` 与 `lean/formalization.yaml` 中无对应 Lean 形式化，因此没有导读。 | ✅ 完成（30 页） | [build/](preprints-zh/Milnes-rationality-conjecture-for-abelian-varieties-October-7-2026/build/) ｜ [paper-zh.pdf](preprints-zh/Milnes-rationality-conjecture-for-abelian-varieties-October-7-2026/paper-zh.pdf) |
+
 ## Lean 形式化导读（lean-zh/）
 
-已译全文手稿中，成果族 003、017、032、039、102、287、378、382、384 附有 Lean 形式化，各有中文导读（只读上游源码，不含代码副本）；成果族 002（BSD）与 074（三维挂谷）上游没有 Lean 目录。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；导读同时记录同一目录中对经典 Flint–Hills 级数收敛的形式化。287 的 Comparator 挑战全部插值自由群因子同构。032 的 Comparator 只挑战 CM 阿贝尔簇上有理 Hodge 类的代数性。382 的 Lean 是族级形式化；导读以 Schanuel 猜想一篇为主，并写明 Comparator 未覆盖实指数域可判定性。039 的 Lean 同时覆盖平面曲线 Nagata 猜想与任意极化曲面的最终极大 Seshadri 常数；导读以已译的平面曲线一篇为主。
+已译全文手稿中，成果族 003、017、032、039、102、287、378、382、384 附有 Lean 形式化，各有中文导读（只读上游源码，不含代码副本）；成果族 001（Milne 有理性）、002（BSD）与 074（三维挂谷）上游没有 Lean 目录。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；导读同时记录同一目录中对经典 Flint–Hills 级数收敛的形式化。287 的 Comparator 挑战全部插值自由群因子同构。032 的 Comparator 只挑战 CM 阿贝尔簇上有理 Hodge 类的代数性。382 的 Lean 是族级形式化；导读以 Schanuel 猜想一篇为主，并写明 Comparator 未覆盖实指数域可判定性。039 的 Lean 同时覆盖平面曲线 Nagata 猜想与任意极化曲面的最终极大 Seshadri 常数；导读以已译的平面曲线一篇为主。
 
 | 成果族 | 手稿 | 上游 Lean 源码 | 中文导读 |
 |---|---|---|---|
