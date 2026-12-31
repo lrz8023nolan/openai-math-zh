@@ -34,7 +34,8 @@
 | 102-2 | [A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026](https://github.com/openai/math/blob/main/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf)（最优 Max-Cut 难度的直接证明） | 102 唯一游戏猜想 | ✅ 完成（37 页） | [build/](preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper-zh.pdf) |
 | 017 | [The-irrationality-exponent-of-pi-is-2-September-24-2026](https://github.com/openai/math/blob/main/preprints/The-irrationality-exponent-of-pi-is-2-September-24-2026/paper.pdf)（π 的无理性指数为 2） | 017 π 的无理性指数为 2 | ✅ 完成（20 页） | [build/](preprints-zh/The-irrationality-exponent-of-pi-is-2-September-24-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-irrationality-exponent-of-pi-is-2-September-24-2026/paper-zh.pdf) |
 | 287 | [An-isomorphism-of-the-free-group-factors-September-23-2026](https://github.com/openai/math/blob/main/preprints/An-isomorphism-of-the-free-group-factors-September-23-2026/An-isomorphism-of-the-free-group-factors-September-23-2026.pdf)（自由群因子的一个同构） | 287 自由群因子同构 | ✅ 完成（20 页） | [build/](preprints-zh/An-isomorphism-of-the-free-group-factors-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/An-isomorphism-of-the-free-group-factors-September-23-2026/paper-zh.pdf) |
-| — | 004、032、143、246 等精选全文 | — | ⏳ 待译 | 摘要精译已完成；全文按篇推进 |
+| 032 | [The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026](https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf)（CM 阿贝尔簇的有理 Hodge 猜想） | 032 CM 阿贝尔簇的有理 Hodge 猜想 | ✅ 完成（43 页） | [build/](preprints-zh/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/build/) ｜ [paper-zh.pdf](preprints-zh/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper-zh.pdf) |
+| — | 004、143、246 等精选全文 | — | ⏳ 待译 | 摘要精译已完成；全文按篇推进 |
 
 **上游新增（2026-10-27 同步，上游 commit `7ef5c0c`）**：
 
@@ -53,12 +54,13 @@
 
 ## Lean 形式化导读（lean-zh/）
 
-已译全文手稿中，成果族 003、017、102、287、378、384 附有 Lean 形式化，各有中文导读（只读上游源码，不含代码副本）；成果族 002（BSD）与 074（三维挂谷）上游没有 Lean 目录。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；导读同时记录同一目录中对经典 Flint–Hills 级数收敛的形式化。287 的 Comparator 挑战全部插值自由群因子同构。
+已译全文手稿中，成果族 003、017、032、102、287、378、384 附有 Lean 形式化，各有中文导读（只读上游源码，不含代码副本）；成果族 002（BSD）与 074（三维挂谷）上游没有 Lean 目录。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；导读同时记录同一目录中对经典 Flint–Hills 级数收敛的形式化。287 的 Comparator 挑战全部插值自由群因子同构。032 的 Comparator 只挑战 CM 阿贝尔簇上有理 Hodge 类的代数性。
 
 | 成果族 | 手稿 | 上游 Lean 源码 | 中文导读 |
 |---|---|---|---|
 | 003 | 准黎曼猜想 | `lean/OAI/NumberTheory/DirichletL/` | [003-QuasiRiemannHypothesis.md](lean-zh/003-QuasiRiemannHypothesis.md) |
 | 017 | π 的无理性指数为 2 | `lean/OAI/NumberTheory/PiExponent/` | [017-IrrationalityExponentPi.md](lean-zh/017-IrrationalityExponentPi.md) |
+| 032 | CM 阿贝尔簇的有理 Hodge 猜想 | `lean/OAI/AlgebraicGeometry/HodgeConjecture/`、`ComplexMultiplication/` | [032-CMHodgeConjecture.md](lean-zh/032-CMHodgeConjecture.md) |
 | 102 | 唯一游戏定理、最优 Max-Cut 难度 | `lean/OAI/Computability/UniqueGames/`、`MaxCut/` | [102-UniqueGamesAndMaxCut.md](lean-zh/102-UniqueGamesAndMaxCut.md) |
 | 287 | 自由群因子的同构 | `lean/OAI/Analysis/FreeGroupFactor/`、`InterpolatedFactors/` | [287-FreeGroupFactors.md](lean-zh/287-FreeGroupFactors.md) |
 | 378 | 时间指数猜想的证伪 | `lean/OAI/Algorithms/SubexponentialSAT/` | [378-ExponentialTimeHypothesis.md](lean-zh/378-ExponentialTimeHypothesis.md) |

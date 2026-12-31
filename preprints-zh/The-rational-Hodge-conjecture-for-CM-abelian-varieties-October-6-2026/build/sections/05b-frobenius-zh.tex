@@ -1,0 +1,162 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本文件为 openai/math 仓库 preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026
+% 中 sections/05b-frobenius.tex 的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\subsection{由通常邻点得到的一个 Frobenius 多项式}\label{subsec:frobenius-neighbors}
+
+Hecke 作用现在是代数的。接下来我们通过在泛族的通常点处计数商同源，把它的约化与 Frobenius 联系起来。该计算依赖参考三维空间及其 Lie 秩；它与 theta 重数直线无关。
+
+对 \(i=1,2,3\)，令 \(T_i\) 为完全模 Hecke 算子，其中 \(i\) 个活跃指数等于一，所有其他选定指数为零，乘子指数为零。这些是完全相似代数中的活跃极小陪集。它们不必落在 \eqref{eq:positive-hecke-range} 的正范围中；引理~\ref{lem:hecke-albanese} 用中心清除来定义它们。
+
+令 \(C_0\) 为乘子指数为一且所有活跃指数为零的中心位置。在一个非活跃选定块上，若其 Lie 秩为三则取全部三个指数为一，若其 Lie 秩为零则取零。令
+\begin{equation}\label{eq:integral-D-operators}
+D_i=C_0^iT_i,\qquad 1\leq i\leq3.
+\end{equation}
+此处 \(D_i\) 的乘子指数为 \(i\)，活跃指数为零或一，非活跃选定指数为零或 \(i\)。它是一个正原始算子，因而是 \(A_S\) 的整同态。因此定义 \(D_i\) 的商分支可以通过特殊化第~\ref{subsec:algebraic-hecke} 小节所构造的同源来研究。
+
+令 \(\widetilde A_S/\Fq\) 为在 \(K\) 的固定完备化处的好约化，并令 \(\Phi\) 为其 \(q\)-幂 Frobenius 自同态。定义在 \(K\) 上的整原始 Hecke 同态由 Néron 性质延拓到 \(\Z_q\) 上；有理组合在把自同态环与 \(\Q\) 作张量之后延拓。它们的约化定义在 \(\Fq\) 上，因此与 \(\Phi\) 交换。对这些约化使用同样的字母 \(D_i\)。
+
+\begin{proposition}\label{prop:albanese-congruence}
+在 \(\widetilde A_S\) 的整自同态环中，
+\begin{equation}\label{eq:albanese-frobenius-polynomial}
+\Phi^3-D_1\Phi^2+qD_2\Phi-q^3D_3=0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+令 \(k=\overline{\Fq}\)，并令 \(x\) 为 \(S\) 的特殊纤维的一个通常几何点。其活跃 \(q\)-可除群有典范分裂
+\[
+G_w=M_0\oplus E_0,
+\]
+其中 \(M_0\) 是高度一的乘性群，\(E_0\) 是高度二的平展群。在完全域 \(k\) 上，每个有限挠水平处的约化子群是典范平展部分；它被自同态幂等元保持。每个非活跃选定块按其 Lie 秩或者全是乘性的，或者全是平展的。
+
+三个商构造将计入邻点。记 \(X_0\) 为活跃核为 \(M_0[q]\) 且乘子为 \(q\) 的商，记 \(Y_0\) 为活跃核为直线 \(\ell\subset E_0[q]\) 且乘子为 \(q\) 的商之和，记 \(Z_0\) 为活跃核为 \(E_0[q]\) 且乘子为 \(q^2\) 的商。对乘子 \(q^h\)，在每个非活跃选定块上规定连通 \(q^h\)-挠，并在每个相反块上规定被迫的零化子。我们将证明这些商定义 \(S\) 的完全元组，\(X_0\) 是 Frobenius，并且特殊化后的邻点和是
+\[
+D_1:\ X_0+qY_0,\qquad
+D_2:\ X_0Y_0+q^2Z_0,\qquad
+D_3:\ X_0Z_0.
+\]
+所示公式是要建立的恒等式；在这一点上，商构造尚未被识别为 \(S\) 上的运算。一旦它们被识别，其相消将给出 Albanese 差上所断言的多项式。
+
+\smallskip
+\noindent\emph{特殊化重数。}
+利用光滑性把 \(x\) 提升到 \(R=W(k)\)，并记 \(\mathcal G_w\) 为提升后的活跃 \(q\)-可除群。环 \(R\) 是完全 Hensel 离散赋值环。在提升后的活跃 \(q\)-挠中，\(q^2\) 个开闭特殊标号分量由其有限坐标代数的幂等元提升唯一提升。每个提升后的分量是秩 \(q\) 的有限平坦分量。特殊化到单位元的分量是一个子群，并且由唯一性，乘法尊重提升后的标号。因此有正合列
+\[
+0\longrightarrow\mathcal H^0
+\longrightarrow\mathcal G_w[q]
+\longrightarrow(\Fq^2)_R\longrightarrow0
+\]
+其中 \(\mathcal H^0\) 有限平坦且秩为 \(q\)。并不断言该序列在 \(R\) 上分裂。
+
+过渡到一个使泛挠分裂的 \(R\) 的有限扩张。其活跃纤维是一个三维 \(\Fq\)-空间，带有指定直线 \(\mathcal H^0_{\mathrm{gen}}\)。对标号商的一个固定 \(b\)-维子空间，与该直线不相交并映满该标号子空间的泛子空间是其图像提升。它们构成到该直线的映射所成 \(b\)-维空间下的一个挠子，因此有 \(q^b\) 个。包含该直线的泛子空间是其标号子空间的唯一完全原像。
+
+有限平坦挠概形中一个泛子群的概形闭包在新 DVR 上有限无挠，因而平坦。它仍是子群，因为子群恒等式在平坦概形上从泛纤维延拓。与一个标号分量的交是其坐标代数的幂等直和项，因此其秩是其泛秩。一个图像在其每个标号上秩为一。局部环上的有限平坦秩一代数就是该环，并且其特殊纤维是该标号分量的唯一约化点。因此一个标号子空间上的全部图像提升特殊化到 \(E_0[q]\) 的同一平展子群。包含指定直线的子空间填满相应的秩 \(q\) 分量，并特殊化到 \(M_0[q]\) 加上该平展子群。
+
+\(D_i\) 的活跃核是泛 \(q\)-挠的 \(i\)-维子空间。前面的计数给出：
+\[
+\begin{array}{c|c|c}
+\text{operator}&\text{special active kernel}&\text{multiplicity}\\ \hline
+D_1&M_0[q]&1\\
+   &\ell\subset E_0[q],\ \dim_{\Fq}\ell=1&q\text{ for each }\ell\\
+D_2&M_0[q]\oplus\ell,\ \dim_{\Fq}\ell=1&1\text{ for each }\ell\\
+   &E_0[q]&q^2\\
+D_3&M_0[q]\oplus E_0[q]&1 .
+\end{array}
+\]
+在前两种情形，总数是 \(q^2+q+1\)：有 \(q+1\) 条平展直线。对 \(D_i\)，非活跃选定核唯一地是其连通 \(q^i\)-挠。
+
+\smallskip
+\noindent\emph{完全元组与 Frobenius。}
+我们现在说明所计数的核给出 \(S\) 中的目标，并识别所得商运算。\(S\) 的模型的真性把每个泛邻点延拓到一个有限赋值环扩张上。泛源与泛目标是该新 DVR 上的阿贝尔概形。在该处重新应用 Néron 映射性质，以延拓泛同源 \cite[\S1.2, Proposition~8]{BoschLutkebohmertRaynaud1990}。极化恒等式由分离性延拓。在每个纤维上，延拓的核包含在 \(f^\vee\lambda'f=[q^i]\lambda\) 的有限核中，因此它有有限核，并且是等维阿贝尔簇之间的同源。由于源极化与目标极化次数相同，它在每个纤维上的次数是 \(q^{3si}\)。真性与逐纤维拟有限性使延拓有限。光滑纤维之间同源的逐纤维平坦性以及相对平坦判别法使它平坦；见 \cite[\S7.3, Lemma~1 and Proposition~6; \S2.4,
+Proposition~2]{BoschLutkebohmertRaynaud1990}。因此其有限平坦核是其泛核的概形闭包。
+
+有限局部自由 Cartier 对偶与基变换交换。对带完美配对的有限群中的子群 \(H\subset G\)，零化子是
+\[
+\operatorname{ann}(H)
+ =\ker(G^D\longrightarrow H^D)=(G/H)^D.
+\]
+它有限局部自由，并且与上述特殊化交换。因此相反的泛核特殊化到刚刚计数的选定核的零化子。相应的非活跃核已经规定。相等的总核给出典范同构的阿贝尔商。它们下降后的 \(\mathcal O_E\)-作用与运送后的标记是唯一的，并且其极化由在 \(f^\vee\lambda'f=q^i\lambda\) 中消去 \(f\) 而唯一。该模型保留这些完全元组，因此相等的商是 \(S\) 的相等目标点。特别地，每个被计数的核都有这样的目标。它是通常的，因为通常性在同源下不变。
+
+因此构造 \(X_0,Y_0,Z_0\) 是同一完全模空间的通常点上的运算。我们把它们用作点上的多重集运算；不需要整体特殊纤维代数对应。
+
+运算 \(X_0\) 是完全元组上的 \(q\)-幂 Frobenius。事实上，其总核是每个块上的连通 \(q\)-挠。在活跃对上，对偶把乘性部分与相反平展部分配对，并把平展部分与相反乘性部分配对，因此 \(M_0[q]\) 的零化子恰好是相反连通部分；纯非活跃对具有同一性质。因此总核是相对 Frobenius \(F_B:B\to B^{(q)}\) 的核。极化的自然性与 Frobenius--Verschiebung 对偶给出
+\[
+F_B^\vee\lambda^{(q)}F_B
+ =V_{B^\vee}F_{B^\vee}\lambda=[q]\lambda.
+\]
+此处 \(V_{B^\vee}\) 表示 Verschiebung。目标上的作用是 \(\iota_E^{(q)}\)。对常标号群 \(T=(\Z/N\Z)^{6s}\)，自然性给出
+\[
+F_B\eta_N=\eta_N^{(q)}F_T.
+\]
+\(T\) 上的相对 Frobenius 固定其标号，并且 \(F_B\) 在 \(N\)-挠上是同构。因此运送后的标记恰好是扭曲后的标记，没有乘以 \(q\) 的标记改变。由于模型与泛数据定义在 \(\Fq\) 上，这是几何点上的坐标 \(q\)-幂运算，而不是其逆。
+
+Frobenius 作为多重集运算与 \(Y_0\) 以及与 \(Z_0\) 交换。对它们的任一商映射 \(f:B\to B'\)，
+\[
+F_{B'}f=f^{(q)}F_B.
+\]
+Frobenius 在平展部分上是同构，并双射地置换其直线选取；该正方形也尊重极化、作用与标记。在活跃块上，复合 \(X_0Y_0\) 的核是 \(M_0[q]\oplus\ell\)，乘子为 \(q^2\)，而 \(X_0Z_0\) 的核是 \(M_0[q]\oplus E_0[q]\)，乘子为 \(q^3\)。
+
+为清楚起见，这些复合的相反核确实由其选定核与乘子所迫。在 \(q\)-可除群上，记 \(G,G'\) 为源与目标，并定义极化伴随 \(f^\dagger=\lambda^{-1}f^D\lambda'\)；极化在该处是同构，因为其次数与 \(q\) 互素。对乘子为 \(q^h\) 的复合，
+\[
+f^\dagger f=[q^h],\qquad ff^\dagger=[q^h].
+\]
+第二个恒等式由消去 fppf 满态射 \(f\) 得出。作为 fppf 子群层，\(\ker f=f^\dagger(G'[q^h])\)。对 \(u,v\in G'[q^h]\)，伴随给出
+\[
+e_{q^h}\bigl(f^\dagger u,f^\dagger v\bigr)
+ =e'_{q^h}\bigl(u,ff^\dagger v\bigr)=1,
+\]
+因此像在 \(G[q^h]\) 中迷向。自同态幂等元把它的核分裂为共轭块部分。若 \(K_j,K_{\bar j}\) 是一对共轭高度三块中的部分，则
+\[
+K_{\bar j}\subseteq K_j^\perp,\qquad
+\operatorname{rank}(K_j)\operatorname{rank}(K_{\bar j})
+ \leq q^{3h}.
+\]
+Cartier 对偶给出 \(f\) 与 \(f^\dagger\) 相等的核秩。它们的复合核秩为 \(q^{6sh}\)，因此 \(\operatorname{rank}\ker f=q^{3sh}\)。把成对不等式相乘给出相等，从而每一对都相等。因此 \(K_{\bar j}=K_j^\perp\)。例如对 \(X_0Z_0\)，活跃 \(q\)-挠在 \(q^3\)-挠中的零化子是相反块的 \(q^2\)-挠。纯非活跃连通核同样复合为连通 \(q^h\)-挠。极化与标记的唯一性现在把复合目标与所计数目标等同。我们已证明多重集恒等式
+\begin{equation}\label{eq:ordinary-neighbor-counts}
+\begin{aligned}
+D_1&:\quad X_0+qY_0,\\
+D_2&:\quad X_0Y_0+q^2Z_0,\\
+D_3&:\quad X_0Z_0.
+\end{aligned}
+\end{equation}
+
+\smallskip
+\noindent\emph{整 Albanese 恒等式。}
+邻点计数现在是完全元组多重集的恒等式。我们通过应用 Albanese 差公式，从它们过渡到自同态。令 \(\mathcal O\) 为各分支之并的通常 \(k\)-点之集，并把 \(X_0,Y_0,Z_0\) 线性延拓到自由阿贝尔群 \(\Z[\mathcal O]\)。定义
+\[
+\alpha:\Z[\mathcal O]\longrightarrow\widetilde A_S(k),
+\qquad \alpha([x])=a_{j(x)}(x).
+\]
+分支 Albanese 映射在 \(\Fq\) 上约化，因此 \(\Phi\alpha=\alpha X_0\)。对同一源分支中的通常点 \(x,y\)，提升它们并特殊化整恒等式 \eqref{eq:hecke-albanese-differences}。令
+\[
+N_1=X_0+qY_0,\qquad
+N_2=X_0Y_0+q^2Z_0,\qquad
+N_3=X_0Z_0,
+\]
+它给出
+\[
+D_i\bigl(a_j(x)-a_j(y)\bigr)
+ =\alpha\bigl(N_i([x]-[y])\bigr).
+\]
+这是实际几何点群中的等式，并保留全部支重数。不使用有限域点群的有理化。
+
+Frobenius 保持每个分支及其通常轨迹。把同一公式用于 \(X_0^m x,X_0^m y\)，表明 \eqref{eq:albanese-frobenius-polynomial} 中的自同态在该差上是
+\[
+\alpha\!\left(
+(X_0^3-N_1X_0^2+qN_2X_0-q^3N_3)([x]-[y])
+\right).
+\]
+该表达式内部的算子消失：
+\[
+\begin{aligned}
+&X_0^3-N_1X_0^2+qN_2X_0-q^3N_3\\
+&\qquad=-qY_0X_0^2+qX_0Y_0X_0
+        +q^3Z_0X_0-q^3X_0Z_0=0.
+\end{aligned}
+\]
+只用到与 \(X_0\) 的两个已证交换。由引理~\ref{lem:good-ordinary-primes}，通常点在每个光滑分支中稠密。因此把该自同态用于 \(a_j(x)-a_j(y)\) 所得的态射在该分支与自身的乘积上全部消失。同一引理中的有限和生成使该自同态在每个 Albanese 因子上为零。在基变换到 \(k\) 之后它在 \(\widetilde A_S\) 上为零；忠实基变换给出 \(\Fq\) 上的整恒等式。
+\end{proof}
+
+对上同调应用，我们记录 Frobenius 约定。在 \(H^1_{\mathrm{cris}}(\widetilde A_S/\Z_q)[1/q]\) 上，晶状 Frobenius 是该 \(q\)-幂自同态的拉回 \(\varphi=\Phi^*\)：它由绝对 Frobenius 拉回定义，并且 \(W(\Fq)=\Z_q\) 上的 Witt Frobenius 是恒等，因为 \(q\) 是素数 \cite[Tag~07N0]{StacksProject}。在一次上同调中，拉回对阿贝尔同态是加性的。它反转复合，但所示自同态交换。因此 \eqref{eq:albanese-frobenius-polynomial} 给出关于 \(\varphi\) 与 Hecke 拉回的同一算子多项式，而不是一个互反多项式。这就是命题~\ref{prop:active-hodge-types} 中所用的恒等式。

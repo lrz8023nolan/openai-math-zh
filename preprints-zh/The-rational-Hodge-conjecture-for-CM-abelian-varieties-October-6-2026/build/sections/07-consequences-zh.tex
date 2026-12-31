@@ -1,0 +1,160 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本文件为 openai/math 仓库 preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026
+% 中 sections/07-consequences.tex 的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\section{广义 Hodge 猜想与算术推论}
+\label{cc:section}
+
+定理~\ref{thm:cm} 适用于 CM 阿贝尔簇的乘积，因而把它们之间的有理 Hodge 对应代数化。我们用这一点得到广义 Hodge 猜想所预言的代数支撑，沿用 Abdulali 的有效实现论证 \cite[Lemma~1 and Theorems~3--4]{Abdulali2005CM}。Hazama 此前已把这一蕴涵归结为特殊 CM 阿贝尔簇族上的余维二 Hodge 类 \cite[Theorem~8.3]{Hazama2003CM}。然后我们应用 Milne 的 Hodge-to-Tate 定理与极化定理，得到阿贝尔簇的 Tate 标准猜想与 Hodge 标准猜想。最后一次应用使用 CM 运送，把任意好约化阿贝尔簇上的特殊化 Hodge 类代数化。
+
+\subsection{广义 Hodge 猜想}
+
+一个纯有理 Hodge 结构称为\emph{有效的}，如果其全部非零 Hodge 分量具有非负指标。回顾 \(V(r)^{p,q}=V^{p+r,q+r}\)，因此扭曲 \(V(r)\) 的权是 \(\operatorname{wt}(V)-2r\)。纯 Hodge 结构 \(V\) 的 Hodge 圆周在 \(V^{p,q}\) 上按 \(z^{p-q}\) 作用，其中 \(|z|=1\)。令 \(J(V)\) 为 \(\Q\) 上 \(\GL(V)\) 的最小代数子群，使其实点包含该圆周。一个可极化的 \(V\) 称为\emph{CM 型的}，如果 \(J(V)\) 是环面，允许平凡群。CM 阿贝尔簇上同调的每个 Hodge 子结构都是 CM 型的：其 Hodge 圆周群是作用在一次上同调上的环面的像。
+
+对光滑射影复簇 \(X\)，几何余层滤过是
+\[
+ N^rH^k(X,\Q)=
+ \sum_{\substack{Z\subset X\text{ closed}\\ \codim_X Z\ge r}}
+ \ker\bigl(H^k(X,\Q)\longrightarrow H^k(X\setminus Z,\Q)\bigr).
+\]
+Grothendieck 修正后的广义 Hodge 猜想说：一个有理 Hodge 子结构 \(W\subset H^k(X,\Q)\) 只要 \(W(r)\) 有效，就落在 \(N^rH^k(X,\Q)\) 中；见 \cite[\S2]{Grothendieck1969General} 与 \cite[\S2]{Hazama2003CM}。等价地，存在一个余维至少为 \(r\) 的闭子集支撑全部 \(W\)。事实上，有限维性允许取支撑 \(W\) 的一组基所需支撑的有限并。
+
+我们将通过把从一个辅助 CM 阿贝尔簇出发的 Hodge 映射代数化来得到这样的支撑。为得到所需余维，该簇必须在同一权的上同调中实现 \(W\) 的一个有效扭曲；扭曲指标将决定所得对应的余维。下一引理通过把每个嵌入处的 Hodge 指标表示为一次指标之和来构造它。
+
+\begin{lemma}[简单 CM Hodge 结构的有效实现]
+\label{cc:realization}
+设 \(W\) 为权 \(k\) 的非零简单可极化有理 CM 型 Hodge 结构。令
+\[
+ r_0=\min\{p:W^{p,k-p}\ne0\},\qquad n=k-2r_0.
+\]
+则 \(n\ge0\)，并且存在一个 CM 阿贝尔簇 \(B\)（可能是一点）以及一个满的有理 Hodge 映射
+\[
+ H^n(B,\Q)(-r_0)\longrightarrow W.
+\]
+\end{lemma}
+
+\begin{proof}
+令 \(U=W(r_0)\)。Hodge 对称性表明 \(U\) 有效且权为 \(n\ge0\)，最小 Hodge 指标为零。若 \(n=0\)，则 \(U\) 的每个型都是 \((0,0)\)。简单性于是给出 \(U\simeq\Q\)，我们取 \(B\) 为一点。
+
+假定 \(n>0\)。我们先说明 \(U\) 是某个 CM 域上的直线；然后将把它的 Hodge 型分解为一次 CM 型。写 \(T=J(U)\)。令 \(E_0\) 为 \(\End_\Q(U)\) 中由 \(T\) 的像生成的 \(\Q\)-子代数。在分裂该环面之后，其作用由特征对角化，因此 \(E_0\) 是交换有限平展代数。其域幂等元以及在一个域因子上线性的每个子空间都是 \(T\)-稳定的。因此 \(U\) 的简单性迫使 \(E_0\) 是一个域 \(E\) 并且 \(\dim_E U=1\)。
+
+我们核对 \(E\) 是 CM 域。令 Weil 算子 \(C_U\) 在 \(U^{p,q}\) 上按 \(i^{p-q}\) 作用。由可极化性，存在有理 Hodge 配对 \(\psi\)，其定义中吸收了依赖于权的惯用符号，使得
+\[
+ q(x,y)=\psi(C_Ux,y)
+\]
+在 \(U_\R\) 上正定。\(\psi\) 的伴随 \(\dagger\) 把 \(t\in T\) 送到 \(t^{-1}\)，因而保持 \(E\)。\(E\) 的每个元素与 \(C_U\) 交换，因此 \(\dagger\) 也是 \(q\) 的伴随。在实有限平展代数 \(E_\R\) 上，它必须固定每个本原幂等元：若一个幂等元 \(e\) 被送到另一个，则 \(e^\dagger e=0\)，与对某个 \(x\) 有 \(q(ex,ex)=q(x,e^\dagger ex)>0\) 矛盾。在一个复因子上它必须按复共轭作用，因为恒等会给出 \(i^\dagger i=-1\)，再次与正定性矛盾。因此若 \(\dagger\) 在 \(E\) 上平凡，则该域全实。若它非平凡，则一个实嵌入会迫使 \(\dagger\) 在 \(E\) 上平凡，因此没有实嵌入；此时 \(E_\R\) 中的固定代数是 \(\R\) 的若干副本的乘积。因此其固定域全实，并且 \(E\) 是 CM。
+
+全实情形在此不能发生。Hodge 圆周通过 \(E_\R^\times\) 作用；它在每个实标量因子中的像是 \(\R^\times\) 的紧连通子群，因而是平凡的。于是 \(U\) 的全部 Hodge 型会有相等指标。由于它们的最小指标为零，这将迫使 \(n=0\)。因而 \(E\) 是 CM，并且 \(\dagger\) 是其复共轭。
+
+令 \(\Sigma=\Hom(E,\C)\)，并记 \(\bar\sigma\) 为 \(\sigma\) 的共轭。由于 \(E\) 按 Hodge 自同态作用且 \(U\) 是一条 \(E\)-直线，
+\[
+ U_\C=\bigoplus_{\sigma\in\Sigma}U_\sigma,\qquad
+ U_\sigma\text{ has type }(a_\sigma,n-a_\sigma),
+\]
+其中 \(0\le a_\sigma\le n\) 且 \(a_\sigma+a_{\bar\sigma}=n\)。选取 \(E\) 的 \(n\) 个 CM 型 \(\Phi_1,\ldots,\Phi_n\) 使得
+\[
+ \#\{j:\sigma\in\Phi_j\}=a_\sigma.
+\]
+这对每对共轭可以独立做到：把 \(\sigma\) 放入任意 \(a_\sigma\) 个列表，并把 \(\bar\sigma\) 放入其余列表。
+
+对每个 \(j\)，给有理向量空间 \(H_j=E\) 装备一次 Hodge 结构，使其 \(\sigma\)-直线恰好当 \(\sigma\in\Phi_j\) 时为 \((1,0)\) 型。第~\ref{sec:tensors} 节围绕方程~\eqref{eq:cm-types} 的极化与 Riemann 构造适用于任意 CM 域，没有伽罗瓦假设。它给出 CM 阿贝尔簇 \(B_j\) 满足 \(H^1(B_j,\Q)\simeq H_j\)。
+
+把 \(U\) 与 \(H_j\) 作为 \(E\)-直线等同于 \(E\)。有理乘法映射
+\[
+ E^{\otimes_\Q n}\longrightarrow E,\qquad
+ x_1\otimes\cdots\otimes x_n\longmapsto x_1\cdots x_n
+\]
+是满的。在 \(\C\) 上它消去具有不等嵌入标号的张量，而全部标号等于 \(\sigma\) 的张量具有型 \((a_\sigma,n-a_\sigma)\) 并映到 \(U_\sigma\)。因此它是到 \(U\) 的 Hodge 映射。对 \(B=\prod_{j=1}^nB_j\)，其源是 \(H^n(B,\Q)\) 的有理 Künneth 直和项 \(\bigotimes_j H^1(B_j,\Q)\)。在其他直和项上延拓为零并作扭曲 \((-r_0)\)，证明该引理。
+\end{proof}
+
+\begin{corollary}[CM 阿贝尔簇的广义 Hodge 猜想]
+\label{cc:ghc}
+设 \(A\) 为复 CM 阿贝尔簇。对整数 \(k,r\ge0\) 以及使得 \(W(r)\) 有效的有理 Hodge 子结构 \(W\subset H^k(A,\Q)\)，存在余维至少为 \(r\) 的闭代数子集 \(Z\subset A\)，使得
+\[
+ W\subset\ker\bigl(H^k(A,\Q)\longrightarrow
+                         H^k(A\setminus Z,\Q)\bigr).
+\]
+这包括 CM 阿贝尔簇的每个有限乘积以及这样的乘积的每个幂。
+\end{corollary}
+
+\begin{proof}
+零子结构允许 \(Z=\varnothing\)。否则，可极化有理 Hodge 结构的半单性把断言归结到一个简单直和项 \(W\)，然后我们取所得支撑的有限并。令 \(r_0\) 为其最小 Hodge 指标。则 \(r_0\ge r\)。又 \(r_0\le k/2\le\dim A\)，因为 \(W\ne0\)。令 \(n=k-2r_0\)，取引理~\ref{cc:realization} 中的 \(B\)，并记 \(b=\dim B\)。把该引理的映射与 \(W\hookrightarrow H^k(A,\Q)\) 复合，给出
+\[
+ f:H^n(B,\Q)(-r_0)\longrightarrow H^k(A,\Q),
+ \qquad \im(f)=W.
+\]
+由 Poincaré 对偶，\(f\) 对应于
+\[
+ H^{2b-n}(B,\Q)\otimes H^k(A,\Q)
+ \subset H^{2b+2r_0}(B\times A,\Q)
+\]
+中一个 \((b+r_0,b+r_0)\) 型的有理 Hodge 类。乘积 \(B\times A\) 是 CM。因此定理~\ref{thm:cm} 用 \(\Gamma\in\CH^{b+r_0}(B\times A)_\Q\) 表示这一确切的类，其在次数 \(n\) 上的作用是 \(f\)。
+
+选取表示 \(\Gamma\) 的一个有限有理闭链，并令 \(Z\) 为其支撑到 \(A\) 的投影。该闭链的每个分量维数为
+\[
+ \dim(B\times A)-(b+r_0)=\dim A-r_0.
+\]
+该投影是真的，因此 \(Z\) 闭并且 \(\codim_A Z\ge r_0\ge r\)。该对应限制到 \(B\times(A\setminus Z)\) 上为零；因此其同调作用的函子性使其像 \(W\) 限制到 \(A\setminus Z\) 上为零。
+\end{proof}
+
+\subsection{有限域上的 Tate 猜想}
+
+设 \(A\) 为 \(\Fq\) 上的阿贝尔簇，令 \(\bar A=A\times_{\Fq}\overline{\Fq}\)，并记 \(G_q=\Gal(\overline{\Fq}/\Fq)\)。对素数 \(\ell\ne\operatorname{char}(\Fq)\)，余维 \(r\) 的有理 Tate 猜想问：\(\Fq\) 上的闭链是否张成 \(H^{2r}_{\mathrm{\acute et}}(\bar A,\Q_\ell(r))^{G_q}\)。
+
+\begin{corollary}[有限域上阿贝尔簇的 Tate 猜想]
+\label{cc:tate}
+对每个阿贝尔簇 \(A/\Fq\)、每个整数 \(r\ge0\) 以及每个素数 \(\ell\ne\operatorname{char}(\Fq)\)，闭链类映射
+\[
+ \CH^r(A)\otimes_\Z\Q_\ell\longrightarrow
+ H^{2r}_{\mathrm{\acute et}}(\bar A,\Q_\ell(r))^{G_q}
+\]
+是满的。数值等价与 \(\ell\)-进同调等价在 \(\bar A\) 上的有理代数闭链上一致。
+\end{corollary}
+
+\begin{proof}
+应用 Milne 的定理 7.1 及其表述 (0.1) \cite{Milne1999Tate}，并连同 \cite{cc:Milne1999Addenda} 中的更正：共尾辅助伽罗瓦 CM 域被扩大，使其包含一个次数 \(>2\) 且在剩余素数处惯性的实子域。该定理的假设由定理~\ref{thm:cm} 提供。它给出所述等价关系的相等，以及几何 Tate 类的代数张成：即在某个有限定义域上固定的那些类。
+
+令 \(\alpha\) 落在所示 \(G_q\)-不变空间中。几何结论把 \(\alpha\) 写成闭链类的一个有限 \(\Q_\ell\)-线性组合。该表达式中的全部闭链对某一个 \(m\) 下降到 \(A_{\mathbb F_{q^m}}\)；令 \(z_m\in\CH^r(A_{\mathbb F_{q^m}})\otimes_\Z\Q_\ell\) 表示所得组合。对有限投影 \(\pi_m:A_{\mathbb F_{q^m}}\to A\)，闭链类的真推出与基变换给出
+\[
+ \operatorname{cl}_\ell\!\left(\frac1m(\pi_m)_*z_m\right)
+ =\frac1m\sum_{\sigma\in
+        \Gal(\mathbb F_{q^m}/\Fq)}\sigma(\alpha)=\alpha.
+\]
+因此 \(m^{-1}(\pi_m)_*z_m\) 是 \(\Fq\) 上所需的类。即使 \(m\) 被 \(\ell\) 或被特征整除，在 \(\Q_\ell\) 中除以 \(m\) 也有效。
+\end{proof}
+
+Milne 的蕴涵比较 CM 阿贝尔动机与有限域阿贝尔动机。它并不断言每个 Tate 类提升到单个 CM 提升上的 Hodge 类，即使相差同源也不断言 \cite[Introduction, Remark~(a)]{Milne1999Tate}。
+
+\subsection{Hodge 标准猜想}
+
+设 \(A\) 为代数闭域 \(K\) 上维数为 \(g\) 的阿贝尔簇，并令 \(A^r_{\mathrm{num}}(A)_\Q\) 为模数值等价的有理余维 \(r\) 闭链空间。一个\emph{有理丰沛除子类}是 \(h\in A^1_{\mathrm{num}}(A)_\Q\)，使得某个正整数倍是一个丰沛 Cartier 除子的数值类。对整数 \(0\le r\le g/2\)，令
+\[
+ P_h^r(A)=\ker\!\left(
+ h^{g-2r+1}:A^r_{\mathrm{num}}(A)_\Q
+ \longrightarrow A^{g-r+1}_{\mathrm{num}}(A)_\Q\right).
+\]
+
+\begin{corollary}[阿贝尔簇的 Hodge 标准猜想]
+\label{cc:standard}
+设 \(K\) 为代数闭域，\(A/K\) 为维数 \(g\) 的阿贝尔簇。对每个素数 \(\ell\ne\operatorname{char}(K)\)，数值等价与 \(\ell\)-进同调等价在 \(A\) 上的有理代数闭链上一致。对每个有理丰沛除子类 \(h\) 以及每个整数 \(0\le r\le g/2\)，有理对称型
+\[
+ P_h^r(A)\times P_h^r(A)\longrightarrow\Q,\qquad
+ (x,y)\longmapsto(-1)^r\deg(xy\,h^{g-2r})
+\]
+在标量延拓到 \(\R\) 之后正定。因此 \(\ell\)-进平展上同调的 Hodge 标准猜想对任意特征的阿贝尔簇成立。
+\end{corollary}
+
+\begin{proof}
+用定理~\ref{thm:cm} 应用 Milne 的定理 3.3 \cite{Milne2002Polarizations}。在 Milne 的证明中，同一 Hodge 假设通过定理 2.1 提供相关极化的相容性与正定性，并连同作者附录 \cite{cc:Milne2002Addendum} 以及来自 \cite{cc:Milne1999Addenda} 的更正辅助域选取阅读。定理 3.3 给出等价关系的相等，以及模同调等价的闭链本原空间上的正定性。前者把该本原空间与上面的数值空间等同。
+
+情形 \(g=0\) 是直接的。对 \(g>0\)，选取正整数 \(m\) 使得 \(mh\) 是一个光滑超平面截面的类；清除分母、取足够大的很丰沛倍数，以及 Bertini 定理允许这样做。乘以非零有理标量 \(m^{g-2r+1}\) 不改变本原核，并且 \(mh\) 的型是 \(h\) 的型的 \(m^{g-2r}\) 倍。该正因子保持正定性。
+\end{proof}
+
+\subsection{Hodge 类的特殊化}
+
+\begin{remark}[特殊化 Hodge 类的代数性]
+\label{cc:algebraic-specialization}
+定理~\ref{thm:cm} 也与 \cite[Corollary~3.4]{OpenAIMilneRationality2026} 的 CM 运送结合，给出对不必是 CM 的阿贝尔簇的特殊化陈述。固定素数 \(p\) 以及 \(\Qbar\) 的一个 \(p\)-进位。若 \(A/\Qbar\) 在该位处有好约化 \(A_0/\overline{\mathbb F}_p\)，则 \(A\) 上的每个有理 Hodge 类特殊化为 \(A_0\) 上一个有理代数闭链的类，同时在全部与 \(p\) 互素的实现中，以及在延拓到所选位处完备域之后的晶状上同调中。事实上，该运送把该特殊化写成一个特殊化 CM Hodge 类被特殊纤维的一个有理同态的拉回。定理~\ref{thm:cm} 把该 CM 类代数化；特殊化以及在清除该同态的分母之后的 Chow 拉回给出所需闭链。关于定义域论证与精确实现约定（包括 \(p=2\)），见 \cite[Corollary~6.4]{OpenAIMilneRationality2026}。该应用使用 CM 运送，而不是该文独立的有理性证明，并且不是定理~\ref{thm:cm} 的输入。它断言特殊纤维上的代数性，而不是任意复阿贝尔簇的 Hodge 猜想。
+\end{remark}

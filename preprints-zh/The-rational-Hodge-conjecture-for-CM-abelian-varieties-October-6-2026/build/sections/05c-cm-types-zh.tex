@@ -1,0 +1,208 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本文件为 openai/math 仓库 preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026
+% 中 sections/05c-cm-types.tex 的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\subsection{从 Frobenius 斜率到 Hodge 型}\label{subsec:slopes-to-types}
+
+我们现在把 Frobenius 多项式与 theta 参数结合起来，以确定相关 Hecke 空间的 Hodge 型。该多项式将在每个完全广义特征空间上迫使单一 Newton 斜率。要把这一点变成 Hodge 型，我们还需要其投影子保持 Hodge 滤过。我们先构造这些投影子，并解释滤过论证。
+
+令 \(\mathbb T\) 为完全球面 Hecke 代数在 \(\End_{\Q}H^1(A_S,\Q)\) 中的像。它是有限维交换 \(\Q\)-代数；其活跃子代数是 \(\mathcal H_w^0\) 的像。一个数值特征是 \(\Q\)-代数同态 \(\chi:\mathbb T\to\Qbar\)。在一个特征值内部，自同态的符号表示其一次拉回。在代数系数的一次有限扩张之后，\(\mathbb T\) 是局部 Artin 代数的乘积。其乘积幂等元 \(p_\chi\) 给出同时广义特征空间
+\[
+H_\chi=p_\chi H^1(A_S,\Qbar).
+\]
+若 \(\eta\) 是活跃子代数的一个特征，则其广义空间是
+\begin{equation}\label{eq:active-generalized-space}
+H^{\mathrm{act}}_\eta
+=\bigoplus_{\chi|_{\mathrm{act}}=\eta}H_\chi.
+\end{equation}
+事实上，活跃幂等元在完全代数的一个局部分量中的像或者为零或者为一，由其剩余特征决定。因此该和包含 \(\eta\) 的每个完全延拓及其全部幂零部分。并不假定 Hecke 算子半单。
+
+每个 Hecke 算子由定义在 \(K\) 上的 \(A_S\) 的一个有理自同态诱导。在一次 Betti、de Rham 与晶状上同调中，拉回对阿贝尔同态是加性的：在 \(H^1(A\times A)\) 的 Künneth 分解中，加法拉回的两个分量都等于恒等，如同限制到两条轴所示。拉回反转复合，但 Hecke 自同态交换。由引理~\ref{lem:weight-one-maps}，Betti \(H^1\) 上的拉回是忠实的，因此 \(\mathbb T\) 中的多项式关系也是相应自同态之间的关系。同一一次函子性在 de Rham 与晶状上同调中保持这些关系。因此在系数扩张之后，\(p_\chi\) 在这些一次实现中仍是幂等元。它们不必有有理系数；要紧的是它们是延拓自同态的代数系数多项式。
+
+下面的引理恰好适用于这些投影直和项。它对两个互补投影子的使用，正是把弱可容许性变成每个直和项上 Hodge 数与 Newton 数相等的原因。
+
+\begin{lemma}\label{lem:filtered-hecke-summands}
+设 \(\mathcal A/\Z_q\) 为阿贝尔概形，泛纤维为 \(A\)，并令
+\[
+D_A=H^1_{\mathrm{dR}}(A/\Q_q).
+\]
+给 \(D_A\) 装备其 Hodge 滤过及其好约化晶状 Frobenius \(\varphi_A\)。则 \(D_A\) 弱可容许，其滤过只有指标 \(0\) 与 \(1\)，并且延拓到 \(\Z_q\) 上的自同态保持滤过并与 \(\varphi_A\) 交换。
+
+设 \(L/\Q_q\) 有限。假定 \(D_A\otimes_{\Q_q}L\) 上的一个 \(L\)-线性幂等元 \(p\) 保持滤过并与 \(\varphi_A\otimes1\) 交换。若其像上的每个 Frobenius 斜率都是 \(t\in\{0,1\}\)，则诱导滤过满足
+\[
+F^1\bigl(p(D_A\otimes L)\bigr)=
+\begin{cases}
+0,&t=0,\\
+p(D_A\otimes L),&t=1.
+\end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+好约化晶状比较把
+\[
+D_{\mathrm{cris}}\!
+ \left(H^1_{\mathrm{\acute et}}(A_{\overline{\Q}_q},\Q_q)\right)
+\simeq
+H^1_{\mathrm{cris}}(\mathcal A_{\Fq}/\Z_q)[1/q]
+\]
+等同起来，并把滤过 de Rham 实现等同于 \(D_A\)。这些等同对延拓自同态是函子的，并且与 Frobenius 及滤过相容
+\cite[Theorem~1.1(i), Theorem~12.1, and \S12.2]{BhattMorrowScholze2018}。\footnote{对真形式模型以及代数/解析上同调等同，见 \cite[\S7.2, p.~161]{Bosch2014FormalRigid} 与 \cite[Theorems~9.1 and~9.3]{Scholze2013RigidAnalyticHodge}，并连同 \cite{Scholze2016RigidAnalyticHodgeCorrigendum} 阅读。从代数闭包过渡到其完备化使用 \cite[Tag~0DDG]{StacksProject}。平展比较先以 \(\Z/q^n\)-系数应用，再过渡到逆极限并有理化。}
+如第~\ref{subsec:frobenius-neighbors} 小节，晶状 Frobenius 是特殊纤维的 \(q\)-幂自同态的拉回：\(W(\Fq)=\Z_q\) 上的 Witt Frobenius 是恒等
+\cite[Tags~07N3 and~07N5]{StacksProject}。
+晶状表示给出弱可容许滤过模
+\cite[Theorem~9.3.4]{BrinonConrad2009}。一次 Hodge 滤过只有指标 \(0\) 与 \(1\)，并且函子性给出关于延拓自同态的断言。
+
+用 \(L\) 扩张改变的是系数，而不是几何底域。Frobenius 在该系数因子上平凡作用，底 \(\Q_q\)-滤过 Frobenius 模
+\[
+\bigl(D_A\otimes_{\Q_q}L,\ \varphi_A\otimes1,\
+       F^iD_A\otimes_{\Q_q}L\bigr)
+\]
+是 \(D_A\) 的 \([L:\Q_q]\) 个副本的直和，并且弱可容许。由于 \(p\) 与 \(1-p\) 都保持滤过并与 Frobenius 交换，它们的像把它分裂为滤过 Frobenius 模。弱可容许性在每个像上给出 \(t_H\leq t_N\)。Hodge 数与 Newton 数是加性的，并且对整个模相等。因此它们在每个像上分别相等。
+
+令 \(m=\dim_{\Q_q}p(D_A\otimes L)\)。纯斜率 \(t\) 在标量限制之后给出 \(t_N=tm\)：一个 \(q\)-进代数数的全部 \(\Q_q\)-共轭具有同一赋值，包括当 \(L/\Q_q\) 分歧时。另一方面，
+\[
+t_H=\dim_{\Q_q}F^1\bigl(p(D_A\otimes L)\bigr),
+\]
+因为仅有的滤过指标是 \(0\) 与 \(1\)。这两个数相等证明该断言。一般系数形式也描述在
+\cite[Proposition~2.17(ii) and Corollary~2.22]{Hellmann2011}。
+\end{proof}
+
+对幂等元的要求是本质的。例如，\(\Q_qe_0\oplus\Q_qe_1\) 上的 \(\varphi=\diag(1,q)\)，只有滤过指标 \(0,1\) 且 \(F^1=\langle e_0+e_1\rangle\)，是弱可容许的，但其斜率一直线的诱导 \(F^1=0\)。其斜率投影子不保持滤过。Hecke 投影子确实保持它，因为它们由延拓代数自同态构成。
+
+因此我们可以通过证明一个完全广义 Hecke 空间的斜率为零或一，得到纯 Hodge 型。有限阶中心关系控制活跃射影参数的一个完全延拓中的公共标量，然后 Frobenius 多项式确定斜率。
+
+固定一个活跃特征 \(\eta\)，其射影参数为
+\[
+\{q^{1/2},q^{-1/2},e'\},
+\]
+其中 \(e'=e\) 由命题~\ref{prop:theta-satake} 提供，或者 \(e'=\pm\sigma e\) 是一个标量共轭特征的参数。因此 \(e'\) 是代数的，其所有复共轭模为一，并且 \(\nu_\iota(e')\in\{-3/2,3/2\}\)。对延拓 \(\eta\) 的一个完全特征 \(\chi\)，其活跃 \(\GL_3\) 参数是该三元组的标量倍数。把 \(C_0\) 的数值吸收到该标量中，并把所得三元组写成
+\begin{equation}\label{eq:full-satake-triple}
+(\alpha_1,\alpha_2,\alpha_3)
+=b(q^{1/2},q^{-1/2},e').
+\end{equation}
+行列式坐标是 \(D_3=C_0^3T_3\) 的特征值。因此引理~\ref{lem:central-finite-order} 给出
+\begin{equation}\label{eq:satake-central-relation}
+b^3e' \text{ is a root of unity}.
+\end{equation}
+特别地 \(b\) 是代数的，并且 \(b\) 的每个复共轭模为一。
+
+记 \(e_i\) 为三个变元的初等对称多项式。原始极小双陪集，连同体积一的整子群，具有 Satake 变换 \(q e_1,\ q e_2,\ e_3\)；这是 \(\GL_3\) 的 \cite[Equation~(3.14) and \S6]{Gross1998}。由于 \(D_i=C_0^iT_i\)，把 \(C_0\)-值吸收到 \(b\) 中给出
+\begin{equation}\label{eq:raw-D-character}
+\chi(D_1)=q e_1(\alpha),\qquad
+\chi(D_2)=q e_2(\alpha),\qquad
+\chi(D_3)=e_3(\alpha).
+\end{equation}
+这些是数值特征值。在 \(H_\chi\) 上，算子仍可能有幂零部分。
+
+\begin{proposition}\label{prop:active-hodge-types}
+设 \(\eta\) 为活跃数值特征，其射影参数 \(\{q^{1/2},q^{-1/2},e'\}\) 由命题~\ref{prop:theta-satake} 或由标量共轭提供，并令
+\[
+t_\eta=\frac12-\frac13\nu_\iota(e')\in\{0,1\}.
+\]
+对延拓 \(\eta\) 的每个完全数值特征 \(\chi\)，空间 \(H_\chi\otimes_{\Qbar}\C\) 在 \(t_\eta=1\) 时包含于 \(H^{1,0}(A_S)\)，在 \(t_\eta=0\) 时包含于 \(H^{0,1}(A_S)\)。因而 \(H^{\mathrm{act}}_\eta\otimes_{\Qbar}\C\) 具有同一纯 Hodge 型。
+\end{proposition}
+
+\begin{proof}
+固定延拓 \(\eta\) 的一个完全特征 \(\chi\)；若不存在，则断言是空的。我们先用 Weil 权选取 Frobenius 根。然后应用引理~\ref{lem:filtered-hecke-summands}，并把所得滤过秩与复 Betti 实现上的滤过秩相比较。
+
+在固定完备化 \(K_v=\Q_q\) 处，写
+\[
+D_S=H^1_{\mathrm{dR}}((A_S)_{K_v}/\Q_q)
+\]
+并令 \(\varphi\) 为其晶状 Frobenius。若 \(\Phi\) 是命题~\ref{prop:albanese-congruence} 中所用 \(\widetilde A_S/\Fq\) 的 \(q\)-幂 Frobenius 自同态，则在晶状比较下 \(\varphi=\Phi^*\)。Hecke 自同态延拓到 \(\Z_q\) 上；其约化与 \(\Phi\) 交换，因此其拉回与 \(\varphi\) 交换。
+
+由阿贝尔一次上同调上拉回的加性，命题~\ref{prop:albanese-congruence} 的整恒等式给出
+\begin{equation}\label{eq:cohomological-frobenius-polynomial}
+\varphi^3-D_1^*\varphi^2+qD_2^*\varphi-q^3D_3^*=0.
+\end{equation}
+拉回反转复合，但该公式中的所有算子交换。
+
+选取素数 \(\ell\ne q\) 并令 \(V_\ell\widetilde A_S=T_\ell\widetilde A_S\otimes_{\Z_\ell}\Q_\ell\)。\(\Fq\) 上阿贝尔簇的 Weil 定理给出
+\[
+ P_\Phi(X)=\det\bigl(X-\Phi\mid V_\ell\widetilde A_S\bigr)\in\Z[X],
+\]
+其全部复根绝对值为 \(q^{1/2}\)。与 \(q\) 互素的 Tate 模作用在自同态上是忠实的。因此 Cayley--Hamilton 在自同态环中给出 \(P_\Phi(\Phi)=0\)，并且一次加性给出 \(P_\Phi(\varphi)=0\)。这些陈述对 \(\Fq\) 上任意阿贝尔簇成立；见
+\cite[Lemma~12.2, Proposition~12.9, and Theorem~19.1(c) with its proof]{Milne1986AbelianVarieties}。
+不涉及 \(\widetilde A_S\) 上的 CM 或通常假设。这使用 \(q\)-幂自同态及其拉回，而不是互反伽罗瓦–Frobenius 约定。
+
+用 \(\iota\) 运送 \(p_\chi\) 与 \(\chi\) 的代数系数。在 \(D_S\otimes_{\Q_q}\overline{\Q}_q\) 的相应广义直和项上，交换的 Hecke 映射与 \(\varphi\) 可以同时三角化。方程 \eqref{eq:cohomological-frobenius-polynomial} 与~\eqref{eq:raw-D-character} 推出每个对角 Frobenius 特征值是
+\[
+X^3-qe_1(\alpha)X^2+q^2e_2(\alpha)X-q^3e_3(\alpha)
+=\prod_{j=1}^3(X-q\alpha_j)
+\]
+的根。因此在应用 \(\iota\) 之前，候选是
+\begin{equation}\label{eq:frobenius-candidates}
+bq^{3/2},\qquad bq^{1/2},\qquad qbe'.
+\end{equation}
+每一个都是代数的。若其在 \(\iota\) 下的像是有理多项式 \(P_\Phi\) 的根，则该代数数本身是 \(P_\Phi\) 的根。因此我们可以应用复绝对值条件。三个绝对值分别是
+\[
+q^{3/2},\qquad q^{1/2},\qquad q,
+\]
+因为 \(b\) 与 \(e'\) 的每个复共轭模为一。只剩下 \(bq^{1/2}\)。
+
+权条件现在在整个广义直和项上选取了一个 Newton 斜率。方程~\eqref{eq:satake-central-relation} 给出
+\begin{equation}\label{eq:active-hodge-slope}
+\nu_\iota(bq^{1/2})
+=\frac12-\frac13\nu_\iota(e')=t_\eta.
+\end{equation}
+该结论涉及每个 Frobenius 特征值；Jordan 块不改变它。选取包含运送后幂等元与数值特征的系数的有限扩张 \(L/\Q_q\)。幂等元 \(p_\chi\) 是延拓 Hecke 映射的多项式，因此它保持 Hodge 滤过并与 \(\varphi\) 交换。引理~\ref{lem:filtered-hecke-summands} 使其滤过纯为指标 \(t_\eta\)。
+
+剩下要把该滤过秩与同一复广义空间的 Hodge 型联系起来。令
+\[
+V_{\mathrm{dR}}=H^1_{\mathrm{dR}}(A_S/K).
+\]
+其滤过与 Hecke 算子定义在固定域 \(K\) 上。对数值特征 \(\chi\)，选取 \(p_\chi\) 的一个多项式表达式，并令 \(k_\chi\subset\Qbar\) 为 \(K\) 与其代数系数的实际复合。在固定算子中求该多项式的值，给出 \(V_{\mathrm{dR}}\otimes_K k_\chi\) 上的一个幂等元。其诱导滤过是其投影滤过，因为该幂等元保持 \(F^\bullet\)。其像以及该滤过的维数是 \(k_\chi\) 上矩阵的秩；它们在固定嵌入 \(\iota\) 到 \(k_\chi\) 的限制下不变。
+
+在给定嵌入 \(K\subset\C\) 上，Betti--de Rham 比较交织同一组算子与多项式。它把这些秩等同于 \(H_\chi\otimes_{\Qbar}\C\) 上的滤过秩。对一个标量共轭数值特征 \(\sigma\chi\)，在同一组 \(K\)-定义算子中用 \(p_{\sigma\chi}\) 重复该论证。在 Betti 上同调上，它们的有理矩阵给出 \(\sigma H_\chi=H_{\sigma\chi}\)。因此我们已在同一复簇上计算了标量共轭 Betti 空间的型。每个共轭投影子在固定的 \(K\)-定义算子中分别求值。即使 \(K\) 与特征域相交，这也有效，因为它使用它们实际复合上的秩。
+
+最后，复 Hecke 算子同时保持 \(H^{1,0}\) 与 \(H^{0,1}\)。因此投影 \(F^1\) 为满意味着整个广义空间是全纯的，而投影 \(F^1\) 为零意味着它是反全纯的。方程~\eqref{eq:active-hodge-slope} 只依赖 \(\eta\)，因此对全部完全延拓求和给出关于 \(H^{\mathrm{act}}_\eta\) 的断言。
+\end{proof}
+
+\subsection{Theta 类的有理 CM 来源}\label{subsec:rational-cm-sources}
+
+前面的命题确定每个标量共轭活跃 Hecke 空间中每个向量的型。因此我们可以把标量下降用于这些空间中具有任意代数 Betti 向量的映射。这将证明定理~\ref{thm:cm-extraction} 中所断言的有理映射张成。
+
+\begin{proof}[定理~\ref{thm:cm-extraction} 的证明]
+使用 Albanese 等同 \(H^1(A_S,\Q)\simeq H^1(S,\Q)\)。把一个 theta 类从 \(S_0\) 延拓，在 \(S\) 的其他分支上取零。这与活跃代数相容，因为引理~\ref{lem:active-hecke-theta} 使该代数保持分支。由命题~\ref{prop:theta-one}，该类是全纯的。把它分解到方程~\eqref{eq:active-generalized-space} 的活跃广义特征空间中。对每个非零分量，令 \(\eta\) 为其活跃特征，\(e\) 为其来自命题~\ref{prop:theta-satake} 的参数。对每个 \(\sigma\in\Gal(\Qbar/\Q)\)，令 \(g=\sigma|_E\)。该命题与命题~\ref{prop:active-hodge-types} 给出
+\begin{equation}\label{eq:cm-sign-to-hodge-type}
+\nu_\iota(\sigma e)=-\frac32v(g),\qquad
+t_{\sigma\eta}
+=\frac12-\frac13\nu_\iota(\sigma e)
+=\frac{1+v(g)}2.
+\end{equation}
+共轭参数 \(e'=\pm\sigma e\) 中可能的符号赋值为零。因而当 \(v(g)=1\) 时 \(\sigma\eta\) 的整个活跃空间是 \((1,0)\) 型，当 \(v(g)=-1\) 时是 \((0,1)\) 型。这适用于其全部向量，而不仅仅是 theta 向量。在单位元处它给出型 \((1,0)\)，与 \(v(1)=1\) 以及 theta 类的全纯性一致。
+
+每个活跃空间在有理 Betti 结构中定义在 \(\Qbar\) 上，因为其幂等元有代数系数。选取 \(0\ne x\in H^{\mathrm{act}}_\eta\) 与 \(0\ne u\in U(v)_1(\Qbar)\)。定义一个 \(\Qbar\)-线性映射
+\[
+h:U(v)_{\Qbar}\longrightarrow H^1(S,\Qbar)
+\]
+为 \(h(u)=x\)，并在 \(U(v)_{\Qbar}\) 的每条其他嵌入直线上取零。这是
+\[
+\Hom_{\Q}\bigl(U(v),H^1(S,\Q)\bigr)\otimes_{\Q}\Qbar
+\]
+的一个元素。由 \(\sigma\) 所作的标量共轭把它的非零源直线移到 \(U(v)_g\)，并把它的目标向量移到 \(\sigma x\in H^{\mathrm{act}}_{\sigma\eta}\)。源直线具有由 \(v(g)\) 规定的型，并且方程~\eqref{eq:cm-sign-to-hodge-type} 给出目标的同一型。所有其他源直线映到零。因此 \(h\) 的每个标量共轭都是 Hodge 映射。
+
+把引理~\ref{lem:trace-descent} 用于 Hodge 映射的复线性子空间，把 \(h\) 表示为有理 Hodge 映射的 \(\Qbar\)-线性组合。代数 Betti 向量张成每个复活跃空间，因此取复张成覆盖原来 theta 类的每个活跃分量，包括具有超越系数的类。从 \(S\) 到 \(S_0\) 的限制是有理 Hodge 映射，并给出方程~\eqref{eq:cm-extraction-span}。
+
+对有限多个输入，全部水平选取都在辅助素数选取之前完成，并且只排除有限多个素数。因此前面的论证在一个足够深的水平上适用于该集合。若 \(\pi:S'_0\to S_0\) 是更深的主覆盖，则 \(\pi^*\) 是有理 Hodge 映射，并且 theta 类拉回到它们在 \(S'_0\) 上的类。把 \(\pi^*\) 用于方程~\eqref{eq:cm-extraction-span} 证明持续性。
+\end{proof}
+
+由引理~\ref{lem:weight-one-maps}，方程~\eqref{eq:cm-extraction-span} 中的每个有理映射在相差一个有理倍数的意义下，是沿态射 \(S_0\to B(v)\) 的拉回。
+
+\begin{corollary}[有限族 CM 提取]\label{cor:finite-family-extraction}
+固定第~\ref{sec:arithmetic} 节的 \(E,V,D,\Lambda\) 以及主格水平。令 \(v_1,\ldots,v_m:G_E\to\{1,-1\}\) 为奇函数且 \(v_j(1)=1\)。对每个 \(j\)，在重数直线构造 \(d_j(\tau)=v_j(\tau^{-1})\) 中选取有限阿代尔 Schwartz 输入的一个有限族。令 \(X_{\mathrm{base}}\) 为该框架中一个无挠水平处的主商。存在一个公共更深主覆盖 \(Y\to X_{\mathrm{base}}\)，其中 \(Y\) 是光滑连通射影曲面，在其上第 \(j\) 族的每个相关联 theta 1-形式类都属于
+\[
+\operatorname{span}_{\C}\left\{
+f\bigl(U(v_j)_1\bigr):
+f\in\Hom_{\mathrm{Hdg}}\bigl(U(v_j),H^1(Y,\Q)\bigr)
+\right\}.
+\]
+这些映射是有理 Hodge 映射，其像在延拓到 \(\C\) 之后看待。该结论在拉回到每个更深主水平之后仍然成立。对不同 \(v_j\) 所用的辅助素数可以不同。
+\end{corollary}
+
+\begin{proof}
+把定理~\ref{thm:cm-extraction} 用于每个有限输入族。选取一个包含在所得有限多个主水平以及 \(X_{\mathrm{base}}\) 的水平中的主水平，并加深它直到引理~\ref{lem:reference-moduli} 适用。其商 \(Y\) 光滑、连通且射影。参考模构造依赖 \(V\)，而不依赖重数直线，因此它适用于该公共水平。定理~\ref{thm:cm-extraction} 中的持续性把全部有理映射张成拉到 \(Y\)，然后拉到每个更深主水平。每次应用只在其自身有限族与水平固定之后才选取辅助素数；这些素数不必一致。
+\end{proof}

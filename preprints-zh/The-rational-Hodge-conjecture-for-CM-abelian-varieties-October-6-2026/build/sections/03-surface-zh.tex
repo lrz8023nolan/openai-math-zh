@@ -1,0 +1,99 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本文件为 openai/math 仓库 preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026
+% 中 sections/03-surface.tex 的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\section{开关的一个曲面判别法}\label{sec:surface}
+
+为证明定理~\ref{thm:switch}，我们将在一张曲面上构造四个一次类，使其杯积非零。下面的判别法说明为何这就足够。这四个映射给出一个代数曲面类，它对开关直线作非平凡检测；随后四个除子类把这一检测转换成该直线本身上的一个向量。
+
+\begin{proposition}[曲面判别法]\label{prop:surface-switch}
+设 \(E\) 为带共轭 \(c\) 的伽罗瓦 CM 域，并设 \(v_1,v_2,v_3,v_4:G_E\to\{1,-1\}\) 为满足 \(v_1+v_2=v_3+v_4\) 的奇符号函数。令 \(\lambda=(1,1,c,c)\)。假定 \(S\) 为光滑连通射影复曲面，并且存在有理 Hodge 映射
+\[
+ h_i:U(v_i)\longrightarrow H^1(S,\Q),\qquad 1\leq i\leq4,
+\]
+以及非零向量 \(\alpha_i\in U(v_i)_{\lambda_i}\subset U(v_i)_{\Qbar}\)，使得
+\begin{equation}\label{eq:surface-period}
+ \int_S h_1(\alpha_1)\smile h_2(\alpha_2)
+             \smile h_3(\alpha_3)\smile h_4(\alpha_4)\ne0.
+\end{equation}
+此处每个 \(h_i\) 都延拓到 \(\Qbar\)-系数。则方程~\eqref{eq:switch-line} 中的直线是代数的。
+\end{proposition}
+
+\begin{proof}
+由引理~\ref{lem:weight-one-maps}，存在正整数 \(m_i\) 与态射 \(f_i:S\to B(v_i)\)，使 \(f_i^*=m_i h_i\)。因此
+\begin{equation}\label{eq:surface-morphism-period}
+ k:=\int_S f_1^*\alpha_1\smile f_2^*\alpha_2
+              \smile f_3^*\alpha_3\smile f_4^*\alpha_4
+ \in\Qbar^\times.
+\end{equation}
+非零性由方程~\eqref{eq:surface-period} 得出，因为新值乘上了 \(\prod_i m_i\)。该值是代数的，因为拉回、杯积以及在 \([S]\) 上的求值都是 Betti 上同调上的有理运算，且 \(\alpha_i\) 具有代数 Betti 系数。
+
+令 \(A=\prod_iB(v_i)\)，\(n=\dim A=4s\)，以及 \(f=(f_i):S\to A\)。令
+\[
+ z=f_*[S]\in\CH^{n-2}(A),\qquad
+ Z=\operatorname{cl}(z)\in\mathcal Z^{2n-4}(A).
+\]
+对 \(H^4(A,\Qbar)\) 的四-\(H^1\) Künneth 直和项中的 \(t_\alpha=\alpha_1\otimes\cdots\otimes\alpha_4\)，投影公式给出
+\begin{equation}\label{eq:surface-functional}
+ \int_A Z\smile t_\alpha=k.
+\end{equation}
+因此 \(Z\) 给出开关直线上的一个非零泛函；它本身并不是该直线上的向量。特别地，\(f(S)\) 的维数不能小于二，否则二维闭链 \([S]\) 的真前推以及所示配对都将为零。
+
+对每个 \(i\)，取带有运送过来的 \(E\)-作用的一份副本 \(B(v_i)'\)，并选取具有代数 Betti 系数的非零向量 \(\beta_i\in U(v_i)'_{c\lambda_i}\)。在 Künneth 包含下定义纯类
+\[
+ D_i=\alpha_i\otimes\beta_i
+ \in H^2\bigl(B(v_i)\times B(v_i)',\Qbar\bigr).
+\]
+若 \(\sigma\in\Gal(\Qbar/\Q)\) 限制为 \(g\in G_E\)，则方程~\eqref{eq:cm-label-conjugation} 把它的两个因子放到由
+\[
+ g\lambda_i,\qquad gc\lambda_i=cg\lambda_i
+\]
+标记的直线上。它们具有相反的 Hodge 型。这只用到 \(c\) 在 \(G_E\) 中的中心性，并且当 \(\alpha_i\) 与 \(\beta_i\) 的标量坐标落在 \(E\) 之外时仍然成立。因此 \(D_i\) 的每个标量共轭都是 \((1,1)\) 型。标量下降与 Lefschetz \((1,1)\) 定理给出
+\begin{equation}\label{eq:surface-divisor-kernels}
+ D_i\in
+ \mathcal Z^2\bigl(B(v_i)\times B(v_i)'\bigr)\otimes_{\Q}\Qbar.
+\end{equation}
+此处整个上同调类 \(D_i\) 都是代数的。它在应用下降之前定义在纯 \(H^1\otimes H^1\) 直和项中，因此不必把任意除子类投影到该直和项上。
+
+令 \(A'=\prod_iB(v_i)'\)。令 \(p:A\times A'\to A\) 与 \(p':A\times A'\to A'\) 为投影，并令 \(q_i:A\times A'\to B(v_i)\times B(v_i)'\) 选取第 \(i\) 个旧槽位与新槽位。写
+\[
+ K=\prod_{i=1}^4q_i^*D_i,\qquad
+ t_\beta=\beta_1\otimes\cdots\otimes\beta_4.
+\]
+在 \(A\times A'\) 的 Künneth 等同中，先排旧因子，再排新因子。把 \(D_i\) 的新一次因子移过后面的旧一次因子，产生 \(3+2+1=6\) 次符号改变。因此
+\[
+ K=(-1)^6\,t_\alpha\otimes t_\beta=t_\alpha\otimes t_\beta.
+\]
+特别地，\(K\) 在旧因子中次数为四，在新因子中次数为四。因而在 \(A\) 上积分给出确切公式
+\begin{equation}\label{eq:surface-to-tensor}
+ p'_*\bigl(p^*Z\smile K\bigr)
+   =\left(\int_A Z\smile t_\alpha\right)t_\beta
+   =k\,t_\beta.
+\end{equation}
+\(Z\) 的任何其他 Künneth 分量对该积分的贡献为零。左边的余维数是 \((n-2)+4-n=2\)，等价地其上同调次数是 \((2n-4)+8-2n=4\)。
+
+由方程~\eqref{eq:surface-divisor-kernels}，方程~\eqref{eq:surface-to-tensor} 的左边是带 \(\Qbar\)-系数的代数类。由于 \(k\in\Qbar^\times\)，除以 \(k\) 证明由 \(t_\beta\) 生成的直线是代数的，其标号为 \((c,c,1,1)\)。通常的标量复共轭固定同一 \(A'\) 上的有理闭链张成，并把这些标号改为 \((1,1,c,c)\)。把复制的因子与原来的因子等同，即得 \(A\) 上所断言的直线。
+\end{proof}
+
+theta 构造产生复类，而算术论证将把它们放入有理 Hodge 像的张成中。下面的推论适用于那些类。
+
+\begin{corollary}[复张成的曲面判别法]
+\label{cor:surface-span}
+设 \(E\)、\(v_1,\ldots,v_4\) 与 \(\lambda=(1,1,c,c)\) 如命题~\ref{prop:surface-switch}，并设 \(S\) 为光滑连通射影复曲面。假定对每个 \(1\leq i\leq4\)，类 \(\eta_i\in H^1(S,\C)\) 属于
+\[
+ \operatorname{span}_{\C}
+ \{h(U(v_i)_{\lambda_i}):
+       h\in\Hom_{\mathrm{Hdg}}(U(v_i),H^1(S,\Q))\}
+\]
+并且
+\[
+ \int_S\eta_1\smile\eta_2\smile\eta_3\smile\eta_4\ne0.
+\]
+则方程~\eqref{eq:switch-line} 中的直线是代数的。
+\end{corollary}
+
+\begin{proof}
+固定每条选定直线的一个非零代数 Betti 生成元。每个 \(\eta_i\) 都是其在有理 Hodge 映射下的像的有限复线性组合。展开非零杯积，选出形如方程~\eqref{eq:surface-period} 的一个非零项。因此命题~\ref{prop:surface-switch} 适用。这一论证只用有限和；四个映射具有同一目标 \(H^1(S,\Q)\)。
+\end{proof}

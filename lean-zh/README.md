@@ -1,6 +1,6 @@
 # Lean 形式化导读索引
 
-本目录为 `openai-math-zh` 已译手稿所对应的上游 Lean 形式化提供中文结构导读。导读只读上游源码，不改动任何 `.lean` 文件。003、102、378、384 的统计基于上游 commit `0a7d702`（2026-12-12，PR #8）；017 与 287 的统计基于上游 commit `0364b3e`（2026-12-27，PR #11）。
+本目录为 `openai-math-zh` 已译手稿所对应的上游 Lean 形式化提供中文结构导读。导读只读上游源码，不改动任何 `.lean` 文件。003、102、378、384 的统计基于上游 commit `0a7d702`（2026-12-12，PR #8）；017、032 与 287 的统计基于上游 commit `0364b3e`（2026-12-27，PR #11）。
 
 ## 已译全文与 Lean 覆盖情况
 
@@ -8,6 +8,7 @@
 |---|---|---|---|---|
 | 003 准黎曼猜想 | [The-Quasi-Riemann-Hypothesis-October-5-2026](../preprints-zh/The-Quasi-Riemann-Hypothesis-October-5-2026/paper-zh.pdf) | 有 | `lean/OAI/NumberTheory/DirichletL/`（另有配套的 `SiegelZeros/`） | [003-QuasiRiemannHypothesis.md](003-QuasiRiemannHypothesis.md) |
 | 017 π 的无理性指数为 2 | [The-irrationality-exponent-of-pi-is-2-September-24-2026](../preprints-zh/The-irrationality-exponent-of-pi-is-2-September-24-2026/paper-zh.pdf) | 有 | `lean/OAI/NumberTheory/PiExponent/` | [017-IrrationalityExponentPi.md](017-IrrationalityExponentPi.md) |
+| 032 CM 阿贝尔簇的有理 Hodge 猜想 | [The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026](../preprints-zh/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper-zh.pdf) | 有 | `lean/OAI/AlgebraicGeometry/HodgeConjecture/`、`ComplexMultiplication/` | [032-CMHodgeConjecture.md](032-CMHodgeConjecture.md) |
 | 287 自由群因子的同构 | [An-isomorphism-of-the-free-group-factors-September-23-2026](../preprints-zh/An-isomorphism-of-the-free-group-factors-September-23-2026/paper-zh.pdf) | 有 | `lean/OAI/Analysis/FreeGroupFactor/`、`InterpolatedFactors/` | [287-FreeGroupFactors.md](287-FreeGroupFactors.md) |
 | 102 唯一游戏定理与最优 Max-Cut 难度 | [The-Unique-Games-Theorem-September-23-2026](../preprints-zh/The-Unique-Games-Theorem-September-23-2026/paper-zh.pdf) | 有 | `lean/OAI/Computability/UniqueGames/` | [102-UniqueGamesAndMaxCut.md](102-UniqueGamesAndMaxCut.md) |
 | 102 最优 Max-Cut 难度（同族第二篇） | [A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026](../preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper-zh.pdf) | 有 | `lean/OAI/Computability/MaxCut/` | 同上 |
@@ -16,4 +17,4 @@
 | 002 低 Selmer 余秩精确 BSD 公式 | [Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026](../preprints-zh/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/paper-zh.pdf) | 无 | 上游 `lean/docs/` 与 `lean/formalization.yaml` 中无对应目录 | — |
 | 074 三维挂谷极大猜想 | [The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026](../preprints-zh/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper-zh.pdf) | 无 | 同上 | — |
 
-上游为成果族 003、017、102、287、378、384 分别提供了 `lean/docs/{003,017,102,287,378,384}.md`；002 与 074 只有手稿与 PDF，没有 Lean 形式化，因此本目录没有它们的导读。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；同一 Lean 目录另外形式化了经典 Flint–Hills 级数的收敛。287 的 Comparator 挑战全部插值自由群因子同构；基本群结论在源码中写出，自由熵维数不在该形式化范围内。详见各导读。
+上游为成果族 003、017、032、102、287、378、384 分别提供了 `lean/docs/{003,017,032,102,287,378,384}.md`；002 与 074 只有手稿与 PDF，没有 Lean 形式化，因此本目录没有它们的导读。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；同一 Lean 目录另外形式化了经典 Flint–Hills 级数的收敛。287 的 Comparator 挑战全部插值自由群因子同构；基本群结论在源码中写出，自由熵维数不在该形式化范围内。032 的 Comparator 只挑战 CM 阿贝尔簇上有理 Hodge 类的代数性；手稿中的 Tate 猜想与 Hodge 标准猜想推论不在该形式化范围内。详见各导读。

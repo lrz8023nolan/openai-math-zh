@@ -1,0 +1,43 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本目录为 openai/math 仓库 preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026
+% 中 LaTeX 源码的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\documentclass[11pt]{article}
+\input{preamble-zh}
+
+\title{CM 阿贝尔簇的有理 Hodge 猜想\\[0.6em]
+ {\large\textmd{The rational Hodge conjecture for CM abelian varieties}}\\[0.2em]
+ {\small\textmd{（非官方中文对照翻译，以英文原文为准）}}}
+\author{OpenAI}
+\date{2026 年 10 月 6 日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+我们证明具有复乘的复阿贝尔簇的有理 Hodge 猜想：此类簇上的每个有理 Hodge 类都是代数闭链类的有理线性组合。作为推论，我们得到 CM 阿贝尔簇的广义 Hodge 猜想、有限域上阿贝尔簇的 Tate 猜想，以及任意特征下阿贝尔簇的 Hodge 标准猜想。
+\end{abstract}
+
+\input{sections/01-introduction-zh}
+\tableofcontents
+
+\input{sections/02-tensors-zh}
+\input{sections/03-surface-zh}
+\input{sections/04-theta-zh}
+\input{sections/05a-moduli-zh}
+\input{sections/05b-frobenius-zh}
+\input{sections/05b-satake-frobenius-zh}
+\input{sections/05c-cm-types-zh}
+\input{sections/06-assembly-zh}
+\input{sections/07-consequences-zh}
+
+\bibliographystyle{plain}
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begingroup
+\small
+\bibliography{references}
+\endgroup
+\end{document}

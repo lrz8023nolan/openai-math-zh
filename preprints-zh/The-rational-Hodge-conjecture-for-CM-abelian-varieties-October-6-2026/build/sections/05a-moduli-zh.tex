@@ -1,0 +1,214 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本文件为 openai/math 仓库 preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026
+% 中 sections/05a-moduli.tex 的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\section{射影球商与一个 Frobenius 恒等式}\label{sec:arithmetic}
+
+theta 构造已经在紧球商上提供了复 1-形式类。要使用曲面判别法，我们必须识别它们的有理来源：对符号函数 \(v\)，相关类必须落在 \(U(v)_1\) 在从 \(U(v)\) 出发的有理 Hodge 映射下的像的复张成中。本节与第~\ref{sec:cm-sources} 节证明下面的提取定理。我们先回顾 theta 构造中的输入数据。
+
+保留第~\ref{sec:theta} 节的记号。因此 \(E\subset\Qbar\) 是伽罗瓦 CM，\(F=E^+\)，\(G_E=\Gal(E/\Q)\)，且 \(c\in G_E\) 是复共轭。我们假定 \(s=[F:\Q]\geq2\)。Hermite \(E/F\)-空间 \(V\) 维数为三，在 \(\mu=1\) 处符号为 \((2,1)\)，并在其他实位处正定。记 \(G=\SU(V)\)，令 \(D\) 为其负直线之球，并保留固定的 \(\mathcal O_E\)-格 \(\Lambda\subset V\)。固定一个满足 \(v(1)=1\) 的奇函数 \(v:G_E\to\{1,-1\}\)，并令
+\[
+d(\tau)=v(\tau^{-1}).
+\]
+对一条具有这些紧位符号的重数直线 \(P\)，记 \(\Theta(\phi)\) 为其 theta 1-形式，并将其有限特殊酉作用缩写为 \(\omega_f=\omega_{P,f}\)。我们在一个公共主水平上处理有限多个输入。辅助素数只在该水平固定之后才选取。
+
+\Needspace{11\baselineskip}
+\begin{theorem}[一次 CM 提取]\label{thm:cm-extraction}
+设 \(v:G_E\to\{1,-1\}\) 为奇函数且 \(v(1)=1\)，并使用由 \(d(\tau)=v(\tau^{-1})\) 规定的重数直线 theta 构造。给定其有限阿代尔 Schwartz 输入的一个有限集合，存在一个公共的足够深主球商 \(S_0=\Gamma\backslash D\)，在其上每个相关联的 theta 1-形式类都属于
+\begin{equation}\label{eq:cm-extraction-span}
+\operatorname{span}_{\C}\left\{
+f\bigl(U(v)_1\bigr):
+f\in\Hom_{\mathrm{Hdg}}\bigl(U(v),H^1(S_0,\Q)\bigr)
+\right\}.
+\end{equation}
+该公式中的映射是有理 Hodge 映射，并且其像在延拓到 \(\C\) 之后看待。该结论在过渡到更深的主水平之后仍然成立。
+\end{theorem}
+
+商 \(S_0\) 将是光滑连通射影曲面。推论~\ref{cor:finite-family-extraction} 给出曲面判别法所需的版本：具有不同符号函数的有限多个族，在任意指定无挠主底商的一个射影主覆盖上满足这些张成结论。参考模构造只依赖 \(V\)，因此同一几何服务于每条重数直线。
+
+我们先把主商实现为带 \(E\)-作用的极化阿贝尔簇的一个完全射影模空间的分支。保留全部分支，使同源对应成为其 Albanese 簇乘积上的代数 Hecke 算子。稠密的通常轨迹随后让我们证明这些算子的一个整 Frobenius 多项式。第~\ref{sec:cm-sources} 节把该多项式与活跃 theta 参数结合起来，以确定包含 theta 类的广义 Hecke 空间的 Hodge 型。标量下降随后证明提取定理。
+
+\subsection{参考三维空间的一个射影模空间}\label{subsec:reference-moduli}
+
+参考阿贝尔簇使用 \(V\)，而不是 \(V\otimes_E P\)。对一条负直线 \(L\in D\)，在复化同调上规定
+\[
+\mathcal F_\mu=L,\qquad
+\mathcal F_c=\operatorname{ann}(L)\subset V_\mu^*,
+\]
+其中 Hermite 型把共轭直和项等同于复线性对偶。在每个其他共轭对处，一劳永逸地在一侧取整个直和项、在另一侧取零。这些零化子规定合在一起构成一个 Lagrange 子空间。一个虚元素 \(\delta_{\mathrm{ref}}\in E^\times\)（其符号由 \(F\) 中的弱逼近选取）使它们对
+\[
+\psi_{\mathrm{ref}}(x,y)
+ =\Tr_{E/\Q}\bigl(\delta_{\mathrm{ref}}h_V(x,y)\bigr)
+\]
+为正。把 \(\delta_{\mathrm{ref}}\) 乘以一个正整数使该型在 \(\Lambda\) 上是整的。
+
+此处同调滤过是 Lie 商的核。若 \(J\) 是实同调上的复结构，则 \(z=u+iJu\) 落在该滤过中，并且
+\[
+\psi_{\mathrm{ref}}(z,\overline z)/i
+   =-2\psi_{\mathrm{ref}}(u,Ju).
+\]
+因此 \(-\psi_{\mathrm{ref}}\) 是第~\ref{sec:theta} 节正性约定下的 Riemann 型。相应阿贝尔簇的维数为 \(3s\)，其 Lie 秩为
+\begin{equation}\label{eq:reference-lie-ranks}
+r_\mu=2,\qquad r_c=1,\qquad
+\{r_\tau,r_{c\tau}\}=\{0,3\}
+\quad\bigl(\tau\notin\{1,c\}\bigr).
+\end{equation}
+固定它们的极化型。
+
+选取 \(N\) 足够可除，以给出一个精细阿贝尔模问题、一个无挠主格水平，以及一个固定所选有限 theta 输入的水平。我们还将要求该水平杀掉所有可能的酉行列式单位根。一个标记指 \(N\)-挠的一组完全有序基；我们允许该基的每个配对矩阵。特别地，即使同源重新缩放极化配对，通过次数与 \(N\) 互素的同源运送它也是允许的。
+
+我们保留全部分支，以便在不假定参考分支被保持的情况下定义完全同源对应。在包含 \(E\) 的数域 \(K_0\subset\Qbar\) 上，考虑元组
+\[
+(B,\lambda,\iota_E,\eta_N)
+\]
+的约化概形 \(S\)。此处 \(B\) 是维数为 \(3s\) 的阿贝尔簇，\(\lambda\) 是固定型的极化，\(\iota_E:\mathcal O_E\to\End(B)\) 是一个单位作用，其 Rosati 伴随为 \(c\)，\(\eta_N\) 是完全标记，并且每个 Lie 直和项具有上面固定的特定秩（其值显示在 \eqref{eq:reference-lie-ranks} 中）。我们保留该元组空间的全部连通分支。
+
+\begin{lemma}\label{lem:reference-moduli}
+概形 \(S\) 在 \(K_0\) 上有限型、光滑且射影。其复连通分支是紧球商。对足够可除的 \(N\)，由 \(\Lambda\) 产生的分支是 \(D\) 对其主特殊酉水平的商。
+\end{lemma}
+
+\begin{proof}
+Lie 秩条件不必识别单个有理 Hermite 同构类。因此我们构造整个有限型作用轨迹，把其复分支识别为球商，然后证明射影性并识别 \(\Lambda\) 的分支。
+
+\emph{有限型作用轨迹。}
+极化阿贝尔簇的精细模定理，在足够大的可逆水平处给出一个带泛极化与完全水平的拟射影概形
+\cite[Chapter~7, Definitions~7.1--7.2, Proposition~7.6, and
+Theorem~7.9]{MumfordFogarty1982}。
+在该定理中，极化次数固定，水平是有序挠基，没有指定配对矩阵。在使极化次数可逆之后，极化核是有限平展的，因此其几何初等因子型局部常值。于是我们可以取所需型的开闭部分。如有必要，先把该定理用于与极化次数互素的 \(N\) 的一个足够大因子，然后把剩下的完全 \(N\)-基作为有限平展水平覆盖加上。这些构造在有限多个素数被反演的整数环上以及在特征零中都有效。
+
+接下来我们用一个有限型构造施加作用。选取 \(\mathcal O_E\) 的有限多个环生成元 \(b\)，并在泛阿贝尔概形平方的相对 Hilbert 概形中参数化它们的图像。所论图像的次数有界。事实上，令 \(\alpha=1+\bar b b\)。它是 \(F\) 的一个非零全正元素。选取正整数 \(m\) 使 \(m\alpha^{-1}\in\mathcal O_E\)。在每个这样的作用中 \(\alpha\) 是同源，并且
+\[
+\deg(\alpha)\deg(m\alpha^{-1})=m^{6s}.
+\]
+第二个因子是正整数，因此 \(\deg(\alpha)\) 有与点无关的界。
+
+要把这一点翻译成 Hilbert 界，泛阿贝尔概形与其对偶的乘积上的正规化 Poincaré 丛，经 \((\id,\lambda)\) 拉回后，是一个诱导 \(2\lambda\) 的相对丰沛丛。它到平方的两个拉回的张量积，在 \(b\) 的图像上限制为一个诱导 \(2\lambda(1+\bar b b)\) 的丛。其极化次数由前面的恒等式所界。维数 \(3s\) 的阿贝尔簇上的 Riemann--Roch 给出 Hilbert 多项式 \(\chi(\mathcal L)n^{3s}\)，其中 \(\chi(\mathcal L)^2=\deg(\phi_{\mathcal L})\)。因此只能出现有限多个多项式。在它们的图像轨迹上施加同态、环、Rosati 与 Lie 秩恒等式。这给出一个有限型作用轨迹。
+
+在特征零极化底上，该轨迹是非分歧的。一种刚性形式就足够：固定阿贝尔概形之间两个同态的无穷小差，将给出从真连通阿贝尔纤维到加法切群的一个同态，因而必须消失。该轨迹在该底上也是真的。给定映到极化底的一个离散赋值环，以及其泛点到作用轨迹的一个提升，每个生成元同态由 Néron 映射性质在固定阿贝尔概形之间唯一延拓
+\cite[\S1.2, Definition~1 and Proposition~8]{BoschLutkebohmertRaynaud1990}。
+其图像仍是同一 Hilbert 多项式的图像。环与 Rosati 恒等式由唯一性延拓。由于底包含 \(E\)，作用代数在特征零中分裂为幂等元，并且它们的 Lie 直和项具有局部常值秩。因此延拓后的点落在同一作用轨迹中。赋值判别法给出真性。真有限型非分歧态射是拟有限的，因而有限，所以作用轨迹在极化底上有限。
+
+\emph{复分支。}
+我们现在识别该代数轨迹的约化复结构。在一个标记周期图卡中，作用的整矩阵局部常值。这样一个矩阵恰好在它保持同调滤过时作用在复环面上；极化复环面的所得全纯自同态是代数的。因此约化局部轨迹恰好是在固定矩阵下稳定的正滤过的轨迹。迹对偶与 Rosati 恒等式把交错型表示为有理同调上一个 \(E\)-维数为三的 \(E/F\)-Hermite 型的虚迹倍数。迷向性使共轭对中的两个滤过互为零化子。正性与 \eqref{eq:reference-lie-ranks} 在活跃位留下一条负直线，并在每个其他位留下常值数据。因此局部轨迹是光滑复二维球。
+
+这一描述给出整个球商，而不仅仅是局部球图卡。固定 \(S\) 中出现的一个标记极化 \(E\)-格。其相容球中的每个正滤过给出一个具有固定整 Riemann 型的复环面，因而给出一个阿贝尔簇；保持它的整矩阵给出其代数 \(\mathcal O_E\)-作用。反之，具有这些格数据的每个元组给出这样一个滤过。因此其连通分支是整个球对该标记格稳定化子的商。
+
+\emph{射影性与主水平。}
+对每个这样的有理 Hermite 空间，一个在 \(E\) 上迷向的向量将在一个定号实位处仍迷向。由于 \(s\geq2\)，没有这样的向量，并且其特殊酉群是 \(F\)-各向异性的。算术格与紧性定理给出紧球商
+\cite{BorelHarishChandra1962}；见
+\cite[Theorem~3.3 and Proposition~3.5]{MilneShimura2017}。
+该水平去掉稳定化子。由于 \(S\) 有限型，只有有限多个分支。有限作用轨迹是拟射影的，并且其约化复空间光滑且分支紧。因此它是真的，而真拟射影概形是射影的。光滑性与真性从复基变换下降到 \(K_0\)。
+
+最后，初始格 \(\Lambda\) 属于这些数据。即使它不是自由的，其行列式模也是一个分式 \(\mathcal O_E\)-理想。因此酉格自同构的行列式是范数为 \(1\) 的 \(\mathcal O_E\) 单位。其所有复共轭的模都是 \(1\)，因此它是单位根。一个足够可除的主水平杀掉每个非平凡这样的行列式。于是其稳定化子恰好是主特殊酉格水平，如所断言。
+\end{proof}
+
+\subsection{每个分支上的好模型与通常点}\label{subsec:good-ordinary-models}
+
+把 \(K_0\) 扩大为一个数域 \(K\subset\Qbar\)，使全部分支 \(S_j\) 在其上几何连通并且有 \(K\)-点。把原来的球分支编号为 \(S_0\)。用这些点作为 Albanese 映射的原点
+\[
+a_j:S_j\longrightarrow A_j=\Alb(S_j),\qquad A_S=\prod_j A_j.
+\]
+我们把每个 \(A_j\) 看作 \(A_S\) 的一个因子，其他因子中为零。Albanese 拉回给出有理 Hodge 结构的同构
+\begin{equation}\label{eq:albanese-h1}
+H^1(A_S,\Q)\simeq H^1(S,\Q).
+\end{equation}
+
+因为 Frobenius 恒等式将在通常点上核对，然后在 Albanese 差上核对，我们需要每个分支上的稠密性，以及每个约化 Albanese 因子由这些差生成。
+
+\begin{lemma}\label{lem:good-ordinary-primes}
+在 \(K\) 的一次有限扩张并去掉有限多个素数之后，\(S_j\) 具有几何连通纤维的光滑真模型，\(A_j\) 延拓为阿贝尔概形，并且 \(a_j\) 延拓到这些模型。\(S\) 的模型落在完全元组参数概形中，保留 \(\mathcal O_E\)-作用及其图像坐标。Albanese 像的差生成每个 \(A_j\) 的每个几何纤维。
+
+在每个剩下的、在 \(K\) 中完全分裂的有理素数 \(q\) 处，泛阿贝尔概形的通常轨迹在 \(S\) 的特殊纤维的每个几何分支中稠密。
+\end{lemma}
+
+\begin{proof}
+\emph{模型与 Albanese 生成。}
+把有限多个概形、态射与泛数据铺展到 \(K\) 的整数环的一个开部分上。可以通过在引理~\ref{lem:reference-moduli} 证明中所用完全参数概形的一个射影紧化中取 \(S\) 的闭包，得到 \(S\) 的真模型。它与边界的交在整数底上有真闭像。该像错过泛点，因为 \(S\) 是真的并且落在参数概形中。去掉该像中的有限多个素数，使闭包留在完全参数概形内。因此其几何点仍由其极化、带作用、带标记的元组区分，包括图像坐标。进一步收缩给出几何连通分支纤维的光滑真模型、好阿贝尔模型，以及延拓后的 Albanese 映射。
+
+对一个分支 \(S_j\)，令 \(\Delta_j=a_j(S_j)-a_j(S_j)\subset A_j\)。它是闭的、不可约的、对称的，并且包含零。相继的和像 \(n\Delta_j\) 是嵌套的不可约闭集。它们的维数最终稳定；于是两个相继集合相等意味着在 \(\Delta_j\) 的加法下稳定。对称性表明稳定像是由 \(\Delta_j\) 生成的阿贝尔子簇，而由 Albanese 性质它就是 \(A_j\)。因此对某个固定的 \(n\)，真和映射
+\[
+(S_j\times S_j)^n\longrightarrow A_j
+\]
+是满射。把该映射与其他数据一起铺展。其闭像包含平坦阿贝尔概形的泛纤维；该纤维稠密，因此像是整个阿贝尔概形。因而和映射在每个几何纤维上是满射。
+
+\emph{通常点。}
+对每个特征零分支，我们现在选取一点，使其在下面保留的分裂素数处的约化是通常的。在其有理 Hermite 三维空间中，由弱逼近选取一条在 \(\mu\) 处为负的 \(E\)-直线，并使其正交补对角化。在负直线为该坐标直线的周期处，三个有理正交投影子把有理同调分裂为三条 \(E\)-直线并保持滤过。它们的整倍数是相应阿贝尔簇的自同态。
+
+这些点与自同态定义在 \(\Qbar\) 上。事实上，把它们的图像作为额外参数加上，并带上所选点处的 Hilbert 多项式。这是数域上的一个有限型参数概形。局部地，投影子矩阵由刚性固定。被全部三个投影子保持的负直线必须是唯一的负坐标直线，因此所选增强点是孤立的。数域上有限型概形的孤立复点具有代数坐标。把有限多个定义域添加到 \(K\)，铺展这些点与自同态，并排除其投影子与同源分母。
+
+现在令 \(q\) 为一个剩下的完全分裂素数。在每个所选点处，整投影子与 \(\mathcal O_E\otimes\Z_q\) 的幂等元把 \(q\)-可除群分裂为高度一的片段。它们的高度是相应的特征零 Tate 秩，并且在特殊化下保持常值。代数闭域上高度一的 \(q\)-可除群维数为零或一。在第一种情形它是平展的；在第二种情形其对偶维数为零，因此它是乘性的。于是每个所选约化都是通常的。通常性是开的，并且光滑几何连通纤维是几何不可约的。这个非空开集在每个分支上稠密。Chebotarev 定理在有限排除之后提供无限多个完全分裂有理素数。
+\end{proof}
+
+选取这样一个有理素数 \(q\)，它也与极化次数、\(N\)、\(E\) 的判别式以及有限 theta 输入的全部例外局部数据互素。固定一个嵌入
+\[
+\iota:\Qbar\hookrightarrow\overline{\Q}_q
+\]
+并把 \(\nu_\iota\) 正规化为 \(\nu_\iota(q)=1\)。所得 \(K\) 的完备化是 \(\Q_q\)，剩余域为 \(\Fq\)。对 \(\tau\in G_E\)，令 \(\mathfrak p_\tau\) 为由 \(\iota\circ\tau\) 定义的 \(E\) 的素理想。因此对 \(x\in E^\times\)，
+\[
+\nu_\iota(\tau(x))=\operatorname{val}_{\mathfrak p_\tau}(x).
+\]
+从每对共轭中选取一个素理想，包括
+\begin{equation}\label{eq:active-prime}
+w=\mathfrak p_c,\qquad \bar w=\mathfrak p_1.
+\end{equation}
+记 \(\mathcal J\) 为这组选定块。\(w\)-块高度为三、Lie 秩为一；每个其他选定块高度为三、Lie 秩为零或三。相反块是它们的极化对偶。这些秩断言在模型上仍然成立，因为相应的幂等 Lie 直和项与挠直和项局部自由。选取 \(w=\mathfrak p_c\) 而不是 \(\mathfrak p_1\)，将固定共轭赋值的符号。
+
+\subsection{Albanese 上的代数 Hecke 算子}\label{subsec:algebraic-hecke}
+
+为选定的 \(q\)-进格以及相反的对偶格选取基。由于极化与 \(q\) 互素，分裂局部相似群及其整子群是
+\[
+\mathscr G_q=
+\left(\prod_{j\in\mathcal J}\GL_3(\Q_q)\right)\times\Q_q^\times,
+\qquad
+\mathscr K_q=
+\left(\prod_{j\in\mathcal J}\GL_3(\Z_q)\right)\times\Z_q^\times.
+\]
+最后一个坐标是公共极化乘子。使用满足 \(\operatorname{vol}(\mathscr K_q)=1\) 的原始球面 Hecke 代数。其整基由双陪集特征函数组成；其有理扩张将在相差同源的意义下作用在 Albanese 上。一个双陪集由乘子指数 \(h\in\Z\) 以及每个选定块上的无序初等指数三元组 \((a_{j,1},a_{j,2},a_{j,3})\) 指定。对具有这些指数的代表 \(g_j\)，我们的目标位置是超格 \(g_j^{-1}\Lambda_j\)；分支按左边整子群取模来代表。
+
+先假定
+\begin{equation}\label{eq:positive-hecke-range}
+h\geq0,\qquad 0\leq a_{j,k}\leq h.
+\end{equation}
+在 \(B[q^h]\) 的 \(j\)-块上，选取一个具有所指初等因子的子群。在相反块上，选取其在完美 \(q^h\)-挠配对下的零化子。总子群 \(H\) 是极大迷向的：每对共轭贡献阶 \(q^{3h}\)，因此其总阶是 \(q^{3sh}\)。要求其商 \(f:B\to B'=B/H\) 具有极化
+\begin{equation}\label{eq:hecke-polarization}
+f^\vee\lambda'f=q^h\lambda.
+\end{equation}
+我们核验这是族中的代数构造，包括极化同态。
+
+在特征零参数概形上，挠与子群是有限平展的。平移商作为自由有限局部自由作用的 fppf 概形商存在
+\cite[Tags~07S6 and~07S7]{StacksProject}。其群律下降，并且阿贝尔概形的有限平展商仍是阿贝尔概形。
+
+在一个复纤维上，\eqref{eq:hecke-polarization} 中的极化直接在格上看见。若 \(\Lambda_j\subset\Lambda_j'\subset q^{-h}\Lambda_j\) 是所选目标超格且乘子为 \(q^h\)，则其相反格是
+\[
+q^{-h}(\Lambda_j')^\vee.
+\]
+由零化子条件，\(q^h\)-缩放交错型在 \(q\) 处对该对是整且完美的。在每个其他素数处，\(q\)-同源不改变任何初等因子赋值。缩放后的型是正的，因此它在原来型的商上给出一个 Riemann 极化。更一般地，域水平的迷向下降判别法在每个几何纤维上给出唯一的对称极化同态
+\cite[Chapter~XI, Proposition~11.25]{EdixhovenVanDerGeerMoonen2011Polarizations}。
+
+下面是从这一纤维计算出发的相对下降。由于 \(H\subset B[q^h]\)，乘以 \(q^h\) 下降为 \(g:B'\to B\)，满足
+\[
+gf=[q^h]_B,\qquad fg=[q^h]_{B'}.
+\]
+令 \(\beta=g^\vee\lambda g:B'\to B'^\vee\)。在每个几何纤维上，前面的极化满足 \(\beta=q^h\lambda'\)，因此 \(\beta\) 杀掉 \(B'[q^h]\)。对应参数概形光滑且约化，并且 \(B'[q^h]\) 在其上有限平展，因而约化。因此在其几何点上消失就是相对态射消失。于是 \(B'[q^h]\) 的 fppf 商把 \(\beta\) 唯一地通过 \([q^h]_{B'}\) 分解。它给出一个相对同态 \(\lambda'\)，满足 \(\beta=q^h\lambda'\)。其纤维是刚刚构造的对称极化，并且同源的消去给出 \eqref{eq:hecke-polarization}。这也证明唯一性。我们下降的是极化同态，而不是某个特定线丛。
+
+\(\mathcal O_E\)-作用下降，因为 \(H\) 稳定。在 \eqref{eq:hecke-polarization} 中消去 \(f\) 表明其 Rosati 伴随仍是 \(c\)。特征零 Lie 秩不变，并且 \(f\) 运送完全 \(N\)-基。因此该商是同一完全元组空间的一个点。子群选取构成 \(S\) 上的有限平展概形；商构造是其代数目标映射。即使目标元组同构，互异的核仍是互异的分支。
+
+\begin{lemma}\label{lem:hecke-albanese}
+\((\mathscr G_q,\mathscr K_q)\) 的有理球面 Hecke 代数作用在 \(\End_K(A_S)\otimes\Q\) 中，并且由拉回作用在 \(H^1(S,\Q)\) 上。正范围 \eqref{eq:positive-hecke-range} 中的一个基算子是定义在 \(K\) 上的整同态。它在 1-形式上的拉回是其目标分支上拉回之和。
+\end{lemma}
+
+\begin{proof}
+令 \(C\to S\) 为有限平展源对应之一。在一个源分支上，把每个目标分支与适当的 Albanese 映射复合，并在 \(A_S\) 中求和。该和从平凡化分支的一个覆盖下降，因为它在它们的置换下不变。它是一个态射 \(n_j:S_j\to A_S\)。在基点处减去 \(n_j\) 并应用 Albanese 泛性质，给出一个整同态 \(A_j\to A_S\)。在差上它有确切公式
+\begin{equation}\label{eq:hecke-albanese-differences}
+T\bigl(a_j(x)-a_j(y)\bigr)
+ =\sum_{z\in C_x}a_{j(z)}(t(z))
+  -\sum_{z\in C_y}a_{j(z)}(t(z)),
+\end{equation}
+其中 \(t\) 是目标映射，\(j(z)\) 标记包含 \(t(z)\) 的分支，纤维按其分支计数，并且 \(a_{j(z)}\) 包含在 \(A_S\) 中。这些因子上的同态定义 \(A_S\) 上的算子。它们在 1-形式上的拉回是分支和，因为常平移不贡献微分。
+
+复合具有原始球面卷积重数。对一个选定格 \(\Lambda_j\)，一个分支是超格 \(g_j^{-1}\Lambda_j\)，并带有左边整子群取模的代表。若其累积乘子是 \(q^h\)，则相反目标格被迫为 \(q^{-h}(\Lambda_j')^\vee\)。因而一串商选取恰好是一串选定超格，如同球面卷积。相反格、极化与运送后的标记对同一复合一致。落入每个目标分支的分支个数在连通源上局部常值。因此当 \eqref{eq:hecke-albanese-differences} 被复合时，分支基点平移相消。
+
+考虑所有选定指数都等于一且乘子指数为二的中心位置。它是对 \(B[q]\) 的商；在乘以 \(q\) 的等同下，其目标具有同一极化与作用以及标记 \(q\eta_N\)。因此它是有限阶标记自同构，因为 \(q\) 模 \(N\) 可逆。把该位置的足够大幂加到任意整指数位置，把它放入 \eqref{eq:positive-hecke-range}。用逆标记自同构清除该幂来定义其算子。正卷积恒等式表明该定义不依赖清除幂。这给出完全有理球面作用。球面代数是交换的，这也由 Satake 同构得出 \cite[\S3]{Gross1998}。
+\end{proof}

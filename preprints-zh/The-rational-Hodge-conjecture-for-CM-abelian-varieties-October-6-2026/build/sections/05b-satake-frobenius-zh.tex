@@ -1,0 +1,161 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本文件为 openai/math 仓库 preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026
+% 中 sections/05b-satake-frobenius.tex 的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\section{Theta 1-形式的 CM 来源}\label{sec:cm-sources}
+
+我们现在证明定理~\ref{thm:cm-extraction}，它识别 theta 类的有理 CM 来源。第~\ref{sec:arithmetic} 节构造了一个代数 Hecke 作用以及与 Frobenius 的一个三次关系。我们计算 theta 类的活跃 Hecke 特征，把它们代入该关系，并用一次 Weil 权在每个完全特征空间上分离出一个 Frobenius 斜率。Hecke 投影子保持 Hodge 滤过，因此这些斜率决定所有标量共轭的 Hodge 型。标量下降随后给出所需的有理 Hodge 映射。
+
+保留第~\ref{sec:arithmetic} 节的域、模空间、Albanese 乘积与 Hecke 算子。特别地，分裂好素数 \(q\) 是在固定有限 theta 输入及其公共主水平之后选取的。
+
+\subsection{活跃球面参数}\label{subsec:active-parameter}
+
+我们分两步计算活跃 Hecke 特征。首先把 theta 输入上的几何 Hecke 作用识别为逆球面作用。然后在由 \(\SL_3(\Z_q)\) 固定的局部输入上计算该作用，这些输入构成一个膨胀算子的循环模。有理标量共变性将使其特征值代数，并把紧位符号编码在其 \(q\)-进赋值中。随后一次格计数识别球面参数，并固定原始 Hecke 正规化。
+
+令 \(\mathcal H_w^0\) 为支撑在如下位置上的有理子代数：乘子指数为零，每个非活跃选定块平凡，并且活跃指数和为零。它是 \(\SL_3(\Q_q)\) 的球面代数。
+
+\begin{lemma}\label{lem:active-hecke-theta}
+\(\mathcal H_w^0\) 中的每个双陪集的全部分支都落在 \(S\) 的每个分支之内。在原来的球分支上，它在 theta 类上的拉回作用是活跃局部 Weil 输入上的逆球面作用：一个局部双陪集通过其逆作用。
+\end{lemma}
+
+\begin{proof}
+作为一个拟同源，这样的位置保持有理极化周期不变。它只改变活跃格及其相反的对偶，保持标记以及所有其他局部数据。这也是在引理~\ref{lem:hecke-albanese} 中清除中心平移并撤销其标记改变后得到的描述。行列式指数为零的格位置在 \(\SL_3(\Q_q)\) 中有代表。在 Smith 基中调整行列式单位表明，其双陪集与分支恰好是 \(\SL_3(\Z_q)\backslash\SL_3(\Q_q)/\SL_3(\Z_q)\) 的那些。
+
+对每个分支，对其有理 Hermite 空间的特殊酉群应用强逼近。该群单连通，在 \(F\) 上绝对几乎单，并且其在 \(\mu\) 处的因子非紧。因此远离所有无穷位的强逼近使其 \(F\)-点在其有限阿代尔点中稠密 \cite[Theorem~4.16]{MilneShimura2017}。
+令 \(K_q=\SL_3(\Z_q)\)。记 \(\Lambda^{(j)}\) 为所考虑分支的标记格。对一个具有新活跃格 \(g^{-1}\Lambda_w^{(j)}\) 的分支，记 \((\Lambda^{(j)})'\) 为完全改变后的格，并选取一个有理代表 \(\gamma\)，使其活跃分量落在 \(K_qg\) 中，并且其其他有限分量是整的且保持标记。则 \(\gamma(\Lambda^{(j)})'=\Lambda^{(j)}\)，并且 \(\gamma\) 把目标元组等同于同一分支中变换后的负周期直线。
+
+在原来的分支上，引理~\ref{lem:theta-tensor-law} 与~\ref{lem:unitary-splitting} 给出
+\[
+\gamma^*\Theta\bigl(\omega_f(\gamma)\phi\bigr)=\Theta(\phi).
+\]
+因此由该分支所作的固定输入拉回通过 \(\omega_f(\gamma)^{-1}\) 作用。远离 \(w\) 处，所选水平固定该输入。在 \(w\) 处，我们的好素数选取使它在 \(K_q\) 下不变；若 \(\gamma_w=kg\)，则其在该输入上的逆作用因此是 \(\omega_f(g^{-1})\)。对分支求和证明逆球面公式。该和是原始的：不除以其次数，也不出现额外的 \(q\) 幂。
+\end{proof}
+
+我们现在在局部输入上计算这一逆球面作用。
+
+在 \(w\) 处，选取 Schrödinger 位置空间为三维 \(w\)-嵌入直和项，格为 \(\Z_q^3\)。由引理~\ref{lem:unitary-splitting}，\(\SL_3(\Q_q)\) 的作用是逆线性替换。每个有限输入都是把该位与其他有限位分离的张量的有限和。我们对 \(q\) 的选取使该输入在 \(\SL_3(\Z_q)\) 下不变；把一个分离分解在该紧群上平均，得到一个其局部分量不变的分解。
+
+不变 Schwartz 函数是径向的：\(\SL_3(\Z_q)\) 在具有固定最小坐标赋值的向量上传递。因此零点处的局部常值性与紧支撑使该空间成为
+\[
+b_j=\mathbf 1_{q^j\Z_q^3},\qquad j\in\Z
+\]
+的张成。函数 \(b_j\) 线性无关。定义正规化膨胀
+\begin{equation}\label{eq:radial-dilation}
+(\mathcal D_q b)(x)=q^{3/2}b(q^{-1}x).
+\end{equation}
+则 \(\mathcal D_qb_j=q^{3/2}b_{j+1}\)，因此径向空间是 \(\C[\mathcal D_q,\mathcal D_q^{-1}]\) 的循环模。
+
+\begin{lemma}\label{lem:scalar-radial-relation}
+在除 \(w\) 以外的所有有限位处固定输入。存在 \(M>0\)、元素 \(r\in E^\times\) 以及非零代数数 \(\omega\)，使得
+\[
+r\bar r=1,\qquad
+\operatorname{val}_{w}(r)=M,\qquad
+\operatorname{val}_{\bar w}(r)=-M,
+\]
+在每个其他有限素数处赋值为零，并且从径向输入到 theta 1-形式类的映射通过 \(\mathcal D_q^M=\omega\) 分解。在引理~\ref{lem:theta-tensor-law} 的共变约定下，
+\begin{equation}\label{eq:radial-scalar-weight}
+\omega^2=\zeta\prod_{\tau\in\Sigma}\tau(r)^{-3d(\tau)}
+\end{equation}
+对一个单位根 \(\zeta\) 成立。\(X^M-\omega\) 的每个根在每个复嵌入下绝对值为一。
+\end{lemma}
+
+\begin{proof}
+把一个正幂 \(w^m=(a)\) 主理想化，并令 \(r=a/\bar a\)。它范数为 \(1\)，并且以 \(M=m\) 具有所需赋值。在每个其他有限位处它是单位。紧单位群中一个元素的幂进入每个指定开子群：它在对该子群的有限商中的像有有限阶。裸局部 Weil 表示的光滑性给出固定输入在 metaplectic 群中的一个开稳定化子；其像与标量单位群交于一个开子群。因此把 \(r\) 换成一个公共正幂，使它落入固定输入的有限多个例外位处所需的稳定化子；相应地替换 \(M\)。
+
+\(V\otimes_E P\) 上乘以 \(r\) 保持其 \(F\)-辛型，因为 \(r\bar r=1\)。我们使用其\emph{裸有理辛}共变性，带配对 metaplectic 提升，而不是某个选定酉分裂特征的值。对局部位置空间的变换 \(h\)，正规化线性作用是
+\[
+(\rho(h)b)(x)=|\det h|_q^{-1/2}b(h^{-1}x),
+\]
+相差裸提升的有限 Weil 相位。线性子群公式、有理求和不变性以及二重覆盖控制见
+\cite[I, no.~13; III, no.~41; IV, nos.~43--45]{Weil1964}。
+在 \(w\) 处，位置作用是标量 \(r_w\)，赋值为 \(M\)。其单位部分固定一个径向函数，因此该处的有限作用是 \(\mathcal D_q^M\)，相差一个单位根。在几乎每个其他位处，输入是非分歧格向量且 \(r\) 是整的。在剩下的位处，所选幂在一个适当的裸提升下固定该输入；配对提升只相差其有限相位。它们的乘积仍是单位根。圆周推出中的任意提升并不能证明这一结论，这就是此处使用裸有理作用的原因。
+
+在无穷处，乘以 \(r\) 在 \(\tau\)-嵌入直和项上按标量 \(\tau(r)\) 作用：这是把 \(E\)-空间通过 \(\tau\) 作张量之后的定义标量作用。在 \(c\tau\)-直和项上它按 \(\tau(\bar r)=\tau(r)^{-1}\) 作用。因而它固定每个选定的正 Lagrange 子空间以及 \(D\) 的点。在引理~\ref{lem:theta-tensor-law} 的恒等式 \(g e_Z=e_{gZ}J\) 中，\(J\) 是同调滤上的这一作用。投影第一张量上的平方标量是 \(\det\mathcal F_P\) 上的标量乘以其投影 \(c\)-直和项上标量的平方。在 \(\mu\) 处，滤过的标量指数是 \(1,-1,-1\)。其行列式贡献 \(-1\)，而平方投影共轭因子贡献 \(-2\)。总和是 \(-3\)。在一个紧对处，所选整个秩三直和项贡献 \(-3d(\tau)\)，没有投影切因子。因此平方无穷标量是 \(\prod_{\tau\in\Sigma}\tau(r)^{-3d(\tau)}\)。该计算包含行列式常直线上的标量作用，它只在 \(\SU(V)\) 上平凡。
+
+共变公式左边是有限变换后的输入，右边是张量作用。由于 \(r\) 固定周期，它给出 \(\Theta(\mathcal D_q^M b)=\omega\Theta(b)\)，有限相位被吸收到 \(\omega\) 中，并且其平方恰好是 \eqref{eq:radial-scalar-weight}。这一 1-形式等式推出所断言的上同调类等式。
+
+\eqref{eq:radial-scalar-weight} 的右边是代数的，因此 \(\omega\) 是代数的。\(E\) 的每个复嵌入把 \(r\) 送到模为一的数，因为 \(E\) 是 CM 且 \(r\bar r=1\)。把任意标量共轭用于所示恒等式，表明 \(\omega\) 的每个复共轭模为一。于是 \(X^M-\omega\) 的每个根也如此。
+\end{proof}
+
+对输入的一个有限分离和，在本证明中取所有其他位因子的公共稳定化子。则同一 \(r,M,\omega\) 对该和有效。
+
+我们使用半模 Satake 约定，即附着于正规化抛物诱导的参数。我们不应用 Gross 第 8 节的额外中心 Hecke/Tate 平移。特别地，\(\GL_2\) 的平凡表示具有参数 \(\{q^{1/2},q^{-1/2}\}\)。在 \(\SL_3\) 上，一个参数是一组无序非零标量三元组，模一个公共标量。当一个 theta 类在有限维 Hecke 张成中的同时广义特征空间具有该类的非零投影时，我们说一个活跃特征出现在该 theta 类中。
+
+\begin{proposition}\label{prop:theta-satake}
+出现在重数直线 \(P\) 的一个 theta 类中的每个活跃球面特征，具有半模射影参数
+\begin{equation}\label{eq:active-satake-triple}
+\{q^{1/2},q^{-1/2},e\},
+\end{equation}
+其中 \(e=e_0^{-1}\)，而 \(e_0^M=\omega\) 来自引理~\ref{lem:scalar-radial-relation}。它是代数的，并且其所有复共轭模为一。对每个 \(\sigma\in\Gal(\Qbar/\Q)\)，
+\begin{equation}\label{eq:active-conjugate-valuations}
+\nu_\iota(\sigma e)
+ =-\frac32d\bigl((\sigma|_E)^{-1}\bigr)
+ =-\frac32v(\sigma|_E).
+\end{equation}
+一个标量共轭活跃特征有形如 \eqref{eq:active-satake-triple} 的代表，其第三项为 \(e'=\pm\sigma e\)。
+\end{proposition}
+
+\begin{proof}
+活跃球面作用与 \(\mathcal D_q\) 交换。径向 Laurent 模模 \(\mathcal D_q^M-\omega\) 是一维空间 \(\mathcal D_q=e_0\) 的直和，因为 \(X^M-\omega\) 有互异非零根。只需在其中一个上计算球面特征。该分解只涉及径向商；它并不对周围上同调 Hecke 作用断言半单性。
+
+对该计算，把替换延拓为
+\[
+\rho(g)b(x)=|\det g|_q^{-1/2}b(g^{-1}x),
+\qquad g\in\GL_3(\Q_q),
+\]
+并令 \(K_3=\GL_3(\Z_q)\)。这是活跃 \(\SL_3\)-作用的一个计算延拓，而不是对完全模相似群的 theta 等变断言。令 \(\mathsf T_i\) 为 \(\diag(q,\ldots,q,1,\ldots,1)\) 的原始双陪集，其中有 \(i\) 个条目 \(q\)，并且 \(\operatorname{vol}(K_3)=1\)。其右陪集对应于 \(q\Z_q^3\) 与 \(\Z_q^3\) 之间指数为 \(q^i\) 的子格。对 \(i=1,2\) 有 \(q^2+q+1\) 个这样的格。包含一个固定本原向量的个数分别是 \(q+1\) 与 \(1\)。由于 \(\rho(g)b_0\) 是其子格特征函数的 \(q^{i/2}\) 倍，我们得到
+\begin{equation}\label{eq:radial-minuscule-actions}
+\begin{aligned}
+\mathsf T_1b_0&=q^{1/2}\bigl((q+1)b_0+q^2b_1\bigr),\\
+\mathsf T_2b_0&=q\bigl(b_0+(q^2+q)b_1\bigr),\\
+\mathsf T_3b_0&=\mathcal D_qb_0.
+\end{aligned}
+\end{equation}
+例如，\(q\Z_q^3\) 中的向量属于每个子格，而一个本原向量由其在 \(\Fq^3\) 中的非零类检测；所示计数是包含该类的相应平面或直线的个数。
+
+在商 \(\mathcal D_q=e_0\) 上我们有 \(b_1=q^{-3/2}e_0b_0\)。代入 \eqref{eq:radial-minuscule-actions} 给出值
+\[
+q\,e_1(e_0,q^{1/2},q^{-1/2}),\qquad
+q\,e_2(e_0,q^{1/2},q^{-1/2}),\qquad
+e_3(e_0,q^{1/2},q^{-1/2}),
+\]
+其中 \(e_i\) 是第 \(i\) 个初等对称多项式。在半模 Satake 同构中，原始极小陪集的变换是 \(q e_1,q e_2,e_3\)；它们生成球面代数，且 \(e_3\) 可逆。见 \cite[Equation~(3.14) and \S6]{Gross1998}，其中 \(\GL_n\) 公式归于 Tamagawa。因此刚刚计算的特征具有参数 \(\{e_0,q^{1/2},q^{-1/2}\}\)。
+
+由引理~\ref{lem:active-hecke-theta}，theta 输入上的几何作用是逆作用。取逆把半模参数送到其倒数，没有次数因子。可以在同一组生成元上核对这一点：\(\mathsf T_1^\vee=\mathsf T_3^{-1}\mathsf T_2\)，\(\mathsf T_2^\vee=\mathsf T_3^{-1}\mathsf T_1\)，以及 \(\mathsf T_3^\vee=\mathsf T_3^{-1}\)，其中 \(f^\vee(g)=f(g^{-1})\)。它们的变换是倒数三元组的相应初等对称函数。交换前两项之后，活跃射影参数因此是 \(\{q^{1/2},q^{-1/2},e_0^{-1}\}\)。
+
+如引理~\ref{lem:active-hecke-theta}，行列式为零的 \(\GL_3\) 与 \(\SL_3\) 双陪集一致。它们的 Satake 幂幺积分与模因子也一致。正根的半和是 \((1,0,-1)\)，在相关余特征格上是整的；因此 Satake 比较定义在有理系数上 \cite[Proposition~3.6]{Gross1998}。因此一个活跃数值特征的标量共轭使其射影参数共轭。它可能把两项 \(q^{1/2},q^{-1/2}\) 改变其公共符号。在射影意义下去掉该符号后，留下第三项 \(\pm\sigma e\)。
+
+剩下要计算赋值。令 \(g=\sigma|_E\)。由素理想标号的定义，
+\[
+\nu_\iota(\sigma\tau(r))
+ =\operatorname{val}_{\mathfrak p_{g\tau}}(r).
+\]
+这仅当 \(g\tau=1\) 或 \(c\) 时非零。在代表 \(\Sigma\) 中，贡献者是赋值为 \(-M\) 的 \(g^{-1}\)，或赋值为 \(M\) 的 \(cg^{-1}\)。此处 \(c\) 在 \(G_E\) 中是中心的，并且 \(d\) 的奇性在两种情形下都给出
+\[
+\sum_{\tau\in\Sigma}d(\tau)\nu_\iota(\sigma\tau(r))
+   =-M d(g^{-1}).
+\]
+在 \eqref{eq:radial-scalar-weight} 与 \(e_0^M=\omega\) 中取赋值，得到 \(\nu_\iota(\sigma e_0)=\tfrac32d(g^{-1})\)。由于 \(e=e_0^{-1}\) 且 \(d(g^{-1})=v(g)\)，这就证明了 \eqref{eq:active-conjugate-valuations}。单位模断言由引理~\ref{lem:scalar-radial-relation} 得出。
+\end{proof}
+
+活跃特征现在已知，包括每个标量共轭的赋值。完全 Hecke 特征仍可能把它的三个 Satake 条目乘以一个公共标量。下面的有限阶关系将在我们应用命题~\ref{prop:albanese-congruence} 的 Frobenius 多项式时控制该标量。
+
+\begin{lemma}\label{lem:central-finite-order}
+中心算子 \(T_3\) 与 \(C_0\) 在完全元组空间 \(S\) 上以及在 \(A_S\) 上有有限阶。
+\end{lemma}
+
+\begin{proof}
+每个中心位置有唯一的格选取。对 \(T_3\)，使用引理~\ref{lem:scalar-radial-relation} 中构造的范数一元素 \(r\)；此处只需要其赋值与范数。标量 \(r\) 把 \(T_3^M\)-目标格在活跃块与相反块上送回源格。它保持每个极化周期，因为它是范数一的 \(E\)-标量。其分母支撑在 \(q\) 处，因此再取一个幂后在 \(N\)-标记上为一。\(T_3\) 的该幂在每个元组上是恒等。
+
+对 \(C_0\)，令 \(I\) 为其完全指数为一的素数之积。每对共轭恰好有一个，包括 \(\bar w\)，并且 \(I\bar I=(q)\)。选取 \(I^m=(a)\)。则
+\[
+a\bar a=q^m u
+\]
+对一个全正单位 \(u\in\mathcal O_F^\times\)。标量 \(b=a^2/u\) 恰好具有 \(I^{2m}\) 的赋值，并且满足
+\[
+b\bar b=q^{2m}.
+\]
+它把相应幂次目标格与源等同，并且恰好具有所需极化乘子。再取一个幂固定标记。该论证在每个有理 Hermite 分支上有效，因为一个 \(E\)-标量保持其每个嵌入滤过。因此 \(C_0\) 的一个幂也是完全元组空间上的恒等。诱导的 Albanese 同态也有有限阶。
+\end{proof}

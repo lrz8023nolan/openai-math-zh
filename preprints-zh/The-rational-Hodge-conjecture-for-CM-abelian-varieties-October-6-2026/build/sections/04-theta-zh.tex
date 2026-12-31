@@ -1,0 +1,492 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本文件为 openai/math 仓库 preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026
+% 中 sections/04-theta.tex 的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\section{Theta 微分与一个非零混合周期}\label{sec:theta}
+
+命题~\ref{prop:surface-switch} 的曲面判别法要求：由一张曲面上四个 1-形式做成的非零周期。我们用附着于维数为一与二的辅助 Hermite 空间（称为重数空间）的 theta 级数，构造该输入的解析部分。对一条重数直线，第一 Taylor 张量的一个分量是全纯 1-形式。变动有限 theta 输入使其值张成一个余切纤维，因此两个这样的构造给出非零楔积。对它们的乘积输入，两条直线正交和的第二 Taylor 张量有一个双重交错投影，它是该楔积的非零倍数。这一总 2-形式允许我们改变两条重数直线，同时保持其和及其有限 theta 输入不变。
+
+对正规化开关中的两对符号，我们将在一个固定的紧球商 \(X\) 上得到总 2-形式 \(\xi,\xi'\)。在公共主覆盖 \(\pi:X'\to X\) 上，它们有到全纯 1-形式的有限展开：
+\[
+ \pi^*\xi=\sum_r a_r\Theta_1(\phi_{1,r})\wedge\Theta_2(\phi_{2,r}),
+ \qquad
+ \pi^*\xi'=\sum_s b_s\Theta_3(\phi_{3,s})\wedge\Theta_4(\phi_{4,s})
+\]
+使得
+\begin{equation}\label{eq:theta-mixed-period-goal}
+ \int_{X'} \pi^*\xi\wedge\overline{\pi^*\xi'}\ne0.
+\end{equation}
+\(\xi'\) 与 \(\xi\) 的比较保持有理辛空间、有理特殊酉群、总有限 theta 输入以及紧商不变。只在此后我们才分解有理端点并过渡到 \(X'\)，在其上两个和中的各个 1-形式都下降。在这一阶段它们给出复上同调类。第~\ref{sec:arithmetic} 节将提供射影主水平，第~\ref{sec:cm-sources} 节将识别有理 CM 来源映射。
+
+\subsection{球与符号数据}\label{subsec:theta-ball}
+
+设 \(E\subset\Qbar\) 为伽罗瓦 CM 域，令 \(F=E^+\)，并假定 \(s=[F:\Q]\ge2\)。记 \(G_E=\Gal(E/\Q)\)，并令 \(c\in G_E\) 为复共轭。固定 \(G_E\) 中模 \(c\) 的一组代表 \(\Sigma\subset G_E\)，其中包括指定嵌入 \(\mu=1\)。对单条重数直线的构造取一个满足 \(v(1)=1\) 的奇符号函数 \(v:G_E\to\{1,-1\}\)。我们按其符号编号为
+\begin{equation}\label{eq:theta-sign-inversion}
+ d(\tau)=v(\tau^{-1}),\qquad
+ d(c\tau)=-d(\tau),\qquad d(\mu)=1.
+\end{equation}
+因此 \(d(g^{-1})=v(g)\)，这是算术计算所需的编号。对正规化开关，固定四个这样的函数，满足 \(d_1+d_2=d_3+d_4\)。我们先对其中任意一个构造 1-形式，然后比较对 \((d_1,d_2)\) 与 \((d_3,d_4)\)。本节中所有 Hermite 型都对其第一个变元线性。
+
+选取一个 \(E\)-维数为三的 \(E/F\)-Hermite 空间 \(V\)，它在 \(\mu\) 处符号为 \((2,1)\)，并在 \(F\) 的每个其他实位处正定。例如，取一个对角型，其中两个系数全正，第三个系数在 \(\mu\) 处为负、在别处为正；\(F\) 中的弱逼近提供最后一个系数。令
+\[
+ G=\SU(V),\qquad
+ D=\{\,L\subset V_\mu:\dim_\C L=1,\ h_V|_L<0\,\}.
+\]
+群 \(G\) 定义在 \(F\) 上，而 \(D\) 是复二维球。我们也用 \(L\) 记 \(D\) 上的重言负直线丛，并令 \(Q=\underline{V_\mu}/L\)。Grassmann 切空间计算给出
+\begin{equation}\label{eq:theta-cotangent}
+ T_D=\Hom(L,Q),\qquad \Omega_D^1=L\otimes Q^*.
+\end{equation}
+
+固定一个 \(\mathcal O_E\)-格 \(\Lambda\subset V\)；下文所有主同余水平都是关于该格的矩阵水平。它们的 \(D\) 的商是紧的。要看到相关的各向异性：一个定义在 \(E\) 上的迷向向量在一个定号实完备化处仍将迷向，而这不可能。等价地，\(G\) 没有非平凡的 \(F\)-分裂环面：这样一个环面在 \(V\) 中的非零权空间将是迷向的，因为 \(h_V\) 的不变性迫使非平凡分裂权的向量满足 \(h_V(x,x)=0\)。因此 \(G\) 是 \(F\)-各向异性的。于是算术格与紧性定理使其算术子群成为 \(G(F\otimes_\Q\R)\) 中的余紧格 \cite{BorelHarishChandra1962}；亦见 \cite[Theorem~3.3 and Proposition~3.5]{MilneShimura2017} 中的表述。此处
+\[
+ G(F\otimes_\Q\R)\simeq \SU(2,1)\times\prod_{\tau\ne\mu}\SU(3).
+\]
+越过紧因子的投影保持离散性与余紧性。事实上，算术子群中一个序列若其活跃投影趋于单位元，则取子列后其紧分量收敛；于是差将在整个离散子群中趋于单位元。足够深的主矩阵水平是无挠的。它在 \(D\) 上的作用是自由的，因为离散子群与点稳定化子的交有限。因此其商是光滑连通紧 Kähler 曲面。稍后我们将施加一个主水平，使参考模构造也证明射影性。
+
+\subsection{正 Lagrange 子空间与微分丛}\label{subsec:theta-lagrangians}
+
+固定 \(\delta\in E^\times\) 使 \(c(\delta)=-\delta\)。对 \(E\)-维数 \(n\in\{1,2\}\) 的非退化 \(E/F\)-Hermite 空间 \(P\)，令
+\[
+ \mathbb V_P=\Res_{E/F}(V\otimes_E P).
+\]
+它是维数为 \(6n\) 的 \(F\)-空间。两个 Hermite 型的乘积是 \(V\otimes_E P\) 上良定义的 Hermite 型，我们使用取值于 \(F\) 的型
+\begin{equation}\label{eq:theta-symplectic-form}
+ \psi_P(v\otimes p,v'\otimes p')
+  =\Tr_{E/F}\!\bigl(\delta\,h_V(v,v')h_P(p,p')\bigr).
+\end{equation}
+交换变元使 Hermite 乘积共轭并改变 \(\delta\) 的符号，因此 \(\psi_P\) 是交错的。它是非退化的：张量积 Hermite 型非退化，且 \(E/F\) 上的迹配对非退化。更显式地，若 \(x\ne0\) 与某个 \(y\) 的 Hermite 配对为 \(b\ne0\)，则它与 \(e y\)（\(e\in E\)）的配对为 \(c(e)b\)；迹对偶提供使 \(\Tr_{E/F}(\delta c(e)b)\ne0\) 的 \(e\)。因此 \((\mathbb V_P,\psi_P)\) 是 \(F\) 上的辛空间。其底有理向量空间携带交错型 \(\Tr_{F/\Q}\psi_P\)；这就是下文 \(\Q\) 上复化所用的标量限制。辛坐标与变换仍将在 \(F\) 上取。
+
+先取 \(P=W_i\) 为与符号函数 \(d_i\) 相关联的 Hermite 直线，如 \eqref{eq:theta-sign-inversion}。复化迹配对把 \(c\tau\) 直和项复线性地等同于 \(\tau\) 直和项的对偶。在活跃嵌入对处，定义 \(D\) 上的子丛 \(\mathcal F_i\subset\mathbb V_P\otimes_\Q\C\) 为
+\begin{equation}\label{eq:theta-active-lagrangian}
+ (\mathcal F_i)_\mu=L\otimes(W_i)_\mu,\qquad
+ (\mathcal F_i)_{c\mu}=Q^*\otimes(W_i)_\mu^*.
+\end{equation}
+此处 \(Q^*=\operatorname{ann}(L)\subset V_\mu^*\)，由 Hermite 配对嵌入共轭直和项。它是全纯零化子丛，而不是 \(V_\mu\) 中反全纯变动的正交补。在 \(\tau\in\Sigma\setminus\{\mu\}\) 处，当 \(d_i(\tau)=1\) 时取整个 \(c\tau\) 直和项，当 \(d_i(\tau)=-1\) 时取整个 \(\tau\) 直和项；在另一直和项上取零。对有理正交和 \(P=W_1\perp W_2\)，取这些规定的直和，并记 \(\mathcal F_P=\mathcal F_1\oplus\mathcal F_2\)。
+
+\begin{lemma}\label{lem:theta-positive-lagrangian}
+直线 \(W_i\) 上的 Hermite 型可以在 \(E/F\) 上选取，使得 \(\mathcal F_P\) 是 \(\psi_P\) 的一个全纯正 Lagrange 子空间，并且对 \(G(F\otimes_\Q\R)\) 等变。其行列式与一个等变平方根具有形式
+\begin{equation}\label{eq:theta-halfdet}
+ \det\mathcal F_P\simeq L^{2n}\otimes C_P,\qquad
+ (\det\mathcal F_P)^{1/2}\simeq L^n\otimes C_P^{1/2},
+\end{equation}
+其中 \(C_P\) 是一条常复直线，\(G(F\otimes_\Q\R)\) 在其上平凡作用。
+\end{lemma}
+
+\begin{proof}
+写 \(\tau(\delta)=it_\tau\)，其中 \(t_\tau\in\R^\times\)。在由 \(\tau\in\Sigma\) 代表的实位处，记 \(\psi_{P,\tau}\) 为实位型的复双线性延拓。我们的正性约定是
+\[
+ \psi_{P,\tau}(u,\overline u)/i>0
+ \qquad\bigl(0\ne u\in
+       (\mathcal F_P)_\tau\oplus(\mathcal F_P)_{c\tau}\bigr).
+\]
+在 \(\tau\) 直和项上其符号是 \(t_\tau h_Vh_P\) 的符号；在 \(c\tau\) 直和项上符号相反。在 \(\mu\) 处，选取每条直线型的系数使其符号为 \(-\operatorname{sgn}(t_\mu)\)。于是 \(\mu\) 一侧的负直线 \(L\) 与 \(c\mu\) 一侧正平面的对偶都具有正号。在定号位 \(\tau\ne\mu\) 处，选取直线系数使其符号为
+\[
+ -d_i(\tau)\operatorname{sgn}(t_\tau).
+\]
+所选的整个直和项在两种情形下都具有正号。\(F\) 中一个元素上的这有限多个严格符号条件可由弱逼近同时实现。
+
+在活跃对处，两个子空间在复化配对下互为零化子；在每个其他对处，一侧是整个空间而另一侧为零。因此 \(\mathcal F_P\) 是总维数一半的迷向子空间。活跃零化子描述证明全纯性，而紧位直和项在 \(D\) 上是常值的。等变性由 \(\mu\) 处对 \(L\) 及其零化子的作用，以及紧位处对整个嵌入直和项的保持得出。
+
+最后
+\[
+ \det Q^*=L\otimes\det(V_\mu)^*.
+\]
+因此对一般的 \(P\)，活跃行列式是
+\[
+ \det(L\otimes P_\mu)\otimes\det(Q^*\otimes P_\mu^*)
+ \simeq
+ L^{2n}\otimes\bigl(\det(V_\mu)^*\bigr)^{\otimes n}
+       \otimes\det(P_\mu)^*.
+\]
+除 \(L^{2n}\) 以外的所有因子，包括紧位处的行列式，都是常直线。它们的特殊酉作用是平凡的，因为它们涉及 \(V_\tau\) 或 \(V_\tau^*\) 的行列式的幂，而 \(G\) 在 \(P\) 上平凡作用。这就证明了 \eqref{eq:theta-halfdet} 中的第一个同构；选取常直线的一个平方根给出第二个。
+\end{proof}
+
+在把张量等同于微分形式时，我们在这些常直线中选取非零复向量。这样的选取只把那些形式按非零常数重新缩放。并不断言有理平凡化。此外，这些常直线对 \(G=\SU(V)\) 是平凡的；在更大的酉群下它们不必平凡。
+
+行列式计算给出 theta 张量的微分目标。对一条重数直线 \(W_i\)，相关目标是
+\begin{equation}\label{eq:theta-one-target}
+\begin{aligned}
+ (\det\mathcal F_i)^{1/2}\otimes(\mathcal F_i)_{c\mu}
+ &\simeq L\otimes Q^*\otimes(\text{constant line})\\
+ &\simeq \Omega_D^1\otimes(\text{constant line}).
+\end{aligned}
+\end{equation}
+对 \(W=W_1\perp W_2\)，定义双重交错映射
+\[
+ \operatorname{alt}_2:
+ \Sym^2(Q^*\otimes W_\mu^*)\longrightarrow
+       \Lambda^2Q^*\otimes\Lambda^2W_\mu^*
+\]
+为
+\[
+ \operatorname{alt}_2\bigl((a\otimes u)(b\otimes v)\bigr)
+       =(a\wedge b)\otimes(u\wedge v).
+\]
+此处左边的乘积是对称代数中的乘法。交换其两个因子同时改变两个外积符号，因此该映射是良定义的。计入半行列式直线给出
+\begin{equation}\label{eq:theta-top-target}
+ (\det\mathcal F_W)^{1/2}\otimes
+       \Lambda^2Q^*\otimes\Lambda^2W_\mu^*
+       \simeq K_D\otimes(\text{constant line}),
+\end{equation}
+因为 \(K_D=\det\Omega_D^1=L^2\otimes\Lambda^2Q^*\)。第一 theta 张量将给出 \eqref{eq:theta-one-target} 中的 1-形式；第二张量的双重交错部分将给出 \eqref{eq:theta-top-target} 中的 2-形式。
+
+把两条直线结合起来的理由是几何的。在活跃对处，它们的总正 Lagrange 子空间有片段
+\[
+ L\otimes W_\mu,\qquad Q^*\otimes W_\mu^*.
+\]
+这些只依赖 \(W_\mu\)，与其到直线的分解无关。在一个紧位处，令 \(W_\tau^+\) 与 \(W_\tau^-\) 分别为在 \(d_i\) 下符号为 \(+1\) 与 \(-1\) 的重数直线之和。该处的总正片段是
+\[
+ V_\tau\otimes W_\tau^-,\qquad
+ V_\tau^*\otimes(W_\tau^+)^*;
+\]
+第二个对偶嵌入为 \(\operatorname{ann}(W_\tau^-)\subset W_\tau^*\)。关系 \(d_1+d_2=d_3+d_4\) 说，两对符号在每个位处具有相同的多重集。因此原来的局部直线可以用符号 \(d_3,d_4\) 重新标记，而不改变这些总片段。弱逼近将产生一个具有新符号且紧位数据邻近的有理分解，同时保持活跃总 Lagrange 子空间不变。我们将在第~\ref{subsec:theta-approximation} 小节把这一逼近用于一个固定的 theta 输入。为在紧商上比较所得形式，我们先确立它们的共变性与同余下降。
+
+\subsection{有理 theta 共变性}\label{subsec:theta-covariance}
+
+在 \(\mathbb V_P\) 上选取 \(F\) 上的辛坐标，写成 \((p,q)\in F^a\oplus F^a\)，其中 \(a=3n\)，满足
+\[
+ \psi_P((p,q),(p',q'))=p^tq'-q^tp'.
+\]
+Schrödinger 位置坐标是 \(q\)。实位处的一个正 Lagrange 子空间有唯一的图像标架
+\[
+ e_Z=\binom ZI,\qquad Z=Z^t,\qquad \operatorname{Im}Z>0.
+\]
+事实上，它不能与 \(p\)-轴有非平凡交，因为 \(\psi_P(u,\bar u)\) 在该处消失。因此到 \(q\)-轴的投影是同构。迷向性说 \(Z^t=Z\)，并且对一个图像向量，
+\[
+ \psi_{P,\tau}(e_Zu,\overline{e_Zu})/i
+       =2u^t(\operatorname{Im}Z)\bar u,
+\]
+这就证明了最后一个条件。因此上述正 Lagrange 子空间给出一个周期映射 \(D\to\prod_{\tau\in\Sigma}\mathfrak H_a\)。
+
+令 \(\phi\in\mathcal S(\A_{F,f}^a)\) 为一个有限阿代尔 Schwartz--Bruhat 函数。对 \(Z=(Z_\tau)_\tau\in\prod_\tau\mathfrak H_a\) 与 \(z=(z_\tau)_\tau\in\bigoplus_\tau\C^a\)，令
+\begin{equation}\label{eq:theta-series}
+ \vartheta_\phi(Z,z)
+  =\sum_{x\in F^a}\phi(x)
+    \exp\!\left(
+       \pi i\sum_{\tau\in\Sigma}x_\tau^tZ_\tau x_\tau+
+       2\pi i\sum_{\tau\in\Sigma}x_\tau^tz_\tau\right).
+\end{equation}
+该级数的有理变换律包含一个关于 \(z\) 二次的指数，它混合其通常 Taylor 系数。下面的完备化消去该因子，并给出具有张量变换律的系数。定义
+\begin{equation}\label{eq:theta-completion}
+ \begin{split}
+ \widehat\vartheta_\phi(Z,z)
+  &=\exp\!\left(\frac{\pi}{2}\sum_{\tau\in\Sigma}
+       z_\tau^t(\operatorname{Im}Z_\tau)^{-1}z_\tau\right)
+       \vartheta_\phi(Z,z),\\
+ \widehat\vartheta_\phi(Z,z)
+  &=\sum_{k\ge0}\langle T_{k,\phi}(Z),z^{\otimes k}\rangle .
+ \end{split}
+\end{equation}
+因此 \(T_{k,\phi}\) 在第 \(k\) 阶导数中包含因子 \(1/k!\)。我们对这些齐次系数使用对称代数中的乘法。
+
+该级数及其导数的每个固定阶，在 Siegel 区域与 \(z\) 区域的紧子集上一致收敛。事实上，\(\phi\) 支撑中的有理点落在 \((F\otimes_\Q\R)^a\) 中一个满格的有限多个平移中。在一个紧集上，虚部有公共的正下界，并且在固定次数微分之后，求和项由 \(\|x\|\) 的一个多项式乘以
+\[
+ C\exp(-c\|x\|^2+C'\|x\|)
+\]
+所界。该界的格和收敛。完备化及其导数在紧集上服从同样的界。在光滑参数区域的紧子集上，对光滑参数作任意固定次数的导数之后，同一结论成立：该处周期映射以及该阶所需的它的全部导数都有界，并且其虚部有公共的正下界。仅有周期映射像的紧性、而没有对其参数导数的界，并不能推出最后这一断言。
+
+接下来我们指定有理 Weil 表示输入，包括所用的覆盖。圆周扩张由 metaplectic 二重覆盖得到，方式是把它的中心 \(\{1,-1\}\) 扩张到单位复数群。取 \(\A_F/F\) 的整体加法特征，其无穷分量为 \(t\mapsto\exp(2\pi i\Tr_{F/\Q}t)\)。Weil 在阿代尔圆周扩张中的有理截面使求和泛函
+\[
+ \lambda(\Phi)=\sum_{x\in F^a}\Phi(x)
+\]
+不变。在特征零中，他的伪辛群就是辛群，并且他的阿代尔二重子群包含这一有理截面
+\cite[Ch.~III, nos.~31 and 41, Eq.~(39) and Theorem~6;
+      Ch.~IV, no.~45, pp.~200--201]{Weil1964}。
+因而对一个有理辛变换，我们可以选取一个无穷二重覆盖提升及其配对的有限提升，使其阿代尔乘积是有理提升。改变无穷符号需要同样改变有限符号。这些配对提升给出有理共变性；它们并不断言辛二重覆盖在任意阿代尔酉群上分裂。
+
+\begin{lemma}\label{lem:theta-tensor-law}
+设 \(g\in\Sp(\mathbb V_P)(F)\)。在每个实位处写
+\[
+ g=\begin{pmatrix}A&B\\C&D_0\end{pmatrix},\qquad
+ J=CZ+D_0,\qquad gZ=(AZ+B)J^{-1}.
+\]
+选取一个无穷 metaplectic 提升，其因子 \(j(g,Z)\) 满足 \(j(g,Z)^2=\prod_{\tau\in\Sigma}\det J_\tau\)，并令 \(\widetilde g_f\) 为其配对的有限提升。则
+\begin{equation}\label{eq:theta-jacobi-law}
+ \vartheta_{\omega_f(\widetilde g_f)\phi}(gZ,J^{-t}z)
+  =j(g,Z)\exp\!\left(\pi i\sum_{\tau\in\Sigma}
+             z_\tau^tJ_\tau^{-1}C_\tau z_\tau\right)
+             \vartheta_\phi(Z,z).
+\end{equation}
+完备化系数满足
+\begin{equation}\label{eq:theta-taylor-law}
+ T_{k,\omega_f(\widetilde g_f)\phi}(gZ)
+   =j(g,Z)\Sym^k(J)\,T_{k,\phi}(Z).
+\end{equation}
+因此它们是取值于
+\[
+ (\det\mathcal F_P)^{1/2}\otimes\Sym^k\mathcal F_P
+\]
+的张量。特别地，出现在对称因子中的是正 Lagrange 子空间，而不是其对偶。张量 \(T_{1,\phi}\) 是全纯的。
+\end{lemma}
+
+\begin{proof}
+我们先核对无穷公式，并追踪其符号。在一个实位处写
+\[
+ f_{Z,z}(x)=\exp(\pi ix^tZx+2\pi ix^tz),\qquad K(g,Z)=J^{-1}C.
+\]
+矩阵 \(K(g,Z)\) 是对称的；这由辛恒等式 \(JC^t=CJ^t\) 得出。要证明的公式是
+\begin{equation}\label{eq:theta-gaussian-law}
+ \omega_\infty(\widetilde g)f_{Z,z}
+  =j(g,Z)^{-1}\exp(-\pi iz^tK(g,Z)z)
+       f_{gZ,J^{-t}z}.
+\end{equation}
+对对称的 \(B\)，上幂幺 \(n(B)=\left(\begin{smallmatrix}I&B\\0&I\end{smallmatrix}\right)\) 按乘以 \(\exp(\pi ix^tBx)\) 作用，这给出 \(j=1\) 时的 \eqref{eq:theta-gaussian-law}。对 \(m(A)=\diag(A,A^{-t})\)，所选提升按
+\[
+ \omega_\infty(\widetilde m(A))b(x)
+       =j(m(A))^{-1}b(A^tx),\qquad
+ j(m(A))^2=(\det A)^{-1}
+\]
+作用。对 \(\det A>0\)，正选取有 \(j(m(A))^{-1}=|\det A|^{1/2}\)。对负行列式，metaplectic 相位保留在 \(j\) 中。由于 \(m(A)Z=AZA^t\) 且 \(J^{-t}z=Az\)，这就是所需公式。
+
+对 \(w=\left(\begin{smallmatrix}0&-I\\I&0\end{smallmatrix}\right)\)，选取提升
+\[
+ b\longmapsto e^{-\pi ia/4}
+        \int_{\R^a}b(y)e^{-2\pi ix^ty}\,dy.
+\]
+高斯积分是
+\[
+ \int_{\R^a}f_{Z,z}(y)e^{-2\pi ix^ty}\,dy
+  =\det(-iZ)^{-1/2}
+       \exp\!\bigl(-\pi i(x-z)^tZ^{-1}(x-z)\bigr),
+\]
+其中 \(\det(-iZ)\) 的平方根在 \(Z=iI\) 处等于 \(1\)。取
+\[
+ j(w,Z)=e^{\pi ia/4}\det(-iZ)^{1/2}
+\]
+给出 \(j(w,Z)^2=\det Z\)，并证明 \(w\) 的 \eqref{eq:theta-gaussian-law}。
+
+这些生成元给出整个实辛群的公式。为核对所示指数也正确复合，令 \(J_2=J(g_2,Z)\) 且 \(J_1=J(g_1,g_2Z)\)。辛恒等式给出
+\[
+ J(g_1g_2,Z)=J_1J_2,\qquad
+ K(g_1g_2,Z)=K(g_2,Z)+J_2^{-1}K(g_1,g_2Z)J_2^{-t}.
+\]
+对第二个恒等式，用 \(A_2-(g_2Z)C_2=J_2^{-t}\) 写出 \(C_{12}=C_1J_2^{-t}+J_1C_2\)，并乘以 \((J_1J_2)^{-1}\)。连同 \(j\) 的 metaplectic 群律，这恰好是 \eqref{eq:theta-gaussian-law} 中的复合律。把公式在实位上相乘，得到其无穷阿代尔版本。
+
+把 \(\lambda\) 的有理不变性用于 \(\phi\otimes\prod_\tau f_{Z_\tau,z_\tau}\)。由 \eqref{eq:theta-gaussian-law}，变换后的和是
+\[
+ j(g,Z)^{-1}
+ \exp\!\left(-\pi i\sum_\tau z_\tau^tJ_\tau^{-1}C_\tau z_\tau\right)
+ \vartheta_{\omega_f(\widetilde g_f)\phi}(gZ,J^{-t}z).
+\]
+把它与原来的和等同，给出 \eqref{eq:theta-jacobi-law}。特别地，左边的有限作用是 \(\omega_f(\widetilde g_f)\)，没有逆。若反而保持左边的有限输入不变，则右边的输入由 \(\omega_f(\widetilde g_f)^{-1}\) 作用。
+
+对完备化，在一个位处令 \(Y=\operatorname{Im}Z\) 且 \(Y'=\operatorname{Im}(gZ)\)。由 \(Y'=\bar J^{-t}YJ^{-1}\)，再由 \(\bar J^t=J^t-2iYC^t\)，我们得到
+\begin{equation}\label{eq:theta-completion-identity}
+ J^{-1}(Y')^{-1}J^{-t}=Y^{-1}-2iJ^{-1}C.
+\end{equation}
+此处由对称性有 \(C^tJ^{-t}=J^{-1}C\)。
+
+因此 \((gZ,J^{-t}z)\) 处的完备化因子与 \((Z,z)\) 处的相差
+\(\exp(-\pi iz^tJ^{-1}Cz)\)。
+这消去 \eqref{eq:theta-jacobi-law} 中的指数，从而
+\[
+ \widehat\vartheta_{\omega_f(\widetilde g_f)\phi}(gZ,J^{-t}z)
+       =j(g,Z)\widehat\vartheta_\phi(Z,z).
+\]
+比较齐次项得到 \eqref{eq:theta-taylor-law}。最后，
+\[
+ g e_Z=e_{gZ}J.
+\]
+因此 \(J\) 是正 Lagrange 子空间中向量的变换矩阵；这就证明了所断言的张量目标及其定向。完备化没有关于 \(z\) 的线性项，因此 \(T_{1,\phi}\) 是通常的全纯 theta 梯度。作为比较，一阶定律与 \cite[\S9.1]{MollerZagier2016} 中的经典 theta 梯度公式一致。
+\end{proof}
+
+对一条重数直线 \(W_i\)，\(T_{1,\phi}\) 的 \(c\mu\)-投影因此落在余切目标 \eqref{eq:theta-one-target} 中。仅有理共变性并不提供固定给定有限输入的同余子群。第~\ref{subsec:theta-splittings} 小节从一个真正的光滑有限阿代尔作用得到这样的稳定化子。
+
+\begin{remark}\label{rem:theta-adapted-coordinates}
+我们将用该引理改变有理 Schrödinger 坐标。假定一个有理辛矩阵 \(S\) 把适应坐标向量送到参考坐标向量。则 \(Z_{\mathrm{ref}}=S Z_{\mathrm{ad}}\)，并且适应坐标中的输入是
+\[
+ \phi_{\mathrm{ad}}
+    =\omega_f(\widetilde S_f)^{-1}\phi_{\mathrm{ref}}.
+\]
+方程~\eqref{eq:theta-taylor-law} 比较所得张量。改变配对提升的符号同时改变无穷因子与有限输入符号，因此它们的比较不变。对适应于有理辛直和的坐标，周期矩阵是分块对角的，并且乘积输入的完备化 theta 级数是两个完备化级数的乘积。
+\end{remark}
+
+\subsection{酉分裂与同余下降}\label{subsec:theta-splittings}
+
+前面的引理使用有理辛元素的配对提升。有限输入上的真正作用，从而每个输入的同余稳定化子，需要另一个陈述。我们以下列精确形式使用酉分裂定理。对二次扩张 \(E/F\)、维数 \(m\) 的 Hermite 空间 \(H\)、维数 \(n\) 的斜 Hermite 空间 \(K\)，以及一个整体加法特征，选取 \(E\) 的酉 Hecke 特征 \(\chi_H,\chi_K\)，满足
+\[
+ \chi_H|_{\A_F^\times/F^\times}=\epsilon_{E/F}^{\,m},\qquad
+ \chi_K|_{\A_F^\times/F^\times}=\epsilon_{E/F}^{\,n}.
+\]
+相应的酉作用提升到阿代尔辛 Weil 表示的\emph{圆周标量扩张}。整体提升由局部提升组装而成，并在有理酉点上与典范有理辛截面一致。其有限部分光滑地作用在有限 Schwartz 函数上。改变分裂特征会用与其行列式复合的特征来扭曲酉作用。此处 \(\epsilon_{E/F}\) 是二次伊代尔类特征。
+
+局部分裂属于 Kudla \cite{Kudla1994}。我们使用 \cite[\S\S3.1--3.1.1 and 4.1--4.1.1]{BoradeEtAl2025ToriPeriods} 中的圆周扩张表述及其局部与阿代尔相容性。在当前 CM 设定中，阿代尔自守性与行列式扭曲规则也记录在 \cite[\S7.2 and Remark~7.3]{BMM2016}。在整个这一调用中，扩张是圆周推出：我们并不断言二重覆盖在每个酉群上分裂。我们只在限制到 \(G=\SU(V)\) 之后，才把这一圆周提升与一个实际二重提升相比较。下面的分裂位正规化也将进入第~\ref{subsec:active-parameter} 小节的局部 Hecke 计算。
+
+\begin{lemma}\label{lem:unitary-splitting}
+对辛空间 \((\mathbb V_P,\psi_P)\)，把酉分裂限制到 \(G(\A_F)\) 给出一个真正的有限阿代尔 Weil 作用 \(\omega_{P,f}\)。它与引理~\ref{lem:theta-tensor-law} 中的有理共变性相容，并且不依赖分裂特征。在无穷处，其半行列式作用是 \eqref{eq:theta-halfdet} 中 \(L^n\) 上的自然作用。
+
+在一个分裂有限位处，对一条重数直线选取一个标准三维嵌入直和项作为 Schrödinger 位置。所得 \(\SL_3\)-作用是逆线性替换。更一般地，与位置空间的变换 \(h\) 相关联的正规化线性作用是
+\begin{equation}\label{eq:theta-linear-action}
+ (\rho(h)b)(x)=|\det h|^{-1/2}b(h^{-1}x).
+\end{equation}
+\(\SL_3\) 之外的一个裸 metaplectic 提升是正规化算子 \(\rho(h)\) 乘以其提升标量；在任何使用这种提升时都必须保留该标量。
+
+每个有限输入列表都被所有足够深的主格同余子群在 \(\omega_{P,f}\) 下固定。
+\end{lemma}
+
+\begin{proof}
+我们先核对所需分裂特征存在。对伊代尔类群 \(C_F\) 与 \(C_E\)，自然映射 \(C_F\to C_E\) 是单射：若一个 \(F\)-伊代尔成为主 \(E\)-伊代尔，则其生成元被 \(c\) 固定，因而属于 \(F\)。该映射也是真的。\(C_E\) 上的绝对伊代尔范数限制为 \(C_F\) 上范数的平方，其范数一核是紧的。\(C_E\) 的一个紧子集的范数落在 \(\R_{>0}\) 的一个紧子区间中；因此其原像是 \(C_F\) 的紧范数一核与一个紧范数区间的乘积中的闭子集。于是 \(C_F\) 是 \(C_E\) 的闭局部紧子群。局部紧阿贝尔群的闭子群的特征延拓定理，把每个酉特征 \(\epsilon_{E/F}^{\,r}\) 从 \(C_F\) 延拓到 \(C_E\) \cite[\S4.3, Corollary~4.42]{Folland2015}。以 \(r=m,n\) 应用这一点。
+
+把 \(h_P\) 换成斜 Hermite 型 \(\delta h_P\) 后，分裂定理适用于我们的型。当两个型都对第一个变元线性时，\cite[\S\S2.1 and 3.1]{BoradeEtAl2025ToriPeriods} 中的迹乘积恰好是 \eqref{eq:theta-symplectic-form}。我们取与引理~\ref{lem:theta-tensor-law} 相同的整体加法特征。改变特征所产生的行列式扭曲在 \(G=\SU(V)\) 上消失。因此有限局部分裂的乘积是 \(G(\A_{F,f})\) 上的一个真正作用 \(\omega_{P,f}\)，不依赖那些特征。
+
+我们把它的无穷圆周提升与微分丛所需的二重提升相比较。在活跃极大紧子群 \(S(\U(2)\times\U(1))\) 处，令 \(\ell\) 为负直线上的特征。正平面的行列式是 \(\ell^{-1}\)，因此 \(\mathcal F_P\) 上的行列式特征是 \(\ell^{2n}\)。在每个其他实位处，行列式特征在 \(\SU(3)\) 上平凡。在每个实辛因子的极大紧 \(\U(a)\) 上，metaplectic 二重覆盖是行列式平方根覆盖。对实因子的乘积，其平方是那些行列式特征的乘积。因此它到 \(G(F\otimes_\Q\R)\) 的极大紧子群的拉回以平方根特征 \(\ell^n\) 分裂。
+
+连通实约化群收缩到其极大紧子群。前面的行列式计算说，\(G(F\otimes_\Q\R)\) 的每个基本群回路在辛群中都有偶的行列式绕数。因而从万有覆盖群出发的提升下降为 \(G(F\otimes_\Q\R)\) 到二重覆盖中的一个群提升。其半行列式作用是 \eqref{eq:theta-halfdet} 中 \(L^n\) 上的作用。原来的圆周提升与这一二重提升（推出到圆周扩张之后）相差 \(G(F\otimes_\Q\R)\) 的一个连续特征。该群连通且半单。这样的特征的微分是零，而连通性使该特征平凡。因此两个提升一致。整体分裂的有理相容性现在对每个 \(\gamma\in G(F)\) 把 \(\omega_{P,f}(\gamma)\) 与这一无穷提升配对，从而证明所声称的有理共变性。
+
+在一个分裂有限位处，两个嵌入直和项是对偶的稳定 Lagrange 子空间。若 \(h\) 是位置直和项上的作用，则辛矩阵是 \(\diag(h^{-t},h)\)。Schrödinger 线性公式给出 \eqref{eq:theta-linear-action}，相差所选裸提升的标量。在 \(\SL_3(F_v)\) 上，正规化替换提升与酉提升的比是一个特征。该特征平凡，因为 \(\SL_3(F_v)\) 是完全的：初等矩阵生成它，并且对互异的 \(i,j,k\)，
+\[
+ e_{ij}(u)=[e_{ik}(u),e_{kj}(1)].
+\]
+行列式因子在该处也是 \(1\)。这就证明了分裂位断言，而不从 \(\SL_3\) 之外的提升中去掉标量。
+
+最后，有限 Weil 作用是光滑的，因此有限多个 Schwartz 函数有公共开稳定化子。把它与 \(G(\A_{F,f})\) 中固定的格稳定化子相交。主格同余邻域构成该稳定化子在单位元处的一组基，因此一个足够深的主邻域落在该交中。这就证明了最后断言。
+\end{proof}
+
+把引理~\ref{lem:theta-tensor-law} 的张量限制到从 \(D\) 出发的周期映射。若一个有限输入列表被开紧 \(K_f\subset G(\A_{F,f})\) 固定，则刚证明的引理与 \eqref{eq:theta-halfdet} 给出它们对 \(\Gamma=G(F)\cap K_f\) 的丛共变性。过渡到一个无挠主子群，使它们全部下降到一个紧商。这使用光滑有限阿代尔表示中的稳定化子；它并不声称球格的任意有限指数子群都是同余的。
+
+\subsection{Theta 1-形式张成余切纤维}\label{subsec:theta-one-forms}
+
+对一条直线 \(W_i\)，把 \(T_{1,\phi}\) 投影到正 Lagrange 子空间的 \(c\mu\) 直和项。使用我们对 \eqref{eq:theta-one-target} 中常直线的固定复平凡化，把 \(D\) 上所得 1-形式记为 \(\Theta_i(\phi)\)。
+
+\begin{proposition}\label{prop:theta-one}
+对每个有限输入 \(\phi\)，形式 \(\Theta_i(\phi)\) 在 \(D\) 上全纯，并下降到每个足够深的主同余商。在 \(D\) 的任一固定点处，当 \(\phi\) 遍历有限 Schwartz 输入时，值 \(\Theta_i(\phi)\) 张成余切纤维。有限多个实际输入已经张成该纤维，并在一个公共的足够深主水平处下降。
+\end{proposition}
+
+\begin{proof}
+全纯性由 \(T_{1,\phi}\) 的全纯性、全纯嵌入投影以及 \eqref{eq:theta-cotangent} 得出。下降由引理~\ref{lem:unitary-splitting} 得出。
+
+固定一点 \(x_*\in D\) 及其周期点 \(Z\)。此处 \(a=3\)。对 \(0\ne x_0\in\mathcal O_F^a\) 与正整数 \(k\)，取
+\[
+ \phi_k=\mathbf1_{\,x_0+k\widehat{\mathcal O}_F^{\,a}}.
+\]
+其有理支撑恰好是 \(x_0+k\mathcal O_F^a\)。第一 Taylor 张量是通常梯度，因此在所选图像标架中
+\[
+ T_{1,\phi_k}(Z)
+  =2\pi i\sum_{x\in x_0+k\mathcal O_F^a}
+      (x_\tau)_{\tau\in\Sigma}
+       \exp\!\left(\pi i\sum_\tau x_\tau^tZ_\tau x_\tau\right).
+\]
+在 Minkowski 嵌入下，\(\mathcal O_F^a\) 是一个满格。若 \(\rho>0\) 是非零格向量的最小范数，则对该格中的 \(m\ne0\) 以及 \(k\ge2\|x_0\|/\rho\)，
+\[
+ \|x_0+km\|\ge k\|m\|/2.
+\]
+上面所用的高斯界（任何多项式因子都被吸收到一个较弱的高斯中）把尾部界为一个常数乘以形如 \(\sum_{m\ne0}\exp(-c k^2\|m\|^2)\) 的收敛格和。该和趋于零。同一论证对紧邻域中的 \(Z\) 是一致的。我们已证明
+\begin{equation}\label{eq:theta-sparse-limit}
+ T_{1,\phi_k}(Z)\longrightarrow
+  2\pi i\,(x_{0,\tau})_{\tau\in\Sigma}
+       \exp\!\left(\pi i\sum_\tau
+                       x_{0,\tau}^tZ_\tau x_{0,\tau}\right).
+\end{equation}
+
+标量指数非零。当 \(x_0\) 变动时，向量 \((x_{0,\tau})_\tau\) 张成实位置空间，并且它们的复张成是该标架中整个第一张量纤维。实际值 \(T_{1,\phi}(Z)\) 的复张成是有限维空间的子空间，因而闭。它包含 \eqref{eq:theta-sparse-limit} 中的全部极限，因此它是整个纤维。到 \((\det\mathcal F_i)^{1/2}\otimes(\mathcal F_i)_{c\mu}\) 的投影是满射；因此投影值张成 \(\Omega_D^1|_{x_*}\)。选取有限多个实际输入使其值包含一组基，然后应用引理~\ref{lem:unitary-splitting} 的稳定化子断言。
+
+该极限中的输入 \(\phi_k\) 当 \(k\) 变动时不必有公共同余稳定化子。极限发生在 \(D\) 上的一个纤维中；公共水平只在选取有限多个实际输入之后才选定。
+\end{proof}
+
+在紧 Kähler 商上，全纯 1-形式是闭的且调和。因此一个非零这样的形式具有非零上同调类。这些是复类。本命题中没有任何内容为它们识别有理 CM 来源。
+
+\subsection{秩二张量、楔积与固定数据变分}\label{subsec:theta-rank-two}
+
+取 \(W=W_1\perp W_2\)，从而 \(n=2\)。把 \(T_{2,\phi}\) 投影到 \(\Sym^2((\mathcal F_W)_{c\mu})=\Sym^2(Q^*\otimes W_\mu^*)\)，然后应用 \(\operatorname{alt}_2\)。其目标是 \eqref{eq:theta-top-target} 中的典范丛，相差一条常直线。平凡化该直线之后，把所得微分 2-形式记为 \(\Xi_W(\phi)\)。在一个有理分解处，theta 级数的乘积公式将把它表示为刚刚构造的 1-形式楔积的有限和。然后我们变动总空间的紧位数据，以比较两个这样的表达式。
+
+我们现在确切指定该构造中什么可以变动。保持固定：有理 Hermite 空间 \(W\)、辛空间 \((\mathbb V_W,\psi_W)\)、有理嵌入 \(G\to\Sp(\mathbb V_W)\)、参考有理 Schrödinger 坐标、整体 Weil 与酉分裂选取，以及所得有限作用 \(\omega_{W,f}\)。也在这些参考坐标中固定一个总有限输入 \(\phi\)。在紧位 \(\tau\ne\mu\) 处，令
+\[
+ W_\tau=W_\tau^+\perp W_\tau^-
+\]
+遍历满足
+\[
+ \dim W_\tau^\pm=\#\{i\in\{1,2\}:d_i(\tau)=\pm1\}
+\]
+的正交分解。要求 \(W_\tau^+\) 上的型具有符号 \(-\operatorname{sgn}(t_\tau)\)，而 \(W_\tau^-\) 上的型具有相反符号。令 \(\mathcal T\) 为这些参数空间的乘积。一个定号局部分量是一个点；当两个符号不同时，局部分量是符号为 \((1,1)\) 的 Hermite 平面中一种指定符号的直线的定义域。
+
+对 \(t\in\mathcal T\)，正 Lagrange 子空间的两个紧位片段是
+\[
+ V_\tau\otimes W_\tau^-,
+ \qquad
+ V_\tau^*\otimes(W_\tau^+)^*.
+\]
+在第二个表达式中，\((W_\tau^+)^*\) 嵌入为 \(\operatorname{ann}(W_\tau^-)\subset W_\tau^*\)；正交分解把它等同于 \(W_\tau^+\) 的对偶。活跃片段仍然恰好是
+\[
+ L\otimes W_\mu,\qquad Q^*\otimes W_\mu^*.
+\]
+它们只依赖 \(W_\mu\)，而不依赖它的任何分解。这些规定对所有 \(t\in\mathcal T\) 给出正 Lagrange 子空间。与 \eqref{eq:theta-top-target} 中相同的投影，连同常直线平凡化的一个局部光滑选取，定义一个 \((2,0)\) 型的光滑形式，记为 \(\Xi_W(\phi;t)\)，即使 \(t\) 并非由有理直线诱导。对这样的中间参数，我们并不声称它是全纯的。
+
+\begin{proposition}\label{prop:theta-top}
+秩二构造具有下列性质。
+\begin{enumerate}[label=(\roman*)]
+\item 在由有理正交分解 \(W=W_1\perp W_2\) 诱导的周期数据处，形式 \(\Xi_W(\phi)\) 是全纯的。在一个足够深的公共主商上，它是形式 \(\Theta_1(\phi_{1,r})\wedge\Theta_2(\phi_{2,r})\) 的有限和，系数是常数。
+\item 存在一个在适应有理坐标中为乘积的输入，使得 \(\Xi_W(\phi)\) 非零。
+\item 固定 \(W\)、总有限输入 \(\phi\)，以及一个无挠主商 \(X\)，其有限水平在 \(\omega_{W,f}\) 下固定 \(\phi\)。在局部光滑的常直线平凡化下，映射
+  \[
+    t\longmapsto\Xi_W(\phi;t)
+  \]
+  在该固定紧商上微分形式的 \(C^\infty\) 拓扑中连续。同一有限水平在整个参数邻域中都有效。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+对 (i)，有理正交分解给出有理辛直和 \(\mathbb V_W=\mathbb V_{W_1}\perp\mathbb V_{W_2}\)。选取适应于它的有理坐标。由注~\ref{rem:theta-adapted-coordinates}，总参考输入在适应坐标中成为另一个有限 Schwartz 输入。这样的输入是有限和
+\[
+ \sum_r\phi_{1,r}\otimes\phi_{2,r}.
+\]
+事实上，两个有限阿代尔向量空间乘积上的局部常值紧支撑函数，在一个足够小的乘积紧开子群下不变。只有有限多个陪集与支撑相交，并且每个陪集都是乘积陪集。
+
+对乘积输入，完备化 theta 级数相乘，因为和及其完备化都在适应坐标中分裂。若 \(T_j^{(i)}\) 记第 \(i\) 条直线的次数 \(j\) 系数，则总次数二的系数是
+\begin{equation}\label{eq:theta-quadratic-product}
+ T_2^{(1)}T_0^{(2)}
+       +T_1^{(1)}T_1^{(2)}
+       +T_0^{(1)}T_2^{(2)}.
+\end{equation}
+混合乘积的系数是 \(1\)，由 \eqref{eq:theta-completion} 中的 \(1/k!\) 正规化。两个非混合项的两个重数因子都落在同一一维 \((W_i)_\mu^*\) 中；它们在 \(\operatorname{alt}_2\) 下消失。混合项成为两个投影第一张量的楔积。在相容的常直线平凡化下，它恰好是 \(\Theta_1(\phi_{1,r})\wedge\Theta_2(\phi_{2,r})\)；其他平凡化把它乘以一个固定非零标量。有理坐标变换已经由 \eqref{eq:theta-taylor-law} 计入。此外，此处所用与微分丛的两个等同之比在 \(D\) 上传递的无穷特殊酉作用下不变，因此该比是常数。这就证明了楔积展开及其全纯性。我们只在双重交错投影之后证明了全纯性：整个完备化第二 Taylor 张量不必全纯。有限多个个别输入在进一步的公共主水平上由引理~\ref{lem:unitary-splitting} 下降。
+
+对 (ii)，固定 \(D\) 的一点。命题~\ref{prop:theta-one} 提供 \(W_1\) 的一个具有非零余切值的输入，以及 \(W_2\) 的一个其值落在它所张成直线之外的输入。它们的楔积在该点非零。这些输入在适应坐标中的乘积，由上面的计算具有非零双重交错第二张量。把该乘积运回参考坐标，给出一个满足 \(\Xi_W(\phi)\ne0\) 的总有限输入。
+
+对 (iii)，当 \(t\) 变动时不作有理坐标变换。有理辛空间、其有理 \(G\)-作用、有限表示以及总输入都保持固定。改变后的紧位 Lagrange 子空间仍在 \(\SU(3)\) 下不变，因为所有改变都在重数因子中。它们在 \(\SU(3)\) 上的行列式特征平凡。活跃片段没有改变，因此其行列式特征仍是 \(\ell^4\)。因此引理~\ref{lem:unitary-splitting} 中的无穷比较在每个 \(t\) 处给出同一半行列式作用 \(L^2\)。因而固定 \(\phi\) 的同一子群在每个参数处给出等变性与下降。这一变分中没有有限平移、Hecke 选取或水平改变。
+
+剩下要核对商上的一致性。\eqref{eq:theta-halfdet} 中的常行列式因子随紧位子空间光滑变动。在一个小参数邻域上选取光滑非零标架及其平方根，使其在中心处与所选标架一致。用有限多张图卡覆盖固定紧 \(X\)，并使它们到 \(D\) 的提升准紧。在每个提升图卡的闭包与一个足够小的紧参数邻域的乘积上，周期映射光滑，其像是 Siegel 区域的紧子集，并且其导数的每个固定阶都有界。因此虚部有公共的正下界。固定 \(\phi\) 的有理支撑继续落在格陪集的一个固定有限并中。\eqref{eq:theta-completion} 之后的高斯估计现在给出图卡坐标与参数中每个固定阶导数的一致收敛。到 \eqref{eq:theta-top-target} 的投影以及所选光滑平凡化保持这些界。未改变的等变性把这些收敛的局部表达式粘合在 \(X\) 上。这就是 \(C^\infty\) 拓扑中的连续性。此处使用了 \(X\) 的紧性；不需要尖点或边界处的估计。
+\end{proof}
+
+\subsection{在总 theta 输入保持固定时的逼近}\label{subsec:theta-approximation}
+
+我们现在把最后一个命题用于符号开关。逼近发生在 \(\mathcal T\) 中，在用于分解任一端点的有理坐标变换之前。
+
+\begin{corollary}\label{cor:theta-switch-continuity}
+假定 \(d_1+d_2=d_3+d_4\)，并且对所有 \(i\) 有 \(d_i(\mu)=1\)。从如上的 \(W=W_1\perp W_2\) 出发，令 \(t_0\) 为其紧位数据，并选取一个总输入 \(\phi\)，使得 \(\xi=\Xi_W(\phi;t_0)\) 是一个足够深的紧主商 \(X\) 上的非零全纯最高次形式。存在有理正交分解 \(W=W_3\perp W_4\)，其直线符号为 \(d_3,d_4\)，并且其总紧位正 Lagrange 子空间可以任意接近 \(t_0\) 处的那些。总活跃正 Lagrange 子空间恰好不变。
+
+对一个足够接近的有理选取 \(t'\)，形式 \(\xi'=\Xi_W(\phi;t')\) 在同一商 \(X\) 上全纯，具有同一总有限输入，并且
+\begin{equation}\label{eq:theta-nonzero-pairing}
+ \int_X\xi\wedge\overline{\xi'}\ne0.
+\end{equation}
+两个端点都在进一步的公共主覆盖上承认命题~\ref{prop:theta-top} 的楔积展开，并且它们的配对在该处保持非零。
+\end{corollary}
+
+\begin{proof}
+在紧位 \(\tau\ne\mu\) 处，两个符号和相等恰好说多重集 \(\{d_1(\tau),d_2(\tau)\}\) 与 \(\{d_3(\tau),d_4(\tau)\}\) 重合。重排两条原来的局部直线，使第一条具有 \(d_3(\tau)\) 所需的符号，并在其上选取一个非零向量。固定 \(W\) 的一组 \(E\)-基之后，在这些有限多个复位处逐坐标作 \(E\) 中的弱逼近，给出单个 \(w\in W(E)\)，它任意接近所有选定的局部向量。非退化性及其 Hermite 范数的符号是开条件。对足够接近的逼近，
+\[
+ W_3=Ew,\qquad W_4=W_3^\perp
+\]
+因此是一个有理正交分解。其第一条直线具有 \(d_3\) 的指定紧位符号；正交惯性给出 \(d_4\) 的互补符号。在 \(\mu\) 处，\(W_\mu\) 上的型是定号的，因此两条新直线在该处自动具有同一所需符号。
+
+总紧位 Lagrange 子空间收敛到原来的那些。重排原来的直线只是重新标记其总正直和项。对一个非退化局部向量，到其直线的正交投影是
+\[
+ z\longmapsto h_W(z,w)h_W(w,w)^{-1}w.
+\]
+它随 \(w\) 连续变动，因此该直线及其正交补都收敛到所选的原来那些。所选带符号子空间，从而总正 Lagrange 子空间，收敛。在活跃对处，总片段始终是 \(L\otimes W_\mu\) 与 \(Q^*\otimes W_\mu^*\)，因此它们不变，而不仅仅是接近。逼近的有理直线可以有小的活跃范数或大的算术分母。不需要对这些作任何界：活跃总周期数据是固定的，而连续性断言涉及原来参考坐标中的总张量。
+
+命题~\ref{prop:theta-top}(iii) 的全部假设现在以同一有理 \(W\)、同一 \(G\)、同一总有限 \(\phi\) 以及同一紧 \(X\) 成立。因此
+\[
+ \Xi_W(\phi;t')\longrightarrow \Xi_W(\phi;t_0)
+\]
+在 \(X\) 上光滑地成立。极限 \(\xi\) 是非零全纯最高次形式。在局部复坐标中 \(\xi=f\,dz_1\wedge dz_2\)，形式 \(\xi\wedge\bar\xi\) 是 \(|f|^2\,dx_1\wedge dy_1\wedge dx_2\wedge dy_2\) 的正倍数。因而 \(\int_X\xi\wedge\bar\xi>0\)。积分的连续性对所有足够接近的有理选取给出 \eqref{eq:theta-nonzero-pairing}。在每个这样的端点处，全纯性由命题~\ref{prop:theta-top}(i) 得出，而不是由沿中间参数路径的全纯性断言得出。
+
+只在现在才分解两个端点。它们的两个楔积展开中有有限多个直线输入。选取一个同时包含在 \(X\) 的水平以及它们的有限稳定化子中的主子群。它给出有限无分歧覆盖 \(\pi:X'\to X\)，在其上所有个别因子都下降。覆盖公式是
+\begin{equation}\label{eq:theta-cover-pairing}
+ \int_{X'}\pi^*\xi\wedge\overline{\pi^*\xi'}
+       =\deg(\pi)\int_X\xi\wedge\overline{\xi'}\ne0.
+\end{equation}
+两个商都是紧且无挠的，因此没有尖点项或分歧修正。这就证明了最后断言。
+\end{proof}
+
+在 \(X'\) 上展开 \eqref{eq:theta-cover-pairing} 中两个拉回的端点形式，给出 \eqref{eq:theta-mixed-period-goal}；特别地，至少有一对个别楔积项具有非零混合周期。这就是命题~\ref{prop:surface-switch} 所需的解析非零性。要应用该判别法，我们仍须在一个公共射影主覆盖上，把相关 1-形式类表示为选定 CM 直线在有理 Hodge 映射下的像的复线性组合。该算术步骤与刚刚证明的逼近分开。

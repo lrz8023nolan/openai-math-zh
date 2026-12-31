@@ -1,0 +1,70 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本文件为 openai/math 仓库 preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026
+% 中 sections/06-assembly.tex 的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+\section{CM 证明的完成}\label{sec:assembly}
+
+theta 构造在一个紧球商上给出非零周期。有限族提取推论在过渡到足够深的水平之后，通过从指定 CM 模出发的有理映射表示该周期中的 1-形式类。我们把这些陈述放在一张射影曲面上，并应用第~\ref{sec:surface} 节的判别法。
+
+\begin{proof}[定理~\ref{thm:switch} 的证明]
+由引理~\ref{lem:switch-normalization}，只需处理 \(s\geq2\) 且对全部四个函数都有 \(v_i(1)=1\) 的情形。使用公共伽罗瓦 CM 域 \(E\)、活跃嵌入 \(\mu=1\)，以及直线符号
+\[
+ d_i(\tau)=v_i(\tau^{-1}).
+\]
+它们满足 \(d_1+d_2=d_3+d_4\) 与 \(d_i(\mu)=1\)。如第~\ref{sec:theta} 节，选取由 \(d_1,d_2\) 规定的秩三 Hermite 空间 \(V\)、球 \(D\)，以及有理正交分解 \(W=W_1\perp W_2\)。
+
+命题~\ref{prop:theta-top}(ii) 提供一个总有限 theta 输入，使其对该分解的形式非零。在该输入固定之后，推论~\ref{cor:theta-switch-continuity} 提供第二个有理正交分解以及一个非零混合周期。记 \(X'\) 为该处构造的个别因子覆盖，并记 \(\xi_1,\xi_2\) 为两个拉回的端点形式。在该公共紧主商上，它们有有限展开
+\[
+ \xi_1=\sum_{a\in I}c_a\,
+       \Theta_1(\phi_{1a})\wedge\Theta_2(\phi_{2a}),
+ \qquad
+ \xi_2=\sum_{b\in J}c'_b\,
+       \Theta_3(\phi_{3b})\wedge\Theta_4(\phi_{4b}),
+\]
+其中常数计入所选常直线平凡化，并且
+\[
+ \int_{X'}\xi_1\wedge\overline{\xi_2}\ne0.
+\]
+此处四个个别输入族都是有限的。该商与这些展开可以拉到任意更深主水平；此时积分乘以覆盖的次数。
+
+把推论~\ref{cor:finite-family-extraction} 用于这四个族，取 \(X_{\mathrm{base}}=X'\) 以及固定的 \(E,V,D,\Lambda\)。它给出一个公共光滑连通射影主覆盖 \(\pi:Y\to X'\)，在其上全部四个 \(U(v_i)_1\)-张成结论成立；辅助素数可以不同。
+
+把拉回的 1-形式类记为
+\[
+ \vartheta_{ia}=[\pi^*\Theta_i(\phi_{ia})]\in H^1(Y,\C),
+\]
+其中对 \(i=1,2\) 有 \(a\in I\)，对 \(i=3,4\) 有 \(a\in J\)。这些类由全纯 1-形式代表。它们的杯积计算楔积的积分，并且覆盖公式给出
+\begin{equation}\label{eq:assembly-period}
+\begin{split}
+ 0&\ne\int_Y\pi^*\xi_1\wedge\overline{\pi^*\xi_2}\\
+  &=\sum_{a\in I,\ b\in J}c_a\overline{c'_b}\,
+    \left\langle
+      \vartheta_{1a}\cup\vartheta_{2a}\cup
+      \overline{\vartheta_{3b}}\cup\overline{\vartheta_{4b}},[Y]
+    \right\rangle .
+\end{split}
+\end{equation}
+选取使所示杯积周期非零的 \(a,b\)，并把其四个全纯因子写成 \(\vartheta_i\)。
+
+推论~\ref{cor:finite-family-extraction} 给出
+\[
+ \vartheta_i\in\operatorname{span}_{\C}
+ \{h(U(v_i)_1):
+       h\in\Hom_{\mathrm{Hdg}}(U(v_i),H^1(Y,\Q))\},
+ \qquad 1\leq i\leq4.
+\]
+这些映射是有理的，因此它们与标量复共轭交换，而标量复共轭把 \(U(v_i)_1\) 送到 \(U(v_i)_c\)。因而
+\[
+ \overline{\vartheta_i}\in\operatorname{span}_{\C}
+ \{h(U(v_i)_c):
+       h\in\Hom_{\mathrm{Hdg}}(U(v_i),H^1(Y,\Q))\},
+ \qquad i=3,4.
+\]
+因此四个类 \(\vartheta_1,\vartheta_2,\overline{\vartheta_3},\overline{\vartheta_4}\) 在同一射影曲面 \(Y\) 上满足推论~\ref{cor:surface-span}，来源标号为 \((1,1,c,c)\)，并且非零周期从方程~\eqref{eq:assembly-period} 中选取。因此正规化开关直线是代数的。引理~\ref{lem:switch-normalization} 把每个开关回到这一情形，或回到代数二因子类的乘积，从而证明该定理。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:cm} 的证明]
+四因子开关定理现在对每个伽罗瓦 CM 域都已证明。因此命题~\ref{prop:switch-reduction} 把 CM 阿贝尔簇上的每个有理 Hodge 类放入其有理闭链张成中。其最后的标量下降发生在原来的簇上。有限乘积与幂是 CM，因此同一结论覆盖它们。
+\end{proof}
