@@ -128,9 +128,9 @@ git sparse-checkout set --no-cone '/README.md' '/CONTENTS.md' '/overview.tex' '/
 
 网络注意：GitHub 走本机代理。若 Clash(7897) 未运行，用 `-c "http.https://github.com.proxy=http://127.0.0.1:50551"` 指定可用代理。
 
-## 9. 当前进度（2026-12-20）
+## 9. 当前进度（2026-12-31）
 
-全文翻译 **13** 篇完成（数字为中文 PDF 页数）：
+全文翻译 **14** 篇完成（数字为中文 PDF 页数）：
 
 | Slug | 页数 | 备注 |
 |---|---|---|
@@ -147,8 +147,9 @@ git sparse-checkout set --no-cone '/README.md' '/CONTENTS.md' '/overview.tex' '/
 | Schanuels-conjecture-December-11-2026 | 17 | 成果族 382 第 4 篇；amsart 单文件；有 Lean 导读 `lean-zh/382-SchanuelConjecture.md` |
 | Nagatas-Conjecture-for-Plane-Curves-September-23-2026 | 21 | 成果族 039 主手稿；多文件 `article` + bibtex + 1 幅 tikz；有 Lean 导读 `lean-zh/039-NagataConjecture.md` |
 | Milnes-rationality-conjecture-for-abelian-varieties-October-7-2026 | 30 | 成果族 001；多文件 `article` + thebibliography + 1 幅 tikz；上游无 Lean |
+| Beals-conjecture-and-primes-of-order-three-December-14-2026 | 41 | 成果族 385 第 1 篇；多文件 `article` + thebibliography + 2 幅 TikZ 图；有 Lean 导读 [385-BealConjecture.md](lean-zh/385-BealConjecture.md) |
 
-`lean-zh/` 只收有上游 Lean 形式化的成果族（003、017、032、039、102、287、378、382、384），索引见 `lean-zh/README.md`。001、002 与 074 上游没有 Lean 形式化。
+`lean-zh/` 只收有上游 Lean 形式化的成果族（003、017、032、039、102、287、378、382、384、385），索引见 `lean-zh/README.md`。001、002 与 074 上游没有 Lean 形式化。
 
 **待译**：004 希尔伯特第十（ℚ）、143 希尔伯特第十六、246 Cannon；另有 074 四维挂谷（约 13700 行，工作量约两倍）与 003 族另两篇（9-30 初版、Landau–Siegel 零点）可选。`summaries-zh/032` 已按现行 5 篇手稿重写。
 

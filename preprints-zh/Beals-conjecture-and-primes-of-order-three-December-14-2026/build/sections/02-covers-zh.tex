@@ -1,0 +1,383 @@
+\section{具有相同六个旗标的两个覆盖}\label{sec:covers}
+
+为证明定理~\ref{thm:orders} 与定理~\ref{thm:eisenstein}，我们
+把本原和 \(A=B+C\) 视为射影直线上的点 \(-B/C\)。
+\(B,C,A\) 的整除性分别对应于局部
+靠近 \(0,\infty,1\)。我们构造两个覆盖，
+在其上可以用同样的六个有理
+目标来测量这种靠近。覆盖 \(D\) 同时测量 \(B\) 与 \(C\)，
+覆盖 \(X\) 测量 \(A\)。\(-B/C\) 上方各点的平均高度
+分别以 \(H/6\) 与 \(H/12\) 为首项。
+
+\subsection{纤维与有理目标}
+
+对 \(\Z\) 中满足 \(|A|\le\min(|B|,|C|)\) 的和，我们使用 \(D\)，
+并允许 \(B,C\) 取任一顺序。对 \(\E\) 中任意本原
+和，包括 \(\Z\) 中的那些，我们使用 \(X\)。在任一环中，对
+\(T=A,B,C\) 写 \(L_T=\log|T|\)。
+在源坐标 \(U\) 中，目标将构成两个三角形，
+\(U^3=1\) 与 \(U^3=-1\)。为把这些三角形送到所需的
+基点，我们在立方映射之后接一个分式线性
+变换，再接平方或四次幂。\(-B/C\) 上方的纤维
+由下式给出
+\begin{equation}\label{eq:F3maps}
+\begin{array}{c@{\qquad}l@{\qquad}l}
+ D & r^2=-B/C & \displaystyle U^3=\frac{1+r}{1-r}\\[10pt]
+ X & t^4=-B/C & \displaystyle U^3=r=i\frac{1+t}{1-t}
+\end{array}
+\qquad (i^2=-1).
+\end{equation}
+由于 \(ABC\ne0\)，基坐标避开 \(0,1,\infty\)。
+因此 \(D\) 上的 \(r\) 与 \(X\) 上的 \(t\) 都不能取 \(0,1,-1\)
+或 \(\infty\)。每个值给出三个不同的点，在 \(D\) 上共
+六个，在 \(X\) 上共十二个。在 \(D\) 上，变换
+\(U\mapsto\zeta U\) 与 \(U\mapsto1/U\) 对
+\(r=(U^3-1)/(U^3+1)\) 的作用分别是保持不变和改变符号。它们在 \(K\) 上生成一个阶为
+六的二面体群，由次数可知这已穷尽全部覆叠变换。
+
+图~\ref{fig:F3hexagon} 描出六边形 \(U^6=1\) 的像。
+我们用 \(B=0,C=0,A=0\) 标记基值 \(0,\infty,1\)。
+在 \(D\) 上，两个三角形分别穷尽 \(B=0\) 与
+\(C=0\) 上方的纤维，并由 \(r\) 的平方带来重数二。
+在 \(X\) 上，六个顶点都是 \(A=0\) 上方的单点。
+\(A=0\) 上方的其他点是
+\(t=-1,1\) 上方的 \(U=0,\infty\)，各有重数三。
+例如，在剩余特征 \(p>3\) 的一个位处，若
+\(A\) 约化为零，则 \(t\) 的四个值约化为
+\(t^4=1\) 的四个不同根，因为 \(C\) 在该处是单位。
+因此 \(X\) 上恰有一半的点约化为六边形的顶点，
+即 \(t\) 约化为 \(i\) 或 \(-i\) 的那些点。
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,text=ink,
+  short/.style={circle,fill=tealblue,inner sep=0pt,minimum size=5.7pt},
+  long/.style={rectangle,draw=copper,fill=white,inner sep=0pt,
+               line width=.85pt,minimum size=5.5pt},
+  route/.style={-{Stealth[length=4.3pt]},line width=.7pt}]
+ \draw[ink!40] (0,0) circle (1.19);
+ \draw[tealblue,line width=.7pt] (0:1.19)--(120:1.19)--(240:1.19)--cycle;
+ \draw[copper,dashed,line width=.7pt] (180:1.19)--(300:1.19)--(60:1.19)--cycle;
+ \foreach \a/\lab in {0/1,120/\zeta,240/\zeta^2} {
+   \node[short] at (\a:1.19) {};
+   \node at (\a:1.60) {$\lab$};
+ }
+ \foreach \a/\lab in {180/-1,300/-\zeta,60/-\zeta^2} {
+   \node[long] at (\a:1.19) {};
+   \node at (\a:1.69) {$\lab$};
+ }
+ \node at (3.35,1.06) {顶点};
+ \node at (6.51,1.06) {覆盖 \(D\)};
+ \node at (10.02,1.06) {覆盖 \(X\)};
+ \draw[ink!45] (2.26,.73)--(11.62,.73);
+ \draw[ink!45] (2.26,-1.09)--(11.62,-1.09);
+ \node[short] at (2.47,.27) {};
+ \node[long] at (2.47,-.63) {};
+ \node at (3.52,.27) {\(U^3=1\)};
+ \node at (3.52,-.63) {\(U^3=-1\)};
+ \node at (5.54,.27) {\(r=0\)};
+ \node at (5.54,-.63) {\(r=\infty\)};
+ \node at (7.51,.27) {\(B=0\)};
+ \node at (7.51,-.63) {\(C=0\)};
+ \draw[route,tealblue] (6.15,.27)--(6.87,.27);
+ \draw[route,copper,dashed] (6.15,-.63)--(6.87,-.63);
+ \node at (9.04,.27) {\(t=-i\)};
+ \node at (9.04,-.63) {\(t=i\)};
+ \node at (11.02,-.18) {\(A=0\)};
+ \draw[route,tealblue] (9.65,.27)--(10.41,-.11);
+ \draw[route,copper,dashed] (9.65,-.63)--(10.41,-.25);
+\end{tikzpicture}
+\caption{在 \(D\) 上，三角形 \(U^3=1\) 与 \(U^3=-1\) 分别位于
+\(0\) 与 \(\infty\) 上方，每个顶点处的分歧指数为二。
+在 \(X\) 上，六个顶点都位于 \(1\) 上方，指数为一。}
+\label{fig:F3hexagon}
+\end{figure}
+
+\needspace{5\baselineskip}
+我们所用的高度不等式要求有理目标直线。
+共轭把每个顶点 \(\omega\) 送到 \(1/\omega\)，这在相差伸缩的意义下
+交换 \((1,\omega)\) 的两个分量。
+如同 \cite[\Wfull{A:cover}]{Windows} 中 \(\Q(\sqrt3)\) 上的十二次单位根，
+我们选取一个矩阵，使其两行也被共轭交换，此处相差一个符号。令
+\begin{equation}\label{eq:F3row}
+ L(U)=(1,U)\begin{pmatrix}1&\zeta\\-1&-\zeta^2\end{pmatrix}
+       =(1-U,\zeta-\zeta^2 U),\qquad P_U=[L(U)] .
+\end{equation}
+行列式为 \(\rho=\zeta-\zeta^2\)，故这是 \(K=\Q(\zeta)\) 上的一个射影
+变换。由于
+\(\overline{P_U}=P_{1/\overline U}\)，每个满足
+\(\omega^6=1\) 的 \(P_\omega\) 都落在 \(\mathbb P^1(K)\) 中，并被共轭固定。
+我们称这六条有理直线为\emph{旗标}（flags），它们对应六边形的顶点。每个位于
+我们的和上方的点 \(P_U\)
+将依次充当\emph{标记}，即被检验是否靠近旗标的点。对非有理标记，
+\cite[\Hfull{thm:W-stability}]{Height} 允许我们在每个有限位处选取一个旗标与一个
+非负权，并且只有有限多个
+权非零。
+
+\begin{lemma}\label{lem:irr}
+在下列两种情形中，本原和 \(A=B+C\) 上方的每个标记 \(P_U\) 都是非有理的。
+在 \(D\) 上取 \(A,B,C\in\Z\) 且
+\(|A|\le\min(|B|,|C|)\)。在 \(X\) 上取任意 \(A,B,C\in\E\)。
+\end{lemma}
+
+\begin{proof}
+若 \(P_U\) 是有理的，则逆变换给出 \(U\in K\)，
+而共轭给出 \(|U|=1\)。在 \(D\) 上我们有 \(BC<0\)，因为
+否则 \(|A|=|B|+|C|\)。于是 \(r\) 为实数且非零，这
+排除 \(|1+r|=|1-r|\)。
+
+在 \(X\) 上我们有
+\[
+ U^3+i=\frac{2i}{1-t}\ne0,\qquad
+ t=\frac{U^3-i}{U^3+i}\in K(i).
+\]
+因 \(U^3/i\) 的模为一，共轭把 \(t\) 送到 \(-t\)。
+特别地 \(t^4>0\)。由于 \(i\notin K\)，\(K(i)\) 的使 \(i\) 变号的
+\(K\)-自同构固定 \(U\)，并把
+\(t\) 送到 \(1/t\)。它固定 \(t^4=-B/C\)，从而 \(t^4=t^{-4}\)。
+正性给出 \(t^4=1\)，与 \(A\ne0\) 矛盾。
+\end{proof}
+
+\subsection{度量与局部接触}
+
+在包含 \(K,i\) 以及式~\eqref{eq:F3maps} 中全部根的有限伽罗瓦扩张
+\(E/\Q\) 中工作。我们可以扩大 \(E\) 以
+包含齐次坐标。对每个有限位 \(v\mid p\)，
+固定一个诱导 \(v\) 的到 \(\C_p\) 的嵌入，并写
+\[
+ n_v=\frac{[E_v:\Q_p]}{[E:\Q]},\qquad
+ \nu_v=-\log|\cdot|_v,\qquad \nu_v(0)=+\infty,\qquad
+ \mathrm v=\frac{\nu_v}{\log p},\qquad \mathrm v(p)=1.
+\]
+以 \(\langle\cdot\rangle_p\) 记对 \(v\mid p\) 按权
+\(n_v\) 的平均，以 \(\langle\cdot\rangle_\infty\) 记对 \(E\) 到 \(\C\) 的嵌入的均匀
+平均。
+
+为在计算高度时避免式~\eqref{eq:F3row} 两行之间的交叉项，
+选取 \(L_\infty\in\SL_2(\R)\)，使其
+Gram 矩阵为
+\[
+ L_\infty L_\infty^{\mathsf T}
+    =\frac{2}{\sqrt3}\begin{pmatrix}1&1/2\\1/2&1\end{pmatrix}.
+\]
+这个正定矩阵的行列式为一。范数
+\(\|x\|_\infty=\|xL_\infty\|_2\) 使式~\eqref{eq:F3row} 中的两个系数行
+正交且等长 \(3^{1/4}\)。
+在有限位取 \(\|x\|_v=\max_j |x_j|_v\)。高度
+\[
+ h([x])=\big\langle\log\|x\|_\infty\big\rangle_\infty
+                  +\sum_p\sum_{v\mid p}n_v\log\|x\|_v
+\]
+由乘积公式，与表示该点的非零行无关。旗标在本原整
+坐标中有两种长度，因而有两个高度 \(S_0,S_1\)。代入
+式~\eqref{eq:F3row} 给出
+\[
+\begin{array}{c@{\quad}c@{\qquad}ccc@{\qquad}l}
+ &\omega & \multicolumn{3}{c}{\text{按顺序的代表}} &
+ \text{高度}\\ \midrule
+ \text{短}&1,\zeta,\zeta^2 &(0,1)&(1,-1)&(1,0)&
+ S_0=\tfrac12\log(2/\sqrt3)\\
+ \text{长}&-1,-\zeta,-\zeta^2 &(2,-1)&(1,1)&(1,-2)&
+ S_1=S_0+\tfrac12\log 3 .
+\end{array}
+\]
+
+在有限位，若一行的最小赋值为
+零，则称它为本原的。\(P_U\) 与 \(P_\omega\) 的\emph{接触}是
+本原局部代表的行列式的赋值。把
+整旗标行 \(\alpha\) 补成 \(\Z^2\) 的一组基 \(\alpha,\beta\)。
+若接触为正，则标记的一个本原行在 \(\alpha\) 上有单位
+系数，在 \(\beta\) 上有非单位系数。
+于是 \(P_U=[\alpha+s\beta]\)，其中 \(\mathrm v(s)\) 等于接触。
+
+为过渡到本原行，令
+\[
+ e(U)=
+ \begin{cases}
+    \min\{1/2,\mathrm v(1-U)\} & p=3,\ \mathrm v(U)\ge0,\\
+    0 & \text{其他情形}.
+ \end{cases}
+\]
+\(L(U)\) 的第二个分量是 \(\zeta^2(1-U)+\rho\)，故该行
+的最小赋值为 \(\min(0,\mathrm v(U))+e(U)\)。
+由于 \(\det(L(U),L(\omega))=\rho(\omega-U)\)，接触为
+\begin{equation}\label{eq:F3contact}
+ \mathrm v(U-\omega)-\min(0,\mathrm v(U))
+        +\mathrm v(\rho)-e(U)-e(\omega).
+\end{equation}
+以 \(\tau=\mathrm v(U-\omega)\) 记深度。对远离 \(3\) 的整 \(U\)，
+接触等于 \(\tau\)。在 \(3\) 处，满足
+\(\tau\ge1/2\) 的短旗标给出 \(e(U)=1/2\) 与接触 \(\tau-1/2\)。
+满足 \(\tau>0\) 的长旗标给出 \(e(U)=0\) 与接触 \(\tau+1/2\)。
+
+例如，设 \(p>3\)。在 \(D\) 上，若 \(\mathrm v(B)>0\)，则
+\(U^3-1=2r/(1-r)\) 的赋值为 \(\mathrm v(B)/2\)。三个
+单位立方根在约化后仍互异，故每个标记与一个短旗标有
+这一接触。在 \(X\) 上，若 \(\mathrm v(A)>0\)，
+约化为顶点的六个点把全部指数
+\(\mathrm v(A)\) 保留为接触。事实上 \(1-t^4=A/C\) 在每个这样的点处约化后恰有一个
+消失因子，并且
+分式线性变换与立方映射在该处有单位导数。
+
+\subsection{平均高度}
+
+我们将对每个标记应用一次高度不等式并取平均。
+高度或局部贡献上的横线表示对
+式~\eqref{eq:F3maps} 的整条纤维取算术平均。在任一单个位处，
+我们对 \(i,\zeta\) 以及所有点使用同一个嵌入。于是
+这些点的像给出
+嵌入数据的全部局部根，即使这些点
+属于若干伽罗瓦轨道。
+
+在 \(D\) 上令 \((m,z)=(2,r)\)，在 \(X\) 上令 \((m,z)=(4,t)\)。
+为对称地处理 \(U^3\) 的分子与分母，
+选取 \(\mu^3=1-z\) 并令 \(\lambda=\mu U\)。则
+\(\lambda^3=\epsilon(1+z)\)，其中在 \(D\) 上 \(\epsilon=1\)，在
+\(X\) 上 \(\epsilon=i\)。我们用
+\[
+ \mu L(U)=\mu(1,\zeta)-\lambda(1,\zeta^2)
+\]
+表示标记。
+
+在 \(2\) 处，\(1+z\) 与 \(1-z\) 都可以有正赋值，
+从而降低高度。为测量这一效应，令
+\[
+ b_2=\min\{\mathrm v(1+z),\mathrm v(1-z)\}-\min\{0,\mathrm v(z)\}
+ \qquad(v\mid 2).
+\]
+超度量不等式给出 \(b_2\ge0\)，而和 \(2\)
+与差 \(2z\) 给出 \(b_2\le1\)。在每个奇素数处的类似表达式
+为零。连同 \(3\) 处坐标变换带来的修正，这给出下列以
+\(\log p\) 为单位的高度降低。
+\[
+ \delta_v=
+ \begin{cases}
+   b_2/3 & p=2,\\
+   e(U) & p=3,\\
+   0 & p>3 .
+ \end{cases}
+\]
+
+在无穷远处，正交性给出
+\[
+ \|\mu L(U)\|_\infty^2
+      =\sqrt3\bigl(|1+z|^{2/3}+|1-z|^{2/3}\bigr).
+\]
+把括号中的和立方，得到一个对该和线性的项，
+系数为 \(3|1-z^2|^{2/3}\)。这一系数在
+\(z\mapsto-z\) 下不变。在 \(X\) 上，它在 \(z\mapsto iz\) 下可以改变，
+故我们必须同时计入四次根的两对相反值。
+
+用规范化量
+\((a,b,c)=(|A|,|B|,|C|)/M\)，令
+\[
+ s=b+c,\qquad q=2(\sqrt b+\sqrt c),\qquad
+ x_\pm=s\pm\sqrt{s^2-a^2}.
+\]
+我们将看到，\(X\) 上的 \(c|1-z^2|^2\) 取值
+\(x_+,x_-\)，每对一个。对 \(Q>0\) 与 \(y\ge0\)，令
+\(Z_Q(y)\) 为
+\(Z^3=3yZ+Q\) 的唯一正根。事实上 \(y=(Z^2-Q/Z)/3\) 在 \(Z\ge Q^{1/3}\) 上从
+零增加到无穷。定义
+\begin{align}
+ R_D(a,b,c)&=\tfrac12\log Z_{2s}(a^{2/3}),\label{eq:F3RD}\\
+ R_X^*(a,b,c)&=\tfrac14\sum_{\pm}\log Z_q(x_\pm^{1/3}).
+ \label{eq:F3RX}
+\end{align}
+
+\begin{lemma}\label{lem:F3height}
+对式~\eqref{eq:F3maps} 中的本原和，在 \(D\) 上取
+\(\mathcal R=R_D\)，在 \(X\) 上取 \(\mathcal R=R_X^*\)。
+平均高度为
+\begin{equation}\label{eq:F3height}
+ \overline{h(P_U)}
+  =\frac{H}{3m}+\frac14\log3+\mathcal R(a,b,c)
+   -\big\langle\overline{\delta_v}\big\rangle_2\log2
+   -\big\langle\overline{\delta_v}\big\rangle_3\log3 .
+\end{equation}
+在 \(D\) 上，该公式对每个标记成立，此时去掉横线。
+\end{lemma}
+
+\begin{proof}
+在有限位，\(\mu L(U)\) 的最小赋值为
+\[
+ \min\{\mathrm v(\mu),\mathrm v(\lambda)\}+e(U)
+      =\tfrac13\min\{0,\mathrm v(z)\}+\delta_v .
+\]
+由于 \(z^m=-B/C\) 且 \(B,C\) 互素，这给出
+\[
+ \log\|\mu L(U)\|_v
+    =-\frac{1}{3m}\log |C|_v-\delta_v\log p.
+\]
+第一项按权 \(n_v\) 求和，由乘积公式得到 \(L_C/(3m)\)，
+因为 \(C\) 的所有共轭的模都是
+\(|C|\)。
+
+把 \(L_C=H+\log c\) 与无穷远处的平方范数结合，并
+抽出 \(H/(3m)+(\log3)/4\)，剩下
+\(\tfrac12\log Y\) 的平均，其中
+\[
+ Y=c^{2/(3m)}\bigl(|1+z|^{2/3}+|1-z|^{2/3}\bigr).
+\]
+立方并用 \(|z|^m=b/c\) 得到
+\[
+ Y^3=2(b^{2/m}+c^{2/m})+3c^{4/(3m)}|1-z^2|^{2/3}Y .
+\]
+在 \(D\) 上，\(c|1-r^2|=a\)，故每个根给出
+\(Y=Z_{2s}(a^{2/3})\)。
+
+在 \(X\) 上固定任意一个四次根 \(t\)。相反的两对
+\(\{t,-t\}\) 与 \(\{it,-it\}\) 使量
+\(c|1-z^2|^2\) 取两个值，即 \(c|1-t^2|^2\) 与 \(c|1+t^2|^2\)。
+它们的和为 \(2s\)，乘积为 \(c^2|1-t^4|^2=a^2\)。
+因此它们就是 \(x_+,x_-\)，按重数计算。
+每对给出六个标记，故在每个嵌入处平均恰为
+式~\eqref{eq:F3RX}。
+\end{proof}
+
+对 Eisenstein 界，我们取 \(|A|=M\)，并希望在 \(R_X^*(1,b,c)\) 中把
+\(b,c\) 换成 \(1,1\)。当 \(b+c\) 增大时，
+\(x_-\) 减小。因此我们把
+式~\eqref{eq:F3RX} 的两个加项合在一起比较。
+
+\begin{lemma}\label{lem:F3mono}
+在 \(a,b,c>0\)，\(a\le b+c\) 上，\(R_D\) 与 \(R_X^*\) 对每个变量都
+非减。对 \(h>0\)，它们满足
+\[
+ R_D(ha,hb,hc)=R_D(a,b,c)+\tfrac16\log h,\qquad
+ R_X^*(ha,hb,hc)=R_X^*(a,b,c)+\tfrac1{12}\log h .
+\]
+此外
+\begin{equation}\label{eq:F3Jensen}
+ R_X^*(a,b,c)
+ \le \tfrac12\log Z_q\bigl(\tfrac12\exp(2R_D(a,b,c))\bigr)
+ \le \tfrac12\log Z_q(s^{1/3})=:R_X(b,c).
+\end{equation}
+当 \(a<b+c\) 时两个不等式都是严格的。
+\end{lemma}
+
+\begin{proof}
+代入三次方程得到伸缩律。
+函数 \(Z_Q(y)\) 对 \(Q\) 与 \(y\) 都递增。
+它对 \(y\) 是凹的，因为其逆 \((Z^2-Q/Z)/3\) 在 \(Z\ge Q^{1/3}\) 上
+递增且凸。这已经证明
+\(R_D\) 的单调性。通过立方我们得到
+\[
+ x_+^{1/3}+x_-^{1/3}=Z_{2s}(a^{2/3})=\exp(2R_D(a,b,c)).
+\]
+先对 \(\log Z_q(y)\) 再对 \(x^{1/3}\) 应用 Jensen 不等式，
+得到式~\eqref{eq:F3Jensen}。两个函数
+都是严格凹的，并且 \(x_+=x_-\) 恰在 \(a=s\) 时成立。
+
+对 \(R_X^*\)，固定 \(q\) 并令 \(\Phi(x)=\log Z_q(x^{1/3})\)。
+在固定 \(s\) 时，增大 \(a\) 使 \(x_+,x_-\) 更靠近，
+而其和固定。\(\Phi\) 的凹性使两个值之和增大。
+在固定 \(a\) 时，增大 \(s\) 使
+\(\log x_+,\log x_-\) 分开，而其和固定。现在
+\(u\mapsto\Phi(\exp u)\) 是凸的，因为
+\[
+ x\Phi'(x)=\frac{Z^3-q}{3(2Z^3+q)},\qquad Z=Z_q(x^{1/3}),
+\]
+是递增的。于是和再次增大。增大 \(b\) 或 \(c\) 中的任一个
+都使 \(s\) 与 \(q\) 增大，如所要求。
+\end{proof}
