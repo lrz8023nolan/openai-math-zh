@@ -1,0 +1,294 @@
+\section{特征转移与光滑线性截面}
+\label{sec:transfer}
+
+命题~\ref{prop:gradient-codimension} 在特征二中界住一个仿射梯度
+轨迹。我们现在把该界转移到复
+参数，然后选取一个线性截面，使系数
+多项式在其上定义一个光滑射影超曲面。最终证明
+将把所得仿射积和式投影与
+定理~\ref{thm:smooth-border} 结合，得到立方下界。
+
+\subsection{转移梯度界}
+
+用于特化的真族是偏导数的射影零点概形。在特征二中，这一概形不必
+是超曲面本身的奇点概形。过渡到
+特征零之后，Euler 恒等式将把二者等同起来。
+
+\begin{lemma}[梯度轨迹的特化]
+\label{lem:characteristic-transfer}
+设
+\[
+ F(\theta,x)\in
+ \mathbb Z[\theta_1,\ldots,\theta_a][x_1,\ldots,x_v]
+\]
+在 \(x\) 中是次数 \(r\ge2\) 的齐次多项式，其中 \(v\ge2\)，并设
+\(1\le\delta\le v\) 为整数。假定某个
+\(\bar\theta\in\overline{\mathbb F}_2^{\,a}\) 满足
+\[
+ \dim V_{\mathbb A^v_{\overline{\mathbb F}_2}}
+       \bigl(\partial_{x_1}F_{\bar\theta},\ldots,
+             \partial_{x_v}F_{\bar\theta}\bigr)
+ \le v-\delta.
+\]
+则存在非空 Zariski 开子集
+\(U\subset\mathbb A^a_{\C}\)，使得对每个 \(\theta\in U\)，
+多项式 \(F_\theta\) 非零并且
+\begin{equation}
+ \dim\operatorname{Sing}V_{\PP^{v-1}_{\C}}(F_\theta)
+ \le v-1-\delta.
+ \label{eq:transfer-singular-bound}
+\end{equation}
+我们对空射影概形使用维数 \(-1\)。
+\end{lemma}
+
+\begin{proof}
+令 \(R=\mathbb Z[\theta_1,\ldots,\theta_a]\) 以及
+\(S=\operatorname{Spec}R\)。齐次理想
+\[
+ I=(\partial_{x_1}F,\ldots,\partial_{x_v}F)\subset R[x_1,\ldots,x_v]
+\]
+定义一个闭子概形
+\begin{equation}
+ \mathcal Z=\operatorname{Proj}(R[x]/I)\subset\PP^{v-1}_S.
+ \label{eq:transfer-projective-family}
+\end{equation}
+其结构态射 \(\pi:\mathcal Z\to S\) 是射影的，因此是真的。
+微分与特化交换，并且式~\eqref{eq:transfer-projective-family} 中的闭射影
+子概形与基变换交换。因此其几何纤维恰是特化多项式的射影
+梯度零点概形。
+
+导数具有正齐次次数 \(r-1\)。
+在 \(\bar\theta\) 处，它们的仿射零点集是一个锥。若其
+射影化非空，其维数比锥的维数少一：在每个射影坐标图卡上，相应的去心
+锥是与 \(\mathbb G_m\) 的乘积。若射影化
+为空，按我们的约定同样的上界成立。因此
+\[
+ \dim\mathcal Z_{\bar\theta}\le v-1-\delta.
+\]
+令 \(s\in S\) 为几何点 \(\bar\theta\) 的像。
+域上有限型概形的维数在扩张该域后不变，因此同一界对 \(\mathcal Z_s\) 成立。
+若 \(v-1-\delta\ge0\)，真态射 \(\pi\) 的纤维维数上半连续性给出 \(s\) 的一个开邻域 \(U_S\)，
+在其上该界成立 \cite[Tag~0D4I]{StacksProject}。
+若 \(v-1-\delta=-1\)，纤维 \(\mathcal Z_s\) 为空。
+真性使 \(\pi(\mathcal Z)\) 闭，因此
+\(U_S=S\setminus\pi(\mathcal Z)\) 是 \(s\) 的一个开邻域，
+其纤维全部为空。因此所需邻域在每种情形都存在，无需平坦性假设。
+
+由于 \(S\) 是整的，\(U_S\) 包含其特征为零的泛点。为明确看出该开集有
+复点，选取一个非空主开集
+\(D(h)\subset U_S\)，其中 \(0\ne h\in R\)。多项式 \(h\)
+在 \(\C\) 上仍非零，因此 \(D(h)_\C\) 非空。我们可以取
+\(U=(U_S)_\C\)。同一域扩张不变性表明
+\(U\) 上的每个复纤维满足
+\begin{equation}
+ \dim V_{\PP^{v-1}_{\C}}(\nabla F_\theta)
+ \le v-1-\delta.
+ \label{eq:transfer-complex-gradient}
+\end{equation}
+
+由于 \(\delta>0\)，\(F_\theta\) 不能是零多项式：
+否则式~\eqref{eq:transfer-complex-gradient} 的左边
+将为 \(v-1\)。在 \(\C\) 上，Euler 恒等式给出
+\[
+ rF_\theta=\sum_{i=1}^v x_i\partial_{x_i}F_\theta.
+\]
+因此理想 \((F_\theta,\nabla F_\theta)\) 与
+\((\nabla F_\theta)\) 一致。这些方程描述实际的
+射影超曲面奇点概形。事实上，在图卡
+\(x_i\ne0\) 上，对 \(j\ne i\) 令 \(z_j=x_j/x_i\)，并令
+\(f_i=F_\theta/x_i^r\)。超曲面的方程为 \(f_i=0\)，
+并且余切表示为
+\[
+ \cO_{V(f_i)}
+ \xrightarrow{\,df_i\,}
+ \cO_{V(f_i)}^{\,v-1}
+ \longrightarrow\Omega_{V(f_i)/\C}\longrightarrow0.
+\]
+其第 \((v-2)\) 个 Fitting 理想由 \(f_i\) 的局部偏
+导数生成。在 \(f_i=0\) 上，这些就是该图卡中的齐次
+梯度方程：Euler 恒等式提供
+被省略的 \(x_i\) 方向上的导数。因此 Jacobi 判别法
+把该概形与奇点概形等同起来。
+式~\eqref{eq:transfer-complex-gradient} 证明
+式~\eqref{eq:transfer-singular-bound}。
+\end{proof}
+
+式~\eqref{eq:transfer-projective-family} 中的所有系数都是整的；
+特别地，该构造不对 \(2\) 或 \(r\) 作逆。
+除以 \(r\) 只在特征零中出现。把
+引理应用于 \(G_D\) 时，我们使用其系数公式
+式~\eqref{eq:selector-coefficient}，在乘以投影
+标量 \(a_0\) 之前；该标量在特征二中为零。
+
+\subsection{所需维数的光滑截面}
+
+避开超曲面的奇点轨迹是线性截面上的一个条件。该截面还必须与其光滑轨迹
+横截相交。下面的关联计算同时确立这两个
+条件，并跟踪射影维数。
+
+\begin{proposition}[光滑线性截面]\label{prop:smooth-slice}
+设 \(F\) 为维数 \(v\) 的向量空间 \(V\) 上次数 \(r\ge2\) 的非零齐次复多项式。令
+\(Y=V_{\PP(V)}(F)\)，并假定对某个整数 \(\delta\ge1\) 有
+\[
+ \dim\operatorname{Sing}Y\le v-1-\delta.
+\]
+若 \(2\le d<v\) 并且
+\(d-1<\delta\)，则
+\(\operatorname{Gr}(d,V)\) 的一个非空 Zariski 开子集由这样的子空间 \(H\) 组成：
+\(F|_H\) 非零，并且在 \(\PP(H)\) 中定义一个光滑的次数 \(r\) 超曲面。
+\end{proposition}
+
+\begin{proof}
+记 \(\mathcal G=\operatorname{Gr}(d,V)\)，故
+\(\dim\mathcal G=d(v-d)\)。\(\mathcal G\) 的一点是一个维数为 \(d\) 的向量子空间，其射影化维数为
+\(d-1\)。
+
+先考虑满足
+\(p\in\operatorname{Sing}Y\) 与 \(p\in\PP(H)\) 的对 \((p,H)\)。
+对固定的 \(p\)，\(H\) 的选取构成
+\(\operatorname{Gr}(d-1,V/p)\)，维数为 \((d-1)(v-d)\)；
+这里 \(p\) 也表示它在 \(V\) 中的直线。这一关联的
+维数至多为
+\[
+ (v-1-\delta)+(d-1)(v-d)
+ =\dim\mathcal G+d-1-\delta
+ <\dim\mathcal G.
+\]
+它到 \(\mathcal G\) 的投影是闭的，因为
+\(\operatorname{Sing}Y\) 是射影的。它是真子集，因此
+在其外，截面避开 \(Y\) 的每个奇点。
+
+对 \(p=[x]\in Y_{\rm reg}\)，非零微分 \(dF_x\)
+有一个维数为 \(v-1\) 的核 \(K_p\subset V\)。在 \(F(x)=0\) 处的 Euler
+恒等式表明 \(p\subset K_p\)。
+若 \(p\subset H\)，限制方程在 \(p\) 处奇异，当且仅当
+\[
+ p\subset H\subset K_p.
+\]
+齐次偏导数定义 Gauss 态射
+\(Y_{\rm reg}\to\PP(V^*)\)，\(p=[x]\mapsto[dF_x]\)。
+上述对构成 \(Y_{\rm reg}\times\mathcal G\) 中的一个闭关联：
+它们是闭旗关联
+\(p\subset H\subset\ker\ell\) 在 \((p,H)\mapsto(p,H,[dF_x])\) 下的原像。
+对固定的 \(p\)，这些子空间构成
+\(\operatorname{Gr}(d-1,K_p/p)\)，维数为
+\((d-1)(v-d-1)\)。由于 \(\dim Y_{\rm reg}\le v-2\)，这一
+相切关联的维数至多为
+\[
+ (v-2)+(d-1)(v-d-1)=d(v-d)-1.
+\]
+它在 \(\mathcal G\) 中的像是可构造的，并且该像的闭包
+维数至多为 \(\dim\mathcal G-1\)。
+去掉这一闭包以及前面的奇点关联
+像，留下不可约
+Grassmann 簇的一个非空开子集。
+
+对该开集中的 \(H\)，\(F|_H\) 的每个零点在 \(H\) 上有非零
+微分。限制不能恒为零：
+若恒为零，则每个点 \(p\in\PP(H)\) 都将落在 \(Y\) 中，避开奇点将把它放进 \(Y_{\rm reg}\)，并且对
+零限制求微分将迫使 \(H\subset K_p\)，与
+相切排除矛盾。
+
+因此 \(F|_H\) 是次数为 \(r\) 的非零齐次多项式。
+由于 \(d\ge2\)，它在 \(\PP(H)\) 中定义一个维数为
+\(d-2\) 的非空超曲面。非零微分证明其
+光滑性。
+\end{proof}
+
+\subsection{由积和式得到的光滑形式}
+
+我们现在把两个几何结果应用于系数多项式。
+所得形式具有线性次数与二次多个变量，
+并且是线性规模积和式的仿射投影。
+
+\begin{samepage}
+\begin{proposition}[由积和式得到的光滑形式]
+设 \(k\ge128\) 为整数\label{prop:smooth-projection}，并令
+\[
+ q=\left\lfloor\frac{k-1}{3}\right\rfloor,\qquad
+ r=k-2q,\qquad d=\left\lfloor\frac{k^2}{100}\right\rfloor.
+\]
+存在次数为 \(r\) 的非零齐次多项式
+\(G\in\C[x_1,\ldots,x_d]\)，使得它在
+\(\PP^{d-1}_{\C}\) 中的零点集光滑，并且对每个整数 \(m\ge11k-2q\)，
+存在仿射映射 \(\Phi_m:\C^d\to\Mat_m(\C)\) 满足
+\[
+ G=\per_m\circ\Phi_m.
+\]
+这些参数还满足
+\[
+ r-1\ge\frac{k}{4},\qquad d-1\ge\frac{k^2}{200}.
+\]
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+令 \(T=\binom{q+2}{2}\)。由于 \(k\ge128\)，
+\[
+ q\ge\frac{k-4}{3}\ge\frac{k}{4},\qquad
+ T\ge\frac{q^2}{2}\ge\frac{k^2}{32}.
+\]
+因此
+\begin{equation}
+ \Delta:=T-k
+ \ge\frac{k^2}{32}-k
+ \ge\frac{k^2}{64}>0.
+ \label{eq:transfer-codimension-size}
+\end{equation}
+对这些 \(k\) 还有 \(T\le(k+2)(k+5)/18<k^2\)，故
+\(1\le\Delta\le k^2\)。
+
+选取两两不同的
+\(\bar\theta_1,\ldots,\bar\theta_k\in\overline{\mathbb F}_2\)
+并令 \(\bar D=\operatorname{diag}(\bar\theta_1,\ldots,\bar\theta_k)\)。
+命题~\ref{prop:gradient-codimension} 给出
+\[
+ \dim V_{\mathbb A^{k^2}_{\overline{\mathbb F}_2}}(\nabla G_{\bar D})
+ \le k^2+k-T=k^2-\Delta.
+\]
+把 \(\theta_i\) 当作不定元的系数公式
+式~\eqref{eq:selector-coefficient}，在这些参数中是整的，
+并且在 \(k^2\) 个矩阵变量中是次数为 \(r\) 的齐次多项式。
+此外，
+\[
+ r-1=k-2q-1
+ \ge\frac{k-1}{3}\ge\frac{k}{4},
+\]
+故 \(r\ge2\)。引理~\ref{lem:characteristic-transfer} 给出一个
+非空开子集 \(U\subset\mathbb A^k_{\C}\)。选取
+\(\theta=(\theta_1,\ldots,\theta_k)\in U(\C)\) 并令
+\(D=\operatorname{diag}(\theta_1,\ldots,\theta_k)\)。则 \(G_D\ne0\)
+并且
+\[
+ \dim\operatorname{Sing}V_{\PP^{k^2-1}_{\C}}(G_D)
+ \le k^2-1-\Delta.
+\]
+复系数投影允许这一 \(D\) 的对角元任意。
+
+对 \(d=\lfloor k^2/100\rfloor\)，我们有 \(2\le d<k^2\)，并且
+式~\eqref{eq:transfer-codimension-size} 给出
+\[
+ d-1<\frac{k^2}{100}<\frac{k^2}{64}\le\Delta.
+\]
+因此命题~\ref{prop:smooth-slice} 给出一个维数为 \(d\) 的子空间
+\(H\subset\Mat_k(\C)\)，使得 \(G_D|_H\)
+非零，并且在 \(\PP(H)\) 中定义一个光滑的次数 \(r\) 超曲面。
+选取线性同构 \(\Lambda:\C^d\to H\) 并令
+\(G=G_D\circ\Lambda\)。这给出所述光滑形式。剩下的尺度估计是
+\[
+ d-1\ge\frac{k^2}{100}-2\ge\frac{k^2}{200},
+\]
+其中最后一个不等式对 \(k\ge20\) 成立。
+
+最后，\(0\le3q\le k-1\)，故 \(0\le q\le\lfloor k/2\rfloor\)。
+对每个整数
+\(m\ge11k-2q\)，命题~\ref{prop:selector} 给出由仿射线性型组成的矩阵
+\(A_m(X)\)，满足
+\[
+ \per_m(A_m(X))=a_0G_D(X),\qquad a_0\ne0.
+\]
+把 \(A_m\) 与 \(\Lambda\) 复合，并把其第一行乘以
+\(a_0^{-1}\)。所得仿射映射
+\(\Phi_m:\C^d\to\Mat_m(\C)\) 满足
+\(\per_m\circ\Phi_m=G\)，如所要求。
+\end{proof}

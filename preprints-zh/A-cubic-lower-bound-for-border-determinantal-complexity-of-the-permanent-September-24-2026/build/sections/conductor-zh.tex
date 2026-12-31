@@ -1,0 +1,232 @@
+\section{导子与正规化亏量}
+\label{sec:conductor}
+
+我们接着用平面曲线的奇点来界住伴随子概形的长度。对约化射影曲线 \(C\)，令
+\(\nu:\widetilde C\to C\) 为其正规化，并令
+\begin{equation}
+ \delta(C)=
+ \dim_K H^0\bigl(C,\nu_*\cO_{\widetilde C}/\cO_C\bigr).
+ \label{eq:conductor-delta}
+\end{equation}
+正规化可以不连通。下面的比较沿用 Fantechi--G\"ottsche--van Straten
+的赋值理想论证
+\cite[命题~C.2 与推论~C.3]{FGvS1999}。
+他们的设定在 \(\C\) 上；我们给出这里所需的任意特征局部证明。
+
+\begin{lemma}
+\label{lem:conductor-local}
+设 \(k\ge1\) 为整数，\(K\) 为代数闭域，
+并设 \(S\) 为包含 \(K\) 的离散
+赋值环，剩余域为 \(K\)，分式域为 \(Q\)。对 \(A_0\in\Mat_k(S)\)，令
+\[
+ M_0=yI+A_0,\qquad f=\det M_0,\qquad B=S[y]/(f).
+\]
+假定 \(f\) 在 \(Q\) 上可分。令 \(R\) 为 \(B\) 在 \(B_Q=B\otimes_S Q\) 中的正规化，令
+\[
+ \mathfrak c=\{a\in B:aR\subset B\},
+\]
+并令 \(J_0\subset B\) 为由
+\(\adj M_0\) 各元生成的理想。则
+\begin{equation}
+ \mathfrak c\subset J_0,\qquad
+ \length_S(B/J_0)\le
+ \length_S(B/\mathfrak c)=\length_S(R/B).
+ \label{eq:conductor-local-length}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+首一性使 \(B\) 在 \(S\) 上自由，基为
+\(1,y,\ldots,y^{k-1}\)。特别地，它嵌入 \(B_Q\)，后者是 \(Q\) 的有限可分域扩张的乘积，并且是约化的。
+\(S\) 与 \(B\) 在该代数中的整闭包一致，因为 \(B\) 在 \(S\) 上是整的。
+它们在 \(S\) 上有限。直接看出有限性的一种办法是
+使用 \(B_Q\) 各因子上域迹配对之和。
+该配对非退化，因此与 \(B\) 对偶的格在 \(S\) 上有限
+自由。若 \(z\in B_Q\) 在 \(S\) 上是整的，则每个
+\(zy^j\)（\(0\le j<k\)）都是整的，因为 \(y\) 是整的。
+其迹落在整闭环 \(S\) 中，因此 \(z\) 属于
+对偶格。
+正规化是该有限格的一个 \(S\)-子模，因此有限。把正规化定理 \cite[Tag 032L]{StacksProject} 应用于每个域
+因子，也得到同样的有限性结论。
+
+由此 \(R\) 是半局部的。它在极大理想处的局部化
+是一维 Noether 正规局部整环，因此是离散
+赋值环 \cite[Tag 00PD]{StacksProject}。它们的剩余域
+都是 \(K\)。作为有限无挠 \(S\)-模，\(R\) 是秩 \(k\) 自由的，并且 \(R/B\) 长度有限。
+
+\medskip
+\noindent
+\emph{作为赋值理想的伴随理想。}
+考虑 \(B\)-模
+\[
+ L=\operatorname{coker}(M_0:B^k\longrightarrow B^k).
+\]
+在 \(S[y]\) 上的同一余核是 \(S^k\)，其中 \(y\) 的作用为
+\(-A_0\)：用首一矩阵 \(yI+A_0\) 对多项式向量作除法，把每个类唯一约化为一个常向量。伴随恒等式
+表明 \(f\) 已经零化这一余核。因此 \(L\) 在 \(S\) 上是秩 \(k\) 自由的。
+
+在 \(f\) 的一个分裂域上，\(-A_0\) 的作用有 \(k\) 个
+互异特征值，每个特征空间都是一维的。
+因此 \(L_Q\) 在 \(B_Q\) 的每个域因子上秩为一，
+并且作为 \(B_Q\)-模有 \(L_Q\simeq B_Q\)。固定这样一个同构，
+就把 \(S\)-自由模 \(L\) 嵌入为 \(B_Q\) 中的一个格。
+
+用下式定义其赋值理想：
+\[
+ \tau_B(L)=
+ \operatorname{im}\left(
+ \operatorname{Hom}_B(L,B)\otimes_B L\longrightarrow B
+ \right).
+\]
+同态 \(L\to B\) 是模 \(f\) 零化 \(M_0\) 的一行。
+把该行提升到 \(b\in S[y]^{1\times k}\)，使得
+对另一个多项式行 \(b'\) 有 \(bM_0=fb'\)。
+乘以伴随矩阵得到
+\[
+ fb=fb'\adj M_0.
+\]
+我们可以在整环 \(S[y]\) 中消去非零的 \(f\)，得到
+\(b=b'\adj M_0\)。反之，伴随矩阵的每一行都模 \(f\) 零化 \(M_0\)。因此在 \(L\) 的标准生成元上赋值给出
+\begin{equation}
+ \tau_B(L)=J_0.
+ \label{eq:conductor-evaluation}
+\end{equation}
+
+\medskip
+\noindent
+\emph{导子包含于赋值理想。}
+分式理想 \(I=RL\subset B_Q\) 在 \(R\) 的每个
+极大局部化处都是秩一自由的。我们断言某个 \(h\in L\) 同时在所有这些局部化处生成它。选取 \(L\) 的 \(S\)-生成元
+\(l_1,\ldots,l_k\)。在 \(R\) 的一个极大理想 \(\mathfrak m\) 处，
+它们的像张成一维 \(K\)-空间
+\(I_{\mathfrak m}/\mathfrak m I_{\mathfrak m}\)。使 \(\sum_i a_i l_i\) 的像为零的系数
+\((a_1,\ldots,a_k)\in K^k\) 构成一个真线性子空间。这样的
+极大理想只有有限多个。由于 \(K\) 无限，我们可以避开所有这些子空间。
+所得 \(h=\sum_i a_i l_i\in L\) 生成每个 \(I_{\mathfrak m}\)，
+因此 \(I=hR\)。
+
+特别地，\(h\) 在 \(B_Q\) 的每个域因子中都非零。
+重新缩放后的模 \(L'=h^{-1}L\) 满足
+\[
+ B\subset L'\subset R:
+\]
+它包含 \(1\)，并且 \(L\subset RL=hR\)。
+对 \(a\in\mathfrak c\)，乘以 \(a\) 定义一个同态
+\(L'\to B\)，其在 \(1\) 处的值为 \(a\)。
+赋值理想在模同构下不变，因此
+\[
+ \mathfrak c\subset\tau_B(L')
+ =\tau_B(L)=J_0.
+\]
+
+我们已经把伴随理想等同于一个赋值理想，并证明
+它包含导子。剩下的是用正规化计算导子的余长度。
+
+\medskip
+\noindent
+\emph{导子的余长度。}
+令 \(\lambda:B\to S\) 提取首一余式中 \(y^{k-1}\) 的系数，并考虑
+\begin{equation}
+ \Phi:B\longrightarrow B^\vee:=\operatorname{Hom}_S(B,S),
+ \qquad
+ \Phi(a)(b)=\lambda(ab).
+ \label{eq:conductor-pairing}
+\end{equation}
+这对 \(B^\vee\) 上的作用
+\((a\cdot\ell)(b)=\ell(ab)\) 是 \(B\)-线性的。
+在基 \(1,y,\ldots,y^{k-1}\) 中，其矩阵在位置 \((i,j)\) 处的元为
+\(\lambda(y^{i+j})\)。
+当 \(i+j<k-1\) 时该元为零，当 \(i+j=k-1\) 时为一。
+因此把列反序后得到对角元为一的三角矩阵。于是 \(\Phi\) 在每个特征中都是同构。
+上面的迹配对曾在 \(Q\) 上用来证明 \(R\) 的有限性。
+这一系数配对提供下文所用的 \(S\) 上自对偶。
+
+伴随
+\[
+ \operatorname{Hom}_S(R,S)
+ \simeq
+ \operatorname{Hom}_B(R,\operatorname{Hom}_S(B,S))
+\]
+把 \(\ell\) 送到映射
+\(x\mapsto[b\mapsto\ell(bx)]\)。
+利用 \(\Phi\)，它把 \(\operatorname{Hom}_S(R,S)\) 等同于
+\(\operatorname{Hom}_B(R,B)\)。
+后一模中的每个同态都成为 \(B_Q\) 的一个 \(B_Q\)-线性
+自同态，因此是乘以某个 \(a\in B_Q\)。
+它把 \(R\) 映入 \(B\)，当且仅当 \(aR\subset B\)。
+由于 \(1\in R\)，这迫使 \(a\in B\)，并且可能的乘子
+恰为 \(\mathfrak c\)。
+
+这一等同与到 \(B\) 的限制相容：对乘子 \(a\)，
+相应泛函限制为
+\(b\mapsto\lambda(ab)=\Phi(a)(b)\)。
+因此限制
+\begin{equation}
+ R^\vee=\operatorname{Hom}_S(R,S)\longrightarrow B^\vee
+ \quad\hbox{的像为 }\Phi(\mathfrak c).
+ \label{eq:conductor-dual-image}
+\end{equation}
+为计算其余长度，对两个自由 \(S\)-格选取基，
+使包含 \(B\subset R\) 具有初等因子
+\(\pi^{n_1},\ldots,\pi^{n_k}\)，其中 \(\pi\) 是一个单值化元，
+并且 \(n_i\) 非负。商 \(R/B\) 的长度为
+\(\sum_i n_i\)，并且对偶格上的限制具有相同的
+初等因子。由式~\eqref{eq:conductor-pairing} 与
+式~\eqref{eq:conductor-dual-image}，其余核同构于
+\(B/\mathfrak c\)。这证明
+\[
+ \length_S(B/\mathfrak c)=\length_S(R/B).
+\]
+包含 \(\mathfrak c\subset J_0\) 现在给出
+式~\eqref{eq:conductor-local-length}。
+\end{proof}
+
+\begin{proposition}
+\label{prop:conductor-length}
+对第~\ref{sec:adjugate}~节所构造的每条曲线 \(C=C_X\) 与伴随子概形 \(Z\)，
+\begin{equation}
+ \length Z\le\delta(C).
+ \label{eq:conductor-global-length}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+由引理~\ref{lem:adjugate-projection}，投影
+\(\pi:C\to\PP^1_K\) 有限且平坦，并有一个互异根纤维。
+因此它一般可分。在底空间的一个闭点 \(b\) 处，取 \(S=\cO_{\PP^1,b}\) 并平凡化 \(\cO(1)\)。
+若 \(y\) 是所得 \(s\)-坐标，并且 \(A_0\) 表示
+\(tD+uX\)，则曲线代数为
+\[
+ B=S[y]/\bigl(\det(yI+A_0)\bigr).
+\]
+\(\pi_*(\cO_C/J)\) 的茎是 \(B/J_0\)，其中 \(J_0\) 如
+引理~\ref{lem:conductor-local} 所示。其正规化 \(R\) 给出
+\(\pi_*(\nu_*\cO_{\widetilde C}/\cO_C)\) 的茎 \(R/B\)。
+事实上，正规化与这一局部化交换。
+改变平凡化会把伴随生成元乘以单位，
+因此这些是内蕴理想与商层。
+
+两个商层都有有限支集。在底空间的每个闭点处，它们的有限长度 \(S\)-模的长度等于其
+\(K\)-维数，因为剩余域是 \(K\)。
+等价地，每个这样的长度是该底点上方曲线
+点处长度之和；不出现分歧因子。
+因此把式~\eqref{eq:conductor-local-length} 对 \(b\) 求和得到
+\[
+ \length Z
+ =\sum_b\length_{\cO_{\PP^1,b}}(B/J_0)
+ \le
+ \sum_b\length_{\cO_{\PP^1,b}}(R/B)
+ =\delta(C).
+\]
+只用到了一般可分性。系数配对
+式~\eqref{eq:conductor-pairing} 允许非约化闭纤维与
+野分歧。
+\end{proof}
+
+特别地，命题~\ref{prop:adjugate-length} 给出
+\begin{equation}
+ \nabla G_D(X)=0
+ \quad\Longrightarrow\quad
+ \delta(C_X)\ge T.
+ \label{eq:conductor-gradient-defect}
+\end{equation}

@@ -1,0 +1,334 @@
+\section{从曲线亏量到矩阵余维数}
+\label{sec:dimension}
+
+前面各节表明，系数多项式的一个临界矩阵产生一条具有大正规化亏量的约化平面曲线。
+我们现在通过把曲线的选取与产生它的矩阵的选取分开，来计数这些矩阵。
+
+\begin{samepage}
+\begin{proposition}[梯度余维数]\label{prop:gradient-codimension}
+设 \(K=\overline{\mathbb F}_2\)，\(k\geq2\)，并令
+\[
+ q=\left\lfloor\frac{k-1}{3}\right\rfloor,
+ \qquad T=\binom{q+2}{2}.
+\]
+对两两不同的 \(\theta_1,\ldots,\theta_k\in K\)，令
+\(D=\operatorname{diag}(\theta_1,\ldots,\theta_k)\) 以及
+\[
+ G_D(X)=[s^qt^q]\per_k(X+sI+tD),
+ \qquad X\in\Mat_k(K).
+\]
+则
+\begin{equation}
+ \dim\{X\in\Mat_k(K):\nabla G_D(X)=0\}
+ \leq k^2+k-T.
+ \label{eq:gradient-dimension}
+\end{equation}
+\end{proposition}
+\end{samepage}
+
+为证明，固定这些参数并记
+\[
+ \Gamma_D=\{X\in\Mat_k(K):\nabla G_D(X)=0\}.
+\]
+考虑态射
+\begin{equation}
+ \label{eq:determinant-curve-map}
+ f_D:\Mat_k(K)\longrightarrow
+ \PP H^0(\PP^2_K,\cO(k)),\qquad
+ X\longmapsto[F_X],\qquad
+ F_X=\det(sI+tD+uX).
+\end{equation}
+\(s^k\) 的系数为 \(1\)，因此一个射影纤维固定多项式 \(F_X\) 本身，从而固定嵌入曲线 \(C_X\)。
+像中的每条曲线由引理~\ref{lem:adjugate-projection} 是约化的。对 \(X\in\Gamma_D\)，
+命题~\ref{prop:adjugate-length} 与~\ref{prop:conductor-length}
+给出
+\begin{equation}
+ \label{eq:dimension-gradient-defect}
+ T\leq\length Z\leq\delta(C_X).
+\end{equation}
+我们将用这一亏量界住 \(f_D(\Gamma_D)\) 的维数，然后
+通过把纤维中每个矩阵关联到固定曲线的一个有限子概形，来界住 \(f_D\) 的纤维。
+
+\subsection{具有大正规化亏量的曲线}
+
+回忆：对具有正规化
+\(\nu:\widetilde C\to C\) 的约化曲线 \(C\)，
+\[
+ \delta(C)=\length(\nu_*\cO_{\widetilde C}/\cO_C).
+\]
+正规化可以不连通。在应用整曲线的维数定理时，我们将明确跟踪它的
+分支。
+
+在任意代数闭域上，设 \(b\geq1\) 与
+\(0\leq g\leq(b-1)(b-2)/2\) 为整数。次数为 \(b\)、正规化亏格为 \(g\) 的整平面
+曲线轨迹是局部闭的，并且
+当非空时维数为 \(3b+g-1\)
+\cite[引理~2.6、命题~2.7 与注~2.8]{CHT2023}。
+这是所引定理在曲面 \(\PP^2\) 与线丛 \(\cO(b)\) 上的情形。
+该轨迹包含所述亏格的每条整曲线：曲面
+没有需要排除的奇点，并且结点性不是假设。
+
+\begin{lemma}
+设 \(K\) 为代数闭域\label{lem:severi-dimension}，并设 \(k\geq1\) 与 \(T\geq0\)
+为整数。在 \(K\) 上次数为 \(k\) 的平面线性系中，满足 \(\delta(C)\geq T\) 的约化曲线轨迹是可构造的。
+若非空，其维数至多为
+\[
+ \frac{k(k+3)}2-T.
+\]
+\end{lemma}
+
+\begin{proof}
+写 \(C=C_1\cup\cdots\cup C_a\)，其中整分支的
+次数为 \(b_i\)、正规化亏格为 \(g_i\)。正规化与曲线的 Euler 示性数分别为 \(a-\sum_i g_i\) 与 \(1-p_a(C)\)。
+因此正规化正合列给出
+\[
+ \delta(C)=p_a(C)-\sum_{i=1}^a g_i+a-1,
+ \qquad p_a(C)=\frac{(k-1)(k-2)}2.
+\]
+特别地，项 \(a-1\) 计入不连通的正规化，
+并且该恒等式包含不同分支之间交的贡献。
+
+对固定的次数与亏格，把各分支的方程相乘，定义从它们的整曲线
+轨迹之积到次数 \(k\) 线性系的一个态射。限制到互异因子
+恰给出这一类型的约化曲线。像是
+可构造的，并且其维数至多为
+\begin{align*}
+ \sum_{i=1}^a(3b_i+g_i-1)
+ &=3k+\sum_{i=1}^a g_i-a\\
+ &=\frac{k(k+3)}2-\delta(C).
+\end{align*}
+次数与亏格类型只有有限多个：
+\(a\leq k\)，\(\sum b_i=k\)，并且
+\(0\leq g_i\leq(b_i-1)(b_i-2)/2\)。
+正规化恒等式从每个类型确定 \(\delta(C)\)。
+因此所需轨迹是具有所述维数界的可构造像的有限并。
+\end{proof}
+
+\subsection{一个行子概形确定一个矩阵}
+
+固定 \(f_D\) 像中的一条曲线 \(C\)，并令
+\(\mathcal F_C=f_D^{-1}([C])\)。剩下的任务是界住这一
+矩阵纤维。对临界矩阵，其完整伴随概形 \(Z\)
+在其曲线上给出了亏量界~\eqref{eq:dimension-gradient-defect}。
+我们现在用从伴随矩阵得到的一行，来区分固定纤维 \(\mathcal F_C\) 中的所有矩阵。
+
+令 \(N=k(k-1)/2\)。对 \(X\in\mathcal F_C\)，定义
+\[
+ R_X=(1,\ldots,1)\adj(sI+tD+uX),
+\]
+并在固定曲线上定义一个理想及其子概形：
+\begin{equation}
+ \label{eq:row-adjugate-ideal}
+ J'_X=\operatorname{im}\bigl(
+ \cO_C(1-k)^k\xrightarrow{\ R_X\ }\cO_C\bigr),
+ \qquad Z'_X=V_C(J'_X).
+\end{equation}
+因此在平凡化它们的公共扭转之后，\(J'_X\) 局部由该行的各元生成。我们用撇号把这一行子概形
+与完整伴随概形 \(Z\) 区分开。
+
+转置之后，方程 \(R_X=0\) 表示一个伴随矩阵
+零化一个固定向量。Adams、Harnad 与 Hurtubise 在一般复设定中对谱除子使用这种形式的方程
+\cite[arXiv:hep-th/9210089v1 中第~1b~节，式~(1.29)]{AdamsHarnadHurtubise1993}。
+这里我们直接证明 \(Z'_X\) 具有一致的有限长度。公共
+边界标架随后使该子概形在一条固定嵌入曲线上唯一确定矩阵。
+
+\begin{lemma}[行子概形]
+对每个 \(X\in\mathcal F_C\)\label{lem:row-adjugate-scheme}，概形 \(Z'_X\) 有限且长度为 \(N\)。
+若 \(X,X'\in\mathcal F_C\) 作为 \(C\) 的子概形满足 \(Z'_X=Z'_{X'}\)，
+则 \(X=X'\)。
+\end{lemma}
+
+\begin{proof}
+投影 \(\pi:C\to\PP^1_{t:u}\) 与丛
+\[
+ \mathcal E=\pi_*\cO_C(k-1)
+ =\bigoplus_{j=0}^{k-1}\cO(k-1-j)
+\]
+在整个 \(\mathcal F_C\) 上固定。
+\(R_X\) 的各元给出 \(\PP^1\) 上的一个映射
+\(\rho_X:\cO^k\to\mathcal E\)。
+在 \(b_0=[1:0]\) 处，用 \(t\) 平凡化并令 \(y=s/t\)。对每个 \(X\)，
+该纤维上的映射把第 \(i\) 个标准基向量送到
+\begin{equation}
+ \label{eq:row-boundary-frame}
+ h_i(y)=\prod_{j\ne i}(y+\theta_j)
+ \quad\text{在}\quad
+ K[y]\big/\prod_j(y+\theta_j)
+\end{equation}
+中。在互异根 \(-\theta_i\) 处求值表明这 \(k\) 个
+类构成一组基。特别地，所有映射 \(\rho_X\) 在 \(b_0\) 处限制为同一个同构。因此每个 \(\rho_X\)
+一般满秩，并且作为层映射是单射。其余核是长度为
+\begin{equation}
+ \label{eq:row-adjugate-length}
+ \length(\coker\rho_X)
+ =\deg\mathcal E
+ =\sum_{j=0}^{k-1}(k-1-j)=N
+\end{equation}
+的挠层。
+
+在 \(C\) 上，伴随恒等式给出
+\[
+ sR_X=-R_X(tD+uX).
+\]
+因此在任一仿射底图卡上，该行各元在底
+环上的张成在仿射 \(s\)-坐标下稳定。这一
+坐标在底上生成有限曲线代数，因此该
+张成已经是曲线代数上生成的理想，并带有其
+扭转。因此
+\[
+ \operatorname{im}\rho_X=\pi_*(J'_X(k-1)).
+\]
+有限推出是正合的，故
+\[
+ \coker\rho_X=\pi_*(\cO_{Z'_X}(k-1)).
+\]
+这一推出有有限支集，并且 \(\pi\) 有限，因此
+\(\cO_{Z'_X}\) 也有有限支集。扭转保持长度，
+在代数闭基域上的有限推出也如此。
+因此式~\eqref{eq:row-adjugate-length} 证明 \(Z'_X\)
+有限且长度为 \(N\)。
+
+现在设 \(Z'_X=Z'_{X'}\)。它们在固定
+曲线上的理想层相等，因此 \(\rho_X\) 与 \(\rho_{X'}\) 在同一个丛 \(\mathcal E\) 中有相同的像。由于两个映射都是单射，存在
+\(\cO^k\) 的一个自同构 \(U\) 使得
+\[
+ \rho_{X'}=\rho_XU.
+\]
+每个这样的自同构都是可逆常数矩阵。把
+这一等式限制到 \(b_0\)，那里两个映射都是同一个同构
+式~\eqref{eq:row-boundary-frame}，得到 \(U=I\)，从而
+\(\rho_{X'}=\rho_X\)。
+
+乘以 \(s\) 把 \(\mathcal E\) 映到 \(\mathcal E(1)\)，并且
+行恒等式表明
+\[
+ s\rho_X=-\rho_X(1)(tD+uX).
+\]
+对 \(X'\) 的类似方程现在给出
+\(\rho_X(1)u(X-X')=0\)。映射 \(\rho_X(1)\) 是单射，因此
+作为 \(\cO(1)\) 截面的矩阵有 \(u(X-X')=0\)。由于 \(u\) 是
+非零截面并且 \(X-X'\) 是常数，这迫使 \(X=X'\)。
+同一论证在扩张基域之后仍然成立，因此
+唯一性陈述对几何点也成立。
+\end{proof}
+
+该引理把纤维计数约化为 \(C\) 的可能的长度 \(N\) 子概形。我们接着以在特征二中也成立的形式，界住它们的 Hilbert 概形的维数。
+
+\subsection{平面曲线的有限子概形}
+
+对 \(\cO\) 的点状商，Baranovsky 在 \(\C\) 上构造点状
+Quot 概形时，在选取一组基之后使用交换幂零算子与一个循环
+向量 \cite[第~2~节，引理~2.2]{Baranovsky1998}。
+对任意特征中经典的点状平面 Hilbert 维数界，见 \cite[推论~4.1]{Premet2003}。
+下面的中心化子计数给出这里在每个特征中所需的维数界。
+
+\begin{lemma}\label{lem:hilbert-curve-dimension}
+设 \(C\subset\PP^2_K\) 为代数闭
+域 \(K\) 上的约化曲线，并设 \(N\geq0\)。则
+\[
+ \dim\operatorname{Hilb}^N(C)\leq N.
+\]
+\end{lemma}
+
+\begin{proof}
+固定仿射平面的一点与整数 \(\ell\geq1\)，并把该点平移到原点。在
+\(\operatorname{Hilb}^{\ell}(\mathbb A^2_K)\) 内部，令 \(P_\ell\) 为
+\((x,y)^\ell\) 作用为零的那些商所成的闭
+轨迹。
+其几何点恰是支集在
+原点的点状子概形：在长度为 \(\ell\) 的局部代数中，极大理想的 \(\ell\) 次幂为零。
+
+\(P_\ell\) 上重言商代数的标架丛
+维数为 \(\dim P_\ell+\ell^2\)。在一个标架中，乘以
+两个坐标给出大小为 \(\ell\) 的交换幂零矩阵 \(A,B\)，并且单位给出一个循环向量 \(v\in K^\ell\)，即
+\(K[A,B]v=K^\ell\)。这些数据把理想恢复为
+\[
+ \{f\in K[x,y]:f(A,B)v=0\},
+\]
+并恢复其标架。因此从标架
+丛到这类三元组所成有限型概形的所得态射在几何点上是单射。
+其几何纤维维数为零，这对维数上界已经足够。
+
+\(A\) 的幂零 Jordan 类型只有有限多个。若其线性
+中心化子维数为 \(j\)，则其群中心化子是该向量空间中可逆元所成的开
+集。因此 \(A\) 的共轭轨道
+维数为 \(\ell^2-j\)。在其中心化子内部，
+\(B\) 的幂零选取维数至多为 \(j-1\)：它们满足
+\(\det B=0\)，而同一中心化子中单位矩阵处的行列式为一。这一论证在每个特征中都成立。
+因此交换幂零对的维数至多为
+\(\ell^2-1\)。循环向量的选取至多再增加 \(\ell\) 个
+参数，故
+\[
+ \dim P_\ell+\ell^2\leq\ell^2+\ell-1,
+ \qquad \dim P_\ell\leq\ell-1.
+\]
+
+固定 \(p\in C\)，并在其周围选取一个仿射平面图卡，平移使
+\(p\) 为原点。在 \(C\) 的这一仿射部分的 Hilbert 概形内部，施加同样的条件：\(p\) 的极大理想的 \(\ell\) 次幂作用为零。所得轨迹是 \(P_\ell\) 的一个闭
+子概形，并且其几何点恰是 \(C\) 的支集在 \(p\) 的
+长度 \(\ell\) 子概形。因此其维数
+至多为 \(\ell-1\)，包括 \(p\) 为奇点的情形。
+固定一个正长度类型
+\(\ell_1+\cdots+\ell_a=N\)。考虑 \(C\) 的有序互异点
+\((p_1,\ldots,p_a)\) 以及支集在 \(p_i\)、长度为 \(\ell_i\) 的子概形。这一关联是代数的：包含于
+动点的第 \(\ell_i\) 个无穷小邻域，可以用 \(C\times C\) 上对角理想的第 \(\ell_i\) 次幂来施加。
+支集参数的维数至多为 \(a\)，并且纤维的
+维数至多为 \(\sum_i(\ell_i-1)=N-a\)。因此该关联
+维数至多为 \(N\)。取其子概形的不相交并，
+把它映到 \(\operatorname{Hilb}^N(C)\)。有限多个长度类型
+覆盖这一 Hilbert 概形的全部几何点，从而证明断言。
+\(N=0\) 的情形是直接的。
+\end{proof}
+
+\subsection{矩阵纤维与梯度轨迹}
+
+我们现在用长度 \(N\) 子概形的万有族，把
+矩阵纤维与 \(\operatorname{Hilb}^N(C)\) 比较。
+
+\begin{proposition}[矩阵纤维的维数]\label{prop:matrix-fiber}
+对式~\eqref{eq:determinant-curve-map} 中的态射 \(f_D\)，每个纤维
+的维数至多为 \(N=k(k-1)/2\)。
+\end{proposition}
+
+\begin{proof}
+固定像中的一条曲线 \(C\) 及其纤维 \(\mathcal F_C\)。构造
+\[
+ \mathcal I_C=
+ \{(X,Z')\in\mathcal F_C\times\operatorname{Hilb}^N(C):
+ R_X|_{Z'}=0\}.
+\]
+这是一个闭关联。事实上，把该行各元限制到
+Hilbert 概形上的万有有限平坦子概形，并推出
+它们的公共扭转。这产生乘积上一个向量丛的截面，其零点轨迹为 \(\mathcal I_C\)。
+
+每个矩阵 \(X\) 都以其子概形 \(Z'_X\) 出现在该关联中。
+反之，该行在 \(Z'\) 上为零意味着 \(J'_X\subset I_{Z'}\)，因此
+\(Z'\subset Z'_X\)。由它属于 Hilbert 概形，概形 \(Z'\) 长度为 \(N\)，并且由
+引理~\ref{lem:row-adjugate-scheme}，\(Z'_X\) 长度为 \(N\)。因此它们相等。
+同一引理表明 \(\mathcal I_C\) 在
+\(\operatorname{Hilb}^N(C)\) 上的每个纤维至多有一个几何点。这样一个
+有限型纤维在非空时维数为零，即使它
+非约化。到 \(\mathcal F_C\) 的投影在几何
+点上是满射，因此
+\[
+ \dim\mathcal F_C
+ \leq\dim\mathcal I_C
+ \leq\dim\operatorname{Hilb}^N(C)
+ \leq N,
+\]
+其中最后一个不等式是引理~\ref{lem:hilbert-curve-dimension}。
+\end{proof}
+
+\begin{proof}[命题~\ref{prop:gradient-codimension} 的证明]
+由式~\eqref{eq:dimension-gradient-defect}，\(f_D(\Gamma_D)\) 中的每条曲线
+正规化亏量至少为 \(T\)。
+引理~\ref{lem:severi-dimension} 把这一
+可构造像的维数界为 \(k(k+3)/2-T\)。\(f_D\) 到 \(\Gamma_D\) 的限制的每个纤维都包含于一个完整矩阵纤维，并且由命题~\ref{prop:matrix-fiber} 维数至多为 \(N\)。
+因此
+\[
+ \dim\Gamma_D
+ \leq\frac{k(k+3)}2-T+\frac{k(k-1)}2
+ =k^2+k-T,
+\]
+如所断言。
+\end{proof}

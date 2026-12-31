@@ -1,0 +1,123 @@
+\section{积和式下界及其推论}
+\label{sec:consequences}
+
+命题~\ref{prop:smooth-projection} 给出一个具有
+精确仿射积和式投影的光滑形式。把它与
+定理~\ref{thm:smooth-border} 结合，即证明主下界。
+
+\begin{proof}[定理~\ref{thm:main} 的证明]
+设 \(m\ge1408\) 为整数，并令 \(k=\lfloor m/11\rfloor\)。
+则 \(k\ge128\)。取 \(q=\lfloor(k-1)/3\rfloor\)，我们有
+\(q\ge0\) 并且
+\[
+ m\ge11k\ge11k-2q.
+\]
+命题~\ref{prop:smooth-projection} 给出次数为 \(r\)、含 \(d\) 个变量、射影零点集光滑的非零齐次
+形式 \(G\)，以及一个固定仿射映射 \(\Phi_m\)，使得
+\(G=\per_m\circ\Phi_m\)。引理~\ref{lem:affine-substitution} 与
+定理~\ref{thm:smooth-border} 给出
+\[
+ \bdc(\per_m)\ge\bdc(G)
+ \ge\frac{(r-1)(d-1)}{4e}
+ \ge\frac{k^3}{3200e},
+\]
+这里使用了命题~\ref{prop:smooth-projection} 中的两个尺度界。
+仿射代入在选取任何行列式逼近之前固定，因此这一步适用于无限制的逐系数
+边界模型。
+
+最后，
+\[
+ k\ge\frac{m}{11}-1\ge\frac{m}{12},
+\]
+其中最后一个不等式对 \(m\ge132\) 成立。因此
+\[
+ \bdc(\per_m)\ge\frac{m^3}{5\,529\,600e},
+\]
+这证明了所述的 \(c\) 与 \(m_0\) 选取。
+\end{proof}
+
+\subsection{行列式复杂度与分支程序}
+
+边界下界对精确行列式表示给出同一估计。一个直接的行列式构造还把它转移到
+代数分支程序及其固定预算极限。
+
+\begin{corollary}[精确行列式复杂度]
+\label{cor:exact-complexity}
+对每个整数 \(m\ge1408\)，
+\[
+ \dc(\per_m)\ge \frac{m^3}{5\,529\,600e}.
+\]
+\end{corollary}
+\begin{proof}
+精确行列式表示也是逼近行列式的常值序列。因此对每个 \(f\) 有 \(\bdc(f)\le\dc(f)\)，并且
+定理~\ref{thm:main} 适用。
+\end{proof}
+
+\begin{corollary}[仿射线性代数分支程序]
+\label{cor:abp-complexity}
+在 \(\C\) 上，代数分支程序是一个有限有向无圈
+图，带有互异的指定源点 \(s\) 与汇点 \(t\)，其边上承载
+仿射线性型；其输出是所有有向 \(s\)-到-\(t\) 路径上
+标号的交换乘积之和。计算
+\(\per_m\) 的这样一个程序需要 \(\Omega(m^3)\) 个顶点与 \(\Omega(m^3)\) 条边，即使
+修剪到源点到汇点路径上的顶点与边之后也如此。若 \(\per_m\) 是输出的逐系数（等价地，Zariski）
+极限，并且沿逼近分别保持固定顶点预算或固定边
+预算，则同样的界成立。
+\end{corollary}
+\begin{proof}
+设一个有 \(N\) 个顶点的程序输出为 \(f\)。把平行边标号相加
+并对顶点作拓扑排序。按邻接约定
+\(A_{v,u}=\text{标号}(u\to v)\)，矩阵 \(A\) 是严格三角的，
+\(\det(I-A)=1\)，并且 \((I-A)^{-1}=I+A+\cdots+A^{N-1}\)。路径和公式
+与分块行列式恒等式给出
+\[
+ f=e_t^{\mathsf T}(I-A)^{-1}e_s
+  =\det\begin{pmatrix}I-A&e_s\\-e_t^{\mathsf T}&0\end{pmatrix}.
+\]
+这是规模为 \(N+1\) 的仿射线性行列式。用孤立
+顶点填充覆盖所有至多有 \(N\) 个顶点的程序。因此取闭包
+对固定预算边界模型中的每个输出给出 \(\bdc(f)\le N+1\)，即使图可以变化。把平行边相加之后，
+对固定顶点预算只有有限多个图类型，并且每个
+输出多项式地依赖于仿射标号系数。因此
+输出集是可构造的，故由第~\ref{sec:models}~节的论证，其两种闭包一致。
+
+对非零输出，修剪掉源点到汇点路径之外的所有顶点与边。剩下的底图连通，因此
+\(N\le E+1\)，其中 \(E\) 是其边数。于是 \(\bdc(f)\le E+2\)。
+对非零积和式的固定边预算逼近，丢弃
+任何零输出并分别修剪每个剩下的程序；同一
+一致行列式界传递到极限。有限图类型
+论证也适用于这一修剪后的边预算模型。
+定理~\ref{thm:main} 现在给出两个立方下界。
+\end{proof}
+
+\subsection{光滑初始形式}
+
+定理~\ref{thm:smooth-border} 也局部适用于不必齐次的多项式。其第一个非零齐次项可以作为该多项式经平移与重新缩放后的副本的逐系数极限得到。
+
+\begin{corollary}[光滑初始形式]
+\label{cor:smooth-initial-form}
+设 \(g\in\C[x_1,\ldots,x_d]\)，其中 \(d\ge2\)，并设 \(a\in\C^d\)。
+假定 \(g(a+x)\) 的最低次非零齐次项 \(G_r(x)\)
+次数为 \(r\ge2\)，并且在 \(\PP^{d-1}\) 中定义一个光滑超曲面。
+则
+\[
+ \bdc(g)\ge\frac{(r-1)(d-1)}{4e}.
+\]
+同一下界对 \(\dc(g)\) 也成立。
+\end{corollary}
+\begin{proof}
+固定一个规模 \(n\)，使 \(g\) 属于规模 \(n\) 的仿射行列式的逐系数闭包
+\(\mathcal C_n\)。则 \(\deg g\le n\)，
+并且 \(\mathcal C_n\) 在次数至多为 \(n\) 的多项式空间中是闭的。对每个固定的 \(t\in\C\setminus\{0\}\)，
+引理~\ref{lem:affine-substitution} 给出
+\[
+ t^{-r}g(a+tx)\in\mathcal C_n.
+\]
+把 \(g(a+x)=\sum_{j=r}^{\deg g}G_j(x)\) 写成齐次
+项之和，左边的多项式是
+\(\sum_{j=r}^{\deg g}t^{j-r}G_j(x)\)。当 \(t\to0\) 时它逐系数收敛到
+\(G_r\)。因此闭性给出 \(G_r\in\mathcal C_n\)。
+定理~\ref{thm:smooth-border} 现在给出同一规模 \(n\) 的下界
+\((r-1)(d-1)/(4e)\)。取最小可容许 \(n\) 证明边界
+断言，并且 \(\dc(g)\ge\bdc(g)\) 证明精确断言。
+\end{proof}

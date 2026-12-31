@@ -1,0 +1,293 @@
+\section{特征二中的伴随概形}
+\label{sec:adjugate}
+
+我们现在在
+\[
+ K=\overline{\mathbb F}_2
+\]
+上研究系数公式~\eqref{eq:selector-coefficient}。
+在这一特征中积和式等于行列式。这使我们能够把一条平面曲线与一个有限伴随概形关联到每个矩阵
+\(X\)。梯度为零将迫使这一有限概形具有
+很大的长度。
+
+固定整数 \(k\ge2\)、两两不同的元素
+\(\theta_1,\ldots,\theta_k\in K\)，以及
+\(D=\operatorname{diag}(\theta_1,\ldots,\theta_k)\)。令
+\begin{equation}
+ \label{eq:adjugate-parameters}
+ q=\left\lfloor\frac{k-1}{3}\right\rfloor,\qquad
+ r=k-2q,\qquad c=r-1,\qquad T=\binom{q+2}{2}.
+\end{equation}
+于是
+\begin{equation}
+ \label{eq:adjugate-degrees}
+ 2q+c=k-1,\qquad 0\le q\le c.
+\end{equation}
+对多项式，方括号表示提取所示单项式
+系数。我们使用次数为 \(r\) 的齐次多项式
+\begin{equation}
+ \label{eq:adjugate-coefficient-polynomial}
+ G_D(X)=[s^qt^q]\per_k(X+sI_k+tD)
+       =[s^qt^q]\det(X+sI_k+tD).
+\end{equation}
+下文关于其梯度的陈述，指它全部 \(k^2\) 个逐元偏导数的公共零点轨迹；该定义中不包含方程 \(G_D=0\)。
+
+对每个固定的 \(X\in\Mat_k(K)\)，令
+\begin{equation}
+ \label{eq:adjugate-curve}
+ A=tD+uX,\qquad M=sI_k+A,\qquad
+ F_X(s,t,u)=\det M,\qquad C_X=V(F_X)\subset\PP^2_K.
+\end{equation}
+这里 \(F_X\) 次数为 \(k\)，并且 \(s^k\) 的系数为 \(1\)。
+当 \(X\) 固定时，我们把 \(C_X\) 简记为 \(C\)。
+
+\begin{lemma}[辅助曲线的投影]
+ \label{lem:adjugate-projection}
+对每个 \(X\in\Mat_k(K)\)，曲线 \(C_X\) 是约化的，并且映射
+\[
+ \pi:C_X\longrightarrow\PP^1_K,\qquad [s:t:u]\longmapsto[t:u]
+\]
+是次数为 \(k\) 的有限平坦映射，并且在底空间的一个非空开
+子集上是 \'etale 的。\(C_X\) 的每个不可约分支都与
+直线 \(u=0\) 相交，并且在该交的每一点处 \(M\) 的秩为
+\(k-1\)。此外，\(\pi^*\cO_{\PP^1}(1)=\cO_C(1)\)，并且
+\begin{equation}
+ \label{eq:adjugate-splitting}
+ \pi_*\cO_C=\bigoplus_{j=0}^{k-1}\cO_{\PP^1}(-j),
+ \qquad
+ \mathcal E:=\pi_*\cO_C(k-1)
+       =\bigoplus_{j=0}^{k-1}\cO_{\PP^1}(k-1-j).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+限制
+\begin{equation}
+ \label{eq:adjugate-fixed-fiber}
+ F_X(s,t,0)=\prod_{i=1}^k(s+t\theta_i)
+\end{equation}
+是无平方因子的。若 \(F_X\) 中某个正次数不可约齐次因子
+\(H\) 至少出现两次，则它到 \(u=0\) 的限制
+不能恒为零：否则 \(u\) 将整除 \(F_X\)，
+与式~\eqref{eq:adjugate-fixed-fiber} 矛盾。该限制是与 \(H\) 同为正次数的非零齐次多项式。
+它的平方将整除式~\eqref{eq:adjugate-fixed-fiber}，矛盾。
+因此 \(C\) 是约化的。每个不可约因子的限制
+同样是正次数二元形式，故它在 \(K\) 上有一个射影零点。
+因此每个分支都与 \(u=0\) 相交。
+
+该直线上的点为
+\[
+ P_i=[-\theta_i:1:0]\qquad(1\le i\le k).
+\]
+在 \(P_i\) 处，矩阵 \(M\) 是对角的，并且恰有一个零元。
+它的秩为 \(k-1\)，并且其第 \(i\) 个对角伴随元为
+\(\prod_{j\ne i}(\theta_j-\theta_i)\ne0\)。
+
+投影唯一可能的基点是 \([1:0:0]\)，它
+不属于 \(C\)，因为 \(F_X(1,0,0)=1\)。
+在底空间图卡 \(t\ne0\) 上，使用 \(v=u/t\) 与 \(y=s/t\)。原像的坐标代数为
+\[
+ K[v,y]\big/\det(yI_k+D+vX).
+\]
+其定义多项式在 \(y\) 中是次数为 \(k\) 的首一多项式；因此
+该代数在 \(K[v]\) 上自由，基为
+\(1,y,\ldots,y^{k-1}\)。图卡 \(u\ne0\) 给出同一结论，
+故 \(\pi\) 是次数为 \(k\) 的有限平坦映射。
+在 \(v=0\) 处，该首一多项式有互异根
+\(-\theta_1,\ldots,-\theta_k\)。
+它与其 \(y\)-导数的结式在该处非零，因此
+在底空间的一个开子集上非零。在该开子集上，有限平坦映射是 \'etale 的。特别地，其一般代数是
+有限可分域扩张的乘积，即使 \(k\) 为偶数也如此。
+
+截面 \(t,u\) 在 \(C\) 上没有公共零点，因此它们把
+\(\pi^*\cO_{\PP^1}(1)\) 等同于 \(\cO_C(1)\)。
+两组首一多项式基在其重叠处满足
+\[
+ (s/u)^j=(t/u)^j(s/t)^j\qquad(0\le j<k).
+\]
+这些恰是 \(\cO_{\PP^1}(-j)\) 的转移函数。这证明了
+式~\eqref{eq:adjugate-splitting} 中的第一个分裂；再张量 \(\cO_{\PP^1}(k-1)\)
+并使用投影公式，即得第二个。
+\end{proof}
+
+固定的互异根纤维已经确立了约化性，以及一个有限
+平坦、一般可分的投影。我们接着用伴随矩阵把一个消失的
+系数转化为有限概形长度的下界。
+
+\(\adj M\) 的每个元都是次数为 \(k-1\) 的齐次形式。
+在 \(C\) 上内蕴地定义其理想为
+\begin{equation}
+ \label{eq:adjugate-ideal}
+ J=\operatorname{im}\bigl(\cO_C(1-k)^{k^2}
+                  \xrightarrow{\ \text{\(\adj M\) 的元}\ }\cO_C\bigr),
+ \qquad Z=V_C(J).
+\end{equation}
+因此 \(\cO_C(k-1)\) 的一个局部平凡化把伴随
+元变成 \(J\) 的生成元。改变平凡化
+会把所有生成元乘以一个单位，理想保持不变。
+由引理~\ref{lem:adjugate-projection}，\(C\) 的每个分支
+都含有一个使某个伴随元非零的点。因此 \(\cO_C/J\) 的支集
+不含 \(C\) 的任何分支，故 \(Z\)
+是有限概形。它可以有非约化结构。
+
+\begin{lemma}[由伴随元生成]
+ \label{lem:adjugate-generation}
+每个在概形意义下于 \(Z\) 上为零的次数 \(k-1\) 齐次形式，都是 \(\adj M\) 各元的常系数 \(K\)-线性组合。
+\end{lemma}
+
+\begin{proof}
+本证明中底空间上的所有层都在 \(\PP^1_K\) 上。
+伴随元定义一个态射
+\[
+ \psi:\Mat_k(\cO)\longrightarrow\mathcal E,\qquad
+       Y\longmapsto\tr(Y\adj M).
+\]
+迹按转置顺序配对矩阵元，因此其像是
+所有伴随元的 \(\cO\)-张成。我们先证明
+\begin{equation}
+ \label{eq:adjugate-image}
+ \operatorname{im}\psi=\pi_*(J(k-1)).
+\end{equation}
+在底空间的任一标准仿射图卡上工作并平凡化
+\(\cO(1)\)。把它的坐标环记为 \(R\)，仿射
+\(s\)-坐标记为 \(y\)，相应矩阵记为 \(A_0\)。
+曲线代数为 \(B=R[y]/(f)\)，其中
+\(f=\det(yI_k+A_0)\)。令 \(Q\) 为 \(B\) 中
+\(\adj(yI_k+A_0)\) 各元的 \(R\)-张成。
+伴随恒等式在 \(B\) 中给出
+\[
+ y\adj(yI_k+A_0)=-A_0\adj(yI_k+A_0).
+\]
+因此 \(Q\) 在乘以 \(y\) 下稳定。由于 \(B\) 在 \(R\) 上由 \(y\) 生成，\(Q\) 已经是这些元生成的 \(B\)-理想。恢复局部平凡化
+便在两个图卡上证明式~\eqref{eq:adjugate-image}。
+
+令 \(\mathcal K=\ker\psi\)。要把
+\(\operatorname{im}\psi\) 的每个整体截面提升为一个常数矩阵，只需证明
+\(H^1(\mathcal K)=0\)。我们通过比较
+\(\mathcal K\) 与和 \(A\) 作交换子的像来得到这一消失。
+
+矩阵 \(A=tD+uX\) 的元在 \(\cO(1)\) 中，因此交换子
+定义态射
+\[
+ \chi:\Mat_k(\cO(-1))\longrightarrow\Mat_k(\cO),\qquad
+       Y\longmapsto AY-YA.
+\]
+伴随矩阵与 \(A\) 交换，并且迹的循环性给出
+\(\psi\chi=0\)。令 \(\mathcal I=\operatorname{im}\chi\)；则
+\(\mathcal I\subset\mathcal K\)。
+
+在底空间点 \([t:u]=[1:0]\) 处，交换子是 \([D,-]\)。
+它在矩阵单位 \(E_{ij}\) 上的作用是乘以
+\(\theta_i-\theta_j\)。这些乘子在 \(i\ne j\) 时非零，
+包括特征二。因此交换子在该点的秩为
+\(k^2-k\)。
+在同一点处，对角矩阵单位在 \(\psi\) 下的像是
+\[
+ h_i(y)=\prod_{j\ne i}(y+\theta_j)
+ \quad\text{在}\quad K[y]\big/\prod_j(y+\theta_j)
+\]
+中的类。
+在 \(k\) 个互异根处求值给出一个对角非零的对角矩阵，因此这些类线性无关，并且 \(\psi\)
+的秩为 \(k\)，即 \(\mathcal E\) 的秩。因此其一般秩为
+\(k\)，其一般核的维数为 \(k^2-k\)。
+\(\chi\) 在 \([1:0]\) 处的秩表明其一般秩至少为
+\(k^2-k\)，而 \(\mathcal I\subset\mathcal K\) 给出
+相反不等式。因此 \(\mathcal I\) 与 \(\mathcal K\) 有
+相等的一般秩。
+商 \(\mathcal K/\mathcal I\) 于是是 \(\PP^1\) 上的凝聚
+挠层。
+
+我们现在用两个正合列计算 \(H^1(\mathcal K)\)。
+第一个是
+\[
+ 0\longrightarrow\ker\chi\longrightarrow
+ \cO(-1)^{k^2}\longrightarrow\mathcal I\longrightarrow0.
+\]
+由于 \(H^1(\PP^1,\cO(-1))=0\) 并且 \(\PP^1\) 上凝聚层的 \(H^2\) 消失，其
+上同调列给出 \(H^1(\mathcal I)=0\)。
+这两个事实例如可由 \(\PP^1\) 的两个标准仿射图卡上的通常计算得到。
+其次，\(\PP^1\) 上的凝聚挠层具有有限支集并且
+\(H^1\) 消失。因此序列
+\[
+ 0\longrightarrow\mathcal I\longrightarrow\mathcal K
+ \longrightarrow\mathcal K/\mathcal I\longrightarrow0
+\]
+给出 \(H^1(\mathcal K)=0\)。
+最后，序列
+\[
+ 0\longrightarrow\mathcal K\longrightarrow\cO^{k^2}
+ \longrightarrow\operatorname{im}\psi\longrightarrow0
+\]
+表明常数矩阵满射到
+\[
+ H^0(\PP^1,\operatorname{im}\psi)=H^0(C,J(k-1)),
+\]
+其中等式使用式~\eqref{eq:adjugate-image} 与有限
+推出。
+
+设 \(P\) 为在概形 \(Z\) 上为零的次数 \(k-1\) 齐次形式。它到 \(C\) 的限制是 \(J(k-1)\) 的一个截面，
+因此前述满射性把它在 \(C\) 上表示为伴随元的常系数
+线性组合。
+它们的差是在 \(C\) 上为零的次数 \(k-1\) 形式。
+由于这一平面超曲面的齐次理想由次数为 \(k\) 的 \(F_X\) 生成，该差为零。
+因此该等式作为齐次形式的等式成立。
+\end{proof}
+
+\begin{proposition}[梯度所迫使的长度]
+ \label{prop:adjugate-length}
+在式~\eqref{eq:adjugate-parameters} 的参数下，设
+\(X\in\Mat_k(K)\) 满足 \(\nabla G_D(X)=0\)。
+则其伴随零点概形 \(Z\) 满足
+\[
+ \length Z\ge T=\binom{q+2}{2}.
+\]
+\end{proposition}
+
+\begin{proof}
+齐次性与逐元微分给出
+\[
+ G_D(X)=[s^qt^qu^r]F_X,\qquad
+ \frac{\partial F_X}{\partial X_{ij}}=u(\adj M)_{ji}.
+\]
+因此梯度假设恰是逐元条件
+\begin{equation}
+ \label{eq:adjugate-coefficient-zero}
+ [s^qt^qu^c]\adj M=0,\qquad c=r-1.
+\end{equation}
+这一计算不用次数 \(r\) 作除法。
+由引理~\ref{lem:adjugate-generation}，泛函
+\(\Lambda=[s^qt^qu^c]\) 因此在每个于概形意义下在 \(Z\) 上为零的次数 \(k-1\)
+形式上为零。
+
+下一步比较是 Ga{\l}{\k a}zka 的 catalecticant 界在这一零化条件下的线丛情形。它使用
+乘法映射 \(P\mapsto(Q\mapsto\Lambda(PQ))\)，其中 \(P\) 与
+\(Q\) 的次数分别为 \(q\) 与 \(k-1-q\)
+\cite[arXiv:1605.08005v1 中的定理~4 以及命题~6、7 与~9]{Galazka2017}。
+下面的互补单项式在 \(K\) 上直接计算这一映射。
+
+设一个次数 \(q\) 形式
+\[
+ P=\sum_{i+j+\ell=q}a_{ij\ell}s^it^ju^\ell
+\]
+在 \(Z\) 上为零。对该和中的每个三元组，单项式
+\[
+ s^{q-i}t^{q-j}u^{c-\ell}
+\]
+的指数非负，因为 \(i,j,\ell\le q\le c\)。
+它与 \(P\) 的乘积仍在 \(Z\) 上为零，并且次数为
+\(2q+c=k-1\)。恰有一项贡献其选定
+系数，给出
+\[
+ 0=\Lambda\bigl(s^{q-i}t^{q-j}u^{c-\ell}P\bigr)=a_{ij\ell}.
+\]
+因此 \(P=0\)。于是限制诱导一个单射
+\[
+ H^0(\PP^2,\cO(q))\lhook\joinrel\longrightarrow
+ H^0(Z,\cO_Z(q)).
+\]
+左边空间的维数为 \(\binom{q+2}{2}\)。
+在 \(K\) 上的有限概形上，可逆层在每个 Artin 局部分支上是秩一自由的，因此其整体截面空间
+的维数等于该概形的长度。右边空间
+于是维数为 \(\length Z\)，包括所有非约化
+重数。所述不等式随之成立。
+\end{proof}

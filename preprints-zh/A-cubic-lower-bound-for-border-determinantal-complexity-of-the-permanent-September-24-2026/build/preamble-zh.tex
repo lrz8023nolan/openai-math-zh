@@ -1,0 +1,108 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本目录为 openai/math 仓库 preprints/
+% A-cubic-lower-bound-for-border-determinantal-complexity-of-the-permanent-September-24-2026
+% 中 LaTeX 源码的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% 成果族 108；上游版本 0364b3e。
+% =====================================================================
+\def\DoNotLoadEpstopdf{}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,array}
+\usepackage{placeins}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[figure]{hypcap}
+\usepackage[nameinlink,capitalize,noabbrev]{cleveref}
+\makeatletter
+\newcommand\chResultRefstepcounter[2][]{%
+  \let\chSavedCrefRefstepcounter\cref@old@refstepcounter
+  \let\cref@old@refstepcounter\Hy@theorem@refstepcounter
+  \refstepcounter[#1]{#2}%
+  \let\cref@old@refstepcounter\chSavedCrefRefstepcounter
+}
+\AddToHook{begindocument/end}{%
+  \patchcmd{\cref@thmnoarg}
+    {\refstepcounter}{\Hy@theorem@refstepcounter}
+    {}{\PackageError{ch418}{Could not patch the plain theorem counter path}{%
+      Recheck the amsthm, hyperref, and cleveref versions.}}%
+  \patchcmd{\cref@thmoptarg}
+    {\refstepcounter}{\chResultRefstepcounter}
+    {}{\PackageError{ch418}{Could not patch the shared theorem counter path}{%
+      Recheck the amsthm, hyperref, and cleveref versions.}}%
+}
+\makeatother
+\AddToHook{cmd/thebibliography/after}{%
+  \addcontentsline{toc}{section}{\refname}%
+}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={A cubic lower bound for border determinantal complexity of the permanent},pdfauthor={OpenAI}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\crefname{theorem}{定理}{定理}
+\crefname{proposition}{命题}{命题}
+\crefname{lemma}{引理}{引理}
+\crefname{corollary}{推论}{推论}
+\crefname{definition}{定义}{定义}
+\crefname{remark}{注}{注}
+\crefname{equation}{式}{式}
+\crefname{section}{节}{节}
+\crefname{subsection}{小节}{小节}
+\crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cO}{\mathcal O}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\dc}{dc}
+\DeclareMathOperator{\bdc}{\overline{dc}}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Sing}{Sing}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\dd}{\mathrm d}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+\title{积和式边界行列式复杂度的立方下界\\[0.6em]
+ {\large\textmd{A cubic lower bound for border determinantal complexity of the permanent}}\\[0.2em]
+ {\small\textmd{（非官方中文对照翻译，以英文原文为准）}}}
+\author{OpenAI}
+\date{2026 年 9 月 24 日}
