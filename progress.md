@@ -58,9 +58,15 @@
 |---|---|---|---|---|
 | 382 | [Schanuels-conjecture-December-11-2026](https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf)（Schanuel 猜想） | 成果族 382 第 4 篇全文翻译；1,877 行单文件源码，正文 7 节 + 24 条参考文献，1 幅 amscd 交换图；17 页。Lean 形式化导读见 [lean-zh/382-SchanuelConjecture.md](lean-zh/382-SchanuelConjecture.md)。382 的 Lean 是族级目录 `lean/OAI/NumberTheory/Transcendence/`（12,033 个 `.lean`），覆盖面大于这一篇。同族另外 7 篇本次未译。 | ✅ 完成（17 页） | [build/](preprints-zh/Schanuels-conjecture-December-11-2026/build/) ｜ [paper-zh.pdf](preprints-zh/Schanuels-conjecture-December-11-2026/paper-zh.pdf) |
 
+**成果族 039（本次仅译平面曲线 Nagata 猜想一篇）**：
+
+| # | 手稿（Slug） | 说明 | 状态 | 译稿 / PDF |
+|---|---|---|---|---|
+| 039 | [Nagatas-Conjecture-for-Plane-Curves-September-23-2026](https://github.com/openai/math/blob/main/preprints/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/main.pdf)（平面曲线的 Nagata 猜想） | 成果族 039 主手稿全文翻译；多文件 `article`，引言 + 4 节正文 + 推论，1 幅 tikz 图，17 条参考文献；21 页。Lean 形式化导读见 [lean-zh/039-NagataConjecture.md](lean-zh/039-NagataConjecture.md)。039 的 Lean 同时覆盖同族另一篇极大 Seshadri 常数，该篇本次未译。 | ✅ 完成（21 页） | [build/](preprints-zh/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/build/) ｜ [paper-zh.pdf](preprints-zh/Nagatas-Conjecture-for-Plane-Curves-September-23-2026/paper-zh.pdf) |
+
 ## Lean 形式化导读（lean-zh/）
 
-已译全文手稿中，成果族 003、017、032、102、287、378、382、384 附有 Lean 形式化，各有中文导读（只读上游源码，不含代码副本）；成果族 002（BSD）与 074（三维挂谷）上游没有 Lean 目录。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；导读同时记录同一目录中对经典 Flint–Hills 级数收敛的形式化。287 的 Comparator 挑战全部插值自由群因子同构。032 的 Comparator 只挑战 CM 阿贝尔簇上有理 Hodge 类的代数性。382 的 Lean 是族级形式化；导读以 Schanuel 猜想一篇为主，并写明 Comparator 未覆盖实指数域可判定性。
+已译全文手稿中，成果族 003、017、032、039、102、287、378、382、384 附有 Lean 形式化，各有中文导读（只读上游源码，不含代码副本）；成果族 002（BSD）与 074（三维挂谷）上游没有 Lean 目录。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；导读同时记录同一目录中对经典 Flint–Hills 级数收敛的形式化。287 的 Comparator 挑战全部插值自由群因子同构。032 的 Comparator 只挑战 CM 阿贝尔簇上有理 Hodge 类的代数性。382 的 Lean 是族级形式化；导读以 Schanuel 猜想一篇为主，并写明 Comparator 未覆盖实指数域可判定性。039 的 Lean 同时覆盖平面曲线 Nagata 猜想与任意极化曲面的最终极大 Seshadri 常数；导读以已译的平面曲线一篇为主。
 
 | 成果族 | 手稿 | 上游 Lean 源码 | 中文导读 |
 |---|---|---|---|
@@ -72,6 +78,7 @@
 | 378 | 时间指数猜想的证伪 | `lean/OAI/Algorithms/SubexponentialSAT/` | [378-ExponentialTimeHypothesis.md](lean-zh/378-ExponentialTimeHypothesis.md) |
 | 384 | Dedekind zeta 扩展黎曼假设 | `lean/OAI/NumberTheory/ExtendedRiemannHypothesis/` | [384-ExtendedRiemannHypothesis.md](lean-zh/384-ExtendedRiemannHypothesis.md) |
 | 382 | Schanuel 猜想 | `lean/OAI/NumberTheory/Transcendence/` | [382-SchanuelConjecture.md](lean-zh/382-SchanuelConjecture.md) |
+| 039 | 平面曲线的 Nagata 猜想 | `lean/OAI/AlgebraicGeometry/PlaneCurves/`、`Seshadri/` | [039-NagataConjecture.md](lean-zh/039-NagataConjecture.md) |
 
 索引见 [lean-zh/README.md](lean-zh/README.md)。
 

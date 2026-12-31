@@ -1,0 +1,237 @@
+\section{从平面曲线到法多项式}
+\label{sec:reductions}
+
+我们把非常一般点处的违反约化为在每个构型处都存在的等重数系。随后把其点移向一条光滑平面曲线，得到法丛上的一个多项式。
+该多项式将排除平方情形，并为第~\ref{sec:elliptic} 节的三次构造提供输入。
+
+截面的阶是其在局部标架中标量表达式的阶。标架变换把该表达式乘以一个单位，从而保持阶。在局部坐标中，阶至少为 $m$ 指总次数小于 $m$ 的每个 Taylor 系数为零。因此代数阶与全纯阶一致，并且全纯坐标变换保持它们。
+
+\subsection{一个普遍的等重数系}
+
+对正整数 $d,m$，记 $\mathsf U_r(d,m)$ 为性质
+\begin{equation}
+\label{eq:universal}
+\begin{gathered}
+\text{对每个 }(p_1,\ldots,p_r)\in U_r\text{ 存在非零形式}\\
+S\in H^0(\Pp^2,\mathcal O_{\Pp^2}(d))
+\quad\text{使得}\quad
+\mult_{p_i}(S)\ge m\quad(1\le i\le r).
+\end{gathered}
+\end{equation}
+这里以及下文中，形式的重数是其零除子的重数。
+
+\begin{lemma}[约化到普遍系]
+\label{lem:universal}
+对每个 $r\ge10$，存在 $U_r$ 的可数个真 Zariski 闭子集之并 $E_r$，全部定义在 $\mathbb Q$ 上，且 $U_r\setminus E_r\ne\varnothing$，具有下列性质。
+若 $E_r$ 外的一个元组支撑一个次数 $d_0\ge1$ 的形式，其重数至少为 $m_1,\ldots,m_r\in\Z_{\ge0}$，并且
+\[
+ d_0\sqrt r\le\sum_{i=1}^r m_i,
+\]
+则对某些满足 $d/m\le\sqrt r$ 的正整数 $d,m$，$\mathsf U_r(d,m)$ 成立。若 $\mathsf U_r(d,m)$ 成立，则对每个正整数 $N$，$\mathsf U_r(Nd,Nm)$ 成立。
+因此，为对固定的 $r$ 证明定理~\ref{thm:main}，只需排除每个满足 $d/m\le\sqrt r$ 的 $\mathsf U_r(d,m)$。
+\end{lemma}
+
+\begin{proof}
+对正整数 $e$ 与 $\mathbf n=(n_1,\ldots,n_r)\in\Z_{\ge0}^r$，令 $A_{e,\mathbf n}\subseteq U_r$ 由那些元组组成：它们容许一个非零次数 $e$ 的形式，在第 $i$ 个点处重数至少为 $n_i$。
+在标准仿射图卡中，所需 Taylor 系数给出一个有 $\binom{e+2}{2}$ 列的矩阵，每列对应一个形式系数。其元素是点坐标的整系数多项式。非零形式存在，当且仅当该矩阵列秩不满。因此 $A_{e,\mathbf n}$ 由其满列尺寸子式截出；若行数少于列数，该条件自动成立。阶的不变性使这些秩条件在重叠处一致。从而 $A_{e,\mathbf n}$ 是 Zariski 闭的，并且定义在 $\mathbb Q$ 上。
+
+令 $E_r$ 为所有真 $A_{e,\mathbf n}$ 的并。这是可数并。在所有点都仿射的稠密图卡上，每个真 $A_{e,\mathbf n}$ 有一个定义子式，它是 $\mathbb Q$ 上的非零多项式。选取 $2r$ 个在 $\mathbb Q$ 上代数无关的复数，作为标记点的仿射坐标。这样的数可以逐次选取，因为可数域的代数闭包是可数的。这些子式在所得元组处都不为零，该元组也避开对角线。因此它落在 $U_r\setminus E_r$ 中。
+
+现在设引理陈述中的违反发生在 $E_r$ 之外。则 $A_{d_0,\mathbf m}=U_r$。我们使用 Nagata 的循环乘积约化~\cite{Nagata1965}。
+置换有序点，对 $\mathbf m$ 的每个循环移位得到同一断言。在任意固定元组处，对 $r$ 个循环移位各取一个非零形式，并取它们的乘积。该乘积非零，并且阶相加，因为初始 Taylor 项的乘积非零。每个原重数在每个点处恰好出现一次。因此该乘积的次数与公共下重数为
+\[
+ d=rd_0,
+ \qquad
+ m=\sum_{i=1}^r m_i.
+\]
+所假定的违反使 $m>0$，并且
+\[
+ \frac d m
+ =\frac{r d_0}{\sum_i m_i}
+ \le\sqrt r.
+\]
+该构造在每个元组处都适用，从而证明 $\mathsf U_r(d,m)$；取 $N$ 次幂证明公倍数断言。因此排除这些普遍系，也就排除同一 $E_r$ 之外对所有次数与重数向量的每个违反。
+\end{proof}
+
+\subsection{特殊化到法丛}
+
+令 $B\subseteq\Pp^2$ 为次数 $k\ge1$ 的光滑不可约平面曲线，并固定它的一个非零齐次方程 $G_B$。令
+\[
+ L=\mathcal O_B(1),\qquad M=L^k.
+\]
+该方程把 $B$ 在 $\Pp^2$ 中的法丛等同于 $M$，如有效 Cartier 除子的公式所示~\cite[Tag~0B3P]{Stacks}。在 $\mathcal O_{\Pp^2}(1)$ 的局部标架 $e$ 中，局部方程 $t=G_B/e^k$ 把一个法向量等同于它在 $t$ 下的导数。
+对 $w\in M_a$，当 $f_j$ 是 $L^{d-kj}$ 的截面时，表达式 $f_j(a)w^j$ 是 $L_a^d$ 的元素。因此下一命题中的多项式内蕴地是 $L^d$ 到 $\Tot(M)$ 的拉回的一个截面。
+
+\begin{proposition}[一个必要的法多项式]
+\label{prop:normal-polynomial}
+设 $\mathsf U_r(d,m)$ 成立。对 $B$ 上任意互异点 $a_1,\ldots,a_r$ 以及任意向量 $c_i\in M_{a_i}$，存在非零多项式
+\begin{equation}
+\label{eq:normal-polynomial}
+ F(w)=\sum_{j=0}^{\lfloor d/k\rfloor}f_jw^j,
+ \qquad f_j\in H^0(B,L^{d-kj}),
+\end{equation}
+在每个 $(a_i,c_i)\in\Tot(M)$ 处重数至少为 $m$。
+其系数可取为代数截面。
+\end{proposition}
+
+\begin{proof}
+我们在平面中移动标记点，重标法向坐标，并保留一族平面形式的第一个非零项。
+
+在每个 $a_i$ 附近选取平面仿射图卡及其标准标架。由光滑性，局部方程 $t_i$ 的微分非零，故选取仿射切向量 $V_i$，使在该标架中 $dt_i(V_i)=c_i$。仿射线性运动
+\[
+ p_i(s)=a_i+sV_i
+\]
+对 $s$ 是有理的，对充分小的 $s$ 保持互异，并且在所选标架中满足
+\[
+ \lim_{s\to0}\frac{t_i(p_i(s))}{s}=c_i.
+\]
+向量 $c_i$ 是任意复法向量；它们之间不需要相容性。
+
+在所有 $p_i(s)$ 处重数至少为 $m$，给出次数 $d$ 形式系数在 $\C(s)$ 上的齐次线性系。它有非零解：否则某个满列尺寸子式会是非零有理函数，从而在 $s$ 的一般复值处给出满列秩，与 $\mathsf U_r(d,m)$ 矛盾。
+
+在一个非零有理解中通分，并用其多项式系数的 $s$ 的最大公共幂去除。这给出齐次次数 $d$ 形式的有限多项式族
+\[
+ S(s)=\sum_{\alpha\ge0}s^\alpha S_\alpha,
+ \qquad S_0\ne0,
+\]
+对一般的 $s$ 满足所需重数。对每个非零 $S_\alpha$，提出其 $G_B$ 的最大幂：
+\[
+ S_\alpha=G_B^{j_\alpha}R_\alpha,
+ \qquad
+ 0\le j_\alpha\le\lfloor d/k\rfloor.
+\]
+于是 $R_\alpha$ 次数为 $d-kj_\alpha$，且 $R_\alpha|_B\ne0$，因为 $B$ 的齐次理想由 $G_B$ 生成。令
+\[
+ u=\min_{S_\alpha\ne0}(\alpha+j_\alpha),
+ \qquad
+ F(w)=\sum_{\alpha+j_\alpha=u}
+       (R_\alpha|_B)w^{j_\alpha}.
+\]
+该和非空，并且由于其项满足 $\alpha+j_\alpha=u$，它们有互异指数 $j_\alpha$。因此 $F$ 非零，系数是 \eqref{eq:normal-polynomial} 中类型的代数截面。
+
+还须把该多项式识别为法极限，并把重数传递给它。在一个标记点附近选取 $\mathcal O_{\Pp^2}(1)$ 的标架 $e$，令 $t=G_B/e^k$，并把 $B$ 上的局部坐标延拓为 $B$ 外的全纯坐标 $\zeta$，使 $(\zeta,t)$ 成为曲面坐标。记 $r_\alpha(\zeta,t)$ 为 $R_\alpha$ 在标架 $e^{d-kj_\alpha}$ 中的标量表达式。在 $S(s)$ 的局部表达式中代入 $t=sw$ 并除以 $s^u$，得到
+\[
+ \Phi(s,\zeta,w)
+ =\sum_{S_\alpha\ne0}
+ s^{\alpha+j_\alpha-u}w^{j_\alpha}
+ r_\alpha(\zeta,sw).
+\]
+$s$ 的每个指数都非负，故 $\Phi$ 全纯延拓到 $s=0$，值为 $F$。满足 $\alpha+j_\alpha>u$ 的项在那里为零；在其余项中只有 $r_\alpha(\zeta,0)$ 有贡献。
+
+该极限尊重法丛与值丛的标架。事实上，若 $e'=a(\zeta,t)e$，则 $t'=a(\zeta,t)^{-k}t$，并且截面的标量表达式乘以 $a(\zeta,t)^{-d}$。
+在 $t=sw$ 之后，$s=0$ 处的转移是
+\[
+ w'=a(\zeta,0)^{-k}w,
+ \qquad
+ F'=a(\zeta,0)^{-d}F.
+\]
+这些是 $M$ 以及 $L^d$ 的拉回的转移。改变 $\zeta$ 在 $B$ 外的延拓，在 $s=0$ 处约化为它在 $B$ 上的坐标变换，因为其余项含有 $t=sw$。因此局部重标实现上面的内蕴多项式 $F$。
+
+最后固定指标 $i$，并在 $a_i$ 附近使用这样的坐标。函数
+\[
+ \zeta_i(s)=\zeta(p_i(s)),
+ \qquad
+ w_i(s)=\frac{t(p_i(s))}{s}
+\]
+全纯延拓到 $s=0$，其值表示 $a_i$ 与 $c_i$。把已除过的族平移到提升后的动点：
+\[
+ \Psi_i(s,\xi,\omega)
+   =\Phi\bigl(s,\zeta_i(s)+\xi,w_i(s)+\omega\bigr).
+\]
+对每个一般的非零 $s$，代入 $t=sw$ 是曲面的局部双全纯，而乘以 $s^{-u}$ 是乘以非零标量。因此 $S(s)$ 的重数假设蕴含
+\[
+ \partial_\xi^a\partial_\omega^b
+ \Psi_i(s,0,0)=0
+ \qquad(a,b\ge0,\ a+b<m).
+\]
+左端每个表达式在 $s=0$ 处全纯，并对一般非零 $s$ 为零，从而在零处也为零。这些恰好是 $F$ 在 $(a_i,c_i)$ 处的阶 $m$ 条件。
+\end{proof}
+
+\subsection{平方情形}
+
+我们使用光滑射影曲线的两个基本事实。线丛的非零截面有一个有效零除子，其次数等于该丛的次数。特别地，次数零的线丛有非零截面，仅当它平凡。此外，对正亏格的光滑复射影曲线，$\Pic^0(B)$ 是复环面；其任意固定有限阶元素的子群有限，故其挠子群可数~\cite[Tag~0C1Z]{Stacks}。
+
+\begin{proposition}[平方 $r$ 的严格不等式]
+\label{prop:squares}
+令 $r=k^2$，其中 $k\ge4$。不存在正整数 $d,m$ 使得 $d\le km$ 且 $\mathsf U_r(d,m)$ 成立。
+\end{proposition}
+
+\begin{proof}
+设 $d\le km$ 且 $\mathsf U_r(d,m)$ 成立。我们选取标记点以排除纤维次数低于 $m$ 的法多项式，并选取位移以排除纤维次数 $m$。
+取一条光滑次数 $k$ 的平面曲线 $B$，例如 Fermat 曲线，并保留 $L=\mathcal O_B(1)$ 与 $M=L^k$。其亏格为 $(k-1)(k-2)/2>0$，且 $\deg M=k^2=r$。选取互异点 $a_1,\ldots,a_r$，使对 $P=\sum_i a_i$，次数零丛
+\[
+ A=M(-P)
+\]
+非挠。这样的选取存在：固定 $r-1$ 个互异点并变动最后一个。映射 $a\mapsto\mathcal O_B(a)$ 在正亏格曲线上是单射，因为两个互异单点之间的线性等价会给出只有一个单极点的非常数亚纯函数，从而给出到 $\Pp^1$ 的次数一映射，使曲线有理。因此变动最后一点给出不可数多个互异丛 $A$，而挠丛是可数的；有限多个被禁止的重合也可以避开。
+
+限制序列
+\[
+ 0\longrightarrow\mathcal O_{\Pp^2}
+ \xrightarrow{\,G_B\,}\mathcal O_{\Pp^2}(k)
+ \longrightarrow\mathcal O_B(k)\longrightarrow0
+\]
+与 $H^1(\Pp^2,\mathcal O_{\Pp^2})=0$~\cite[Tag~01XT]{Stacks} 给出
+\[
+ h^0(B,M)=\binom{k+2}{2}-1
+         =\frac{k^2+3k}{2}<k^2=r.
+\]
+因此可以选取
+$c=(c_i)_i\in\bigoplus_i M_{a_i}$ 落在求值映射
+\[
+ H^0(B,M)\longrightarrow\bigoplus_{i=1}^r M_{a_i}
+\]
+的像之外。
+
+用这些选取应用命题~\ref{prop:normal-polynomial}。令 $j$ 为使 $f_j\ne0$ 的最大指数。则 $j\le\lfloor d/k\rfloor\le m$。若 $j<m$，对局部纤维坐标取 $j$ 次导数。由于 $j$ 是最大指数，结果是 $j!f_j$，与纤维坐标无关。微分至多把阶降低 $j$，故 $f_j$ 在每个 $a_i$ 处底消失阶至少为 $m-j$。其丛的次数为
+\[
+ \deg L^{d-kj}=k(d-kj)\le k^2(m-j)=r(m-j).
+\]
+严格不等式与这些所需零点不相容。等号迫使 $d=km$，除去这些零点后得到
+\[
+ L^{k(m-j)}\bigl(-(m-j)P\bigr)=A^{m-j}
+\]
+的一个非零截面。这是非平凡的次数零丛，因为 $A$ 非挠且 $m-j>0$，故它也没有非零截面。因此 $j<m$ 不可能。
+
+从而 $j=m$ 且 $d=km$。此时 $f_m$ 是非零常数。在每条标记纤维上，$F$ 的限制是次数 $m$ 的多项式，首项系数为 $f_m$，在 $c_i$ 处有至少 $m$ 阶零点。因此在任意相容标架中它等于
+\[
+ F|_{M_{a_i}}(w)=f_m(w-c_i)^m.
+\]
+比较 $w^{m-1}$ 的系数得到
+\[
+ (f_{m-1}(a_i))_i=-m f_m(c_i)_i.
+\]
+但 $f_{m-1}\in H^0(B,M)$，而乘以非零标量 $-m f_m$ 保持求值映射的像。这与 $c$ 的选取矛盾，完成证明。
+\end{proof}
+
+结合引理~\ref{lem:universal}，该命题对平方 $r$ 证明定理~\ref{thm:main}，包括严格不等式与不相等重数。
+
+\subsection{三次曲线上的九个零位移}
+
+对其余论证，我们将对 $k=3$、并在光滑平面三次曲线的九个互异点处取零法向位移，应用命题~\ref{prop:normal-polynomial}。
+记 $P=a_1+\cdots+a_9$。对 $j>\lfloor d/3\rfloor$ 用 $f_j=0$ 延拓系数列表。在每个 $(a_i,0)$ 处，按纤维变量展开表明，重数至少为 $m$ 蕴含
+\begin{equation}
+\label{eq:nine-zeros}
+ f_j\in H^0\bigl(B,L^{d-3j}(-(m-j)P)\bigr)
+ \qquad(0\le j<m).
+\end{equation}
+事实上，在以 $a_i$ 为中心的局部底坐标 $\zeta$ 中，只要 $a+j<m$，$\zeta^a w^j$ 的系数必须为零。
+因此 $f_j$ 在 $P$ 的每一点处底阶至少为 $m-j$。
+\eqref{eq:nine-zeros} 中的系数丛次数都是 $3(d-3m)$，与 $j$ 无关。这些条件与命题中另外选取的点与法向位移无关。
+
+\begin{lemma}[排除次数至多为 $3m$]
+\label{lem:cubic-low-degree}
+若 $r\ge10$ 且对正整数 $d,m$ 有 $\mathsf U_r(d,m)$ 成立，则 $d>3m$。
+\end{lemma}
+
+\begin{proof}
+先设 $d<3m$。如上选取光滑平面三次曲线与九个互异点及零法向位移，并把它们补全为 $r$ 个互异底点，其余位移任意。
+\eqref{eq:normal-polynomial} 中出现的每个指数都小于 $m$。对每个这样的指数，\eqref{eq:nine-zeros} 至少指定 $9(m-j)$ 个零点，而
+\[
+ \deg L^{d-3j}=3(d-3j)<9(m-j).
+\]
+因此每个系数为零，与命题~\ref{prop:normal-polynomial} 提供的非零多项式矛盾。
+
+现在设 $d=3m$。光滑平面三次曲线亏格为一。用平方情形中的同一论证，选取九点使 $A=L^3(-P)$ 非挠。把它们补全为 $r$ 个互异底点，并选取非零向量 $c_{10}\in M_{a_{10}}$；这是可能的，因为 $r\ge10$。用这些选取、并在前九点处取零位移，应用命题~\ref{prop:normal-polynomial}。
+对每个 $j<m$，\eqref{eq:nine-zeros} 中的丛是 $A^{m-j}$，即非平凡次数零丛。
+因此这些系数为零，非零法多项式必须是 $F(w)=f_mw^m$，其中 $f_m$ 为非零常数。它在 $(a_{10},c_{10})$ 处非零，故不能在那里有至少 $m\ge1$ 的重数。这再次矛盾。
+\end{proof}

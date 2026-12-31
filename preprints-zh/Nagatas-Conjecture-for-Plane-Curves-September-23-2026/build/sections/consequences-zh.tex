@@ -1,0 +1,40 @@
+\section{域与多点正性}\label{sec:consequences}
+
+解析证明是在 $\C$ 上进行的。其结论通过代数关联条件延拓，而不把另一个域嵌入 $\C$。从复 Nagata 到特征零不可数代数闭域上相应陈述的蕴含，也由 Bansal--Majumder~\cite{BM2025} 讨论。我们给出带有这里所需同时量词的关联论证。
+
+\begin{corollary}\label{cor:fields}
+令 $k$ 为特征零的不可数代数闭域，并令 $r\ge10$。存在 $\Pp^2_k$ 中互异有序 $r$-元组空间的可数个真 Zariski 闭子集之并，其补集非空，在其外定理~\ref{thm:main} 的结论以同样的次数与重数约定成立。
+\end{corollary}
+\begin{proof}
+令 $A_{d,\mathbf m}$ 为引理~\ref{lem:universal} 证明中构造的、定义在 $\mathbb Q$ 上的关联轨迹：其点是那些容许非零次数 $d$ 形式、重数至少为 $\mathbf m$ 的元组。在仿射图卡上，它由 Taylor 系数矩阵的满列尺寸子式定义。同样的有理子式在任意特征零域上定义其基变换。
+
+每当 $d\sqrt r\le\sum_i m_i$，定理~\ref{thm:main} 表明该轨迹在 $\C$ 上是真的。因此它在 $\mathbb Q$ 上是真的，并且在 $k$ 上仍是真的：有理仿射图卡上的非零定义子式在域扩张后仍非零。对所有可数多个违反对 $(d,\mathbf m)$ 排除这些轨迹。剩下的每个元组满足每个所断言的不等式。补集非空：在 $k$ 中选取 $2r$ 个在 $\mathbb Q$ 上代数无关的仿射坐标。它们避开所有这些真有理定义轨迹以及所有重合。由不可数性，这样的坐标存在，因为 $k$ 中由 $\mathbb Q$ 上有限多个元素生成的域的代数闭包是可数的。
+\end{proof}
+
+令 $X$ 为平面在定理~\ref{thm:main} 或推论~\ref{cor:fields} 所覆盖的一个元组处的爆发。记 $H$ 为一条直线的拉回，$E_1,\ldots,E_r$ 为例外曲线。
+一个实除子类称为 \emph{nef}，若它与每条不可约曲线的交非负；称为\emph{严格 nef}，若每个这样的交为正。线丛 $\mathcal O_{\Pp^2}(1)$ 在该元组处的多点 Seshadri 常数是
+\[
+ \varepsilon(\mathcal O(1);p_1,\ldots,p_r)
+ =\sup\{t\ge0:H-t\textstyle\sum_iE_i\text{ 是 nef}\}.
+\]
+
+\begin{corollary}\label{cor:sesha}
+类 $N_r=\sqrt r\,H-\sum_iE_i$ 严格 nef，并且满足 $N_r^2=0$。特别地，
+\[
+ \varepsilon(\mathcal O(1);p_1,\ldots,p_r)=\frac1{\sqrt r}.
+\]
+\end{corollary}
+\begin{proof}
+$X$ 上每条不可约曲线或者是例外曲线，或者是不可约平面曲线的严格变换。第一类与 $N_r$ 的交为 $1$。对第二类，交是 $d\sqrt r-\sum_i\mult_{p_i}C>0$。因此 $N_r$ 严格 nef。
+相交恒等式 $H^2=1$、$H\cdot E_i=0$ 与 $E_i\cdot E_j=-\delta_{ij}$ 给出 $N_r^2=0$。
+
+类 $H-r^{-1/2}\sum_iE_i$ 是 nef，故 Seshadri 常数至少为 $r^{-1/2}$。对反向界，固定正整数 $n$ 并令 $e_n=\lceil\sqrt r\,(n+1)\rceil$。对次数 $e_n$ 的形式，在所有点处重数至少为 $n$，至多有 $r\binom{n+1}{2}$ 个线性条件，而
+\[
+ \binom{e_n+2}{2}>r\binom{n+1}{2}.
+\]
+因此存在这样的非零形式。若 $H-t\sum_iE_i$ 对 $t\ge0$ 是 nef，把它的类与该形式除子 $D$ 的严格变换相交，得到
+\[
+ 0\le e_n-t\sum_i\mult_{p_i}D\le e_n-trn.
+\]
+因此 $t\le e_n/(rn)$，当 $n\to\infty$ 时趋于 $1/\sqrt r$。这仅用重数条件的计数证明上界。
+\end{proof}

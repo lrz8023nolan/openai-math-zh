@@ -130,7 +130,7 @@ git sparse-checkout set --no-cone '/README.md' '/CONTENTS.md' '/overview.tex' '/
 
 ## 9. 当前进度（2026-12-20）
 
-全文翻译 **11** 篇完成（数字为中文 PDF 页数）：
+全文翻译 **12** 篇完成（数字为中文 PDF 页数）：
 
 | Slug | 页数 | 备注 |
 |---|---|---|
@@ -145,8 +145,9 @@ git sparse-checkout set --no-cone '/README.md' '/CONTENTS.md' '/overview.tex' '/
 | An-isomorphism-of-the-free-group-factors-September-23-2026 | 20 | 成果族 287；多文件 `article` + 1 幅 tikz 流程图；有 Lean 导读 `lean-zh/287-FreeGroupFactors.md` |
 | The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026 | 43 | 成果族 032 主手稿；多文件 `article`；有 Lean 导读 `lean-zh/032-CMHodgeConjecture.md` |
 | Schanuels-conjecture-December-11-2026 | 17 | 成果族 382 第 4 篇；amsart 单文件；有 Lean 导读 `lean-zh/382-SchanuelConjecture.md` |
+| Nagatas-Conjecture-for-Plane-Curves-September-23-2026 | 21 | 成果族 039 主手稿；多文件 `article` + bibtex + 1 幅 tikz；有 Lean 导读 `lean-zh/039-NagataConjecture.md` |
 
-`lean-zh/` 只收有上游 Lean 形式化的成果族（003、017、032、102、287、378、382、384），索引见 `lean-zh/README.md`。002 与 074 上游没有 Lean 形式化。
+`lean-zh/` 只收有上游 Lean 形式化的成果族（003、017、032、039、102、287、378、382、384），索引见 `lean-zh/README.md`。002 与 074 上游没有 Lean 形式化。
 
 **待译**：004 希尔伯特第十（ℚ）、143 希尔伯特第十六、246 Cannon；另有 074 四维挂谷（约 13700 行，工作量约两倍）与 003 族另两篇（9-30 初版、Landau–Siegel 零点）可选。`summaries-zh/032` 已按现行 5 篇手稿重写。
 

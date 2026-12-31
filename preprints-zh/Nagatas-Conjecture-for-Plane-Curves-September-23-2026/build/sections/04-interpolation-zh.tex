@@ -1,0 +1,238 @@
+\section{指数集上的插值}
+\label{sec:interpolation}
+
+我们证明：当公共重数在固定比值 $d/m$ 下充分大时，极限矩阵~\eqref{eq:limiting-matrix} 满列秩。最终装配将通过取公共幂达到这一规模。矩阵的列由~\eqref{eq:exponent-set} 的有限指数集 $\mathcal S$ 标号，其行是单项式
+\[
+ K^\ell J^b,\qquad 0\le b<m,\quad 0\le\ell<q(m-b)
+\]
+在 $\mathcal S$ 上的限制，其中在 $(j,K)$ 处求值代入 $J=j$。因此满列秩指它们的张成插值 $\mathcal S$ 上的每个函数。
+我们先用水平行大小的分布给出一个充分条件。然后通过把 $\mathcal S$ 围在一个多边形中并计数其水平切片来证明该条件。
+所有参数如第~\ref{sec:elliptic} 节保持固定；特别地，$q=r-9$ 且 $h=m\rho>0$。
+
+\subsection{按水平行插值}
+
+插值程序先处理较大的行，并把每个修正乘以在所有先前已处理行上为零的因子。先前行的个数控制 $K$ 中的次数，而当前行大小控制 $J$ 中的次数。它们的联合约束说明，仅对最大行或对点的总数给出界并不够。
+
+\begin{lemma}[按水平行插值]\label{lem:interpolation}
+令 $q,m$ 为正整数，$S\subset\C^2$ 为有限集，坐标为 $(j,K)$。对每个被表示的高度 $K$，令 $N_K$ 为其行大小。设
+\[
+ N_K\le m,\qquad
+ \#\{K:N_K\ge t\}\le q(m-t+1)
+ \quad(1\le t\le m,\ t\in\Z).
+\]
+则每个函数 $S\to\C$ 都是
+\[
+ \mathcal P_{q,m}
+ =\operatorname{span}_{\C}
+ \bigl\{K^\ell J^b:0\le b<m,\quad0\le\ell<q(m-b)\bigr\}
+ \subset\C[J,K]
+\]
+中某个多项式的限制。这里在 $(j,K)$ 处求值代入 $J=j$。
+\end{lemma}
+
+\begin{proof}
+空集立即成立。否则把互异高度排成 $K_1,\ldots,K_s$，使其大小 $N_1,\ldots,N_s$ 非增。即使大小并列，前 $i$ 行的大小也至少为 $N_i$，从而
+\begin{equation}\label{eq:ordered-row-bound}
+ i\le\#\{K:N_K\ge N_i\}\le q(m-N_i+1).
+\end{equation}
+
+从零多项式出发，逐行匹配指定值。对第 $i$ 行，令
+\[
+ Q_i(K)=\prod_{a=1}^{i-1}(K-K_a),
+\]
+其中空乘积为一。由于 $Q_i(K_i)\ne0$，并且该行上的 $N_i$ 个第一坐标互异，一元插值给出次数至多为 $N_i-1$ 的多项式 $p_i(J)$，使 $Q_i(K_i)p_i(j)$ 是第 $i$ 行每一点所需的修正。加上 $Q_i(K)p_i(J)$ 匹配该行，并保持所有先前行。
+
+该修正的每个单项式满足 $b\le N_i-1<m$ 以及
+\[
+ \ell\le i-1<q(m-N_i+1)\le q(m-b),
+\]
+这由~\eqref{eq:ordered-row-bound} 得出。因此每个修正属于 $\mathcal P_{q,m}$，它们的和插值指定值。
+\end{proof}
+
+对指数集 $\mathcal S$，还须证明该引理中的两个行界。我们将通过把 $\mathcal S$ 围在一个多边形中，并用其水平切片长度计数行来得到它们。
+
+\subsection{一个包围多边形}
+
+记 $a=\rho_*=3(\sqrt r-3)>0$，并令
+\[
+ U_0=\frac h9(a-\Delta)+ma,
+ \qquad X=\frac jm,\qquad Y=\frac{K-U_0}{m}.
+\]
+因此 $U_0$ 是 $j=0$ 的指数区间的下端点。
+对 $0<\lambda\le1$，并以 $t_+=\max\{t,0\}$，定义
+\begin{equation}\label{eq:enclosing-polygon}
+ \mathcal D_\lambda
+ =\bigl\{(X,Y)\in\mathbb R^2:
+ X\ge0,\quad
+ -aX\le Y\le-aX+\lambda a-9(X-\lambda)_+\bigr\}.
+\end{equation}
+由~\eqref{eq:delta}，有 $\rho+\Delta\rho/9<a$。选取充分接近 $1$ 的 $0<\lambda<1$，使得
+\begin{equation}\label{eq:lambda}
+ \rho+\frac{\Delta\rho}{9}<\lambda a-9(1-\lambda).
+\end{equation}
+该选取只依赖于 $r$、比值 $d/m$ 与 $\Delta$。
+我们将证明该不等式把 $\mathcal S$ 放入 $m\mathcal D_\lambda+(0,U_0)$。这一缩放并平移后的多边形的水平宽度至多为 $m\lambda<m$，并且支撑长度至少为 $s$ 的切片的高度构成长度为 $q(m\lambda-s)$ 的区间，其中 $0\le s\le m\lambda$。
+
+\begin{lemma}\label{lem:exponent-enclosure}
+每个对 $(j,K)\in\mathcal S$ 满足
+\begin{equation}\label{eq:exponent-polygon}
+ \begin{aligned}
+ 0&\le X\le1+\rho/9,\\
+ -aX+\Delta(X-1)_+
+ &\le Y\le-aX+\rho+(\Delta-9)(X-1)_+.
+ \end{aligned}
+\end{equation}
+\eqref{eq:exponent-polygon} 中的区域包含于 $\mathcal D_\lambda$。从而 $\mathcal S\subseteq m\mathcal D_\lambda+(0,U_0)$。
+\end{lemma}
+
+\begin{proof}
+指标界 $j\le\lfloor d/3\rfloor$ 给出 $X\le d/(3m)=1+\rho/9$。对 $j\le m$，指数区间是
+\[
+ U_0-aj<K<U_0-aj+h,
+\]
+这给出两个界的第一分支。对满足 $d-3j>0$ 的 $j>m$，其长度是 $n=h-9(j-m)$，下端点是 $n(a-\Delta)/9$。恒等式
+\[
+ \frac n9(a-\Delta)-U_0=-aj+\Delta(j-m),
+ \qquad n=h-9(j-m)
+\]
+在除以 $m$ 后给出第二分支。
+
+若出现次数零块，其唯一指数是 $(j,K)=(d/3,0)$，其中 $j=m+h/9$。因此
+\[
+ X=1+\rho/9,\qquad
+ Y=-a-\frac\rho9(a-\Delta).
+\]
+\eqref{eq:exponent-polygon} 中两个界都等于该值，故端点被包含。
+
+对包含关系，下界至少为 $-aX$。若 $X\le1$，则~\eqref{eq:lambda} 给出
+\[
+ \lambda a-9(X-\lambda)_+
+ \ge\lambda a-9(1-\lambda)>\rho.
+\]
+若 $1\le X\le1+\rho/9$，从上界减去公共项 $-aX-9(X-1)$，把它们的比较约化为
+\[
+ \rho+\Delta(X-1)
+ \le\rho+\Delta\rho/9
+ <\lambda a-9(1-\lambda),
+\]
+这由~\eqref{eq:lambda} 得出。因此整个区域，包括其端点，落在 $\mathcal D_\lambda$ 中。
+\end{proof}
+
+\subsection{水平切片与整数行}
+
+有界区间的长度是其端点之差；单点长度为零。当所需长度为零时，我们仍要求切片非空。
+
+\begin{lemma}[水平切片剖面]\label{lem:slice-profile}
+有 $\mathcal D_\lambda=\lambda\mathcal D_1$。$\mathcal D_1$ 的非空水平切片长度为
+\[
+ w(Y)=
+ \begin{cases}
+  1-Y/a,&0\le Y\le a,\\[1mm]
+  1+Y/\bigl(a(1+a/9)\bigr),
+       &-a(1+a/9)\le Y\le0.
+ \end{cases}
+\]
+其最大长度为一。对 $0\le s\le m\lambda$，$m\mathcal D_\lambda+(0,U_0)$ 中长度至少为 $s$ 的非空切片的高度构成闭区间
+\[
+ \bigl[
+ U_0-a(1+a/9)(m\lambda-s),\;
+ U_0+a(m\lambda-s)
+ \bigr],
+\]
+其长度为 $q(m\lambda-s)$。
+\end{lemma}
+
+\begin{proof}
+在~\eqref{eq:enclosing-polygon} 中把两个坐标都按 $\lambda$ 缩放，得到 $\mathcal D_\lambda=\lambda\mathcal D_1$。$\mathcal D_1$ 的下边界是 $Y=-aX$，上边界是
+\[
+ Y=\begin{cases}
+   a(1-X),&0\le X\le1,\\
+ (a+9)(1-X),&X\ge1.
+ \end{cases}
+\]
+因此其顶点是
+\[
+ (0,0),\quad(0,a),\quad(1,0),\quad
+ \bigl(1+a/9,-a(1+a/9)\bigr).
+\]
+切片是
+\[
+ \begin{array}{ll}
+ 0\le X\le1-Y/a,&0\le Y\le a,\\[1mm]
+ -Y/a\le X\le1-Y/(a+9),&-a(1+a/9)\le Y\le0,
+ \end{array}
+\]
+并且在所有其他高度为空。它们的长度是所述函数，因为 $1+Y/a-Y/(a+9)=1+Y/\bigl(a(1+a/9)\bigr)$。二者都在 $Y=0$ 处达到最大值一。
+
+按 $m\lambda$ 缩放并竖直平移 $U_0$。对长度至少为 $s$ 求解这两个线性不等式，得到所声称的闭区间。其长度是
+\[
+ (2a+a^2/9)(m\lambda-s)=q(m\lambda-s),
+\]
+因为 $a=3(\sqrt r-3)$ 蕴含 $2a+a^2/9=r-9=q$。
+在 $s=m\lambda$ 处该区间是单个高度 $U_0$；在 $s=0$ 处它是多边形的整个竖直范围。
+\end{proof}
+
+\begin{figure}[htbp]
+ \centering
+ \input{figures/slice-profile-zh}
+ \caption{$\mathcal D_1$ 的切片宽度及其超水平区间，示意画出，其中 $a=\rho_*$ 且 $0<s<1$。在图~(a) 中，$Y_-=-a(1+a/9)(1-s)$ 处标记的切片长度为 $s$。在图~(b) 中，长度至少为 $s$ 的切片恰好出现在从 $Y_-$ 到 $Y_+=a(1-s)$ 的高度，该区间长度为 $q(1-s)$。按 $m\lambda$ 缩放并平移 $(0,U_0)$，得到用于界定整数行的多边形与高度区间。}
+ \label{fig:slice-profile}
+\end{figure}
+
+对每个整数 $K$，令
+\[
+ N_K=\#\{j\in\Z:(j,K)\in\mathcal S\}.
+\]
+这些行大小中只有有限多个非零。图~\ref{fig:slice-profile} 中的切片剖面同时界定每个行大小以及任意给定最小大小的行数。
+从长度过渡到整数计数至多增加一个端点。我们将用规模条件
+\begin{equation}\label{eq:scaling}
+ q(1-\lambda)m\ge1
+\end{equation}
+吸收它。
+
+\begin{lemma}[整数行计数]\label{lem:integer-rows}
+若 $q(1-\lambda)m\ge1$，则指数集满足
+\begin{equation}\label{eq:row-count}
+ \begin{aligned}
+ N_K&\le m &&(K\in\Z),\\
+ \#\{K\in\Z:N_K\ge t\}
+ &\le q(m-t+1) &&(1\le t\le m,\ t\in\Z).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+由引理~\ref{lem:exponent-enclosure} 与~\ref{lem:slice-profile}，被表示行中的整数位置落在长度至多为 $m\lambda<m$ 的区间中。它们的跨度至少为 $N_K-1$，故整性给出 $N_K\le m$，对单点行亦然。
+
+满足 $N_K\ge t$ 的行需要长度至少为 $t-1$ 的非空切片。若 $t-1>m\lambda$，则没有这样的行。否则它们的整数高度落在长度为 $q(m\lambda-t+1)$ 的闭区间中。长度 $L\ge0$ 的区间至多含有 $\lfloor L\rfloor+1\le L+1$ 个整数。因此
+\[
+ \begin{aligned}
+ \#\{K\in\Z:N_K\ge t\}
+ &\le q(m\lambda-t+1)+1\\
+ &=q(m-t+1)-q(1-\lambda)m+1\\
+ &\le q(m-t+1)
+ \end{aligned}
+\]
+这由~\eqref{eq:scaling} 得出。多出的一计入整数端点，包括高度区间为单点的情形。
+\end{proof}
+
+\subsection{满秩与严格不等式}
+
+\begin{proposition}\label{prop:full-rank}
+若 $q(1-\lambda)m\ge1$，则~\eqref{eq:limiting-matrix} 的极限矩阵 $B_0$ 满列秩。从而对所有充分小的正 $\tau$，$J_\tau$ 单射。
+\end{proposition}
+
+\begin{proof}
+对 $S=\mathcal S$ 应用引理~\ref{lem:interpolation}，并用引理~\ref{lem:integer-rows}。$B_0$ 的行向量是张成 $\mathcal P_{q,m}$ 的单项式在 $\mathcal S$ 上的限制。因此它们张成 $\C^{\mathcal S}$，故 $B_0$ 秩为 $\#\mathcal S$。命题~\ref{prop:matrix-limit} 随后给出对充分小 $\tau$ 的 $J_\tau$ 单射性。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:main} 证明的完成]
+由引理~\ref{lem:universal}，只需排除每个满足 $d/m\le\sqrt r$ 的普遍系 $\mathsf U_r(d,m)$。
+当 $r$ 为平方时，命题~\ref{prop:squares} 做到这一点，包括等号。
+
+对非平方 $r$，有理比值 $d/m$ 严格小于 $\sqrt r$，并且引理~\ref{lem:cubic-low-degree} 迫使 $d/m>3$。
+如~\eqref{eq:delta} 选取 $\Delta$，如~\eqref{eq:lambda} 选取 $\lambda$。由引理~\ref{lem:universal}，把 $(d,m)$ 换成足够大的公共正整数倍，以满足~\eqref{eq:scaling}。比值 $d/m$，从而 $\rho$、$\Delta$ 与 $\lambda$ 的选取，并不改变。把前面所有构造用于这一个选定的数对。于是命题~\ref{prop:necessary-W} 与引理~\ref{lem:collision} 对每个固定 $\tau\in(0,1)$ 给出 $J_\tau$ 的非零核。
+命题~\ref{prop:full-rank} 对所有充分小的正 $\tau$ 给出单射的 $J_\tau$，矛盾。碰撞在矩阵极限之前已在每条固定曲线上取过；不需要核向量的同时选取。
+
+因此不存在所需斜率的普遍系。引理~\ref{lem:universal} 提供单个可数并 $E_r$，以及其外的严格不等式，对每个正次数与每个非负整数重数向量同时成立。该约化针对所有非零齐次形式，故结论包括可约与非约化有效曲线。
+\end{proof}

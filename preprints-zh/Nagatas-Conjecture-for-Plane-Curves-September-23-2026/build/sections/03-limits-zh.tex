@@ -1,0 +1,241 @@
+\section{碰撞点与退化截面}
+\label{sec:limits}
+
+我们把其余 $q$ 个点处的重数变成 $\Tot(A)$ 上一点处的导数条件。普遍存在性将迫使这些条件在 $\W_\tau$ 中有非零解。然后我们选取基，使其导数矩阵在 $\tau\to0^+$ 时有显式极限。第~\ref{sec:interpolation} 节将证明：当公共重数在固定比值 $d/m$ 下充分大时，该矩阵满列秩。
+
+第~\ref{sec:elliptic} 节的所有选取，包括 $d,m,q,h,u_0$ 与 $\rho,\rho_*,\Delta,x_i,x_0,\eta$，保持固定。碰撞在 $\tau$ 固定时进行，先于对 $\tau$ 的矩阵极限。
+
+\subsection{固定曲面上的碰撞}
+
+下面的碰撞属于肥点条件极限的更广研究；比较 Evain~\cite[Sections~2 and~6]{Evain2007}。我们直接证明所需的特定局部约束。
+
+对每个固定 $\tau$，使用 \eqref{eq:local-chart} 中的坐标与标架。若 $F\in\W_\tau$ 系数为 $g_j$，把它在该图卡中的标量表达式写作
+\[
+ H_F(x,y)=\sum_{j=0}^{u_0}g_j(z_0e^x)e^{jy}.
+\]
+定义有限指标集
+\[
+ \mathcal I=\{(\ell,b)\in\Z_{\geq0}^2:
+                   0\leq b<m,\quad 0\leq\ell<q(m-b)\}
+\]
+以及线性映射 $J_\tau:\W_\tau\longrightarrow\C^{\mathcal I}$，其坐标为
+\begin{equation}
+ (J_\tau F)_{\ell,b}
+   =\left.\partial_x^\ell\partial_y^b H_F(x,y)\right|_{(0,0)},
+ \qquad 0\leq b<m,\quad 0\leq\ell<q(m-b).
+ \label{eq:jet-rows}
+\end{equation}
+取这些导数时，值丛在一个固定局部标架中表示。
+
+\begin{lemma}[其余点的碰撞]
+\label{lem:collision}
+若 $\mathsf U_r(d,m)$ 成立，则对每个固定 $\tau\in(0,1)$ 有 $\ker J_\tau\neq\{0\}$。
+\end{lemma}
+
+\begin{proof}
+固定 $\tau$。选取 $x$-坐标圆盘中互异点的有序元组序列 $(\xi_{1,\nu},\ldots,\xi_{q,\nu})$，全部趋于零。由命题~\ref{prop:necessary-W}，存在非零 $F_\nu\in\W_\tau$，在每个 $(\xi_{a,\nu},0)$ 处重数至少为 $m$。
+
+固定有限维空间 $\W_\tau$ 的一组基，并把每个 $F_\nu$ 的系数向量规范化为欧几里得范数一。一个子列收敛到单位向量，从而定义非零 $F_0\in\W_\tau$：\eqref{eq:coefficient-spaces} 中的系数块构成直和。由于基与图卡固定，系数收敛给出 $H_{F_\nu}$ 及其所有导数的局部一致收敛。
+
+对 $0\leq b<m$，令
+\[
+ h_{b,\nu}(x)=\partial_y^b H_{F_\nu}(x,0),
+ \qquad h_{b,0}(x)=\partial_y^b H_{F_0}(x,0).
+\]
+在 $(\xi_{a,\nu},0)$ 处重数至少为 $m$ 蕴含
+\[
+ \ord_{\xi_{a,\nu}}h_{b,\nu}\geq m-b
+ \qquad (1\leq a\leq q).
+\]
+若 $h_{b,0}$ 恒为零，则其所有所需射流已经为零。否则选取以零为中心、包含于坐标圆盘的小闭圆盘，使 $h_{b,0}$ 在其上除可能在零处外没有零点，并且在边界上没有零点。对所有充分大的 $\nu$，每个 $\xi_{a,\nu}$ 都在该圆盘内，并且边界上的一致收敛蕴含 $h_{b,\nu}$ 与 $h_{b,0}$ 在那里有相同个数的零点（计重数）。因此辐角原理，或 Rouché 定理，给出
+\[
+ \ord_0 h_{b,0}\geq q(m-b).
+\]
+这对每个 $b<m$ 成立，并且恰好是 $J_\tau F_0=0$。
+\end{proof}
+
+\eqref{eq:jet-rows} 中的行描述一个局部理想。若互异中心是 $(\xi_a,0)$ 且 $Q(x)=\prod_{a=1}^q(x-\xi_a)$，把局部全纯函数写作 $\sum_{b\geq0}h_b(x)y^b$。重数条件要求对 $b<m$，$Q^{m-b}$ 整除 $h_b$。
+当中心碰撞时，相应的极限条件是被 $x^{q(m-b)}$ 整除，或属于 $(x^q,y)^m$。它们的个数是
+\[
+ |\mathcal I|=\sum_{b=0}^{m-1}q(m-b)=\frac{qm(m+1)}2.
+\]
+引理~\ref{lem:collision} 对一个非零极限确立这些条件。还须在适合 $\tau\to0^+$ 的基中计算 $J_\tau$ 的矩阵。
+
+\subsection{公共图卡与规范化 theta 截面}
+
+尽管环面在变动，$(x,y)$ 中的一个多圆盘对所有充分小的正 $\tau$ 都是有效图卡。
+固定 $R$ 使 $0<R<\pi/2$，并令
+\[
+ \delta_P=\min_{1\leq i\leq9}
+           \{x_0-x_i,\,1-(x_0-x_i)\}>0.
+\]
+对足够小的 $\tau$，要求 $|\log\tau|>2R$ 且 $\delta_P|\log\tau|>R$。
+若 $z_0e^x$ 与 $z_0e^{x'}$（其中 $|x|,|x'|<R$）表示 $X_\tau$ 的同一点，则
+\[
+ x'-x=a\log\tau+2\pi\mathrm{i}b\qquad(a,b\in\Z).
+\]
+实部与虚部的界迫使 $a=b=0$。因此该圆盘单射映到 $X_\tau$。若该圆盘的一点表示 $P$ 的一点，则其实坐标满足
+\[
+ \operatorname{Re}x=(x_i-x_0+a)\log\tau
+ \qquad\text{对某个 }i\text{ 与 }a\in\Z,
+\]
+其绝对值至少为 $\delta_P|\log\tau|>R$。因此该圆盘避开 $P$。覆叠空间标架在那里平凡化 $A$，并且对 $|y|<R$，$v=e^y$ 单射。
+因此 \eqref{eq:local-chart} 给出 $\Tot(A)$ 上标记点周围的公共多圆盘 $|x|,|y|<R$。我们继续使用第~\ref{sec:elliptic} 节的覆叠空间标架。
+
+\begin{lemma}[规范化 theta 截面]
+\label{lem:theta-limit}
+固定整数 $n>0$、实数 $\sigma$，以及满足 $|\epsilon|=1$ 的复数 $\epsilon$。令 $U=\sigma-x_0n$，并假定 $U\notin\Z$。对满足 $U<K<U+n$ 的每个整数 $K$，存在 $D(n,\epsilon\tau^\sigma)$ 的截面 $s_{K,\tau}$，由 Laurent 递推 \eqref{eq:laurent-recurrence} 得到：把 $z^K$ 的系数取为 $\tau^{-x_0K}$，并把模 $n$ 的所有其他剩余类取为零。这 $n$ 个截面构成一组基。在局部覆叠空间标架中，它们的表达式是
+\begin{equation}
+ s_{K,\tau}(z_0e^x)
+  =\sum_{p\in\Z}\epsilon^{-p}
+     \tau^{p(K-U)+np(p-1)/2}e^{(K+np)x}
+  \longrightarrow e^{Kx}.
+ \label{eq:normalized-theta}
+\end{equation}
+收敛在复 $x$-平面的每个紧子集上一致，并且在任意固定次数的 $x$-导数之后仍然如此。此外，
+\[
+ \Pi(z_0e^x)\longrightarrow1
+\]
+具有同样的一致全纯收敛与导数收敛。
+\end{lemma}
+
+\begin{proof}
+因为 $U\notin\Z$，区间 $(U,U+n)$ 含有 $n$ 个整数，模 $n$ 的每个剩余类一个。因此由引理~\ref{lem:torus-sections}，所选起始系数给出一组基。递推给出
+\[
+ c_{K+np}=\tau^{-x_0K}\epsilon^{-p}
+             \tau^{-\sigma p+pK+np(p-1)/2}.
+\]
+代入 $z=z_0e^x=\tau^{x_0}e^x$ 得到 \eqref{eq:normalized-theta} 中的级数。
+
+记 $a=K-U\in(0,n)$ 与 $\delta=\min\{a,n-a\}>0$。
+对每个整数 $t\geq1$，$p=t$ 项中 $\tau$ 的指数是
+\[
+ ta+\frac{nt(t-1)}2,
+\]
+而 $p=-t$ 项中是
+\[
+ t(n-a)+\frac{nt(t-1)}2.
+\]
+二者都至少为 $\delta t$。它们的二次增长对每个固定 $\tau$ 给出紧 $x$-圆盘上的正规收敛，从而允许逐项微分。在 $|x|\leq R'$ 上，所有 $p\neq0$ 的项对 $c\geq0$ 阶导数的贡献绝对值至多为
+\[
+ 2e^{|K|R'}\sum_{t\geq1}(|K|+nt)^c
+              \bigl(e^{nR'}\tau^\delta\bigr)^t.
+\]
+对充分小的 $\tau$，括号中的量至多为 $1/2$。于是该和由一个只依赖于 $R',c,n,K$ 的常数乘以 $\tau^\delta$ 界定，并趋于零。$p=0$ 项是 $e^{Kx}$。这证明截面及所有固定导数在任意紧圆盘上的所述收敛。
+
+对乘积，令 $a_i=x_0-x_i\in(0,1)$。$\Theta(\tau^{a_i}e^x)$ 的因子与 $1$ 相差的项，在 $|x|\leq R'$ 上绝对值总和至多为
+\[
+ e^{R'}\left(\sum_{p=0}^\infty\tau^{p+a_i}
+                  +\sum_{p=1}^\infty\tau^{p-a_i}\right)
+ =\frac{e^{R'}}{1-\tau}
+                  \bigl(\tau^{a_i}+\tau^{1-a_i}\bigr).
+\]
+对九个指标求和得到趋于零的量 $S_{R'}(\tau)$。初等乘积界
+\[
+ \left|\prod_\nu(1+u_\nu)-1\right|
+       \leq\exp\left(\sum_\nu|u_\nu|\right)-1
+\]
+对绝对可和族由有限乘积过渡成立。它把 $|\Pi(z_0e^x)-1|$ 一致界定为 $\exp(S_{R'}(\tau))-1$。该乘积对每个 $\tau$ 在紧圆盘上正规收敛，故其表达式全纯。在稍大的圆盘上应用一致界，再用 Cauchy 导数估计，证明原圆盘上每个固定导数的收敛。
+\end{proof}
+
+\subsection{多项式空间的基}
+
+现在把引理~\ref{lem:theta-limit} 用于 $\W_\tau$ 的实际系数空间。对 $0\leq j\leq m$，其丛是
+\[
+ T\otimes A^{m-j}
+  =D\bigl(h,(-1)^{m-j}
+      \tau^{(d-3m)\eta+(m-j)\rho_*}\bigr).
+\]
+由于 $\eta-3x_0=(\rho_*-\Delta)/3$，其区间参数是
+\[
+ U_j=\frac h9(\rho_*-\Delta)+(m-j)\rho_*.
+\]
+对满足 $d-3j>0$ 的 $m<j\leq u_0$，\eqref{eq:coefficient-spaces} 中的空间是
+\[
+ L^{d-3j}=D\bigl(n_j,\tau^{(d-3j)\eta}\bigr),
+ \qquad n_j=3(d-3j)=h-9(j-m)>0
+\]
+的截面在乘以 $\Pi^{j-m}$ 下的像。该源丛的区间参数是
+\[
+ U_j=\frac{n_j}{9}(\rho_*-\Delta).
+\]
+这些参数是无理数。事实上，代入 $\rho_*=3(\sqrt r-3)$ 之后，任一表达式中 $\sqrt r$ 的系数是正整数 $d-3j$，而其余项因 $\Delta\in\mathbb Q$ 是有理的。特别地，
+\begin{equation}
+ U_j\notin\Z\qquad
+ (0\leq j\leq u_0,\ d-3j>0).
+ \label{eq:nonintegral}
+\end{equation}
+
+有限指数集是
+\begin{equation}
+\begin{split}
+ \mathcal S={}&
+  \bigcup_{j=0}^{m}
+    \left\{(j,K):K\in\Z,\quad
+        U_j<K<U_j+h\right\}
+ \\
+ &{}\cup
+  \bigcup_{\substack{m<j\leq u_0\\d-3j>0}}
+    \left\{(j,K):K\in\Z,\quad
+        U_j<K<U_j+n_j\right\}
+ \\
+ &{}\cup
+  \left\{(j,0):m<j\leq u_0,\quad d-3j=0\right\},
+ \qquad n_j=h-9(j-m).
+\end{split}
+\label{eq:exponent-set}
+\end{equation}
+该定义中所有指标 $j$ 都是整数。最后一个集合为空，除非 $3$ 整除 $d$；否则它由单个对 $(d/3,0)$ 组成。因为 $d>3m$，该对满足 $j>m$。
+
+对第一个并中的对 $(j,K)$，选取引理~\ref{lem:theta-limit} 在 $H^0(B,T\otimes A^{m-j})$ 中的规范化截面作为 $v^j$ 的系数。
+对第二个并中的对，选取 $H^0(B,L^{d-3j})$ 中的规范化截面，乘以 $\Pi^{j-m}$，并把结果用作 $v^j$ 的系数。对最后一个并，用 $\Pi^{j-m}$ 作为 $v^j$ 的系数：源空间是 $H^0(B,L^0)=\C$，基为常截面 $1$。
+记所得纤维多项式为 $E_{j,K,\tau}$。
+
+每种选取给出其系数块的一组基。对 $j>m$，乘以 $\Pi^{j-m}$ 是单射，因为 $\Pi$ 在 $B\setminus P$ 上非零，并且按其定义像就是该块。不同的幂 $v^j$ 构成直和。因此
+\[
+ \{E_{j,K,\tau}:(j,K)\in\mathcal S\}
+\]
+对每个 $\tau\in(0,1)$ 是 $\W_\tau$ 的一组基。没有重复对，并且指标集与 $\tau$ 无关。
+
+块维数也给出有用的恒等式
+\[
+ |\mathcal S|=\dim\W_\tau
+ =\binom{d+2}{2}-9\binom{m+1}{2}.
+\]
+为看出这一点，对 $d-3j>0$ 把 $H^0(B,L^{d-3j})$ 的维数 $3(d-3j)$ 相加，并在 $3$ 整除 $d$ 时加一。结果是 $\binom{d+2}{2}$。对 $j<m$，\eqref{eq:nine-zeros} 中的系数条件把块维数减少 $9(m-j)$；它们的和是 $9\binom{m+1}{2}$。
+
+在公共局部图卡中，该基的标量表达式满足
+\[
+ H_{E_{j,K,\tau}}(x,y)\longrightarrow e^{Kx+jy}
+ \qquad((j,K)\in\mathcal S)
+\]
+局部一致，连同所有固定混合导数。对第一个并，这是 \eqref{eq:normalized-theta} 乘以 $e^{jy}$。对第二个并，额外因子 $\Pi(z_0e^x)^{j-m}$ 由引理~\ref{lem:theta-limit} 连同所有导数趋于 $1$；指数 $j-m$ 固定。同一乘积断言证明 $K=0$ 的次数零情形。由于 $\mathcal S$ 有限，所有这些收敛可以取在一个固定的较小多圆盘上，并对同样充分小的 $\tau$ 值成立。
+
+\subsection{极限射流矩阵}
+
+指数对中单项式的求值是表达插值秩的有用方式。Dumnicki~\cite[proof of Proposition~13]{Dumnicki2007} 用这一原则把一点重数矩阵与图上的多项式求值联系起来。这里规范化 theta 截面直接产生指数对，导数指标由前面的碰撞指定。
+
+\begin{proposition}
+\label{prop:matrix-limit}
+选取 $\mathcal I$ 与 $\mathcal S$ 的固定排序，并在基 $E_{j,K,\tau}$ 中用矩阵 $B_\tau$ 表示 $J_\tau$。这些矩阵尺寸固定，并且当 $\tau\to0^+$ 时逐项收敛到矩阵
+\begin{equation}
+ B_0=\bigl(K^\ell j^b\bigr)_
+              {\substack{(\ell,b)\in\mathcal I\\(j,K)\in\mathcal S}}.
+ \label{eq:limiting-matrix}
+\end{equation}
+若 $B_0$ 满列秩，则对所有充分小的正 $\tau$，$J_\tau$ 单射。
+\end{proposition}
+
+\begin{proof}
+基构造对每个 $\tau$ 给出 $|\mathcal S|$ 列，而行集是固定集 $\mathcal I$。刚才确立的混合导数收敛给出
+\[
+ (B_\tau)_{(\ell,b),(j,K)}
+  =\left.\partial_x^\ell\partial_y^b
+          H_{E_{j,K,\tau}}(x,y)\right|_{(0,0)}
+  \longrightarrow K^\ell j^b.
+\]
+零阶导数贡献因子 $1$，当 $K=0$ 或 $j=0$ 时亦然。这就是 \eqref{eq:limiting-matrix}。
+若 $B_0$ 满列秩，则某个尺寸为 $|\mathcal S|$ 的子式行列式非零。$B_\tau$ 的相应行列式收敛到它，因此对所有充分小的正 $\tau$ 非零。于是 $B_\tau$ 满列秩，其线性映射 $J_\tau$ 单射。
+\end{proof}
+
+因子 $\tau^{-x_0K}$ 可以趋于零或无穷，但对每个 $\tau>0$ 它们给出可逆基变换并保持秩。引理~\ref{lem:collision} 对每个固定 $\tau$ 分别提供非零核；命题~\ref{prop:matrix-limit} 在显式基中比较数值矩阵。因此不需要核向量的连续选取，也不需要跨 $\tau=0$ 的平面嵌入代数族。为与引理~\ref{lem:collision} 矛盾，还须对 $(d,m)$ 的充分大公共倍数证明相应极限矩阵满列秩。
