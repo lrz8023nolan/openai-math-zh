@@ -1,0 +1,187 @@
+\section{分支在算术单值群中的像}\label{sec:sheets}
+
+我们回到命题~\ref{germ} 中变动的终点 $y_1$。
+对接近 $x$ 的 $p$，令 $\Phi_p(w)=\Phi(p)^{-1}\Phi(w)$，并令
+$Y_p=\Phi_p(W,p)$ 为在 $1$ 处的像芽。我们用映到 $W$ 的代数簇的解析分支上的点逼近 $x$。
+引理~\ref{density} 的算术单值群 $H$
+由承载该分支的簇上直至挠的乘法关系确定。
+对合适的分支 $S$ 与 $p\in S$，我们寻求
+\begin{equation}\label{two}
+        \Phi_p(S,p)\ \subseteq\ (H_{\C},1)\ \subseteq\ Y_p ,
+                   \qquad d(y_1|_S)_p\ne0 .
+\end{equation}
+由于 $d(\Phi_p)_p=\omega_p$，第一个包含与
+非消失条件给出一个切向量，其像落在
+$\Lie H$ 中，并且 $y_1$ 沿它变动。为证明第一个
+包含，我们将把 $H$ 的线性方程变成 $S$ 上的恒等式。第二个
+包含涉及整个环境簇 $W$，并将需要
+消失阶的估计。当分支趋近 $x$ 时，$p$ 与 $H$ 都可以变动。
+
+\subsection{细叶与粗叶上的 Galois 共轭}
+$H$ 的方程随分支变化。
+引理~\ref{density} 识别它们，但不给出其
+系数的界。我们回顾 \cite{Est} 中的三项估计，它们
+使我们能选取系数小的方程，再由逼近推出
+精确消失。它们使用同一覆盖的两个分支。对下面指定的、系数小的有界次数多项式，
+细叶上的每个非零值都超过逼近误差。粗
+叶为算术轨道估计的证明提供高度小的代数点。我们需要两个分支上有相同的标记。
+
+把 $y_1$ 纳入 $W$ 的一个闭仿射嵌入的坐标。
+底在 $\Qbar$ 上光滑不可约仿射，$x$ 是泛点，且 $y_1(x)$ 超越，如所需。
+下面的\emph{固定铺开}（fixed spreading）允许缩小、带 $x$ 的选定提升的有限平展
+覆盖，以及在包含 $i$ 的固定数域上的定义。全程使用 $x$ 附近的局部提升。
+称一个正量为\emph{次幂}（subpower），若当整数尺度 $k$ 趋于无穷时它被
+$k^{o(1)}$ 上界。对次幂高度的有理基，我们要求这一界直接加在
+分子与分母上。
+
+\paragraph{细叶上的间隙。}
+我们使用 \cite{Est} 的 \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=subsection.43}{\S4.1} 与 \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.49}{引理~4.1}。
+关于两个提升与指数 $\alpha_0$，亦见 \cite{Est} 的 \S4.2 开头与引理~4.2。
+存在常数 $0<\gamma,\alpha_0<1$ 以及尺度序列
+$k\to\infty$，在每个尺度上有光滑几何整分量 $Z$，
+映到 $W$，并定义在次数为次幂的数域 $E$ 上。
+在这一阶段，$Z$ 是仿射空间一个开子集的有限平展覆盖。
+到这一开集的投影由
+$W$ 上坐标的一个子组给出，其中包括 $y_1$。
+\emph{叶}（sheet）是多圆盘上一个解析截面的像。因此它在 $W$ 中的像是多圆盘上的图，
+并且 $y_1$ 限制为淹没。我们把每个叶与
+其图等同。其中一个叶 $S$，即\emph{细叶}，满足
+\[
+             \sup_{p\in S}\|p-x\|=o(e^{-Ck})
+                         \quad\text{对每个固定的 }C>0 .
+\]
+考虑 $W$ 的仿射坐标中的多项式序列，
+次数有界，系数在固定数域中具有次幂对数高度。
+最终，在这一细
+叶的每一点处，该尺度上的多项式或者为零，或者模
+至少为 $\exp(-k^\gamma)$。我们只用间隙的这一情形。
+第二个较粗的叶以及一条连接路径一致地趋向
+$x$。因此 $x$ 附近的同一组局部对数标记两个叶上的路径。在任意固定铺开之后，在 $x$ 附近选定的图卡中提升两个叶
+以及连接路径。取拉回在所得 $Z$ 的开子集上、
+包含这些提升的几何
+分量。我们仍称它为 $Z$。在
+把固定数据并入 $E$ 之后，定义这一分量至多再花费
+次数由固定覆盖次数界定的扩张。因此 $[E:\Q]$ 仍为次幂。指数
+$\gamma,\alpha_0$ 在这些选取之前固定。
+
+\paragraph{叶上的返回。}
+我们需要单个代数点的共轭实现
+若干不同标记。过渡到有限覆盖以有限精度记录
+标记。
+\cite{Est} 的 \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.52}{引理~4.2} 给出下列返回。
+对 $Z/E$ 的次数为 $D$ 的连通有限平展覆盖，
+它可能随 $k$ 变化，覆盖上存在单个闭点，其共轭落在所选叶的每个提升上。每个
+提升给出一个\emph{包}（packet），由剩余域的嵌入组成：
+它们延拓 $E$ 的选定嵌入，并把该点送到
+该提升。包的质量是其大小除以剩余域的绝对
+次数。覆盖可以有额外常数。
+它们在 $E$ 上的次数已计入 $D$，如 \cite[\S2]{Est} 对泛
+有限映射的指定提升论证。记 $\delta$ 为最小包质量，$h$
+为固定铺开上像点的绝对对数高度。对所有充分大的 $k$，估计为
+\[
+ \begin{array}{ll}
+ \text{细叶} & (1+h+\log k)/\delta\le Dk^{\alpha_0},\\
+ \text{粗叶} & 1+h\le k^{o(1)},\qquad 1/\delta\le Dk^{o(1)} .
+ \end{array}
+\]
+粗估计也适用于放大尺度上的新覆盖。两个叶可以使用不同的闭点。
+若我们扩大剩余域以纳入更多数据，包中每个
+嵌入的延拓个数等于
+扩大的次数。取所有这些延拓，把
+包大小与绝对域次数乘以同一个数，
+故包质量不变。
+
+\paragraph{实际轨道估计。}
+我们使用 \cite{Est} 的 \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.89}{定理~6.1}。
+在 $W$ 上固定一个相容呈示系统，标记格为
+$\Lambda$。对其对偶的一个 Hodge 指标非负的 Tate 扭曲，取 Hodge 比较所需的固定铺开。把
+系统拉回到每个所得分量 $Z$，并记 $\Gamma$
+为其在那里的算术像。对分量具有次幂的整向量序列
+$e\in\Lambda$，令 $S_2=\langle\Gamma e\rangle_{\Q_2}$。
+对所有充分大的 $k$，空间 $S_2$ 有一组由次幂高度有理向量组成的 $\Q_2$-基。这将界定
+$H$ 的方程的系数。在同一尺度上，我们还有
+平均阶估计所需的指数界
+\[
+  [S_2\cap(\Lambda\otimes\Z_2):\langle\Gamma e\rangle_{\Z_2}]
+                  \le k^{o(1)} .
+\]
+当轨道估计的证明把尺度增大到 $k'\ge k$ 并使用新覆盖时，
+粗估计仍然可用。
+次数因子是显式的，并且 $k$ 中的次幂上界
+在 $k'$ 中仍为次幂。
+
+我们把轨道估计用于固定 $d$ 的 $A_d^\vee$，
+向量为 $e_0$，其分量为零或一。
+第~\ref{sec:kummer} 节的呈示允许所需的
+扭曲与固定铺开。事实上 $A_d$ 已经具有
+非负 Hodge 指标。
+
+\subsection{从近似关系到分支上的方程}
+在形成分量 $Z/E$ 及其算术
+像 $\Gamma$ 之前，取所选次数与
+射流阶所需的全部固定铺开。特别地，我们对
+次数一与次数 $d$ 的轨道估计以及第~\ref{sec:size} 节的比较使用同一个 $\Gamma$。
+
+在公共标记下，取引理~\ref{density} 在 $Z$ 上给出的 $H$。
+$H$ 的方程截出一个仿射线性空间，我们
+称之为平面。$L$ 的一组基的各行在
+$b$ 坐标中无关，故 $a$ 自由。因此 $H$ 是这一平面上
+$a\ne0$ 的稠密开子集。
+记
+\[
+ I_d=\{p\in A_d:p|_H=0\},\qquad Q_d=A_d/I_d,\qquad
+ q=\dim Q_d=\binom{d+\dim H}{\dim H}.
+\]
+维数由延拓平面上的仿射坐标得出。
+所有轨道计算都使用公共固定
+铺开上的 $\Gamma$。我们不用记录返回估计标记的变动覆盖的像来替换它。如命题~\ref{constant}，
+$e_0$ 的轨道由 $\Gamma$ 上的求值组成。由稠密性，其
+零化子是 $I_d\otimes\Q_2$，故轨道张成
+$Q_d^\vee\otimes\Q_2$。
+因此轨道估计与固定维数中的消元给出
+$I_d$ 的一组次幂高度有理基。事实上 $I_d$ 是轨道张成空间的一组小有理基中各行的核。Cramer 法则把
+核基的分量表示为有界大小子式之比。
+
+次数为一时，映射 $\lambda\mapsto\lambda b-r_\lambda(a-1)$
+从 $L$ 有理延拓，把 $L\otimes\Q$ 等同于 $I_1$。
+事实上，对 $L$ 的一组基，定义方程无关
+并截出该平面。在 $I_1$ 的小基的每个成员中，$b$ 的系数给出 $\lambda$，常数
+项给出 $r_\lambda$。因此二者都有次幂高度。
+
+现在可以把间隙用于这一
+基中的每个方程。$S$ 上的恒等式 $\lambda\log y=r_\lambda\theta$
+由线性从 $L$ 延拓到其有理张成空间，故在 $S$ 上有
+\[
+              \lambda z-r_\lambda t
+           = \lambda(z-\log y)+r_\lambda(\theta-t)
+                      \qquad\text{在 } S \text{ 上} .
+\]
+在 $x$ 的固定邻域上，$z-\log y$ 与 $\theta-t$
+都解析且在 $x$ 处为零。因此它们在 $p$ 处的值为
+$O(\|p-x\|)$。即使乘以变动的系数，
+右端在 $S$ 上对每个固定的 $C$ 仍为 $o(e^{-Ck})$。
+左端是间隙所覆盖的多项式。由于
+$\gamma<1$，对大的 $k$ 它在 $S$ 上恒为零。
+再次使用 $\lambda\log y=r_\lambda\theta$ 并除以
+$\theta$，得到
+$\lambda(z-\log y)/\theta=r_\lambda(t/\theta-1)$，这正是
+$\Phi$ 落在 $H_{\C}$ 中的方程。因此 $\Phi(S)\subset H_{\C}$，
+再由左平移证明 \eqref{two} 的第一个包含。
+
+\paragraph{商上的 Hodge 结构。}
+为作算术比较，我们还需要 $Q_d$ 在 $S$ 的每一点继承
+混合 Hodge 结构。$A_1$ 中每个非零定义
+方程张成一个 Tate 子结构。事实上，由 $\rho(c)$ 所作的比较把
+$\lambda b-r_\lambda(a-1)$ 送到
+$\theta^{-1}(\lambda b-r_\lambda a)$，这用到 $\lambda\ell=r_\lambda\theta$。
+余向量 $b_i$ 零化第~\ref{sec:kummer} 节算出的第二轴，而 $a$ 来自 $\Q(-1)$。因此像
+落在 $F^1$ 中，并且该直线非平凡地投影到
+权二，故其型为 $(1,1)$。
+
+取无关定义方程作为环境空间上仿射坐标系的一部分。于是在平面上为零的多项式的每个单项式
+至少含有这些坐标之一。因此把这些直线乘以 $A_{d-1}$（其中
+$A_0=\Q$）并取和，得到 $I_d$。从而 $I_d$ 在整个叶上是
+子混合 Hodge 结构，并且由平移在
+$\Gamma$ 下稳定。虽然 $I_d$ 依赖于叶，我们接着构造的
+滤链必须在选取叶之前定义在固定底
+$W$ 上。

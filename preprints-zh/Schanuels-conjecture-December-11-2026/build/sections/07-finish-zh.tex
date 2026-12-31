@@ -1,0 +1,34 @@
+\section{原点处子群包含关系的证明}\label{sec:finish}
+\begin{proof}[命题~\ref{germ} 的证明]
+在细叶上，算术上界对 $d$ 线性，
+且与截断阶无关。选取整数
+$L>(3-\eta_0)/\eta_0$，并令 $n=Ld$。若包含
+$(H,1)\subseteq Y_p$ 失败，引理~\ref{contact} 与~\ref{slice} 的余维界
+对 $h=\dim H$ 给出
+\[
+ \frac{h(F'_p)}q
+   \ge n-\frac{C_1\sum_{j=1}^n j^{h-1}}{\binom{d+h}{h}}
+   \ge Ld-C_1 h! L^h .
+\]
+事实上，该和至多为 $n^h$，而分母至少为 $d^h/h!$。
+由于 $1\le h\le s+1$，我们可以固定 $d$ 充分大，使这对每个 $h$ 都超过
+命题~\ref{mean} 中的上界。对这些 $d,n$ 取 $k$
+充分大，证明 \eqref{two} 中的右包含。
+
+由于 $y_1$ 是多圆盘上的坐标，$S$ 的某个切向量 $v$
+移动 $y_1$。沿 $v$ 对 $\Phi_p$ 微分，并使用 \eqref{two} 的左包含，给出 $\omega_p(v)\in\Lie H$。
+
+群 $H$ 可以随叶变动，故我们不取这些群的极限。我们把 $H$ 与 $v$ 的\emph{存在性}
+转移到 $x$。由引理~\ref{contact}，以 $(H,1)\subseteq Y_p$ 容许它们的点
+构成 $\Qbar$ 上的可构造集。由其收敛性，其 Zariski 闭包包含 $x$，
+从而由泛性等于
+$W$。因此该集包含一个定义在 $\Qbar$ 上的非空开子集，从而包含 $x$ 本身。由于 $\Phi(x)=1$，有
+$Y_x=\Phi(W,x)$。
+\end{proof}
+
+若所有终点都是代数数，命题~\ref{constant}
+排除极小反例。否则命题~\ref{germ}
+与第~\ref{sec:residue} 节的留数论证给出 $A_x$ 中的非零
+整平移，再次矛盾。这证明
+定理~\ref{diff}，从而证明定理~\ref{sc}，因为 $w(z_j)$
+落在 $K=\Q(z,e^z)$ 时 $dK$ 的复张成空间中。

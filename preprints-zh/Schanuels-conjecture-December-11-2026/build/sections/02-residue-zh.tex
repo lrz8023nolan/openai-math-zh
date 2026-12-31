@@ -1,0 +1,153 @@
+\section{留数论证与仿射群}\label{sec:residue}
+令 $\theta=2\pi i$。由于 $w(\theta)=d\theta$，定理~\ref{diff} 的任何失败
+在并入 $\theta$ 并选取以它开头的一组有理基之后仍然持续。
+事实上，由 $w$ 的有理线性，并入一个元素
+至多使微分秩增加有理秩的增加量。取 $s$ 极小，使得
+\[
+ \theta,z_1,\ldots,z_s\ \text{有理无关},\qquad
+ d\theta,w(z_1),\ldots,w(z_s)\ \text{复线性相关}.
+\]
+记 $y_i=e^{z_i}$。没有 $y_i$ 等于 $1$，否则 $z_i$ 会
+是 $\theta$ 的整数倍。我们将在
+命题~\ref{constant} 中证明：若所有 $y_i$ 都是代数数，
+则 $\theta,z_1,\ldots,z_s$ 代数无关，包括
+$s=0$ 的情形。此时 $dy_i=0$，故这排除了相关性。
+因此我们可以安排 $y_1$ 超越。
+
+令 $W$ 为 $x=(\theta,z,y)$ 在 $\Qbar$ 上的轨迹中的一个光滑仿射开集，
+该轨迹是由这一点处 $\Qbar$ 上全部多项式
+关系所截出的不可约簇。也用 $(t,z,y)$ 表示
+坐标函数，并把
+$t$ 留给在 $x$ 处取值为 $\theta$ 的坐标。在
+$t,y_i,y_i-1$ 可逆的条件下工作。由泛性，在 $\Qbar$ 上缩小仍保留 $x$。
+在 $x$ 附近选取在该处与 $z$ 一致的对数。
+
+偏差 $z-\log y$ 在 $x$ 处为零。我们以周期 $\theta$ 为单位记录它，
+并用比值 $t/\theta$ 跟踪变动的周期 $t$。
+这些量是仿射群上的坐标；在该群中，乘性群 $\Gm$
+以共同缩放作用在加法群 $\Ga$ 的 $s$ 个副本上，
+\[
+ M=\Gm\ltimes\Ga^s,\qquad (a,b)(a',b')=(aa',b+ab'),
+\]
+其中 $a$ 是标量，$b$ 是平移。映射 $\Phi$
+及其左对数微分是
+\[
+ \Phi=\left(\frac{t}{\theta},\frac{z-\log y}{\theta}\right),
+ \qquad \omega=\Phi^{-1}d\Phi
+       =\left(\frac{dt}{t},\frac{dz-dy/y}{t}\right).
+\]
+向量除以 $y$ 按分量进行。用
+$\Phi^{-1}$ 作左平移，把 $d\Phi$ 的两个分量都除以 $t/\theta$，
+这解释了 $\omega$ 中的公共分母。
+这里 $W$ 上的 $d$ 是
+解析微分，$t$ 在变动，尽管 $\Phi$ 分母中的 $\theta$
+是固定的。$\omega$ 的公式在 $\Qbar$ 上是代数的，
+故缩小之后，空间 $A_p=\omega_p(T_pW)$
+维数恒定。因此 $\Phi$ 局部常秩。
+
+在 $x$ 处，每个切向量都来自 $\C$ 的一个域
+导子，因为 $\Qbar(x)$ 到 $\C$ 的导子
+可由超越基与可分性延拓。因此把
+$d\theta,w(z_1),\ldots,w(z_s)$ 与这一导子配对，
+给出 $\omega_x$ 在该切向量上的坐标乘以
+$\theta$。于是 $A_x$ 在 $\Lie M_{\C}$ 中是真子空间。
+
+事实上，$A_x$ 不含非零有理平移。
+对 $0\ne m\in\Q^s$，选取由 $s-1$ 个无关
+整行组成、零化 $m$ 的矩阵 $L$。模 $\C(0,m)$ 之后，$x$ 处的微分
+在相差因子 $1/\theta$ 的意义下，由域微分
+$d\theta,w((Lz)_j)$ 表示，因为按分量有 $e^{Lz}=y^L$。
+由于 $\theta$ 与 $Lz$ 的各分量有理无关，
+极小性给出投影后的满秩，对空的 $L$ 亦然。
+该投影的核是一维的，故真空间
+$A_x$ 余维为一，且与该核的交平凡。
+特别地 $(0,m)\notin A_x$。
+
+我们将通过取留数得到这样一个平移。
+为此需要 $\Phi$ 的像芽中的一个子群，以及
+其原像中使 $y_1$ 变动的一个方向。下列命题
+在第~\ref{sec:finish} 节证明，它同时提供这两项性质。
+
+\begin{proposition}[局部像中的一个子群]\label{germ}
+设 $\theta,z_1,\ldots,z_s$ 有理无关，且
+$\theta=2\pi i$，$y=e^z$，$y_1$ 超越。在 $(\theta,z,y)$ 的轨迹上，
+$\Phi,\omega$ 如上，则存在代数
+子群 $H\subset M_{\C}$，
+其在单位元处的芽落在 $\Phi(W,x)$ 中，以及向量
+$v\in T_xW$，满足 $\omega_x(v)\in\Lie H$ 且 $dy_1(v)\ne0$。
+\end{proposition}
+
+\begin{proof}[由命题~\ref{constant} 与~\ref{germ} 推出定理~\ref{diff}]
+由常秩，$\Phi$ 淹没地映到其光滑像芽上。
+由于 $\Phi(x)=1$，$H$ 的局部原像
+因此在 $x$ 处光滑，在其切空间中包含 $v$，并且
+在 $1$ 附近淹没地映到 $H$。令 $B$ 为这一原像的一个小连通
+代表。
+
+我们需要一个使 $y_1$ 具有非零阶的除子。该函数
+在 $x$ 附近是单位，故必须从解析芽过渡到
+可以取射影模型的代数簇。
+我们把 $\Phi$ 的值纳入这一构造，以跟踪
+$H$ 所施加的约束。
+令 $G$ 为 $\Phi|_B$ 的图像在
+$W_{\C}\times H$ 中的复 Zariski 闭包，第二坐标记为 $u=(a,b)$。
+解析延拓使图像的每个非空解析开片
+在 $G$ 中 Zariski 稠密。这也给出不可约性，
+并且 $dy_1(v)\ne0$
+使 $y_1$ 在 $G$ 上非常数。
+
+由于在 $G$ 上有 $t=\theta a$，乘积 $\Phi u^{-1}$ 在
+图像附近是平移
+\[
+ F=\frac{z-\log y}{\theta}-b,\qquad
+ dF=\frac{dz-dy/y}{\theta}-db .
+\]
+若只沿图像微分，会得到零。
+在 $G$ 的光滑轨迹的全切空间上，$dF$ 的公式
+给出与对数分支无关的代数微分。
+
+\emph{在 $dF$ 秩极大的开集上，其像是固定子空间 $D\subset\C^s$。}
+我们改写 Blázquez-Sanz、
+Casale、Freitag 与 Nagloo 的常值论证 \cite[Lemma~3.10]{BCFN}。由稠密性，
+这一开集中有图像点。在其附近，常秩
+定理把所有邻近图像点处 $dF$ 的像
+等同于同一像流形在零处的切空间，
+因为 $F$ 在那里为零。因此由稠密性，到
+Grassmann 流形的代数映射是常值。
+
+为在 $D$ 中找出整向量，我们用 Rosenlicht 的单极点论证
+\cite[proof of Proposition~4]{Rosenlicht} 把
+对数微分与恰当微分分开。
+亦见 Jaoui 与 Kirby \cite[Lemma~2.11 and proof of
+Proposition~2.13]{JaouiKirby}。
+在 $G$ 的一个正规射影模型上选取素除子 $E$，使
+$\ord_E y_1\ne0$。否则 $y_1$ 会正则且为常数。
+在一般光滑点处的横截圆盘上写
+$y_i=\xi^{m_i}h_i$，其中 $\xi$ 是局部参数，$h_i$ 是全纯单位。
+于是 $dy_i/y_i=m_i\,d\xi/\xi+dh_i/h_i$。
+$z_i,b_i$ 的亚纯导数留数为零，因为
+只有 Laurent 级数的常数项可能有贡献，而
+其导数为零。
+因此 $-\theta\,dF$ 中 $d\xi/\xi$ 的系数是
+$m=(m_i)_i$。零化 $D$ 的常线性形式在稠密开集上杀掉
+$-\theta\,dF$，从而作为有理微分也杀掉它。
+因此它杀掉留数 $m$。这证明
+$0\ne m\in D\cap\Z^s$。
+
+还须把留数移回 $A_x$。
+在 $dF$ 秩极大的图像点 $(p,u)$ 处，由 $B$ 上的淹没性，$A_p$ 包含
+$\Lie H$。在那里 $G$ 的全切空间上有
+\[
+      (0,dF)=\operatorname{Ad}(u)(\omega-u^{-1}du).
+\]
+这由在 $\Phi=u$ 处对 $\Phi u^{-1}$ 微分得出。
+由于 $u^{-1}du$ 取值于 $\Lie H\subset A_p$，且
+$m\in D$，我们得到 $(0,m)\in\Ad(u)A_p$。又因
+$\Ad(a,b)(0,m)=(0,am)$，有 $(0,a^{-1}m)\in A_p$，从而
+$(0,m)\in A_p$。
+$dF$ 的极大秩轨迹与图像上 $(x,1)$ 的每个解析邻域相交，
+因为图像的每个开片都
+Zariski 稠密。空间 $A_p$ 在 $x$ 附近维数恒定，
+故固定向量 $(0,m)$ 属于它们的极限 $A_x$。
+这与排除非零有理平移矛盾。
+\end{proof}

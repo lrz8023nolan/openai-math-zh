@@ -1,0 +1,275 @@
+\section{回路与路径上的算术作用}\label{sec:kummer}
+
+我们先处理所有终点都是代数数的情形。
+\cite[Corollary~7.2]{Est} 的固定直线检验把代数
+无关性约化为路径上 Galois 作用的问题。
+$\theta,z_1,\ldots,z_s$ 之间的多项式关系会给出
+一个非零多项式，它在逆比较之后被单位元处的求值杀掉。
+在每个有界次数中，我们将证明：即使对基域作有限扩张，
+这一求值的 Galois 平移仍张成对偶。固定直线检验于是
+排除该关系。
+
+我们也在族中计算这一作用，因为在第~\ref{sec:sheets} 节所用的分支上，
+终点之间可能出现新的乘法关系。
+
+\subsection{回路与标记路径的周期}
+取数域
+$E\subset\C$ 上的光滑几何整簇 $Z$，以及避开 $1$ 的正则单位 $y_1,\ldots,y_s$。
+我们允许 $Z=\operatorname{Spec}E$。在 $Z(\C)$ 的一个单连通解析
+图卡上，选取 $\C^\times$ 中从 $1$ 到每个 $y_i$ 的连续路径族，
+积分为 $\ell_i=\log y_i$。这一
+路径类的选取就是我们的标记。把路径改变一个
+正向回路，会使其积分增加 $\theta$。关于周期矩阵以及
+模回路的秩，见 Bertolin \cite[Lemma~3.2, Remark~3.3
+and Proposition~3.4]{Bertolin}；关于具有公共
+回路的路径，见 Bakker 与 Tsimerman \cite[Example~4.4]{BakkerTsimerman}，
+他们把乘法无关的终点放在
+同一个相对同调群中处理。
+
+在每个纤维中使用有理相对同调的正合列
+\[
+ 0\longrightarrow\Q(1)\longrightarrow
+ V_i=H_1(\Gm,\{1,y_i\};\Q)
+ \xrightarrow{\ \partial\ }\Q(0)\longrightarrow0 .
+\]
+正向回路生成权为 $-2$ 的 Tate 直线 $\Q(1)$，
+而 $[y_i]-[1]$ 生成权零商。
+在回路与路径的 Betti 基，以及对 $du/u$ 与边界积分的 de Rham 坐标中，
+从 Betti 到 de Rham 的比较以及联络 $d+A_i$ 的矩阵为
+\[
+ c_i=\begin{pmatrix}\theta&\ell_i\\0&1\end{pmatrix},
+ \qquad A_i=\begin{pmatrix}0&-dy_i/y_i\\0&0\end{pmatrix}.
+\]
+$c_i$ 的第一列记录回路的积分与边界，
+第二列记录路径的相应量。对一个终点，这
+是 Bertolin 的上同调周期矩阵
+\cite[Lemma~3.2]{Bertolin} 的转置，且两组基的次序都反转。
+微分给出 $dc_i+A_i c_i=0$。
+de Rham 同调中的 Hodge 步 $F^0$ 是第二轴，
+即形式 $du/u$ 的零化子。在射影直线相对于终点的对偶对数
+de Rham 复形中，
+$F^1$ 只保留在零与无穷远处有极点的一次对数形式，
+它们整体由 $du/u$ 张成
+\cite[(3.2.2), (3.2.5)]{DeligneII}
+\cite[(6.3.2)--(6.3.3), (8.3.8)--(8.3.9)]{DeligneIII}。
+
+即使 $s=0$，也保留 Tate 直线的一个单独副本。
+比较矩阵合在一起给出 $c=(\theta,\ell)\in M(\C)$，
+其中 $(a,b)$ 以 $a$ 作用在 Tate 直线上，并以顶行为 $(a,b_i)$、底行为 $(0,1)$ 的
+矩阵作用在 $V_i$ 上。
+在 $W$ 上还有代数矩阵 $\sigma=(t,z)$。
+因此 $\Phi=c^{-1}\sigma$ 把所提议的周期与沿标记路径的积分相比较。
+
+\subsection{终点方根上的 Galois 作用}
+记 $\Gamma$ 为 $Z/E$ 的算术基本群在整回路与相对同调格
+再张量 $\Z_2$ 上的像，标记如上。令 $K=E(Z)$。
+从 $K$ 的绝对 Galois 群到算术
+基本群的映射是满射：正规整簇的连通有限平展覆盖
+在泛点上仍连通。
+因此我们可以在 $K$ 上计算 $\Gamma$。记 $a=\chi$ 为给出回路上作用的 $2$-进分圆
+特征。对 $g\in\Gal(\overline K/K)$，
+该作用把回路的 $b_i(g)$ 倍加到终止于 $y_i$ 的标记路径上。
+我们可以从一次提升的终点读出这一系数模
+$N=2^j$。
+把路径在 $u\mapsto u^N$ 下从 $1$ 提升，得到方根
+$\rho_{i,j}=\exp(\ell_i/N)$，视为局部代数分支。
+以 $\zeta_j=\exp(\theta/N)$，平移由
+\[
+                   g\rho_{i,j}/\rho_{i,j}=\zeta_j^{b_i(g)}
+\]
+刻画。
+事实上，边界生成元模 $N$ 的提升构成回路模 $N$ 下的挠子（torsor）。
+加上一个回路把终点乘以 $\zeta_j$。这一等同是算术的，因为它由
+有限幂覆盖诱导，或等价地由在该覆盖上求值
+平展路径得到。把 Artin 的有限
+系数比较用于曲线与终点，过渡到相对
+锥，再取逆极限
+\cite[Exp.~XVI, Corollary~1.6 and Theorem~4.1(ii)]{SGA4}。
+
+在几何纤维上，系数在 $\Z/N$ 中的一次相对上同调类
+由 $\Z/N$ 的一个挠子表示，并在两个终点处平凡化。把路径
+与它配对，通过输运比较这些平凡化。平凡
+挠子探测路径的边界，而在边界的核上，幂覆盖探测每个回路类。
+事实上，$\zeta_j$ 在这一纤维上把 $\mu_N$ 等同于 $\Z/N$，
+Galois 作用为 $\chi$ 模 $N$。取由幂映射给出、并在
+$1$ 与 $y_i$ 处选定提升的 $\mu_N$-挠子。其相对类与路径配对为零，
+当且仅当第二个提升是提升路径的终点。这一
+描述由函子性是等变的，幂映射
+与选定的起始提升都定义在 $K$ 上。亦见 Deligne
+\cite[(10.1.5)--(10.1.6)]{DeligneIII}。
+
+关于 $\C$ 的有限生成子域上 $1$-motive 的 unipotent 部分的一般比较，见 Jossen
+\cite[Theorems~1 and~6.2]{Jossen}。对 $s\ge1$，考虑
+$K$ 上把 $1$ 送到 $y$ 的 $1$-motive $[\Z\to\Gm^s]$。
+其分次片在 $2$-进分圆塔上固定。
+对这些固定数据，Jossen 的比较
+\cite[Theorem~1 and \S6.1]{Jossen} 与 Bertolin 的维数公式
+\cite[Proposition~3.4]{Bertolin} 给出这一塔上平移张成空间的 $\Q_2$-维数。它是由
+$y_i$ 模单位根生成的群的秩。
+对通过在函数域上并入方根得到的有限扩张，Baril Boudreau 与 Perucca
+\cite[Theorems~1 and~33, Remark~37]{BBP} 把常数对次数的贡献
+与模常数的一组最优基的贡献分开。
+我们直接计算像，以跟踪标记。
+
+对整行 $\lambda$，记 $y^\lambda=\prod_i y_i^{\lambda_i}$。
+一个直至挠的乘法关系迫使平移满足一个线性方程。
+要点在于：这些就是描述 Zariski 闭包所需的全部方程。
+\begin{lemma}[Kummer 像]\label{density}
+令 $L$ 为使 $y^\lambda$ 在 $K$ 中是单位根的 $\lambda\in\Z^s$ 所成的格。
+对 $\lambda\in L$，令 $r_\lambda=\lambda\ell/\theta$。
+这在图卡上是常值且为有理数，因为
+$\exp(\lambda\ell)=y^\lambda$ 是单位根。$\Gamma$ 在
+$\Q_2$ 上的 Zariski 闭包是有理群
+\[
+         H=\{(a,b)\in M:\lambda b=r_\lambda(a-1)
+                              \text{ 对所有 }\lambda\in L\}
+\]
+的基变换。
+这一描述在带诱导标记的支配有限覆盖以及常数的有限扩张下保持。
+\end{lemma}
+\begin{proof}
+对 $y^\lambda$ 的阶 $D$，标记方根以指数 $D\lambda$ 的乘积等于 $\zeta_j^{D r_\lambda}$。
+作用 $g$ 把该乘积乘以 $\zeta_j^{D\lambda b(g)}$，
+并把右端乘以 $\zeta_j^{(\chi(g)-1)Dr_\lambda}$。
+过渡到逆极限给出 $D\lambda b=(a-1)Dr_\lambda$。
+现在无论 $D$ 的奇偶，都可以在 $\Q_2$ 中除以 $D$。
+因此 $\Gamma$ 落在 $H$ 中。
+
+对反向包含，我们先证明 $\ker\chi$ 上的平移
+在 $\Q_2$ 上张成 $L$ 中各行的公共核。
+前面的计算给出包含。为证明
+相等，我们计算零化子。设一行
+$u\in\Q_2^s$ 杀掉这些平移。群律使 $ub$ 成为上闭链，
+它通过阿贝尔分圆像分解。这一像是无限的，
+因为 $K$ 的常数构成数域。选取 $g_0$
+使 $a_0=\chi(g_0)\ne1$。如 Sah 引理那样比较两种乘法次序
+（见 Jossen \cite[after Theorem~6.2]{Jossen}）给出
+\[
+ (a_0-1)ub(g)=(\chi(g)-1)ub(g_0),\qquad
+ ub(g)=(\chi(g)-1)c_0,\quad c_0=\frac{ub(g_0)}{a_0-1}.
+\]
+这一恒等式使我们能通过除以单位根来消去方根乘积上的 Galois 作用。把 $u,c_0$ 乘以
+同一个二的幂，使它们成为 $2$-进整数。
+对每个 $j$，取表示 $u$ 模 $2^j$ 的整行 $u_j$。
+商 $\big(\prod_i\rho_{i,j}^{u_{j,i}}\big)/\zeta_j^{c_0}$
+（其中指数 $c_0$ 按模 $2^j$ 读取）于是被
+$\Gal(\overline K/K)$ 固定。把 $K$ 的这一元素升到 $2^j$ 次幂
+得到 $y^{u_j}$，故所需方根已落在 $K$ 中。
+
+指数 $u_j$ 随 $j$ 变化。为在所有水平上使用可除性，我们把这些方根放入同一个有限生成群。
+令 $R$ 由 $K^\times$ 中
+某个正幂属于由 $y_i$ 生成的群的元素组成。在 $E$ 上的正规射影模型上，$R$ 中元素的除子
+支撑在 $y_i$ 的除子支撑之并上。因此除子像是有限
+生成的。由几何整性与真性，$R$ 上除子映射的核是 $R\cap E^\times$。
+$y_i$ 的常值乘积构成有限生成群。选取有限
+位集 $S$，使在其外所有生成元都是单位。
+于是常值乘积在 $E$ 中的每个方根都是 $S$-单位。
+因此 Dirichlet 的 $S$-单位定理给出核的有限生成性。
+从而 $R$ 有限生成，当 $Z$ 是一点时亦然。
+
+把 $\Z^s$ 的标准基映到 $R$ 的自由商中的 $y_i$。
+$u_j$ 的像在那里被 $2^j$ 整除，因为上面构造的
+方根属于 $R$。与 $\Z_2$ 张量之后，
+$u$ 的像因此模每个 $2^j$ 为零，从而
+在这一有限自由 $\Z_2$-模中为零。
+于是 $u\in L\otimes\Q_2$，因为 $L$ 是到
+自由商的映射的核。
+
+平移张成空间恰好是 $L$ 的公共
+核，并且通过取整数倍与和，加法子群在该
+张成空间中 Zariski 稠密。用每个分圆值的一个提升平移这一核，
+填满闭包中 $H$ 的相应纤维。无限分圆
+像上的纤维是稠密的：满足 $\lambda b_*=r_\lambda$ 的向量 $b_*$
+通过 $(a,b)\mapsto(a,b-(a-1)b_*)$ 把 $H$ 作为簇等同于 $\Gm$ 与
+公共核的乘积。
+
+在支配有限覆盖上或在
+扩张常数之后，取支配 $Z$ 的一个分量，
+并使用诱导标记。乘积 $y^\lambda$ 在更大的域上成为单位根，
+仅当它已在 $K$ 上是单位根，
+因为域嵌入是单射。标记
+对数拉回，故 $r_\lambda$ 也不变。
+在两种情形中，新函数域都是 $K$ 的有限扩张。
+因此其绝对 Galois 群映到 $\Gamma$ 中一个有限指数
+子群。这一子群闭包的有限多个平移覆盖 $H$。由于乘积描述使
+$H$ 不可约，闭包就是整个 $H$。该分量上的算术像
+包含这一子群，并且落在 $\Gamma$ 中。
+\end{proof}
+
+\subsection{多项式上的平移与固定直线检验}
+为把多项式关系变成一个线性
+泛函的消失，我们让群作用在多项式本身上。
+对 $d\ge1$，令 $A_d$ 为 $(a,b)$ 中总次数
+至多为 $d$、系数在有理数中的通常多项式。使用左
+平移 $\rho(g)p(u)=p(g^{-1}u)$。记在 $1=(1,0)$ 处的求值为
+$e_0$。对 $g=(c',h')$，生成元按
+\[
+   a\mapsto a/c',\qquad b_i\mapsto(b_i-h'_i)/c',\qquad 1\mapsto1
+\]
+变换。
+因此 $A_1=\Q(-1)\oplus B^\vee$，其中 $B$ 由
+$\bigoplus_i V_i$ 中边界相等的元组组成。在对偶中，
+回路余向量给出 $b_i$，而所有边界余向量
+在 $B$ 上有相同的限制 $1$。坐标 $a$ 来自
+单独 Tate 直线的对偶。
+对 $s=0$，取 $B=\Q(0)$。用基元素 $1$ 齐次化，
+把 $A_d$ 等同于 $\operatorname{Sym}^d A_1$。
+同样的公式在所示标架中给出比较 $\rho(c)$。
+
+为应用算术估计，我们核对这些系统、
+其对偶及其 Tate 扭曲在 \cite{Est}，\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=subsection.104}{\S8.1}
+的意义下是\emph{相容呈示}的。
+这里我们只需要 Tate 对象以及光滑
+仿射曲线相对于光滑除子的上同调，连同有限
+和、张量积与相容子商。
+相容性指：定义箭头是 Betti 系统的平坦映射，并尊重混合 Hodge 结构；
+在 de Rham 坐标中是水平代数映射；在 $2$-进一侧是算术映射，
+并由比较等同。
+
+行列式配对把 $V_i$ 等同于
+$V_i^\vee\otimes\Q(1)$，因为边界序列给出
+$\det V_i=\Q(1)$。因此我们也可以使用相对同调。
+定义 $B$ 的映射使用边界之差，
+而对称幂是按置换
+差所作的张量商，在 $\Q$ 上等同于有理
+对称化子的像。这些构造由上述序列与函子性
+与三种实现交换。
+
+在约化之前取饱和交与商格。
+对对称幂使用张量
+商的单项式基，对其对偶使用对偶格。
+代入公式对这些整格保持：标量为单位、平移在 $\Z_2$ 上为整数。固定的格变换
+至多需要一个固定的更深水平。$A_d$ 上的绝对
+权与 Hodge 指标至多为 $2d$，这由 Tate 直线与 $V_i$ 的
+权以及严格性得出
+\cite[Theorem~2.3.5(ii)--(iii)]{DeligneII}。
+
+现在可以证明第~\ref{sec:residue} 节开头所用的断言。这里仍如前有 $\theta=2\pi i$。
+
+\begin{proposition}[代数终点情形的代数无关性]\label{constant}
+若 $\theta,z_1,\ldots,z_s$ 有理无关，且
+$e^{z_i}$ 是代数数，则 $\theta,z_1,\ldots,z_s$
+代数无关。
+\end{proposition}
+\begin{proof}
+我们使用 \cite{Est} 的 \href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf\#nameddest=theorem.102}{\emph{固定直线检验}（推论~7.2）}。对一点上的呈示
+系统以及一个整 Betti 行，若其 Galois
+平移在定义域的每次有限扩张之后仍张成 $2$-进对偶，
+则该行在逆比较之后作用，
+不杀掉任何非零 $\Qbar$-有理 de Rham 向量。所检验的直线是该
+向量的张成空间。我们从包含 $i$ 与
+终点的数域出发；该检验可以把它扩大，以定义直线与
+比较数据。滤链的横截性在一点上自动成立。
+
+在给定终点处使用 $A_d$，并取 $\ell=z$。引理~\ref{density}
+给出 $H=M$，因为非平凡挠单项式会给出与 $\theta$ 的有理关系。
+平移 $e_0\rho(g)$ 在 $g^{-1}$ 处求值，
+故被所有平移零化的多项式在
+$M$ 的一个 Zariski 稠密集上为零，从而为零。这证明每个 $d$ 的张成
+条件。它在每次有限扩张之后也成立，
+因为引理~\ref{density} 在那里给出同一闭包。
+多项式关系会给出 $\Qbar$ 上次数至多为 $d$ 的 de Rham 多项式 $p$，
+满足 $p(\theta,z)=0$。逆
+比较代入 $u\mapsto cu$，故
+$e_0\rho(c)^{-1}p=p(c)=p(\theta,z)=0$。该检验迫使 $p=0$。
+\end{proof}

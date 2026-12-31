@@ -1,6 +1,6 @@
 # Lean 形式化导读索引
 
-本目录为 `openai-math-zh` 已译手稿所对应的上游 Lean 形式化提供中文结构导读。导读只读上游源码，不改动任何 `.lean` 文件。003、102、378、384 的统计基于上游 commit `0a7d702`（2026-12-12，PR #8）；017、032 与 287 的统计基于上游 commit `0364b3e`（2026-12-27，PR #11）。
+本目录为 `openai-math-zh` 已译手稿所对应的上游 Lean 形式化提供中文结构导读。导读只读上游源码，不改动任何 `.lean` 文件。003、102、378、384 的统计基于上游 commit `0a7d702`（2026-12-12，PR #8）；017、032、287 与 382 的统计基于上游 commit `0364b3e`（2026-12-27，PR #11）。
 
 ## 已译全文与 Lean 覆盖情况
 
@@ -14,7 +14,8 @@
 | 102 最优 Max-Cut 难度（同族第二篇） | [A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026](../preprints-zh/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper-zh.pdf) | 有 | `lean/OAI/Computability/MaxCut/` | 同上 |
 | 378 时间指数猜想的证伪 | [The-Exponential-Time-Hypothesis-is-False-October-25-2026](../preprints-zh/The-Exponential-Time-Hypothesis-is-False-October-25-2026/paper-zh.pdf) | 有 | `lean/OAI/Algorithms/SubexponentialSAT/` | [378-ExponentialTimeHypothesis.md](378-ExponentialTimeHypothesis.md) |
 | 384 Dedekind zeta 扩展黎曼假设 | [The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026](../preprints-zh/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper-zh.pdf) | 有 | `lean/OAI/NumberTheory/ExtendedRiemannHypothesis/` | [384-ExtendedRiemannHypothesis.md](384-ExtendedRiemannHypothesis.md) |
+| 382 Schanuel 猜想 | [Schanuels-conjecture-December-11-2026](../preprints-zh/Schanuels-conjecture-December-11-2026/paper-zh.pdf) | 有（族级） | `lean/OAI/NumberTheory/Transcendence/` | [382-SchanuelConjecture.md](382-SchanuelConjecture.md) |
 | 002 低 Selmer 余秩精确 BSD 公式 | [Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026](../preprints-zh/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/paper-zh.pdf) | 无 | 上游 `lean/docs/` 与 `lean/formalization.yaml` 中无对应目录 | — |
 | 074 三维挂谷极大猜想 | [The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026](../preprints-zh/The-Kakeya-maximal-conjecture-in-three-dimensions-September-23-2026/paper-zh.pdf) | 无 | 同上 | — |
 
-上游为成果族 003、017、032、102、287、378、384 分别提供了 `lean/docs/{003,017,032,102,287,378,384}.md`；002 与 074 只有手稿与 PDF，没有 Lean 形式化，因此本目录没有它们的导读。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；同一 Lean 目录另外形式化了经典 Flint–Hills 级数的收敛。287 的 Comparator 挑战全部插值自由群因子同构；基本群结论在源码中写出，自由熵维数不在该形式化范围内。032 的 Comparator 只挑战 CM 阿贝尔簇上有理 Hodge 类的代数性；手稿中的 Tate 猜想与 Hodge 标准猜想推论不在该形式化范围内。详见各导读。
+上游为成果族 003、017、032、102、287、378、382、384 分别提供了 `lean/docs/{003,017,032,102,287,378,382,384}.md`；002 与 074 只有手稿与 PDF，没有 Lean 形式化，因此本目录没有它们的导读。017 的 Comparator 只挑战 \(\mu(\pi)=2\)；同一 Lean 目录另外形式化了经典 Flint–Hills 级数的收敛。287 的 Comparator 挑战全部插值自由群因子同构；基本群结论在源码中写出，自由熵维数不在该形式化范围内。032 的 Comparator 只挑战 CM 阿贝尔簇上有理 Hodge 类的代数性；手稿中的 Tate 猜想与 Hodge 标准猜想推论不在该形式化范围内。382 的 Lean 是族级形式化，覆盖 \(p\)-进 Schanuel、Leopoldt、奇数 zeta 等同族其他手稿；本仓库目前只译了 Schanuel 猜想一篇。Comparator 不陈述实指数域可判定性。详见各导读。

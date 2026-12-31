@@ -1,0 +1,31 @@
+\documentclass[11pt]{amsart}
+\input{preamble-zh}
+\begin{document}
+\begin{abstract}
+我们证明 Schanuel 猜想。若 $m$ 个复数在有理数上线性无关，
+则在这些数及其指数之中，至少有 $m$ 个在 $\Q$ 上代数无关。
+特别地，$e,\pi,\log\pi,e^\pi,\pi^e$ 联合代数无关。
+我们还证明四指数猜想及其强形式。
+由 Macintyre 与 Wilkie 的定理，Schanuel 猜想蕴含
+实指数域的一阶理论可判定。
+证明把 $z$ 视为沿从 $1$ 到 $e^z$ 的路径对 $du/u$ 的积分，
+并使用周期的算术估计。
+\end{abstract}
+\makeatletter
+\begingroup
+\let\uppercasenonmath\@gobble
+\maketitle
+\markboth{\shorttitle}{\shorttitle}
+\endgroup
+\makeatother
+
+\input{sections/01-introduction-zh}
+\input{sections/02-residue-zh}
+\input{sections/03-kummer-zh}
+\input{sections/04-sheets-zh}
+\input{sections/05-jets-zh}
+\input{sections/06-size-zh}
+\input{sections/07-finish-zh}
+\input{sections/08-bibliography-zh}
+
+\end{document}

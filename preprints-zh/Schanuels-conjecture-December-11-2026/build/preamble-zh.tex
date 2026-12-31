@@ -1,0 +1,134 @@
+% =====================================================================
+% 中文对照翻译版说明：
+% 本目录为 openai/math 仓库 preprints/
+% Schanuels-conjecture-December-11-2026
+% 中 LaTeX 源码的非官方中文翻译。公式、标签（\label）、
+% 引用（\cite/\ref）与编号均与英文原文保持一致，以英文原文为准。
+% =====================================================================
+% 引用方式：在主文件中 \documentclass[11pt]{amsart} 之后 \input{preamble-zh}
+\newcommand{\DoNotLoadEpstopdf}{}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.85in,centering,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,mathrsfs}
+\usepackage{amscd}
+\usepackage{needspace}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+
+% ---- 中文字体（XeLaTeX） ----
+\PassOptionsToPackage{no-math}{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\setCJKsansfont[BoldFont=SimHei]{SimHei}
+\setCJKmonofont{FangSong}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip = 0pt plus 1pt
+
+\usepackage[hidelinks,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Schanuel's conjecture},
+            pdfauthor={OpenAI}}
+\setcounter{secnumdepth}{3}
+\makeatletter
+\def\l@section{\@tocline{1}{3pt}{0pt}{}{\bfseries}}
+\def\l@subsection{\@tocline{2}{0pt}{1.7em}{3.3em}{}}
+\makeatother
+\setcounter{tocdepth}{2}
+\bookmarksetup{depth=3}
+\renewcommand{\thepart}{\Roman{part}}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.10}
+\allowdisplaybreaks[2]
+\raggedbottom
+\widowpenalty=8000 \clubpenalty=8000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{claim}[theorem]{断言}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{notation}[theorem]{记号}
+\newtheorem{convention}[theorem]{约定}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Qbar}{\overline{\mathbb Q}}
+\newcommand{\Ga}{\mathbb G_{\mathrm a}}
+\newcommand{\Gm}{\mathbb G_{\mathrm m}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\an}{\mathrm{an}}
+\DeclareMathOperator{\Lie}{Lie}
+\DeclareMathOperator{\td}{trdeg}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ord}{ord}
+\pdfstringdefDisableCommands{\def\Q{Q}\def\C{C}\def\R{R}\def\theta{theta}\def\omega{omega}\def\Gm{Gm}\def\pi{pi}\def\infty{infinity}\def\ell{ell}\def\eta{eta}\def\alpha{alpha}\def\beta{beta}}
+
+\title[Schanuel 猜想]{Schanuel 猜想\\[0.4em]
+  {\normalsize Schanuel's conjecture}\\[0.2em]
+  {\small（非官方中文对照翻译，以英文原文为准）}}
+\author{OpenAI}
+\date{2026 年 12 月 9 日}
+\makeatletter
+\let\article@title\@settitle
+\renewcommand{\@settitle}{\global\topskip18pt\relax\article@title}
+\g@addto@macro\@maketitle{\vskip-10pt}
+\let\editiondate\@date
+\let\@date\@empty
+\renewcommand{\@setauthors}{%
+  \begingroup\centering\large\authors\par
+  \vskip 4pt\normalfont\normalsize\editiondate\par\endgroup}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  \z@{.5\baselineskip \@plus .25\baselineskip \@minus .15\baselineskip}%
+  {-.5em}{\normalfont\bfseries\boldmath}}
+% Preserve the named destinations of incoming links.
+\def\statementdest#1#2{\@namedef{statement@#1}{theorem.#2}}
+\statementdest{corollary.5}{3}
+\statementdest{corollary.7}{4}
+\statementdest{corollary.10}{6}
+\statementdest{theorem.12}{8}
+\statementdest{proposition.17}{13}
+% Preserve the release names under the local hyperref/amsart build.
+\statementdest{theorem.5}{3}
+\statementdest{theorem.7}{4}
+\statementdest{theorem.10}{6}
+\statementdest{theorem.17}{13}
+\@namedef{statement@theorem.21}{lemma.21}
+\@namedef{statement@theorem.23}{proposition.23}
+\@namedef{statement@theorem.33}{lemma.33}
+\@namedef{statement@theorem.36}{lemma.36}
+\@namedef{statement@theorem.38}{proposition.38}
+\@namedef{statement@section.1}{section*.1}
+\@namedef{statement@section.16}{section*.16}
+\@namedef{statement@section.18}{section*.18}
+\@namedef{statement@section.24}{section*.24}
+\@namedef{statement@section.32}{section*.32}
+\@namedef{statement@section.37}{section*.37}
+\@namedef{statement@section.45}{section*.45}
+\@namedef{statement@subsection.11}{subsection*.11}
+\@namedef{statement@subsection.15}{subsection*.15}
+\@namedef{statement@subsection.19}{subsection*.19}
+\@namedef{statement@subsection.20}{subsection*.20}
+\@namedef{statement@subsection.22}{subsection*.22}
+\@namedef{statement@subsection.26}{subsection*.26}
+\@namedef{statement@subsection.30}{subsection*.30}
+\@namedef{statement@subsection.34}{subsection*.34}
+\@namedef{statement@subsection.39}{subsection*.39}
+\@namedef{statement@subsection.43}{subsection*.43}
+\@namedef{statement@equation.25}{equation*.25}
+\@namedef{statement@equation.35}{equation*.35}
+\@namedef{statement@Item.40}{Item*.40}
+\@namedef{statement@Item.41}{Item*.41}
+\@namedef{statement@Item.42}{Item*.42}
+\renewcommand*{\HyperDestNameFilter}[1]{%
+  \ifcsname statement@#1\endcsname\csname statement@#1\endcsname\else#1\fi}
+\makeatother
